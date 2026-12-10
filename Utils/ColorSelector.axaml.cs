@@ -45,10 +45,23 @@ public partial class ColorSelector : Window
         return Color.FromArgb((byte)Math.Round(a3), (byte)Math.Round(r3), (byte)Math.Round(g3), (byte)Math.Round(b3));
     }
 
-    // Overlay c1 on top of c2
-    public static Color Overlay(Color c1, Color c2)
+    public static Color Overlay(Color foreground, Color background)
     {
-        Color c1_solid = new Color(255, c1.R, c1.G, c1.B);
-        return Interpolate(c2, c1_solid, c1.A / 255.0);
+        double foregroundAlpha = foreground.A / 255.0;
+        double backgroundContribution = background.A / 255.0 * (1 - foregroundAlpha);
+        double combinedAlpha = foregroundAlpha + backgroundContribution;
+        if (combinedAlpha == 0)
+        {
+            return Colors.Transparent;
+        }
+
+        return Color.FromArgb(
+            (byte)Math.Round(combinedAlpha * 255),
+            BlendChannel(foreground.R, background.R),
+            BlendChannel(foreground.G, background.G),
+            BlendChannel(foreground.B, background.B));
+
+        byte BlendChannel(byte front, byte back) =>
+            (byte)Math.Round((front * foregroundAlpha + back * backgroundContribution) / combinedAlpha);
     }
 }

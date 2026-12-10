@@ -536,4 +536,39 @@
   <data name="editor_year_common" xml:space="preserve">
     <value> (средний)</value>
   </data>
+  <data name="ui_event_detail_close" xml:space="preserve">
+    <value>Закрыть окно</value>
+  </data>
+  <data name="ui_event_detail_day" xml:space="preserve">
+    <value>дн.</value>
+  </data>
+  <data name="ui_event_detail_hour" xml:space="preserve">
+    <value>час|часа|часов</value>
+    <comment>Russian integer forms: one | few | many.</comment>
+  </data>
+  <data name="ui_event_detail_minute" xml:space="preserve">
+    <value>минута|минуты|минут</value>
+    <comment>Russian integer forms: one | few | many.</comment>
+  </data>
+  <data name="ui_event_detail_second" xml:space="preserve">
+    <value>секунда|секунды|секунд</value>
+    <comment>Russian integer forms: one | few | many.</comment>
+  </data>
+  <data name="ui_event_detail_time_out_of_range" xml:space="preserve">
+    <value>Время события вне диапазона отображения</value>
+  </data>
+  <data name="ui_event_detail_future" xml:space="preserve">
+    <value>через</value>
+  </data>
+  <data name="ui_event_detail_future_position" xml:space="preserve">
+    <value>before</value>
+    <comment>Use before or after to place the label relative to the countdown.</comment>
+  </data>
+  <data name="ui_event_detail_past" xml:space="preserve">
+    <value>назад</value>
+  </data>
+  <data name="ui_event_detail_past_position" xml:space="preserve">
+    <value>after</value>
+    <comment>Use before or after to place the label relative to the countdown.</comment>
+  </data>
 </root>

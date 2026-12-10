@@ -1,0 +1,56 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:lang="clr-namespace:DaysCounter2.Lang"
+        x:Class="DaysCounter2.EventDetailWindow"
+        Width="480" Height="310" MinWidth="320" MinHeight="220"
+        CanResize="True" ShowInTaskbar="False" WindowStartupLocation="CenterOwner">
+    <Border x:Name="EventBackground">
+        <Grid Margin="10" RowDefinitions="6*,1*" RowSpacing="10">
+            <Viewbox x:Name="ContentScale" Stretch="Uniform">
+                <Grid x:Name="DetailContent" Width="528" Height="268" RowDefinitions="43,20,29,*,53,0">
+                    <TextBlock x:Name="EventNameText" VerticalAlignment="Center"
+                               FontSize="36" FontWeight="SemiBold" TextAlignment="Center"
+                               TextTrimming="CharacterEllipsis" />
+
+                    <TextBlock x:Name="TargetTimeText" Grid.Row="1" VerticalAlignment="Center"
+                               FontSize="16" Foreground="Gray" TextAlignment="Center"
+                               TextTrimming="CharacterEllipsis" />
+
+                    <Viewbox x:Name="DirectionLine" Grid.Row="2" StretchDirection="DownOnly">
+                        <TextBlock x:Name="DirectionText" FontSize="28" />
+                    </Viewbox>
+
+                    <Viewbox Grid.Row="3" StretchDirection="DownOnly">
+                        <TextBlock x:Name="DaysText" FontSize="100" FontWeight="SemiBold">
+                            <Run x:Name="DayNumber" /><Run x:Name="DayUnit" FontSize="40" FontWeight="Normal" />
+                        </TextBlock>
+                    </Viewbox>
+
+                    <Viewbox Grid.Row="4" StretchDirection="DownOnly">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock FontSize="40">
+                                <Run x:Name="HourNumber" /><Run x:Name="HourUnit" FontSize="24" />
+                            </TextBlock>
+                            <TextBlock FontSize="40">
+                                <Run x:Name="MinuteNumber" /><Run x:Name="MinuteUnit" FontSize="24" />
+                            </TextBlock>
+                            <TextBlock FontSize="40">
+                                <Run x:Name="SecondNumber" /><Run x:Name="SecondUnit" FontSize="24" />
+                            </TextBlock>
+                        </StackPanel>
+                    </Viewbox>
+                </Grid>
+            </Viewbox>
+
+            <Button x:Name="CloseWindowButton" Grid.Row="1" Click="CloseWindowButton_Click"
+                    HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                    AutomationProperties.Name="{x:Static lang:Resources.ui_event_detail_close}">
+                <Viewbox x:Name="CloseLabelScale" Stretch="Uniform" MaxWidth="360">
+                    <TextBlock x:Name="CloseLabel" Width="360" FontSize="18" TextAlignment="Center"
+                               Text="{x:Static lang:Resources.ui_event_detail_close}" />
+                </Viewbox>
+            </Button>
+        </Grid>
+    </Border>
+</Window>

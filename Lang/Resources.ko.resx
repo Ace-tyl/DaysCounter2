@@ -536,4 +536,36 @@
   <data name="editor_year_common" xml:space="preserve">
     <value> (평균 연도)</value>
   </data>
+  <data name="ui_event_detail_close" xml:space="preserve">
+    <value>창 닫기</value>
+  </data>
+  <data name="ui_event_detail_day" xml:space="preserve">
+    <value>일</value>
+  </data>
+  <data name="ui_event_detail_hour" xml:space="preserve">
+    <value>시간</value>
+  </data>
+  <data name="ui_event_detail_minute" xml:space="preserve">
+    <value>분</value>
+  </data>
+  <data name="ui_event_detail_second" xml:space="preserve">
+    <value>초</value>
+  </data>
+  <data name="ui_event_detail_time_out_of_range" xml:space="preserve">
+    <value>이벤트 시간이 표시 범위를 벗어났습니다</value>
+  </data>
+  <data name="ui_event_detail_future" xml:space="preserve">
+    <value>후</value>
+  </data>
+  <data name="ui_event_detail_future_position" xml:space="preserve">
+    <value>after</value>
+    <comment>Use before or after to place the label relative to the countdown.</comment>
+  </data>
+  <data name="ui_event_detail_past" xml:space="preserve">
+    <value>전</value>
+  </data>
+  <data name="ui_event_detail_past_position" xml:space="preserve">
+    <value>after</value>
+    <comment>Use before or after to place the label relative to the countdown.</comment>
+  </data>
 </root>

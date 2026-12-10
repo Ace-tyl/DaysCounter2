@@ -536,4 +536,40 @@ Operationen är oåterkallelig!</value>
   <data name="editor_year_common" xml:space="preserve">
     <value> (genomsnittligt)</value>
   </data>
+  <data name="ui_event_detail_close" xml:space="preserve">
+    <value>Stäng fönstret</value>
+  </data>
+  <data name="ui_event_detail_day" xml:space="preserve">
+    <value>dag|dagar</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_hour" xml:space="preserve">
+    <value>timme|timmar</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_minute" xml:space="preserve">
+    <value>minut|minuter</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_second" xml:space="preserve">
+    <value>sekund|sekunder</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_time_out_of_range" xml:space="preserve">
+    <value>Händelsens tid ligger utanför visningsintervallet</value>
+  </data>
+  <data name="ui_event_detail_future" xml:space="preserve">
+    <value>om</value>
+  </data>
+  <data name="ui_event_detail_future_position" xml:space="preserve">
+    <value>before</value>
+    <comment>Use before or after to place the label relative to the countdown.</comment>
+  </data>
+  <data name="ui_event_detail_past" xml:space="preserve">
+    <value>sedan</value>
+  </data>
+  <data name="ui_event_detail_past_position" xml:space="preserve">
+    <value>after</value>
+    <comment>Use before or after to place the label relative to the countdown.</comment>
+  </data>
 </root>

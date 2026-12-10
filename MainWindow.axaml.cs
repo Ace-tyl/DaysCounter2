@@ -1,8 +1,11 @@
 using Avalonia.Controls;
 using Avalonia.Controls.Documents;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using DaysCounter2.Utils;
 using MsBox.Avalonia;
 using System;
@@ -25,6 +28,7 @@ namespace DaysCounter2
         public string timerText { get; set; } = "";
         public string destinationText { get; set; } = "";
         public IBrush brush { get; set; } = new SolidColorBrush();
+        public IBrush foreground { get; set; } = Brushes.Black;
         public InlineCollection nameInlines { get; set; } = [];
         public Event correspondEvent { get; set; } = new Event();
     }
@@ -38,11 +42,9 @@ namespace DaysCounter2
         ObservableCollection<DisplayedEvent> Displayed { get; set; } = [];
         string languageId = "";
         CultureInfo culture = CultureInfo.InvariantCulture;
-        static CultureInfo ArabicCulture = CultureInfo.CreateSpecificCulture("ar-SA");
-        static CultureInfo PersianCulture = CultureInfo.CreateSpecificCulture("fa");
-        static CultureInfo HebrewCulture = CultureInfo.CreateSpecificCulture("he");
         UpdateChecker updateChecker = new();
         bool updateFound = false;
+        string? pressedEventUuid;
 
         List<Event> ReadEvents(Stream stream)
         {
@@ -64,6 +66,7 @@ namespace DaysCounter2
         public MainWindow()
         {
             InitializeComponent();
+            TimerList.AddHandler(PointerPressedEvent, TimerList_PointerPressed, RoutingStrategies.Tunnel);
         }
 
         private void Window_Loaded(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -160,50 +163,10 @@ namespace DaysCounter2
             RefreshWindow(DateTime.Now);
         }
 
-        string DateTimeString(DateTime dateTime)
-        {
-            CultureInfo usedCulture = culture;
-            switch (App.settings.dateTimeCalendar)
-            {
-                case (byte)DisplayCalendarTypes.Gregorian:
-                    // Gregorian Calendar
-                    usedCulture.DateTimeFormat.Calendar = new GregorianCalendar();
-                    break;
-                case (byte)DisplayCalendarTypes.AlHijri:
-                    // AlHijri Calendar
-                    usedCulture = ArabicCulture; // Use Arabic culture
-                    usedCulture.DateTimeFormat.Calendar = new HijriCalendar();
-                    break;
-                case (byte)DisplayCalendarTypes.Persian:
-                    // Persian Calendar
-                    usedCulture = PersianCulture; // Use Persian culture
-                    usedCulture.DateTimeFormat.Calendar = new PersianCalendar();
-                    break;
-                case (byte)DisplayCalendarTypes.Hebrew:
-                    // Hebrew Calendar
-                    usedCulture = HebrewCulture;
-                    usedCulture.DateTimeFormat.Calendar = new HebrewCalendar();
-                    break;
-            }
-
-            try
-            {
-                return dateTime.ToString(App.settings.dateTimeFormat, usedCulture);
-            }
-            catch (FormatException)
-            {
-                App.settings.dateTimeFormat = "yyyy-MM-dd HH:mm:ss";
-                return dateTime.ToString(App.settings.dateTimeFormat, usedCulture);
-            }
-            catch (Exception)
-            {
-                return Lang.Resources.ui_outOfRange;
-            }
-        }
-
         public void RefreshWindow(DateTime now)
         {
-            CurrentTimeText.Text = Lang.Resources.ui_currentTime + DateTimeString(now);
+            CurrentTimeText.Text = Lang.Resources.ui_currentTime
+                + EventPresentation.FormatDateTime(now, culture, Lang.Resources.ui_outOfRange);
 
             if (TimerList.SelectedItems != null && TimerList.SelectedItems.Count > 1)
             {
@@ -214,6 +177,7 @@ namespace DaysCounter2
             long myNowJulian = myNow.GetJulianSecond();
             displayedEvents = [];
             string searchText = SearchBox.Text ?? "";
+            Color listSurface = EventPresentation.GetSurfaceColor(this, TimerList.Background);
             foreach (Event ev in events)
             {
                 // Try match search text
@@ -250,7 +214,8 @@ namespace DaysCounter2
                     runs.Add(new Run(ev.name));
                 }
                 // Construct timer string
-                long delta = ev.GetDelta(myNow, myNowJulian);
+                long destinationJulian = ev.GetDestinationJulian(myNow, myNowJulian);
+                long delta = destinationJulian - myNowJulian;
                 string timerText = "";
                 if (delta >= 0)
                 {
@@ -261,60 +226,17 @@ namespace DaysCounter2
                     long fdelta = -delta;
                     timerText = string.Format(Lang.Resources.ui_timerAgo, fdelta / 86400, fdelta / 3600 % 24, fdelta / 60 % 60, fdelta % 60);
                 }
-                double days = Math.Abs(delta / 86400.0);
                 // Construct destination text
                 string destinationText = "";
                 if (App.settings.destinationShowingMode != (byte)DestinationShowingModes.None
                     && (App.settings.destinationShowingMode != (byte)DestinationShowingModes.FutureOnly || delta >= 0))
                 {
-                    DateTime? dest = ev.GetDestinationDateTime(myNow, myNowJulian);
-                    if (dest == null)
-                    {
-                        destinationText = Lang.Resources.ui_outOfRange;
-                    }
-                    else
-                    {
-                        destinationText = DateTimeString(dest.Value);
-                    }
+                    destinationText = EventPresentation.GetDestinationText(destinationJulian, culture, Lang.Resources.ui_outOfRange);
                 }
-                // Construct background
-                Color background;
-                if (App.settings.backgroundGradientMode == (byte)BackgroundGradientModes.Logarithm)
-                {
-                    if (App.settings.backgroundGradientLow == App.settings.backgroundGradientHigh)
-                    {
-                        background = days < App.settings.backgroundGradientLow
-                            ? (delta > 0 ? App.settings.futureColor : App.settings.pastColor)
-                            : App.settings.distantColor;
-                    }
-                    else
-                    {
-                        background = ColorSelector.Interpolate(delta > 0 ? App.settings.futureColor : App.settings.pastColor, App.settings.distantColor,
-                            Math.Log(days / App.settings.backgroundGradientLow, App.settings.backgroundGradientHigh / App.settings.backgroundGradientLow));
-                    }
-                }
-                else if (App.settings.backgroundGradientMode == (byte)BackgroundGradientModes.Linear)
-                {
-                    if (App.settings.backgroundGradientLow == App.settings.backgroundGradientHigh)
-                    {
-                        background = days < App.settings.backgroundGradientLow
-                            ? (delta > 0 ? App.settings.futureColor : App.settings.pastColor)
-                            : App.settings.distantColor;
-                    }
-                    else
-                    {
-                        background = ColorSelector.Interpolate(delta > 0 ? App.settings.futureColor : App.settings.pastColor, App.settings.distantColor,
-                            (days - App.settings.backgroundGradientLow) / (App.settings.backgroundGradientHigh - App.settings.backgroundGradientLow));
-                    }
-                }
-                else
-                {
-                    background = delta > 0 ? App.settings.futureColor : App.settings.pastColor;
-                }
-                if (ev.customizeColor)
-                {
-                    background = ColorSelector.Overlay(ev.color, background);
-                }
+                Color eventColor = EventPresentation.GetBackground(ev, delta);
+                Color surface = ColorSelector.Overlay(eventColor, listSurface);
+                bool useLightText = EventPresentation.UseLightText(EventPresentation.RelativeLuminance(surface));
+
                 // Add displayed event
                 displayedEvents.Add(new DisplayedEvent
                 {
@@ -323,7 +245,8 @@ namespace DaysCounter2
                     delta = delta,
                     timerText = timerText,
                     destinationText = destinationText,
-                    brush = new SolidColorBrush(background),
+                    brush = new SolidColorBrush(eventColor),
+                    foreground = useLightText ? Brushes.White : Brushes.Black,
                     nameInlines = runs,
                     correspondEvent = ev,
                 });
@@ -393,6 +316,31 @@ namespace DaysCounter2
                 ExportButton.Content = string.Format(Lang.Resources.ui_export_number, items);
                 ExportButton.IsEnabled = true;
             }
+        }
+
+        private async void TimerList_PointerPressed(object? sender, PointerPressedEventArgs e)
+        {
+            if (e.GetCurrentPoint(TimerList).Properties.PointerUpdateKind != PointerUpdateKind.LeftButtonPressed)
+            {
+                return;
+            }
+
+            var item = (e.Source as Control)?.FindAncestorOfType<ListBoxItem>(includeSelf: true);
+            var clickedEvent = item?.DataContext as DisplayedEvent;
+            string? previousEventUuid = pressedEventUuid;
+            pressedEventUuid = clickedEvent?.uuid;
+
+            // A refresh may replace the row between clicks, so compare the events by UUID.
+            if (e.ClickCount != 2 || clickedEvent == null || clickedEvent.uuid != previousEventUuid)
+            {
+                return;
+            }
+
+            pressedEventUuid = null;
+            e.Handled = true;
+            var details = new EventDetailWindow(clickedEvent.correspondEvent,
+                () => EventPresentation.GetSurfaceColor(this, TimerList.Background));
+            await details.ShowDialog(this);
         }
 
         private void TimerList_SelectionChanged(object? sender, SelectionChangedEventArgs e)

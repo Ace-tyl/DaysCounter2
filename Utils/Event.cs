@@ -337,7 +337,11 @@ namespace DaysCounter2.Utils
         
         public DateTime? GetDestinationDateTime(MyDateTime now, long nowJulian)
         {
-            long destinationJulian = GetDestinationJulian(now, nowJulian);
+            return GetDestinationDateTime(GetDestinationJulian(now, nowJulian));
+        }
+
+        internal static DateTime? GetDestinationDateTime(long destinationJulian)
+        {
             if (destinationJulian < displayRangeStart || destinationJulian > displayRangeEnd)
             {
                 return null;

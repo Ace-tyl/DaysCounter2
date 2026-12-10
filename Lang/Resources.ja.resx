@@ -536,4 +536,36 @@
   <data name="editor_year_common" xml:space="preserve">
     <value>（平年）</value>
   </data>
+  <data name="ui_event_detail_close" xml:space="preserve">
+    <value>ウィンドウを閉じる</value>
+  </data>
+  <data name="ui_event_detail_day" xml:space="preserve">
+    <value>日</value>
+  </data>
+  <data name="ui_event_detail_hour" xml:space="preserve">
+    <value>時間</value>
+  </data>
+  <data name="ui_event_detail_minute" xml:space="preserve">
+    <value>分</value>
+  </data>
+  <data name="ui_event_detail_second" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="ui_event_detail_time_out_of_range" xml:space="preserve">
+    <value>イベント日時が表示範囲を超えています</value>
+  </data>
+  <data name="ui_event_detail_future" xml:space="preserve">
+    <value>後</value>
+  </data>
+  <data name="ui_event_detail_future_position" xml:space="preserve">
+    <value>after</value>
+    <comment>Use before or after to place the label relative to the countdown.</comment>
+  </data>
+  <data name="ui_event_detail_past" xml:space="preserve">
+    <value>前</value>
+  </data>
+  <data name="ui_event_detail_past_position" xml:space="preserve">
+    <value>after</value>
+    <comment>Use before or after to place the label relative to the countdown.</comment>
+  </data>
 </root>

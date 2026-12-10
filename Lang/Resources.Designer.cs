@@ -1029,6 +1029,96 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Close.
+        /// </summary>
+        public static string ui_event_detail_close {
+            get {
+                return ResourceManager.GetString("ui_event_detail_close", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to days.
+        /// </summary>
+        public static string ui_event_detail_day {
+            get {
+                return ResourceManager.GetString("ui_event_detail_day", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to in.
+        /// </summary>
+        public static string ui_event_detail_future {
+            get {
+                return ResourceManager.GetString("ui_event_detail_future", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to before.
+        /// </summary>
+        public static string ui_event_detail_future_position {
+            get {
+                return ResourceManager.GetString("ui_event_detail_future_position", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to hours.
+        /// </summary>
+        public static string ui_event_detail_hour {
+            get {
+                return ResourceManager.GetString("ui_event_detail_hour", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to minutes.
+        /// </summary>
+        public static string ui_event_detail_minute {
+            get {
+                return ResourceManager.GetString("ui_event_detail_minute", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to ago.
+        /// </summary>
+        public static string ui_event_detail_past {
+            get {
+                return ResourceManager.GetString("ui_event_detail_past", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to after.
+        /// </summary>
+        public static string ui_event_detail_past_position {
+            get {
+                return ResourceManager.GetString("ui_event_detail_past_position", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to seconds.
+        /// </summary>
+        public static string ui_event_detail_second {
+            get {
+                return ResourceManager.GetString("ui_event_detail_second", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Event time is outside the display range.
+        /// </summary>
+        public static string ui_event_detail_time_out_of_range {
+            get {
+                return ResourceManager.GetString("ui_event_detail_time_out_of_range", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Export.
         /// </summary>
         public static string ui_export {

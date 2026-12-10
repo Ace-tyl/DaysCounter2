@@ -536,4 +536,36 @@
   <data name="editor_year_common" xml:space="preserve">
     <value> (عادية)</value>
   </data>
+  <data name="ui_event_detail_close" xml:space="preserve">
+    <value>إغلاق النافذة</value>
+  </data>
+  <data name="ui_event_detail_day" xml:space="preserve">
+    <value>يوم</value>
+  </data>
+  <data name="ui_event_detail_hour" xml:space="preserve">
+    <value>ساعة</value>
+  </data>
+  <data name="ui_event_detail_minute" xml:space="preserve">
+    <value>دقيقة</value>
+  </data>
+  <data name="ui_event_detail_second" xml:space="preserve">
+    <value>ثانية</value>
+  </data>
+  <data name="ui_event_detail_time_out_of_range" xml:space="preserve">
+    <value>وقت الحدث خارج نطاق العرض</value>
+  </data>
+  <data name="ui_event_detail_future" xml:space="preserve">
+    <value>بعد</value>
+  </data>
+  <data name="ui_event_detail_future_position" xml:space="preserve">
+    <value>before</value>
+    <comment>Use before or after to place the label relative to the countdown.</comment>
+  </data>
+  <data name="ui_event_detail_past" xml:space="preserve">
+    <value>منذ</value>
+  </data>
+  <data name="ui_event_detail_past_position" xml:space="preserve">
+    <value>before</value>
+    <comment>Use before or after to place the label relative to the countdown.</comment>
+  </data>
 </root>
