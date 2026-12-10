@@ -18,9 +18,9 @@
           <TextBlock Grid.Row="0" Grid.Column="3" VerticalAlignment="Bottom" Text="{x:Static lang:Resources.editor_date_day}"></TextBlock>
           <TextBlock Grid.Row="0" Grid.Column="4" VerticalAlignment="Bottom" Text="{x:Static lang:Resources.editor_calendar}"></TextBlock>
           <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" FontSize="18" Text="{x:Static lang:Resources.editor_date}"></TextBlock>
-          <NumericUpDown Grid.Row="1" Grid.Column="1" Minimum="-4712" Maximum="9999" FormatString="0" FontSize="18" VerticalContentAlignment="Center" x:Name="YearValue" ValueChanged="YearValue_ValueChanged"></NumericUpDown>
-          <NumericUpDown Grid.Row="1" Grid.Column="2" Minimum="1" Maximum="12" FormatString="0" FontSize="18" VerticalContentAlignment="Center" x:Name="MonthValue" ValueChanged="MonthValue_ValueChanged"></NumericUpDown>
-          <NumericUpDown Grid.Row="1" Grid.Column="3" Minimum="1" Maximum="31" FormatString="0" FontSize="18" VerticalContentAlignment="Center" x:Name="DayValue" ValueChanged="DayValue_ValueChanged"></NumericUpDown>
+          <NumericUpDown Grid.Row="1" Grid.Column="1" Minimum="-4712" Maximum="9999" FormatString="0" FontSize="18" VerticalContentAlignment="Center" x:Name="YearValue" ValueChanged="DateValue_ValueChanged"></NumericUpDown>
+          <NumericUpDown Grid.Row="1" Grid.Column="2" Minimum="1" Maximum="12" FormatString="0" FontSize="18" VerticalContentAlignment="Center" x:Name="MonthValue" ValueChanged="DateValue_ValueChanged"></NumericUpDown>
+          <NumericUpDown Grid.Row="1" Grid.Column="3" Minimum="1" Maximum="31" FormatString="0" FontSize="18" VerticalContentAlignment="Center" x:Name="DayValue" ValueChanged="DateValue_ValueChanged"></NumericUpDown>
           <ComboBox Grid.Row="1" Grid.Column="4" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" FontSize="18" x:Name="CalendarSelector" SelectedIndex="0" SelectionChanged="CalendarSelector_SelectionChanged">
               <ComboBoxItem Content="{x:Static lang:Resources.editor_calendar_gregorian}"></ComboBoxItem>
               <ComboBoxItem Content="{x:Static lang:Resources.editor_calendar_lunisolar}"></ComboBoxItem>
@@ -35,9 +35,9 @@
           <TextBlock Grid.Row="0" Grid.Column="3" VerticalAlignment="Bottom" Text="{x:Static lang:Resources.editor_time_second}"></TextBlock>
           <TextBlock Grid.Row="0" Grid.Column="4" VerticalAlignment="Bottom" Text="{x:Static lang:Resources.editor_time_timeZone}"></TextBlock>
           <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" FontSize="18" Text="{x:Static lang:Resources.editor_time}"></TextBlock>
-          <NumericUpDown Grid.Row="1" Grid.Column="1" Value="0" Minimum="0" Maximum="23" FormatString="0" FontSize="18" VerticalContentAlignment="Center" x:Name="HourValue"></NumericUpDown>
-          <NumericUpDown Grid.Row="1" Grid.Column="2" Value="0" Minimum="0" Maximum="59" FormatString="0" FontSize="18" VerticalContentAlignment="Center" x:Name="MinuteValue"></NumericUpDown>
-          <NumericUpDown Grid.Row="1" Grid.Column="3" Value="0" Minimum="0" Maximum="59" FormatString="0" FontSize="18" VerticalContentAlignment="Center" x:Name="SecondValue"></NumericUpDown>
+          <NumericUpDown Grid.Row="1" Grid.Column="1" Value="0" Minimum="0" Maximum="23" FormatString="0" FontSize="18" VerticalContentAlignment="Center" x:Name="HourValue" ValueChanged="TimeValue_ValueChanged"></NumericUpDown>
+          <NumericUpDown Grid.Row="1" Grid.Column="2" Value="0" Minimum="0" Maximum="59" FormatString="0" FontSize="18" VerticalContentAlignment="Center" x:Name="MinuteValue" ValueChanged="TimeValue_ValueChanged"></NumericUpDown>
+          <NumericUpDown Grid.Row="1" Grid.Column="3" Value="0" Minimum="0" Maximum="59" FormatString="0" FontSize="18" VerticalContentAlignment="Center" x:Name="SecondValue" ValueChanged="TimeValue_ValueChanged"></NumericUpDown>
           <ComboBox Grid.Row="1" Grid.Column="4" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" FontSize="18" x:Name="TimeZoneSelector" ItemsSource="{Binding timeZoneData}">
               <ComboBox.ItemTemplate>
                   <DataTemplate>

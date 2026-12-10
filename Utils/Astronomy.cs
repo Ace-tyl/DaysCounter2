@@ -356,5 +356,405 @@ namespace DaysCounter2.Utils
         {
             return (int)Math.Floor((jd - BNM) / MSM);
         }
+
+        private const double RefractionDegrees = 34.0 / 60;
+        private const double EarthEquatorialRadiusKm = 6378.137;
+        private const double EarthEccentricitySquared = 0.00669437999014;
+        private const double MoonRadiusKm = 1737.4;
+
+        private const int FirstObservedDeltaTYear = 2005;
+        private const double SecondsPerDay = 86400;
+
+        // USNO monthly TT−UT1 determinations, sampled each January 1.
+        // https://maia.usno.navy.mil/ser7/deltat.data
+        private static readonly double[] ObservedDeltaTSeconds =
+        [
+            64.688, 64.845, 65.146, 65.457, 65.777, 66.070, 66.325, 66.603, 66.907, 67.281,
+            67.644, 68.102, 68.593, 68.968, 69.220, 69.361, 69.359, 69.294, 69.204, 69.175,
+            69.138, 69.110,
+        ];
+
+        // Jean Meeus, Astronomical Algorithms, 2nd ed., Tables 47.A and 47.B.
+        // Multipliers are for the mean lunar elongation, solar anomaly, lunar anomaly
+        // and lunar latitude argument. Coefficients are in microdegrees and meters.
+        private static readonly (int Elongation, int SolarAnomaly, int LunarAnomaly, int LatitudeArgument,
+            int Longitude, int Distance)[] LunarLongitudeAndDistance =
+        [
+            (0, 0, 1, 0, 6288774, -20905355),
+            (2, 0, -1, 0, 1274027, -3699111),
+            (2, 0, 0, 0, 658314, -2955968),
+            (0, 0, 2, 0, 213618, -569925),
+            (0, 1, 0, 0, -185116, 48888),
+            (0, 0, 0, 2, -114332, -3149),
+            (2, 0, -2, 0, 58793, 246158),
+            (2, -1, -1, 0, 57066, -152138),
+            (2, 0, 1, 0, 53322, -170733),
+            (2, -1, 0, 0, 45758, -204586),
+            (0, 1, -1, 0, -40923, -129620),
+            (1, 0, 0, 0, -34720, 108743),
+            (0, 1, 1, 0, -30383, 104755),
+            (2, 0, 0, -2, 15327, 10321),
+            (0, 0, 1, 2, -12528, 0),
+            (0, 0, 1, -2, 10980, 79661),
+            (4, 0, -1, 0, 10675, -34782),
+            (0, 0, 3, 0, 10034, -23210),
+            (4, 0, -2, 0, 8548, -21636),
+            (2, 1, -1, 0, -7888, 24208),
+            (2, 1, 0, 0, -6766, 30824),
+            (1, 0, -1, 0, -5163, -8379),
+            (1, 1, 0, 0, 4987, -16675),
+            (2, -1, 1, 0, 4036, -12831),
+            (2, 0, 2, 0, 3994, -10445),
+            (4, 0, 0, 0, 3861, -11650),
+            (2, 0, -3, 0, 3665, 14403),
+            (0, 1, -2, 0, -2689, -7003),
+            (2, 0, -1, 2, -2602, 0),
+            (2, -1, -2, 0, 2390, 10056),
+            (1, 0, 1, 0, -2348, 6322),
+            (2, -2, 0, 0, 2236, -9884),
+            (0, 1, 2, 0, -2120, 5751),
+            (0, 2, 0, 0, -2069, 0),
+            (2, -2, -1, 0, 2048, -4950),
+            (2, 0, 1, -2, -1773, 4130),
+            (2, 0, 0, 2, -1595, 0),
+            (4, -1, -1, 0, 1215, -3958),
+            (0, 0, 2, 2, -1110, 0),
+            (3, 0, -1, 0, -892, 3258),
+            (2, 1, 1, 0, -810, 2616),
+            (4, -1, -2, 0, 759, -1897),
+            (0, 2, -1, 0, -713, -2117),
+            (2, 2, -1, 0, -700, 2354),
+            (2, 1, -2, 0, 691, 0),
+            (2, -1, 0, -2, 596, 0),
+            (4, 0, 1, 0, 549, -1423),
+            (0, 0, 4, 0, 537, -1117),
+            (4, -1, 0, 0, 520, -1571),
+            (1, 0, -2, 0, -487, -1739),
+            (2, 1, 0, -2, -399, 0),
+            (0, 0, 2, -2, -381, -4421),
+            (1, 1, 1, 0, 351, 0),
+            (3, 0, -2, 0, -340, 0),
+            (4, 0, -3, 0, 330, 0),
+            (2, -1, 2, 0, 327, 0),
+            (0, 2, 1, 0, -323, 1165),
+            (1, 1, -1, 0, 299, 0),
+            (2, 0, 3, 0, 294, 0),
+            (2, 0, -1, -2, 0, 8752),
+        ];
+
+        private static readonly (int Elongation, int SolarAnomaly, int LunarAnomaly,
+            int LatitudeArgument, int Latitude)[] LunarLatitude =
+        [
+            (0, 0, 0, 1, 5128122),
+            (0, 0, 1, 1, 280602),
+            (0, 0, 1, -1, 277693),
+            (2, 0, 0, -1, 173237),
+            (2, 0, -1, 1, 55413),
+            (2, 0, -1, -1, 46271),
+            (2, 0, 0, 1, 32573),
+            (0, 0, 2, 1, 17198),
+            (2, 0, 1, -1, 9266),
+            (0, 0, 2, -1, 8822),
+            (2, -1, 0, -1, 8216),
+            (2, 0, -2, -1, 4324),
+            (2, 0, 1, 1, 4200),
+            (2, 1, 0, -1, -3359),
+            (2, -1, -1, 1, 2463),
+            (2, -1, 0, 1, 2211),
+            (2, -1, -1, -1, 2065),
+            (0, 1, -1, -1, -1870),
+            (4, 0, -1, -1, 1828),
+            (0, 1, 0, 1, -1794),
+            (0, 0, 0, 3, -1749),
+            (0, 1, -1, 1, -1565),
+            (1, 0, 0, 1, -1491),
+            (0, 1, 1, 1, -1475),
+            (0, 1, 1, -1, -1410),
+            (0, 1, 0, -1, -1344),
+            (1, 0, 0, -1, -1335),
+            (0, 0, 3, 1, 1107),
+            (4, 0, 0, -1, 1021),
+            (4, 0, -1, 1, 833),
+            (0, 0, 1, -3, 777),
+            (4, 0, -2, 1, 671),
+            (2, 0, 0, -3, 607),
+            (2, 0, 2, -1, 596),
+            (2, -1, 1, -1, 491),
+            (2, 0, -2, 1, -451),
+            (0, 0, 3, -1, 439),
+            (2, 0, 2, 1, 422),
+            (2, 0, -3, -1, 421),
+            (2, 1, -1, 1, -366),
+            (2, 1, 0, 1, -351),
+            (4, 0, 0, 1, 331),
+            (2, -1, 1, 1, 315),
+            (2, -2, 0, -1, 302),
+            (0, 0, 1, 3, -283),
+            (2, 1, 1, -1, -229),
+            (1, 1, 0, -1, 223),
+            (1, 1, 0, 1, 223),
+            (0, 1, -2, -1, -220),
+            (2, 1, -1, -1, -220),
+            (1, 0, 1, 1, -185),
+            (2, -1, -2, -1, 181),
+            (0, 1, 2, 1, -177),
+            (4, 0, -2, -1, 176),
+            (4, -1, -1, -1, 166),
+            (1, 0, 1, -1, -164),
+            (4, 0, 1, -1, 132),
+            (1, 0, -1, -1, -119),
+            (4, -1, 0, -1, 115),
+            (2, -2, 0, 1, 107),
+        ];
+
+        // The input is UTC midnight of the desired local solar date, rather than the
+        // local midnight instant. Returns NaN if the Sun does not set that day.
+        internal static double GetSunset(double utcMidnightJulianDay, double latitudeDegrees,
+            double longitudeDegrees)
+        {
+            double longitude = NormalizeDegrees(longitudeDegrees);
+            double latitude = Mathematics.Deg2Rad(latitudeDegrees);
+            double sinLatitude = Math.Sin(latitude);
+            double cosLatitude = Math.Cos(latitude);
+            double meanNoon = utcMidnightJulianDay + 0.5 - longitude / 360;
+            double before = FindSolarTransit(meanNoon, longitude, 0);
+            double after = FindSolarTransit(meanNoon + 0.5, longitude, Math.PI);
+            // USNO Rise, Set, and Twilight Definitions (aa.usno.navy.mil/faq/RST_defs).
+            double sunsetSine = SinDegrees(-(RefractionDegrees + 16.0 / 60));
+
+            if (!(GetSolarAltitudeSine(before, longitude, sinLatitude, cosLatitude) > sunsetSine)
+                || !(GetSolarAltitudeSine(after, longitude, sinLatitude, cosLatitude) < sunsetSine))
+            {
+                return double.NaN;
+            }
+
+            for (int iteration = 0; iteration < 20; iteration++)
+            {
+                double middle = (before + after) / 2;
+                if (GetSolarAltitudeSine(middle, longitude, sinLatitude, cosLatitude) > sunsetSine)
+                {
+                    before = middle;
+                }
+                else
+                {
+                    after = middle;
+                }
+            }
+
+            return (before + after) / 2;
+        }
+
+        // Geometric upper-limb test with standard refraction and a level horizon.
+        // This does not predict naked-eye crescent visibility.
+        internal static bool IsMoonAboveHorizon(double julianDayUt, double latitudeDegrees,
+            double longitudeDegrees)
+        {
+            SkyFrame sky = GetSkyFrame(julianDayUt, NormalizeDegrees(longitudeDegrees));
+            var (longitude, latitude, distance) = GetMoonPosition(sky.TerrestrialCentury);
+            var (x, y, z) = ToEquatorial(
+                longitude + sky.NutationLongitude, latitude, sky.ObliquityRadians);
+
+            // Rotate to the observer's meridian and subtract the geocentric
+            // position of a sea-level observer on the reference ellipsoid.
+            double sinLatitude = SinDegrees(latitudeDegrees);
+            double cosLatitude = CosDegrees(latitudeDegrees);
+            double normalRadius = EarthEquatorialRadiusKm
+                / Math.Sqrt(1 - EarthEccentricitySquared * sinLatitude * sinLatitude);
+            double sine = Math.Sin(sky.SiderealRadians);
+            double cosine = Math.Cos(sky.SiderealRadians);
+            double radial = distance * (x * cosine + y * sine) - normalRadius * cosLatitude;
+            double east = distance * (y * cosine - x * sine);
+            double polar = distance * z - normalRadius * (1 - EarthEccentricitySquared) * sinLatitude;
+            double topocentricDistance = Math.Sqrt(radial * radial + east * east + polar * polar);
+            double altitudeSine = (radial * cosLatitude + polar * sinLatitude) / topocentricDistance;
+            double altitude = Math.Asin(Math.Clamp(altitudeSine, -1, 1));
+            double semidiameter = Math.Asin(MoonRadiusKm / topocentricDistance);
+
+            return altitude + semidiameter > -Mathematics.Deg2Rad(RefractionDegrees);
+        }
+
+        internal static double DeltaTDays(double julianDay)
+        {
+            // Approximate the fractional Gregorian year independently of the app's
+            // historical calendar cutover. ΔT converts between TT and UT1.
+            double approximateYear = 2000 + (Julian.JulianDayFrom2000(julianDay) + 0.5) / 365.2425;
+            int lastObservedYear = FirstObservedDeltaTYear + ObservedDeltaTSeconds.Length - 1;
+            if (approximateYear >= lastObservedYear)
+            {
+                double change = LongTermDeltaTSeconds(approximateYear) - LongTermDeltaTSeconds(lastObservedYear);
+                return (ObservedDeltaTSeconds[^1] + change) / SecondsPerDay;
+            }
+
+            double year = Math.Floor(approximateYear);
+            if (year >= FirstObservedDeltaTYear)
+            {
+                int index = (int)year - FirstObservedDeltaTYear;
+                double lower = ObservedDeltaTSeconds[index];
+                double upper = ObservedDeltaTSeconds[index + 1];
+                return (lower + (upper - lower) * (approximateYear - year)) / SecondsPerDay;
+            }
+
+            return Astronomy.DeltaTDays(year, 0.5 + (approximateYear - year) * 12);
+        }
+
+        private static double LongTermDeltaTSeconds(double year)
+        {
+            // Integral of the length-of-day model in Morrison et al. (2021),
+            // with its additive constant set by the last observation above.
+            // https://www.chengxua.com/lishi/docs/sunMoon.pdf (Eq. 53)
+            double century = (year - 1825) / 100;
+            double phase = 2 * Math.PI * (century + 0.75) / 14;
+            return 31.4115 * century * century + 284.8436 * Math.Cos(phase);
+        }
+
+        private static double FindSolarTransit(double initialUt, double longitudeDegrees, double hourAngle)
+        {
+            double julianDayUt = initialUt;
+            for (int iteration = 0; iteration < 4; iteration++)
+            {
+                SkyFrame sky = GetSkyFrame(julianDayUt, longitudeDegrees);
+                var (x, y, _) = GetSolarPosition(sky);
+                double angleError = Math.IEEERemainder(sky.SiderealRadians - Math.Atan2(y, x) - hourAngle, 2 * Math.PI);
+                julianDayUt -= angleError / (2 * Math.PI);
+            }
+
+            return julianDayUt;
+        }
+
+        private static double GetSolarAltitudeSine(double julianDayUt, double longitudeDegrees,
+            double sinLatitude, double cosLatitude)
+        {
+            SkyFrame sky = GetSkyFrame(julianDayUt, longitudeDegrees);
+            var (x, y, z) = GetSolarPosition(sky);
+
+            // Solar horizontal parallax is under 9 arcseconds and is omitted.
+            return cosLatitude * (x * Math.Cos(sky.SiderealRadians) + y * Math.Sin(sky.SiderealRadians))
+                + sinLatitude * z;
+        }
+
+        private static (double X, double Y, double Z) GetSolarPosition(SkyFrame sky)
+        {
+            double t = sky.TerrestrialCentury;
+            double anomaly = SolarMeanAnomaly(t);
+            double equationOfCenter = (1.914602 - t * (0.004817 + t * 0.000014)) * SinDegrees(anomaly)
+                + (0.019993 - 0.000101 * t) * SinDegrees(2 * anomaly) + 0.000289 * SinDegrees(3 * anomaly);
+            double longitude = MeanSolarLongitude(t) + equationOfCenter + sky.NutationLongitude - 0.00569;
+            return ToEquatorial(longitude, 0, sky.ObliquityRadians);
+        }
+
+        private static (double Longitude, double Latitude, double Distance) GetMoonPosition(double t)
+        {
+            double meanLongitude = MeanLunarLongitude(t);
+            double elongation = NormalizeDegrees(297.8501921 + t * (445267.1114034 + t * (-0.0018819
+                + t * (1.0 / 545868 - t / 113065000))));
+            double solarAnomaly = SolarMeanAnomaly(t);
+            double lunarAnomaly = NormalizeDegrees(134.9633964 + t * (477198.8675055 + t * (0.0087414
+                + t * (1.0 / 69699 - t / 14712000))));
+            double latitudeArgument = NormalizeDegrees(93.2720950 + t * (483202.0175233 + t * (-0.0036539
+                + t * (-1.0 / 3526000 + t / 863310000))));
+            double eccentricity = 1 - t * (0.002516 + 0.0000074 * t);
+
+            double longitudeSum = 0;
+            double distanceSum = 0;
+            foreach (var term in LunarLongitudeAndDistance)
+            {
+                double angle = Mathematics.Deg2Rad(term.Elongation * elongation + term.SolarAnomaly * solarAnomaly
+                    + term.LunarAnomaly * lunarAnomaly + term.LatitudeArgument * latitudeArgument);
+                double correction = EccentricityCorrection(term.SolarAnomaly, eccentricity);
+                longitudeSum += correction * term.Longitude * Math.Sin(angle);
+                distanceSum += correction * term.Distance * Math.Cos(angle);
+            }
+
+            double latitudeSum = 0;
+            foreach (var term in LunarLatitude)
+            {
+                double angle = term.Elongation * elongation + term.SolarAnomaly * solarAnomaly
+                    + term.LunarAnomaly * lunarAnomaly + term.LatitudeArgument * latitudeArgument;
+                latitudeSum += EccentricityCorrection(term.SolarAnomaly, eccentricity)
+                    * term.Latitude * SinDegrees(angle);
+            }
+
+            double a1 = 119.75 + 131.849 * t;
+            double a2 = 53.09 + 479264.290 * t;
+            double a3 = 313.45 + 481266.484 * t;
+            longitudeSum += 3958 * SinDegrees(a1) + 1962 * SinDegrees(meanLongitude - latitudeArgument)
+                + 318 * SinDegrees(a2);
+            latitudeSum += -2235 * SinDegrees(meanLongitude) + 382 * SinDegrees(a3)
+                + 175 * (SinDegrees(a1 - latitudeArgument) + SinDegrees(a1 + latitudeArgument))
+                + 127 * SinDegrees(meanLongitude - lunarAnomaly) - 115 * SinDegrees(meanLongitude + lunarAnomaly);
+
+            return (meanLongitude + longitudeSum / 1e6, latitudeSum / 1e6, 385000.56 + distanceSum / 1000);
+        }
+
+        private static double EccentricityCorrection(int solarAnomalyMultiplier, double eccentricity)
+        {
+            return Math.Abs(solarAnomalyMultiplier) switch
+            {
+                1 => eccentricity,
+                2 => eccentricity * eccentricity,
+                _ => 1,
+            };
+        }
+
+        private static SkyFrame GetSkyFrame(double julianDayUt, double longitudeDegrees)
+        {
+            double daysSinceEpoch = Julian.JulianDayFrom2000(julianDayUt);
+            double utCentury = Julian.JulianCentury(julianDayUt);
+            double terrestrialCentury = Julian.JulianCentury(julianDayUt + DeltaTDays(julianDayUt));
+            double t = terrestrialCentury;
+            double node = 125.04452 + t * (-1934.136261 + t * (0.0020708 + t / 450000));
+            double sunLongitude = MeanSolarLongitude(t);
+            double moonLongitude = MeanLunarLongitude(t);
+
+            // Four-term nutation approximation, Meeus Ch. 22.
+            double nutationLongitude = (-17.20 * SinDegrees(node) - 1.32 * SinDegrees(2 * sunLongitude)
+                - 0.23 * SinDegrees(2 * moonLongitude) + 0.21 * SinDegrees(2 * node)) / 3600;
+            double nutationObliquity = (9.20 * CosDegrees(node) + 0.57 * CosDegrees(2 * sunLongitude)
+                + 0.10 * CosDegrees(2 * moonLongitude) - 0.09 * CosDegrees(2 * node)) / 3600;
+            double obliquity = Mathematics.Deg2Rad(MeanObliquity(t) + nutationObliquity);
+
+            double siderealDegrees = 280.46061837 + 360.98564736629 * daysSinceEpoch
+                + utCentury * utCentury * (0.000387933 - utCentury / 38710000)
+                + nutationLongitude * Math.Cos(obliquity) + longitudeDegrees;
+
+            return new SkyFrame(terrestrialCentury, Mathematics.Deg2Rad(NormalizeDegrees(siderealDegrees)), obliquity,
+                nutationLongitude);
+        }
+
+        private static double MeanObliquity(double terrestrialCentury)
+        {
+            // Meeus Ch. 22, long-term obliquity polynomial in 10,000-year units.
+            double u = terrestrialCentury / 100;
+            double arcseconds = 84381.448 + u * (-4680.93 + u * (-1.55 + u * (1999.25
+                + u * (-51.38 + u * (-249.67 + u * (-39.05 + u * (7.12
+                + u * (27.87 + u * (5.79 + u * 2.45)))))))));
+            return arcseconds / 3600;
+        }
+
+        private static double MeanSolarLongitude(double t) => NormalizeDegrees(280.46646 + t * (36000.76983 + 0.0003032 * t));
+
+        private static double SolarMeanAnomaly(double t) => NormalizeDegrees(357.5291092 + t * (35999.0502909
+            + t * (-0.0001536 + t / 24490000)));
+
+        private static double MeanLunarLongitude(double t) => NormalizeDegrees(218.3164477 + t * (481267.88123421
+            + t * (-0.0015786 + t * (1.0 / 538841 - t / 65194000))));
+
+        private static (double X, double Y, double Z) ToEquatorial(
+            double longitudeDegrees, double latitudeDegrees, double obliquity)
+        {
+            double x = CosDegrees(latitudeDegrees) * CosDegrees(longitudeDegrees);
+            double y = CosDegrees(latitudeDegrees) * SinDegrees(longitudeDegrees);
+            double z = SinDegrees(latitudeDegrees);
+            double sine = Math.Sin(obliquity);
+            double cosine = Math.Cos(obliquity);
+            return (x, y * cosine - z * sine, y * sine + z * cosine);
+        }
+
+        private static double NormalizeDegrees(double degrees) => Math.IEEERemainder(degrees, 360);
+        private static double SinDegrees(double degrees) => Math.Sin(Mathematics.Deg2Rad(degrees));
+        private static double CosDegrees(double degrees) => Math.Cos(Mathematics.Deg2Rad(degrees));
+
+        private readonly record struct SkyFrame(double TerrestrialCentury, double SiderealRadians,
+            double ObliquityRadians, double NutationLongitude);
     }
 }

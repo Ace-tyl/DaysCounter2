@@ -64,8 +64,9 @@ namespace DaysCounter2.Utils
             {
                 if (calendar == CalendarTypes.ChineseLunisolar)
                 {
-                    LunisolarDateTime lunar = LunisolarDateTime.FromGregorian(destDateTime, destDateTime.GetJulianDay());
-                    LunisolarDateTime nowLunar = LunisolarDateTime.FromGregorian(now, nowJulian / 86400.0);
+                    int timeZone = destDateTime.timeZoneDelta.Value;
+                    LunisolarDateTime lunar = LunisolarDateTime.FromJulianDay(destDateTime.GetJulianDay(), timeZone);
+                    LunisolarDateTime nowLunar = LunisolarDateTime.FromJulianDay((nowJulian + 0.5) / 86400, timeZone);
                     int loopsCount = (nowLunar.year - lunar.year + loopValue - 1) / loopValue;
                     int destYear = lunar.year + loopsCount * loopValue;
                     int destMonth = lunar.month;
@@ -82,7 +83,7 @@ namespace DaysCounter2.Utils
                     {
                         destDay = dayCountOfMonth;
                     }
-                    LunisolarDateTime destLunar = new LunisolarDateTime(destYear, destMonth, destDay, lunar.hour, lunar.minute, lunar.second, lunar.timeZoneDelta);
+                    LunisolarDateTime destLunar = new LunisolarDateTime(destYear, destMonth, destDay, lunar.hour, lunar.minute, lunar.second, timeZone);
                     if (destLunar.EarlierThan(nowLunar))
                     {
                         destYear = lunar.year + loopsCount * loopValue + loopValue;
@@ -100,9 +101,9 @@ namespace DaysCounter2.Utils
                         {
                             destDay = dayCountOfMonth;
                         }
-                        destLunar = new LunisolarDateTime(destYear, destMonth, destDay, lunar.hour, lunar.minute, lunar.second, lunar.timeZoneDelta);
+                        destLunar = new LunisolarDateTime(destYear, destMonth, destDay, lunar.hour, lunar.minute, lunar.second, timeZone);
                     }
-                    destDateTime = MyDateTime.FromJulianDay(destLunar.GetJulianDay(), lunar.timeZoneDelta);
+                    destDateTime = MyDateTime.FromJulianDay(destLunar.GetJulianDay(), timeZone);
                 }
                 else if (calendar == CalendarTypes.AlHijri)
                 {
@@ -182,9 +183,10 @@ namespace DaysCounter2.Utils
                 if (calendar == CalendarTypes.ChineseLunisolar)
                 {
                     int count = 0;
-                    LunisolarDateTime destLunar = LunisolarDateTime.FromGregorian(destDateTime, destDateTime.GetJulianDay());
+                    int timeZone = destDateTime.timeZoneDelta.Value;
+                    LunisolarDateTime destLunar = LunisolarDateTime.FromJulianDay(destDateTime.GetJulianDay(), timeZone);
                     int day = destLunar.day;
-                    LunisolarDateTime nowLunar = LunisolarDateTime.FromGregorian(now, nowJulian / 86400.0);
+                    LunisolarDateTime nowLunar = LunisolarDateTime.FromJulianDay((nowJulian + 0.5) / 86400, timeZone);
                     while (count % loopValue != 0 || destLunar.EarlierThan(nowLunar))
                     {
                         count++;
@@ -195,7 +197,7 @@ namespace DaysCounter2.Utils
                         destLunar.month = month;
                         destLunar.day = nday;
                     }
-                    destDateTime = MyDateTime.FromJulianDay(destLunar.GetJulianDay(), destLunar.timeZoneDelta);
+                    destDateTime = MyDateTime.FromJulianDay(destLunar.GetJulianDay(), timeZone);
                 }
                 else if (calendar == CalendarTypes.AlHijri)
                 {

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Media;
 using DaysCounter2.Utils;
@@ -16,6 +15,9 @@ namespace DaysCounter2
         public Event? savedEvent;
         List<TimeZoneData> timeZoneData { get; set; } = TimeZoneManager.timeZoneData;
         Color selectedColor;
+        CalendarTypes editedCalendar = CalendarTypes.Gregorian;
+        int defaultTimeZone;
+        bool updatingDate;
 
         void SelectTimeZone(int timeZoneDeltaValue)
         {
@@ -27,11 +29,9 @@ namespace DaysCounter2
             InitializeComponent();
             TimeZoneSelector.ItemsSource = timeZoneData;
             DateTime now = DateTime.Now;
-            YearValue.Value = now.Year;
-            MonthValue.Value = now.Month;
-            DayValue.Value = now.Day;
-            int timeZoneDeltaValue = (int)TimeZoneInfo.Local.BaseUtcOffset.TotalMinutes;
-            SelectTimeZone(timeZoneDeltaValue);
+            defaultTimeZone = (int)TimeZoneInfo.Local.BaseUtcOffset.TotalMinutes;
+            LoadDate(new MyDateTime(now.Year, now.Month, now.Day, timeZoneDelta: defaultTimeZone),
+                CalendarTypes.Gregorian);
             PickColor.BorderBrush = new SolidColorBrush(Color.FromRgb(128, 128, 128));
             selectedColor = Color.FromRgb(102, 204, 255);
             SelectedColorChanged();
@@ -42,59 +42,9 @@ namespace DaysCounter2
             InitializeComponent();
             TimeZoneSelector.ItemsSource = timeZoneData;
             EventNameValue.Text = ev.name;
-            CalendarSelector.SelectedIndex = lastSelectedIndex = (int)ev.calendar;
             ev.dateTime.InitializeTimeZone();
-            if (ev.dateTime.timeZoneDelta == null) { return; } // Impossible
-            if (ev.calendar == CalendarTypes.ChineseLunisolar)
-            {
-                LunisolarDateTime lunar = LunisolarDateTime.FromGregorian(ev.dateTime, ev.dateTime.GetJulianDay());
-                YearValue.Value = lunar.year;
-                MonthValue.Value = lunar.month;
-                DayValue.Value = lunar.day;
-                HourValue.Value = lunar.hour;
-                MinuteValue.Value = lunar.minute;
-                SecondValue.Value = lunar.second;
-            }
-            else if (ev.calendar == CalendarTypes.AlHijri)
-            {
-                AlHijriDateTime alHijri = AlHijriDateTime.FromJulianDay(ev.dateTime.GetJulianDay(), (int)ev.dateTime.timeZoneDelta);
-                YearValue.Value = alHijri.year;
-                MonthValue.Value = alHijri.month;
-                DayValue.Value = alHijri.day;
-                HourValue.Value = alHijri.hour;
-                MinuteValue.Value = alHijri.minute;
-                SecondValue.Value = alHijri.second;
-            }
-            else if (ev.calendar == CalendarTypes.Persian)
-            {
-                PersianDateTime persian = PersianDateTime.FromJulianDay(ev.dateTime.GetJulianDay(), (int)ev.dateTime.timeZoneDelta);
-                YearValue.Value = persian.year;
-                MonthValue.Value = persian.month;
-                DayValue.Value = persian.day;
-                HourValue.Value = persian.hour;
-                MinuteValue.Value = persian.minute;
-                SecondValue.Value = persian.second;
-            }
-            else if (ev.calendar == CalendarTypes.Hebrew)
-            {
-                HebrewDateTime hebrew = HebrewDateTime.FromJulianDay(ev.dateTime.GetJulianDay(), (int)ev.dateTime.timeZoneDelta);
-                YearValue.Value = hebrew.year;
-                MonthValue.Value = hebrew.month;
-                DayValue.Value = hebrew.day;
-                HourValue.Value = hebrew.hour;
-                MinuteValue.Value = hebrew.minute;
-                SecondValue.Value = hebrew.second;
-            }
-            else
-            {
-                YearValue.Value = ev.dateTime.year;
-                MonthValue.Value = ev.dateTime.month;
-                DayValue.Value = ev.dateTime.day;
-                HourValue.Value = ev.dateTime.hour;
-                MinuteValue.Value = ev.dateTime.minute;
-                SecondValue.Value = ev.dateTime.second;
-            }
-            SelectTimeZone((int)ev.dateTime.timeZoneDelta);
+            defaultTimeZone = ev.dateTime.timeZoneDelta!.Value;
+            LoadDate(ev.dateTime, ev.calendar);
             LoopCheck.IsChecked = (ev.loopType != LoopTypes.None);
             if (ev.loopType != LoopTypes.None)
             {
@@ -112,6 +62,61 @@ namespace DaysCounter2
                 selectedColor = Color.FromRgb(102, 204, 255);
             }
             SelectedColorChanged();
+        }
+
+        void LoadDate(MyDateTime date, CalendarTypes calendar)
+        {
+            int year = date.year;
+            int month = date.month;
+            int day = date.day;
+            int timeZone = date.timeZoneDelta ?? (int)TimeZoneInfo.Local.BaseUtcOffset.TotalMinutes;
+            switch (calendar)
+            {
+                case CalendarTypes.ChineseLunisolar:
+                    var lunar = LunisolarDateTime.FromJulianDay(date.GetJulianDay(), timeZone);
+                    (year, month, day) = (lunar.year, lunar.month > 100 ? 0 : lunar.month, lunar.day);
+                    break;
+                case CalendarTypes.AlHijri:
+                    var hijri = AlHijriDateTime.FromJulianDay(date.GetJulianDay(), timeZone);
+                    (year, month, day) = (hijri.year, hijri.month, hijri.day);
+                    break;
+                case CalendarTypes.Persian:
+                    var persian = PersianDateTime.FromJulianDay(date.GetJulianDay(), timeZone);
+                    (year, month, day) = (persian.year, persian.month, persian.day);
+                    break;
+                case CalendarTypes.Hebrew:
+                    var hebrew = HebrewDateTime.FromJulianDay(date.GetJulianDay(), timeZone);
+                    (year, month, day) = (hebrew.year, hebrew.month, hebrew.day);
+                    break;
+            }
+
+            // Install each field's limits before assigning its new value.
+            updatingDate = true;
+            try
+            {
+                editedCalendar = calendar;
+                CalendarSelector.SelectedIndex = (int)calendar;
+                SelectTimeZone(timeZone);
+                ModifyYearLimits();
+                YearValue.Value = year;
+                ModifyYearValue();
+                ModifyMonthLimits();
+                MonthValue.Value = month;
+                ModifyMonthValue();
+                ModifyDayLimits();
+                DayValue.Value = day;
+                ModifyDayValue();
+                HourValue.Value = date.hour;
+                MinuteValue.Value = date.minute;
+                SecondValue.Value = date.second;
+            }
+            finally
+            {
+                updatingDate = false;
+            }
+
+            UpdateDateLabels();
+            ModifySaveButton();
         }
 
         void SelectedColorChanged()
@@ -137,87 +142,73 @@ namespace DaysCounter2
             }
             int year = (int)YearValue.Value;
             int month = (int)MonthValue.Value;
+            decimal minimum = 1;
+            decimal maximum;
             if (CalendarSelector.SelectedIndex == (int)CalendarTypes.ChineseLunisolar)
             {
                 if (year == -4713 && month == 10)
                 {
-                    DayValue.Minimum = 22;
-                }
-                else
-                {
-                    DayValue.Minimum = 1;
+                    minimum = 22;
                 }
                 if (year == 9999 && month == 12)
                 {
-                    DayValue.Maximum = 3;
+                    maximum = 3;
                 }
                 else
                 {
-                    DayValue.Maximum = LunisolarDateTime.GetDayCountOfMonth(year, month);
+                    maximum = LunisolarDateTime.GetDayCountOfMonth(year, month);
                 }
             }
             else if (CalendarSelector.SelectedIndex == (int)CalendarTypes.AlHijri)
             {
                 if (year == -5498 && month == 8)
                 {
-                    DayValue.Minimum = 17;
-                }
-                else
-                {
-                    DayValue.Minimum = 1;
+                    minimum = 17;
                 }
                 if (year == 9666 && month == 4)
                 {
-                    DayValue.Maximum = 2;
+                    maximum = 2;
                 }
                 else
                 {
-                    DayValue.Maximum = AlHijriDateTime.GetDayCountOfMonth(year, month);
+                    maximum = AlHijriDateTime.GetDayCountOfMonth(year, month);
                 }
             }
             else if (CalendarSelector.SelectedIndex == (int)CalendarTypes.Persian)
             {
                 if (year == -5334 && month == 9)
                 {
-                    DayValue.Minimum = 2;
-                }
-                else
-                {
-                    DayValue.Minimum = 1;
+                    minimum = 2;
                 }
                 if (year == 9378 && month == 10)
                 {
-                    DayValue.Maximum = 15;
+                    maximum = 15;
                 }
                 else
                 {
-                    DayValue.Maximum = PersianDateTime.GetDayCountOfMonth(year, month);
+                    maximum = PersianDateTime.GetDayCountOfMonth(year, month);
                 }
             }
             else if (CalendarSelector.SelectedIndex == (int)CalendarTypes.Hebrew)
             {
                 if (year == -952 && month == 4)
                 {
-                    DayValue.Minimum = 18;
-                }
-                else
-                {
-                    DayValue.Minimum = 1;
+                    minimum = 18;
                 }
                 if (year == 13760 && month == 2)
                 {
-                    DayValue.Maximum = 28;
+                    maximum = 28;
                 }
                 else
                 {
-                    DayValue.Maximum = HebrewDateTime.GetDayCountOfMonth(year, month);
+                    maximum = HebrewDateTime.GetDayCountOfMonth(year, month);
                 }
             }
             else
             {
-                DayValue.Minimum = 1;
-                DayValue.Maximum = MyDateTime.GetDayCountOfMonth(year, month);
+                maximum = MyDateTime.GetDayCountOfMonth(year, month);
             }
+            SetLimits(DayValue, minimum, maximum);
         }
 
         void ModifyDayValue()
@@ -257,88 +248,70 @@ namespace DaysCounter2
                 return;
             }
             int year = (int)YearValue.Value;
+            decimal minimum = 1;
+            decimal maximum = 12;
             if (CalendarSelector.SelectedIndex == (int)CalendarTypes.ChineseLunisolar)
             {
                 if (year == -4713)
                 {
-                    MonthValue.Minimum = 10;
+                    minimum = 10;
                 }
                 else if (LunisolarDateTime.GetLeapMonth(year) != 0)
                 {
-                    MonthValue.Minimum = 0;
+                    minimum = 0;
                 }
-                else
-                {
-                    MonthValue.Minimum = 1;
-                }
-                MonthValue.Maximum = 12;
             }
             else if (CalendarSelector.SelectedIndex == (int)CalendarTypes.AlHijri)
             {
                 if (year == -5498)
                 {
-                    MonthValue.Minimum = 8;
-                }
-                else
-                {
-                    MonthValue.Minimum = 1;
-
+                    minimum = 8;
                 }
                 if (year == 9666)
                 {
-                    MonthValue.Maximum = 4;
-                }
-                else
-                {
-                    MonthValue.Maximum = 12;
+                    maximum = 4;
                 }
             }
             else if (CalendarSelector.SelectedIndex == (int)CalendarTypes.Persian)
             {
                 if (year == -5334)
                 {
-                    MonthValue.Minimum = 9;
-                }
-                else
-                {
-                    MonthValue.Minimum = 1;
+                    minimum = 9;
                 }
                 if (year == 9378)
                 {
-                    MonthValue.Maximum = 10;
-                }
-                else
-                {
-                    MonthValue.Maximum = 12;
+                    maximum = 10;
                 }
             }
             else if (CalendarSelector.SelectedIndex == (int)CalendarTypes.Hebrew)
             {
                 if (year == -952)
                 {
-                    MonthValue.Minimum = 4;
-                }
-                else
-                {
-                    MonthValue.Minimum = 1;
+                    minimum = 4;
                 }
                 if (year == 13760)
                 {
-                    MonthValue.Maximum = 2;
+                    maximum = 2;
                 }
                 else if (HebrewCalendarHelper.IsLeapYear(year))
                 {
-                    MonthValue.Maximum = 13;
+                    maximum = 13;
                 }
-                else
-                {
-                    MonthValue.Maximum = 12;
-                }
+            }
+            SetLimits(MonthValue, minimum, maximum);
+        }
+
+        static void SetLimits(NumericUpDown control, decimal minimum, decimal maximum)
+        {
+            if (minimum > control.Maximum)
+            {
+                control.Maximum = maximum;
+                control.Minimum = minimum;
             }
             else
             {
-                MonthValue.Minimum = 1;
-                MonthValue.Maximum = 12;
+                control.Minimum = minimum;
+                control.Maximum = maximum;
             }
         }
 
@@ -395,124 +368,118 @@ namespace DaysCounter2
             }
         }
 
+        int GetSelectedTimeZone()
+        {
+            return TimeZoneSelector.SelectedItem is TimeZoneData selectedZone
+                ? selectedZone.delta : defaultTimeZone;
+        }
+
+        static bool IsInEditorRange(MyDateTime date) => date.year is >= -4712 and <= 9999;
+
         MyDateTime? GetInputDateTime()
         {
-            if (YearValue.Value == null || MonthValue.Value == null || DayValue.Value == null
-                || HourValue.Value == null || MinuteValue.Value == null || SecondValue.Value == null)
+            if (!TryReadValue(YearValue, out int year) || !TryReadValue(MonthValue, out int month)
+                || !TryReadValue(DayValue, out int day) || !TryReadValue(HourValue, out int hour)
+                || !TryReadValue(MinuteValue, out int minute) || !TryReadValue(SecondValue, out int second))
             {
                 return null;
             }
-            int year = (int)YearValue.Value;
-            int month = (int)MonthValue.Value;
-            int day = (int)DayValue.Value;
-            int hour = (int)HourValue.Value;
-            int minute = (int)MinuteValue.Value;
-            int second = (int)SecondValue.Value;
-            int timeZoneDelta;
-            if (TimeZoneSelector.SelectedItem != null)
+
+            int timeZone = GetSelectedTimeZone();
+            MyDateTime result = editedCalendar switch
             {
-                timeZoneDelta = ((TimeZoneData)TimeZoneSelector.SelectedItem).delta;
-            }
-            else
+                CalendarTypes.ChineseLunisolar => MyDateTime.FromJulianDay(
+                    new LunisolarDateTime(year, month, day, hour, minute, second, timeZone).GetJulianDay(), timeZone),
+                CalendarTypes.AlHijri => MyDateTime.FromJulianDay(
+                    new AlHijriDateTime(year, month, day, hour, minute, second, timeZone).GetJulianDay(), timeZone),
+                CalendarTypes.Persian => MyDateTime.FromJulianDay(
+                    new PersianDateTime(year, month, day, hour, minute, second, timeZone).GetJulianDay(), timeZone),
+                CalendarTypes.Hebrew => MyDateTime.FromJulianDay(
+                    new HebrewDateTime(year, month, day, hour, minute, second, timeZone).GetJulianDay(), timeZone),
+                _ => new MyDateTime(year, month, day, hour, minute, second, timeZone),
+            };
+            return IsInEditorRange(result) && result.IsValidData() ? result : null;
+        }
+
+        static bool TryReadValue(NumericUpDown control, out int value)
+        {
+            if (control.Value is decimal number && number >= control.Minimum && number <= control.Maximum
+                && number == decimal.Truncate(number))
             {
-                timeZoneDelta = (int)TimeZoneInfo.Local.BaseUtcOffset.TotalMinutes;
+                value = (int)number;
+                return true;
             }
-            if (CalendarSelector.SelectedIndex == (int)CalendarTypes.ChineseLunisolar)
-            {
-                double JulianDay = new LunisolarDateTime(year, month, day, hour, minute, second, timeZoneDelta).GetJulianDay();
-                return MyDateTime.FromJulianDay(JulianDay, timeZoneDelta);
-            }
-            else if (CalendarSelector.SelectedIndex == (int)CalendarTypes.AlHijri)
-            {
-                double JulianDay = new AlHijriDateTime(year, month, day, hour, minute, second, timeZoneDelta).GetJulianDay();
-                return MyDateTime.FromJulianDay(JulianDay, timeZoneDelta);
-            }
-            else if (CalendarSelector.SelectedIndex == (int)CalendarTypes.Persian)
-            {
-                double JulianDay = new PersianDateTime(year, month, day, hour, minute, second, timeZoneDelta).GetJulianDay();
-                return MyDateTime.FromJulianDay(JulianDay, timeZoneDelta);
-            }
-            else if (CalendarSelector.SelectedIndex == (int)CalendarTypes.Hebrew)
-            {
-                double JulianDay = new HebrewDateTime(year, month, day, hour, minute, second, timeZoneDelta).GetJulianDay();
-                return MyDateTime.FromJulianDay(JulianDay, timeZoneDelta);
-            }
-            else
-            {
-                return new MyDateTime(year, month, day, hour, minute, second, timeZoneDelta);
-            }
+            value = 0;
+            return false;
         }
 
         void ModifySaveButton()
         {
-            if (EventNameValue.Text == null || EventNameValue.Text == "")
+            if (updatingDate || SaveButton == null)
             {
-                SaveButton.IsEnabled = false;
                 return;
             }
-            MyDateTime? inputDateTime = GetInputDateTime();
-            if (inputDateTime == null || !inputDateTime.IsValidData())
-            {
-                SaveButton.IsEnabled = false;
-                return;
-            }
-            SaveButton.IsEnabled = true;
+            SaveButton.IsEnabled = !string.IsNullOrEmpty(EventNameValue.Text)
+                && GetInputDateTime() != null;
         }
 
-        private void YearValue_ValueChanged(object? sender, NumericUpDownValueChangedEventArgs e)
+        void UpdateDateFields()
         {
-            if (YearValue.Value == null)
+            updatingDate = true;
+            try
             {
-                return;
+                ModifyYearLimits();
+                ModifyYearValue();
+                ModifyMonthLimits();
+                ModifyMonthValue();
+                ModifyDayLimits();
+                ModifyDayValue();
             }
-            ModifyYearValue();
-            ModifyMonthLimits();
-            ModifyMonthValue();
-            ModifyDayLimits();
-            ModifyDayValue();
+            finally
+            {
+                updatingDate = false;
+            }
+            UpdateDateLabels();
             ModifySaveButton();
-            if (YearValue.Value <= 0)
+        }
+
+        void UpdateDateLabels()
+        {
+            YearText.Text = Lang.Resources.editor_date_year;
+            MonthText.Text = Lang.Resources.editor_date_month;
+            if (YearValue.Value is not decimal year)
             {
-                if (CalendarSelector.SelectedIndex == (int)CalendarTypes.AlHijri || CalendarSelector.SelectedIndex == (int)CalendarTypes.Persian)
-                {
-                    YearText.Text = Lang.Resources.editor_date_year + string.Format(Lang.Resources.editor_year_bh, 1 - YearValue.Value);
-                }
-                else
-                {
-                    YearText.Text = Lang.Resources.editor_date_year + string.Format(Lang.Resources.editor_year_bc, 1 - YearValue.Value);
-                }
+                return;
             }
-            else
+
+            if (editedCalendar == CalendarTypes.Hebrew)
             {
-                YearText.Text = Lang.Resources.editor_date_year;
+                YearText.Text += HebrewCalendarHelper.IsLeapYear((int)year)
+                    ? Lang.Resources.editor_year_leap : Lang.Resources.editor_year_common;
             }
-            if (CalendarSelector.SelectedIndex == (int)CalendarTypes.Hebrew)
+            else if (year <= 0)
             {
-                YearText.Text = Lang.Resources.editor_date_year + (HebrewCalendarHelper.IsLeapYear((int)YearValue.Value) ? Lang.Resources.editor_year_leap : Lang.Resources.editor_year_common);
+                string era = editedCalendar is CalendarTypes.AlHijri or CalendarTypes.Persian
+                    ? Lang.Resources.editor_year_bh : Lang.Resources.editor_year_bc;
+                YearText.Text += string.Format(era, 1 - year);
+            }
+            if (editedCalendar == CalendarTypes.ChineseLunisolar && MonthValue.Value == 0)
+            {
+                MonthText.Text += string.Format(Lang.Resources.editor_month_leap,
+                    LunisolarDateTime.GetLeapMonth((int)year));
             }
         }
 
-        private void MonthValue_ValueChanged(object? sender, NumericUpDownValueChangedEventArgs e)
+        private void DateValue_ValueChanged(object? sender, NumericUpDownValueChangedEventArgs e)
         {
-            ModifyMonthValue();
-            ModifyDayLimits();
-            ModifyDayValue();
-            ModifySaveButton();
-            if (CalendarSelector.SelectedIndex == (int)CalendarTypes.ChineseLunisolar && MonthValue.Value == 0 && YearValue.Value != null)
+            if (!updatingDate && YearValue != null && MonthValue != null && DayValue != null)
             {
-                int year = (int)YearValue.Value;
-                int leap = LunisolarDateTime.GetLeapMonth(year);
-                MonthText.Text = Lang.Resources.editor_date_month + string.Format(Lang.Resources.editor_month_leap, leap);
-            }
-            else
-            {
-                MonthText.Text = Lang.Resources.editor_date_month;
+                UpdateDateFields();
             }
         }
 
-        private void DayValue_ValueChanged(object? sender, NumericUpDownValueChangedEventArgs e)
+        private void TimeValue_ValueChanged(object? sender, NumericUpDownValueChangedEventArgs e)
         {
-            ModifyDayValue();
             ModifySaveButton();
         }
 
@@ -532,12 +499,12 @@ namespace DaysCounter2
         private void SaveButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
         {
             MyDateTime? dateTime = GetInputDateTime();
-            if (EventNameValue.Text == null || dateTime == null || LoopCheck.IsChecked == null) { return; }
+            if (string.IsNullOrEmpty(EventNameValue.Text) || dateTime == null || LoopCheck.IsChecked == null) { return; }
             savedEvent = new Event
             {
                 name = EventNameValue.Text,
                 dateTime = dateTime,
-                calendar = (CalendarTypes)CalendarSelector.SelectedIndex,
+                calendar = editedCalendar,
                 customizeColor = ColorCheck.IsChecked ?? false
             };
             if (LoopCheck.IsChecked == true)
@@ -552,126 +519,25 @@ namespace DaysCounter2
             Close();
         }
 
-        int lastSelectedIndex = 0;
-
         private void CalendarSelector_SelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
-            // At calendar changed, a date time conversion should be performed
-            if (YearValue == null || MonthValue == null || DayValue == null || HourValue == null || MinuteValue == null || SecondValue == null)
+            if (updatingDate || sender is not ComboBox selector || selector.SelectedIndex < 0
+                || selector.SelectedIndex == (int)editedCalendar)
             {
                 return;
             }
-            if (YearValue.Value == null || MonthValue.Value == null || DayValue.Value == null
-                || HourValue.Value == null || MinuteValue.Value == null || SecondValue.Value == null)
+
+            CalendarTypes selected = (CalendarTypes)selector.SelectedIndex;
+            MyDateTime? date = GetInputDateTime();
+            if (date != null)
             {
-                return;
-            }
-            int year = (int)YearValue.Value;
-            int month = (int)MonthValue.Value;
-            int day = (int)DayValue.Value;
-            int hour = (int)HourValue.Value;
-            int minute = (int)MinuteValue.Value;
-            int second = (int)SecondValue.Value;
-            int timeZoneDelta;
-            if (TimeZoneSelector.SelectedItem != null)
-            {
-                timeZoneDelta = ((TimeZoneData)TimeZoneSelector.SelectedItem).delta;
+                LoadDate(date, selected);
             }
             else
             {
-                timeZoneDelta = (int)TimeZoneInfo.Local.BaseUtcOffset.TotalMinutes;
+                editedCalendar = selected;
+                UpdateDateFields();
             }
-            // Convert from
-            double julian;
-            MyDateTime gregorian;
-            if (lastSelectedIndex == (int)CalendarTypes.Gregorian)
-            {
-                gregorian = new MyDateTime(year, month, day, hour, minute, second, timeZoneDelta);
-                julian = gregorian.GetJulianDay();
-            }
-            else if (lastSelectedIndex == (int)CalendarTypes.ChineseLunisolar)
-            {
-                julian = new LunisolarDateTime(year, month, day, hour, minute, second, timeZoneDelta).GetJulianDay();
-                gregorian = MyDateTime.FromJulianDay(julian, timeZoneDelta);
-            }
-            else if (lastSelectedIndex == (int)CalendarTypes.AlHijri)
-            {
-                julian = new AlHijriDateTime(year, month, day, hour, minute, second, timeZoneDelta).GetJulianDay();
-                gregorian = MyDateTime.FromJulianDay(julian, timeZoneDelta);
-            }
-            else if (lastSelectedIndex == (int)CalendarTypes.Persian)
-            {
-                julian = new PersianDateTime(year, month, day, hour, minute, second, timeZoneDelta).GetJulianDay();
-                gregorian = MyDateTime.FromJulianDay(julian, timeZoneDelta);
-            }
-            else if (lastSelectedIndex == (int)CalendarTypes.Hebrew)
-            {
-                julian = new HebrewDateTime(year, month, day, hour, minute, second, timeZoneDelta).GetJulianDay();
-                gregorian = MyDateTime.FromJulianDay(julian, timeZoneDelta);
-            }
-            else
-            {
-                gregorian = new MyDateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day);
-                julian = gregorian.GetJulianDay();
-            }
-            ModifyYearLimits();
-            ModifyYearValue();
-            ModifyMonthLimits();
-            ModifyMonthValue();
-            ModifyDayLimits();
-            ModifyDayValue();
-            // Convert to
-            int newSelectedIndex = CalendarSelector.SelectedIndex;
-            if (newSelectedIndex == (int)CalendarTypes.Gregorian)
-            {
-                YearValue.Value = gregorian.year;
-                MonthValue.Value = gregorian.month;
-                DayValue.Value = gregorian.day;
-                HourValue.Value = gregorian.hour;
-                MinuteValue.Value = gregorian.minute;
-                SecondValue.Value = gregorian.second;
-            }
-            else if (newSelectedIndex == (int)CalendarTypes.ChineseLunisolar)
-            {
-                LunisolarDateTime lunar = LunisolarDateTime.FromGregorian(gregorian, julian);
-                YearValue.Value = lunar.year;
-                MonthValue.Value = lunar.month > 100 ? 0 : lunar.month;
-                DayValue.Value = lunar.day;
-                HourValue.Value = lunar.hour;
-                MinuteValue.Value = lunar.minute;
-                SecondValue.Value = lunar.second;
-            }
-            else if (newSelectedIndex == (int)CalendarTypes.AlHijri)
-            {
-                AlHijriDateTime alHijri = AlHijriDateTime.FromJulianDay(julian, timeZoneDelta);
-                YearValue.Value = alHijri.year;
-                MonthValue.Value = alHijri.month;
-                DayValue.Value = alHijri.day;
-                HourValue.Value = alHijri.hour;
-                MinuteValue.Value = alHijri.minute;
-                SecondValue.Value = alHijri.second;
-            }
-            else if (newSelectedIndex == (int)CalendarTypes.Persian)
-            {
-                PersianDateTime persian = PersianDateTime.FromJulianDay(julian, timeZoneDelta);
-                YearValue.Value = persian.year;
-                MonthValue.Value = persian.month;
-                DayValue.Value = persian.day;
-                HourValue.Value = persian.hour;
-                MinuteValue.Value = persian.minute;
-                SecondValue.Value = persian.second;
-            }
-            else if (newSelectedIndex == (int)CalendarTypes.Hebrew)
-            {
-                HebrewDateTime hebrew = HebrewDateTime.FromJulianDay(julian, timeZoneDelta);
-                YearValue.Value = hebrew.year;
-                MonthValue.Value = hebrew.month;
-                DayValue.Value = hebrew.day;
-                HourValue.Value = hebrew.hour;
-                MinuteValue.Value = hebrew.minute;
-                SecondValue.Value = hebrew.second;
-            }
-            lastSelectedIndex = newSelectedIndex;
         }
 
         private void ColorCheck_IsCheckedChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
