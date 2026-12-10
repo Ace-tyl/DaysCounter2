@@ -1,0 +1,590 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Runtime.Serialization;
+using System.Threading.Tasks;
+using System.Text.RegularExpressions;
+using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Platform.Storage;
+using Avalonia.Styling;
+using Avalonia.Threading;
+using TextResources = DaysCounter2.Lang.Resources;
+using DaysCounter2.Utils;
+
+namespace DaysCounter2.Mobile;
+
+internal sealed class MainView : UserControl
+{
+    private static readonly FilePickerFileType EventFileType = new("Days Counter 2 (.dc2e)")
+    {
+        Patterns = ["*.dc2e"],
+        MimeTypes = ["application/octet-stream", "application/json"],
+    };
+
+    private readonly MobileFiles files;
+    private readonly SettingsManager settings;
+    private readonly List<Event> events;
+    private readonly HashSet<string> selected = [];
+    private readonly Dictionary<string, EventRow> cards = [];
+    private readonly Grid root = new();
+    private readonly TextBlock nowLabel = MobileApp.WithFontSize(new TextBlock { TextWrapping = TextWrapping.Wrap, Opacity = 0.7 }, 13);
+    private readonly TextBox search = new();
+    private readonly StackPanel rows = new() { Spacing = 10, Margin = new Thickness(16, 4, 16, 12) };
+    private readonly Button done = new() { MinHeight = 44 };
+    private readonly TextBlock doneLabel = MobileApp.ButtonText(string.Empty);
+    private readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromSeconds(1) };
+
+    private Control? overlay;
+    private Control? page;
+    private DateTimeOffset lastListSample;
+    private DateTimeOffset? frozenClock;
+    private Grid home = null!;
+
+    internal MainView(MobileFiles files, SettingsManager settings)
+    {
+        MobileApp.WithFontSize(this, FontSize);
+        this.files = files;
+        this.settings = settings;
+        events = files.ReadEvents().Where(ev => ev is not null && ev.dateTime?.IsValidData() == true)
+            .DistinctBy(ev => ev.uuid).ToList();
+        Content = root;
+        BuildHome();
+        search.TextChanged += (_, _) => Refresh(force: true);
+        ActualThemeVariantChanged += (_, _) => Refresh(force: true);
+        timer.Tick += (_, _) => Refresh();
+        AttachedToVisualTree += (_, _) => Resume();
+        DetachedFromVisualTree += (_, _) => Pause();
+    }
+
+    private void BuildHome()
+    {
+        FlowDirection = LanguageManager.languages.Find(item => item.id == settings.languageId)?.flowDirection
+            ?? FlowDirection.LeftToRight;
+        FontFamily = string.IsNullOrWhiteSpace(settings.windowFont) ? FontFamily.Default : FontFamily.Parse(settings.windowFont);
+        root.Children.Clear();
+        if (home != null)
+        {
+            foreach (var oldPanel in home.Children.OfType<Panel>())
+                oldPanel.Children.Clear();
+            if (done.Parent is Panel titlePanel)
+                titlePanel.Children.Remove(done);
+            // Reattach the persistent search, clock, selection button and rows to the localized layout.
+            if (rows.Parent is ScrollViewer oldScroll)
+                oldScroll.Content = null;
+        }
+
+        home = new Grid { RowDefinitions = new RowDefinitions("Auto,*,Auto") };
+        var heading = new StackPanel { Spacing = 4, Margin = new Thickness(16, 14, 16, 10) };
+        var titleRow = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8 };
+        titleRow.Children.Add(MobileApp.WithFontSize(new TextBlock
+        {
+            Text = "Days Counter 2", FontWeight = FontWeight.SemiBold,
+            VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap,
+        }, 26));
+        done.Content = doneLabel;
+        done.Click -= FinishSelection;
+        done.Click += FinishSelection;
+        Grid.SetColumn(done, 1);
+        titleRow.Children.Add(done);
+        heading.Children.Add(titleRow);
+        heading.Children.Add(nowLabel);
+        search.Watermark = TextResources.ui_search;
+        search.MinHeight = 44;
+        search.Margin = new Thickness(0, 8, 0, 0);
+        heading.Children.Add(search);
+        home.Children.Add(heading);
+        var scroll = new ScrollViewer { Content = rows };
+        Grid.SetRow(scroll, 1);
+        home.Children.Add(scroll);
+
+        var actionButton = ActionButton("☰  " + MobileText.Actions, ShowMenu);
+        AutomationProperties.SetName(actionButton, MobileText.Actions);
+        actionButton.Margin = new Thickness(16, 8, 16, 12);
+        Grid.SetRow(actionButton, 2);
+        home.Children.Add(actionButton);
+        root.Children.Add(home);
+        UpdateSelection();
+        Refresh(force: true);
+    }
+
+    internal void Refresh() => Refresh(force: false);
+
+    internal void Resume()
+    {
+        Refresh();
+        if (TopLevel.GetTopLevel(this) != null)
+            timer.Start();
+    }
+
+    internal void Pause() => timer.Stop();
+
+    private void Refresh(bool force)
+    {
+        DateTimeOffset clock = DateTimeOffset.Now;
+        CultureInfo culture = TextResources.Culture ?? CultureInfo.InvariantCulture;
+        nowLabel.Text = TextResources.ui_currentTime + EventPresentation.FormatDateTime(clock.DateTime, culture,
+            TextResources.ui_outOfRange, settings);
+
+        if (page is EventDetailView detail)
+        {
+            detail.Refresh(clock, IsDark);
+            return;
+        }
+        if (page != null || (!force && selected.Count > 0))
+            return;
+
+        clock = frozenClock ?? clock;
+        lastListSample = clock;
+        var now = new MyDateTime(clock.Year, clock.Month, clock.Day, clock.Hour, clock.Minute, clock.Second, (int)clock.Offset.TotalMinutes);
+        long current = now.GetJulianSecond();
+        string filter = search.Text?.Trim() ?? "";
+        Regex? pattern = TryGetPattern(filter);
+        var visible = new List<(Event Event, long Destination, long Delta)>();
+        foreach (Event ev in events)
+        {
+            if (!Matches(ev.name, filter, pattern))
+                continue;
+            long destination = ev.GetDestinationJulian(now, current);
+            visible.Add((ev, destination, destination - current));
+        }
+
+        var ordered = visible.OrderBy(item => item.Delta < 0).ThenBy(item => item.Delta)
+            .ThenBy(item => item.Event.name, StringComparer.CurrentCulture).ToList();
+        if (ordered.Count == 0)
+        {
+            if (rows.Children.Count != 1 || rows.Children[0] is not TextBlock)
+            {
+                rows.Children.Clear();
+                rows.Children.Add(new TextBlock
+                {
+                    Text = MobileText.NoEvents, Opacity = 0.7, TextWrapping = TextWrapping.Wrap,
+                    TextAlignment = TextAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center,
+                    Margin = new Thickness(0, 28, 0, 16)
+                });
+            }
+            else if (rows.Children[0] is TextBlock empty)
+                empty.Text = MobileText.NoEvents;
+            return;
+        }
+
+        var visibleCards = new List<EventRow>(ordered.Count);
+        foreach (var item in ordered)
+        {
+            if (!cards.TryGetValue(item.Event.uuid, out EventRow? row))
+            {
+                row = new EventRow(item.Event, TapEvent, HoldEvent);
+                cards.Add(item.Event.uuid, row);
+            }
+            row.Update(item.Event, item.Destination, item.Delta, settings, culture, IsDark, selected.Contains(item.Event.uuid));
+            visibleCards.Add(row);
+        }
+        if (!rows.Children.SequenceEqual(visibleCards))
+        {
+            rows.Children.Clear();
+            foreach (EventRow card in visibleCards)
+                rows.Children.Add(card);
+        }
+    }
+
+    private bool IsDark => ActualThemeVariant == ThemeVariant.Dark;
+
+    private static Regex? TryGetPattern(string filter)
+    {
+        if (filter.Length == 0)
+            return null;
+        try { return new Regex(filter, RegexOptions.IgnoreCase, TimeSpan.FromMilliseconds(25)); }
+        catch (ArgumentException) { return null; }
+    }
+
+    private static bool Matches(string name, string filter, Regex? pattern)
+    {
+        if (name.Contains(filter, StringComparison.CurrentCultureIgnoreCase))
+            return true;
+        try { return pattern?.IsMatch(name) == true; }
+        catch (RegexMatchTimeoutException) { return false; }
+    }
+
+    private void TapEvent(Event ev)
+    {
+        if (selected.Count > 0)
+        {
+            ToggleSelection(ev.uuid);
+            return;
+        }
+        OpenPage(new EventDetailView(ev, settings, BackToHome, () => OpenEditor(ev)));
+        Refresh();
+    }
+
+    private void HoldEvent(Event ev) => ToggleSelection(ev.uuid);
+
+    private void ToggleSelection(string uuid)
+    {
+        if (!selected.Add(uuid))
+            selected.Remove(uuid);
+        UpdateSelection();
+        if (selected.Count == 0)
+            Refresh(force: true);
+    }
+
+    private void FinishSelection(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        selected.Clear();
+        UpdateSelection();
+        Refresh(force: true);
+    }
+
+    private void UpdateSelection()
+    {
+        frozenClock = selected.Count == 0 ? null : frozenClock ?? lastListSample;
+        done.IsVisible = selected.Count > 0;
+        doneLabel.Text = selected.Count > 0 ? $"{MobileText.Done} ({selected.Count})" : MobileText.Done;
+        AutomationProperties.SetName(done, doneLabel.Text);
+        foreach (var (uuid, card) in cards)
+            card.ShowSelection(selected.Contains(uuid));
+    }
+
+    private void OpenPage(Control next)
+    {
+        CloseOverlay();
+        if (page != null)
+            root.Children.Remove(page);
+        page = next;
+        home.IsVisible = false;
+        root.Children.Add(next);
+    }
+
+    private void BackToHome()
+    {
+        if (page != null)
+        {
+            root.Children.Remove(page);
+            page = null;
+        }
+        home.IsVisible = true;
+        Refresh(force: true);
+    }
+
+    internal bool TryGoBack()
+    {
+        if (overlay != null)
+        {
+            CloseOverlay();
+            return true;
+        }
+        if (page is SettingsView settingsView && settingsView.DismissOverlay())
+            return true;
+        if (page is EventEditorView editor && editor.DismissColorPicker())
+            return true;
+        if (page != null)
+        {
+            BackToHome();
+            return true;
+        }
+        if (selected.Count > 0)
+        {
+            selected.Clear();
+            UpdateSelection();
+            Refresh(force: true);
+            return true;
+        }
+        return false;
+    }
+
+    private void OpenEditor(Event? original)
+    {
+        OpenPage(new EventEditorView(original, saved =>
+        {
+            var updated = events.ToList();
+            int index = original is null ? -1 : updated.FindIndex(ev => ev.uuid == original.uuid);
+            if (index < 0)
+                updated.Add(saved);
+            else
+                updated[index] = saved;
+            if (!TrySaveEvents(updated))
+                return;
+            selected.Clear();
+            UpdateSelection();
+            BackToHome();
+        }, BackToHome));
+    }
+
+    private void OpenSettings()
+    {
+        OpenPage(new SettingsView(settings, () =>
+        {
+            try { files.SaveSettings(settings); }
+            catch (Exception exception) when (IsFileException(exception)) { ShowNotice(TextResources.ui_settings, MobileText.FileError); return; }
+            MobileApp.ResourcesForLanguage(settings);
+            BackToHome();
+            BuildHome();
+        }, BackToHome));
+    }
+
+    private void ShowMenu()
+    {
+        if (overlay != null)
+        {
+            CloseOverlay();
+            return;
+        }
+        List<Event> chosen = events.Where(ev => selected.Contains(ev.uuid)).ToList();
+        var actions = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*"), RowDefinitions = new RowDefinitions("Auto,Auto,Auto"), ColumnSpacing = 8, RowSpacing = 8 };
+        AddAction(TextResources.ui_new, () => OpenEditor(null), 0, 0);
+        AddAction(TextResources.ui_edit, () => OpenEditor(chosen.Single()), 0, 1, chosen.Count == 1);
+        AddAction(TextResources.ui_import, async () => await Import(), 1, 0);
+        AddAction(TextResources.ui_export, async () => await Export(chosen), 1, 1, chosen.Count > 0 || events.Count > 0);
+        AddAction(TextResources.ui_settings, OpenSettings, 2, 0);
+        AddAction(TextResources.ui_delete, () => ConfirmDelete(chosen), 2, 1, chosen.Count > 0);
+        ShowSheet(MobileText.Actions, actions);
+
+        void AddAction(string label, Action action, int row, int column, bool enabled = true)
+        {
+            var button = ActionButton(label, () => { CloseOverlay(); action(); });
+            button.IsEnabled = enabled;
+            Grid.SetRow(button, row);
+            Grid.SetColumn(button, column);
+            actions.Children.Add(button);
+        }
+    }
+
+    private void ConfirmDelete(List<Event> chosen)
+    {
+        string message = chosen.Count == 1 ? TextResources.ui_delete_warn : string.Format(TextResources.ui_delete_warn_multi, chosen.Count);
+        ShowNotice(TextResources.ui_delete_warn_title, message, () =>
+        {
+            var removed = chosen.Select(ev => ev.uuid).ToHashSet();
+            if (TrySaveEvents(events.Where(ev => !removed.Contains(ev.uuid)).ToList()))
+            {
+                selected.Clear();
+                UpdateSelection();
+                Refresh(force: true);
+            }
+        }, TextResources.ui_delete);
+    }
+
+    private async Task Import()
+    {
+        IStorageProvider? storage = TopLevel.GetTopLevel(this)?.StorageProvider;
+        if (storage?.CanOpen != true)
+        {
+            ShowNotice(TextResources.ui_import, MobileText.FileError);
+            return;
+        }
+
+        try
+        {
+            var picked = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
+            {
+                Title = TextResources.ui_import_from, FileTypeFilter = [EventFileType, FilePickerFileTypes.All],
+            });
+            if (picked.Count == 0)
+                return;
+            using var file = picked[0];
+            using Stream stream = await file.OpenReadAsync();
+            List<Event> imported = MobileFiles.ReadEventFile(stream);
+            var existing = events.Select(ev => ev.uuid).ToHashSet();
+            List<Event> additions = imported
+                .Where(ev => ev is not null && ev.dateTime?.IsValidData() == true && existing.Add(ev.uuid)).ToList();
+            if (additions.Count == 0)
+            {
+                ShowNotice(TextResources.ui_import, string.Format(TextResources.ui_import_wasted, imported.Count));
+                return;
+            }
+            ShowNotice(TextResources.ui_import, string.Format(TextResources.ui_import_warn, additions.Count, imported.Count - additions.Count), () =>
+            {
+                if (TrySaveEvents([..events, ..additions]))
+                {
+                    selected.Clear();
+                    UpdateSelection();
+                    Refresh(force: true);
+                }
+            }, TextResources.ui_import);
+        }
+        catch (Exception exception) when (IsFileException(exception))
+        {
+            ShowNotice(TextResources.ui_import, MobileText.FileError);
+        }
+    }
+
+    private async Task Export(List<Event> chosen)
+    {
+        IStorageProvider? storage = TopLevel.GetTopLevel(this)?.StorageProvider;
+        if (storage?.CanSave != true)
+        {
+            ShowNotice(TextResources.ui_export, MobileText.FileError);
+            return;
+        }
+        try
+        {
+            List<Event> exported = chosen.Count > 0 ? chosen : events.Where(ev => cards.TryGetValue(ev.uuid, out var card)
+                && rows.Children.Contains(card)).ToList();
+            if (exported.Count == 0)
+                return;
+            using var file = await storage.SaveFilePickerAsync(new FilePickerSaveOptions
+            {
+                Title = TextResources.ui_export_to, SuggestedFileName = TextResources.ui_export_defaultFilename,
+                DefaultExtension = "dc2e", FileTypeChoices = [EventFileType],
+            });
+            if (file == null)
+                return;
+            using (Stream stream = await file.OpenWriteAsync())
+                MobileFiles.WriteEventFile(stream, exported);
+            ShowNotice(TextResources.ui_export_complete_title, string.Format(TextResources.ui_export_complete, exported.Count));
+        }
+        catch (Exception exception) when (IsFileException(exception))
+        {
+            ShowNotice(TextResources.ui_export, MobileText.FileError);
+        }
+    }
+
+    private bool TrySaveEvents(List<Event> updated)
+    {
+        try
+        {
+            files.SaveEvents(updated);
+            events.Clear();
+            events.AddRange(updated);
+            foreach (string uuid in cards.Keys.Except(updated.Select(ev => ev.uuid)).ToArray())
+                cards.Remove(uuid);
+            return true;
+        }
+        catch (Exception exception) when (IsFileException(exception))
+        {
+            ShowNotice(MobileText.Actions, MobileText.FileError);
+            return false;
+        }
+    }
+
+    private static bool IsFileException(Exception exception) =>
+        exception is IOException or InvalidOperationException or UnauthorizedAccessException or SerializationException;
+
+    private void ShowNotice(string title, string message, Action? apply = null, string? applyLabel = null)
+    {
+        var content = new StackPanel { Spacing = 12 };
+        content.Children.Add(new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap });
+        if (apply != null)
+            content.Children.Add(ActionButton(applyLabel ?? MobileText.Done, () => { CloseOverlay(); apply(); }));
+        ShowSheet(title, content);
+    }
+
+    private void ShowSheet(string title, Control content)
+    {
+        CloseOverlay();
+        var layer = new Grid();
+        var backdrop = new Border { Background = new SolidColorBrush(Color.FromArgb(128, 0, 0, 0)) };
+        backdrop.Tapped += (_, _) => CloseOverlay();
+        layer.Children.Add(backdrop);
+
+        var stack = new StackPanel { Spacing = 12 };
+        stack.Children.Add(MobileApp.WithFontSize(new TextBlock
+        {
+            Text = title, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap,
+        }, 20));
+        stack.Children.Add(content);
+        var sheetContent = new Grid { RowDefinitions = new RowDefinitions("*,Auto"), RowSpacing = 12, MaxHeight = 420 };
+        sheetContent.Children.Add(new ScrollViewer
+        {
+            Content = stack, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+        });
+        var cancel = ActionButton(MobileText.Cancel, CloseOverlay);
+        Grid.SetRow(cancel, 1);
+        sheetContent.Children.Add(cancel);
+        var sheet = new Border
+        {
+            VerticalAlignment = VerticalAlignment.Bottom, Padding = new Thickness(16),
+            Background = IsDark ? new SolidColorBrush(Color.FromRgb(31, 35, 42)) : Brushes.White,
+            CornerRadius = new CornerRadius(16, 16, 0, 0),
+            Child = sheetContent,
+        };
+        layer.Children.Add(sheet);
+        overlay = layer;
+        root.Children.Add(layer);
+    }
+
+    private void CloseOverlay()
+    {
+        if (overlay == null)
+            return;
+        root.Children.Remove(overlay);
+        overlay = null;
+    }
+
+    internal static Button ActionButton(string text, Action action)
+    {
+        var button = new Button
+        {
+            Content = MobileApp.ButtonText(text),
+            MinHeight = 46, HorizontalAlignment = HorizontalAlignment.Stretch,
+            HorizontalContentAlignment = HorizontalAlignment.Center,
+        };
+        AutomationProperties.SetName(button, text);
+        button.Click += (_, _) => action();
+        return button;
+    }
+
+    private sealed class EventRow : Border
+    {
+        private Event current;
+        private readonly TextBlock name = MobileApp.WithFontSize(new TextBlock { FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap }, 18);
+        private readonly TextBlock timerText = MobileApp.WithFontSize(new TextBlock { TextWrapping = TextWrapping.Wrap }, 17);
+        private readonly TextBlock target = MobileApp.WithFontSize(new TextBlock { TextWrapping = TextWrapping.Wrap, Opacity = 0.75 }, 13);
+        private readonly TextBlock check = MobileApp.WithFontSize(new TextBlock { Text = "✓", Margin = new Thickness(10, 0, 0, 0) }, 23);
+
+        internal EventRow(Event ev, Action<Event> tap, Action<Event> hold)
+        {
+            current = ev;
+            Padding = new Thickness(13, 11);
+            CornerRadius = new CornerRadius(12);
+            BorderThickness = new Thickness(2);
+            var lines = new StackPanel { Spacing = 3, Children = { name, timerText, target } };
+            // The whole card is a single gesture target, including its text.
+            var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), IsHitTestVisible = false };
+            grid.Children.Add(lines);
+            Grid.SetColumn(check, 1);
+            grid.Children.Add(check);
+            Child = grid;
+            Gestures.SetIsHoldingEnabled(this, true);
+            Gestures.SetIsHoldWithMouseEnabled(this, true);
+            Tapped += (_, args) => { args.Handled = true; tap(current); };
+            Holding += (_, args) =>
+            {
+                if (args.HoldingState == HoldingState.Started)
+                    hold(current);
+                args.Handled = true;
+            };
+        }
+
+        internal void Update(Event ev, long destination, long delta, SettingsManager settings, CultureInfo culture, bool dark, bool selected)
+        {
+            current = ev;
+            name.Text = ev.name;
+            long distance = Math.Abs(delta);
+            timerText.Text = string.Format(culture, delta >= 0 ? TextResources.ui_timerLater : TextResources.ui_timerAgo,
+                distance / 86400, distance / 3600 % 24, distance / 60 % 60, distance % 60);
+            target.IsVisible = settings.destinationShowingMode != (byte)DestinationShowingModes.None
+                && (settings.destinationShowingMode != (byte)DestinationShowingModes.FutureOnly || delta >= 0);
+            target.Text = target.IsVisible ? EventPresentation.GetDestinationText(destination, culture, TextResources.ui_outOfRange, settings) : "";
+            Color baseColor = dark ? Color.FromRgb(31, 35, 42) : Color.FromRgb(244, 246, 249);
+            Color surface = EventPresentation.Overlay(EventPresentation.GetBackground(ev, delta, settings), baseColor);
+            Background = new SolidColorBrush(surface);
+            IBrush foreground = EventPresentation.UseLightText(EventPresentation.RelativeLuminance(surface)) ? Brushes.White : Brushes.Black;
+            name.Foreground = timerText.Foreground = target.Foreground = check.Foreground = foreground;
+            AutomationProperties.SetName(this, $"{ev.name}, {timerText.Text}");
+            ShowSelection(selected);
+        }
+
+        internal void ShowSelection(bool selected)
+        {
+            check.IsVisible = selected;
+            BorderBrush = selected ? check.Foreground : Brushes.Transparent;
+        }
+    }
+}

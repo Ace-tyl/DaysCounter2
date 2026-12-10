@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-android34.0</TargetFramework>
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <RootNamespace>DaysCounter2</RootNamespace>
+    <AssemblyName>DaysCounter2.Android</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ApplicationId>io.github.acetyl.dayscounter2</ApplicationId>
+    <ApplicationTitle>Days Counter 2</ApplicationTitle>
+    <ApplicationDisplayVersion>2.3.0.20261210</ApplicationDisplayVersion>
+    <ApplicationVersion>20261210</ApplicationVersion>
+    <AssemblyVersion>2.3.0.0</AssemblyVersion>
+    <FileVersion>$(AssemblyVersion)</FileVersion>
+    <AndroidPackageFormats>apk</AndroidPackageFormats>
+    <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
+    <PublishTrimmed>false</PublishTrimmed>
+    <RunAOTCompilation>false</RunAOTCompilation>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Android" Version="11.3.8" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.8" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.8" />
+  </ItemGroup>
+
+  <Import Project="../SharedSources.props" />
+</Project>

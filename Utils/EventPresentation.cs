@@ -13,9 +13,8 @@ namespace DaysCounter2.Utils
         private static readonly CultureInfo PersianCulture = CreateCalendarCulture("fa", new PersianCalendar());
         private static readonly CultureInfo HebrewCulture = CreateCalendarCulture("he", new HebrewCalendar());
 
-        internal static string FormatDateTime(DateTime dateTime, CultureInfo culture, string outOfRangeText)
+        internal static string FormatDateTime(DateTime dateTime, CultureInfo culture, string outOfRangeText, SettingsManager settings)
         {
-            SettingsManager settings = App.settings;
             DisplayCalendarTypes displayCalendar = (DisplayCalendarTypes)settings.dateTimeCalendar;
             if (displayCalendar == DisplayCalendarTypes.UmmAlQura
                 && (dateTime < PublishedUmmAlQuraCalendar.MinSupportedDateTime
@@ -51,16 +50,15 @@ namespace DaysCounter2.Utils
             }
         }
 
-        internal static string GetDestinationText(long destinationJulian, CultureInfo culture, string outOfRangeText)
+        internal static string GetDestinationText(long destinationJulian, CultureInfo culture, string outOfRangeText, SettingsManager settings)
         {
             return Event.GetDestinationDateTime(destinationJulian) is DateTime destination
-                ? FormatDateTime(destination, culture, outOfRangeText)
+                ? FormatDateTime(destination, culture, outOfRangeText, settings)
                 : outOfRangeText;
         }
 
-        internal static Color GetBackground(Event ev, long delta)
+        internal static Color GetBackground(Event ev, long delta, SettingsManager settings)
         {
-            SettingsManager settings = App.settings;
             Color background = delta > 0 ? settings.futureColor : settings.pastColor;
             BackgroundGradientModes mode = (BackgroundGradientModes)settings.backgroundGradientMode;
 
@@ -79,11 +77,11 @@ namespace DaysCounter2.Utils
                     double ratio = mode == BackgroundGradientModes.Logarithm
                         ? Math.Log(days / low, high / low)
                         : (days - low) / (high - low);
-                    background = ColorSelector.Interpolate(background, settings.distantColor, ratio);
+                    background = Interpolate(background, settings.distantColor, ratio);
                 }
             }
 
-            return ev.customizeColor ? ColorSelector.Overlay(ev.color, background) : background;
+            return ev.customizeColor ? Overlay(ev.color, background) : background;
         }
 
         internal static Color GetSurfaceColor(Avalonia.Controls.Window window, IBrush? panelBackground = null)
@@ -119,7 +117,7 @@ namespace DaysCounter2.Utils
 
             Color color = solid.Color;
             byte alpha = (byte)Math.Round(color.A * solid.Opacity);
-            return ColorSelector.Overlay(Color.FromArgb(alpha, color.R, color.G, color.B), surface);
+            return Overlay(Color.FromArgb(alpha, color.R, color.G, color.B), surface);
         }
 
         private static CultureInfo CreateCalendarCulture(string name, Calendar calendar)
@@ -140,6 +138,79 @@ namespace DaysCounter2.Utils
             CultureInfo copy = (CultureInfo)culture.Clone();
             copy.DateTimeFormat.Calendar = new GregorianCalendar();
             return copy;
+        }
+        internal static string SelectUnit(string label, long amount)
+        {
+            int firstSeparator = label.IndexOf('|');
+            if (firstSeparator < 0)
+            {
+                return label;
+            }
+
+            int secondSeparator = label.IndexOf('|', firstSeparator + 1);
+            if (secondSeparator < 0)
+            {
+                return amount == 1 ? label[..firstSeparator] : label[(firstSeparator + 1)..];
+            }
+
+            // Russian uses one, few, and many for integer counts. Teens use many.
+            string many = label[(secondSeparator + 1)..];
+            if (amount % 100 is >= 11 and <= 14)
+            {
+                return many;
+            }
+
+            return (amount % 10) switch
+            {
+                1 => label[..firstSeparator],
+                >= 2 and <= 4 => label[(firstSeparator + 1)..secondSeparator],
+                _ => many,
+            };
+        }
+
+        public static Color Interpolate(Color c1, Color c2, double p)
+        {
+            p = Math.Clamp(p, 0, 1);
+            double a1 = c1.A, r1 = c1.R, g1 = c1.G, b1 = c1.B;
+            double a2 = c2.A, r2 = c2.R, g2 = c2.G, b2 = c2.B;
+            double rgb_sense;
+            if (a1 < 0.01)
+            {
+                rgb_sense = 1;
+            }
+            else if (a2 < 0.01)
+            {
+                rgb_sense = 0;
+            }
+            else
+            {
+                rgb_sense = Math.Pow(p, a1 / a2);
+            }
+            double a3 = a1 + (a2 - a1) * p;
+            double r3 = r1 + (r2 - r1) * rgb_sense;
+            double g3 = g1 + (g2 - g1) * rgb_sense;
+            double b3 = b1 + (b2 - b1) * rgb_sense;
+            return Color.FromArgb((byte)Math.Round(a3), (byte)Math.Round(r3), (byte)Math.Round(g3), (byte)Math.Round(b3));
+        }
+
+        public static Color Overlay(Color foreground, Color background)
+        {
+            double foregroundAlpha = foreground.A / 255.0;
+            double backgroundContribution = background.A / 255.0 * (1 - foregroundAlpha);
+            double combinedAlpha = foregroundAlpha + backgroundContribution;
+            if (combinedAlpha == 0)
+            {
+                return Colors.Transparent;
+            }
+
+            return Color.FromArgb(
+                (byte)Math.Round(combinedAlpha * 255),
+                BlendChannel(foreground.R, background.R),
+                BlendChannel(foreground.G, background.G),
+                BlendChannel(foreground.B, background.B));
+
+            byte BlendChannel(byte front, byte back) =>
+                (byte)Math.Round((front * foregroundAlpha + back * backgroundContribution) / combinedAlpha);
         }
     }
 }

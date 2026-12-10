@@ -65,8 +65,8 @@ namespace DaysCounter2
             long delta = destinationJulian - nowJulian;
 
             TargetTimeText.Text = EventPresentation.GetDestinationText(destinationJulian, culture,
-                Lang.Resources.ui_event_detail_time_out_of_range);
-            UpdateColors(EventPresentation.GetBackground(currentEvent, delta));
+                Lang.Resources.ui_event_detail_time_out_of_range, App.settings);
+            UpdateColors(EventPresentation.GetBackground(currentEvent, delta, App.settings));
             UpdateDirection(delta < 0);
 
             long seconds = Math.Abs(delta);
@@ -146,36 +146,7 @@ namespace DaysCounter2
         private void ShowAmount(Run number, Run unit, long amount, string label)
         {
             number.Text = amount.ToString(culture);
-            unit.Text = "\u202f" + SelectUnit(label, amount);
-        }
-
-        private static string SelectUnit(string label, long amount)
-        {
-            int firstSeparator = label.IndexOf('|');
-            if (firstSeparator < 0)
-            {
-                return label;
-            }
-
-            int secondSeparator = label.IndexOf('|', firstSeparator + 1);
-            if (secondSeparator < 0)
-            {
-                return amount == 1 ? label[..firstSeparator] : label[(firstSeparator + 1)..];
-            }
-
-            // Russian uses one, few, and many for integer counts. Teens use many.
-            string many = label[(secondSeparator + 1)..];
-            if (amount % 100 is >= 11 and <= 14)
-            {
-                return many;
-            }
-
-            return (amount % 10) switch
-            {
-                1 => label[..firstSeparator],
-                >= 2 and <= 4 => label[(firstSeparator + 1)..secondSeparator],
-                _ => many,
-            };
+            unit.Text = "\u202f" + EventPresentation.SelectUnit(label, amount);
         }
 
         private void CloseWindowButton_Click(object? sender, RoutedEventArgs e)

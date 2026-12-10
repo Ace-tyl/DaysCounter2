@@ -1,0 +1,9 @@
+<Project>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Utils/**/*.cs"
+             Exclude="$(MSBuildThisFileDirectory)Utils/ColorSelector.axaml.cs;$(MSBuildThisFileDirectory)Utils/UpdateChecker.cs"
+             Link="Utils/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="$(MSBuildThisFileDirectory)Lang/Resources.Designer.cs" Link="Lang/Resources.Designer.cs" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Lang/*.resx" Link="Lang/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

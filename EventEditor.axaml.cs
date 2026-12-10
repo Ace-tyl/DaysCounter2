@@ -5,24 +5,11 @@ using Avalonia.Media;
 using DaysCounter2.Utils;
 using DaysCounter2.Utils.ChineseLunisolar;
 using DaysCounter2.Utils.Hebrew;
-using DaysCounter2.Utils.Persian;
-using DaysCounter2.Utils.UmmAlQura;
 
 namespace DaysCounter2
 {
     public partial class EventEditor : Window
     {
-        private const int FirstGregorianYear = -4712;
-        private const int LastGregorianYear = 9999;
-
-        // Calculate the exact month and day only when the user edits a boundary year.
-        private const int FirstUmmAlQuraYear = -5498;
-        private const int LastUmmAlQuraYear = 9666;
-        private static readonly Lazy<UmmAlQuraDateTime> FirstUmmAlQuraDate = new(() =>
-            UmmAlQuraDateTime.FromJulianSecond(new MyDateTime(FirstGregorianYear, 1, 1, timeZoneDelta: 0).GetJulianSecond()));
-        private static readonly Lazy<UmmAlQuraDateTime> LastUmmAlQuraDate = new(() =>
-            UmmAlQuraDateTime.FromJulianSecond(new MyDateTime(LastGregorianYear, 12, 31, timeZoneDelta: 0).GetJulianSecond()));
-
         public Event? savedEvent;
         List<TimeZoneData> timeZoneData { get; set; } = TimeZoneManager.timeZoneData;
         Color selectedColor;
@@ -77,29 +64,8 @@ namespace DaysCounter2
 
         void LoadDate(MyDateTime date, CalendarTypes calendar)
         {
-            int year = date.year;
-            int month = date.month;
-            int day = date.day;
-            int timeZone = date.timeZoneDelta ?? (int)TimeZoneInfo.Local.BaseUtcOffset.TotalMinutes;
-            switch (calendar)
-            {
-                case CalendarTypes.ChineseLunisolar:
-                    var lunar = LunisolarDateTime.FromJulianDay(date.GetJulianDay(), timeZone);
-                    (year, month, day) = (lunar.year, lunar.month > 100 ? 0 : lunar.month, lunar.day);
-                    break;
-                case CalendarTypes.UmmAlQura:
-                    var ummAlQura = UmmAlQuraDateTime.FromJulianSecond(date.GetJulianSecond(), timeZone);
-                    (year, month, day) = (ummAlQura.Year, ummAlQura.Month, ummAlQura.Day);
-                    break;
-                case CalendarTypes.Persian:
-                    var persian = PersianDateTime.FromJulianDay(date.GetJulianDay(), timeZone);
-                    (year, month, day) = (persian.year, persian.month, persian.day);
-                    break;
-                case CalendarTypes.Hebrew:
-                    var hebrew = HebrewDateTime.FromJulianDay(date.GetJulianDay(), timeZone);
-                    (year, month, day) = (hebrew.year, hebrew.month, hebrew.day);
-                    break;
-            }
+            var (year, month, day) = EventDateFields.FromDate(date, calendar);
+            int timeZone = date.timeZoneDelta ?? defaultTimeZone;
 
             // Install each field's limits before assigning its new value.
             updatingDate = true;
@@ -147,79 +113,11 @@ namespace DaysCounter2
 
         void ModifyDayLimits()
         {
-            if (YearValue.Value == null || MonthValue.Value == null)
+            if (YearValue.Value is decimal year && MonthValue.Value is decimal month)
             {
-                return;
+                var (minimum, maximum) = EventDateFields.DayRange(editedCalendar, (int)year, (int)month);
+                SetLimits(DayValue, minimum, maximum);
             }
-            int year = (int)YearValue.Value;
-            int month = (int)MonthValue.Value;
-            decimal minimum = 1;
-            decimal maximum;
-            if (CalendarSelector.SelectedIndex == (int)CalendarTypes.ChineseLunisolar)
-            {
-                if (year == -4713 && month == 10)
-                {
-                    minimum = 22;
-                }
-                if (year == 9999 && month == 12)
-                {
-                    maximum = 3;
-                }
-                else
-                {
-                    maximum = LunisolarDateTime.GetDayCountOfMonth(year, month);
-                }
-            }
-            else if (CalendarSelector.SelectedIndex == (int)CalendarTypes.UmmAlQura)
-            {
-                if (year == FirstUmmAlQuraYear && month == FirstUmmAlQuraDate.Value.Month)
-                {
-                    minimum = FirstUmmAlQuraDate.Value.Day;
-                }
-                if (year == LastUmmAlQuraYear && month == LastUmmAlQuraDate.Value.Month)
-                {
-                    maximum = LastUmmAlQuraDate.Value.Day;
-                }
-                else
-                {
-                    maximum = UmmAlQuraDateTime.GetDayCountOfMonth(year, month);
-                }
-            }
-            else if (CalendarSelector.SelectedIndex == (int)CalendarTypes.Persian)
-            {
-                if (year == -5334 && month == 9)
-                {
-                    minimum = 2;
-                }
-                if (year == 9378 && month == 10)
-                {
-                    maximum = 15;
-                }
-                else
-                {
-                    maximum = PersianDateTime.GetDayCountOfMonth(year, month);
-                }
-            }
-            else if (CalendarSelector.SelectedIndex == (int)CalendarTypes.Hebrew)
-            {
-                if (year == -952 && month == 4)
-                {
-                    minimum = 18;
-                }
-                if (year == 13760 && month == 2)
-                {
-                    maximum = 28;
-                }
-                else
-                {
-                    maximum = HebrewDateTime.GetDayCountOfMonth(year, month);
-                }
-            }
-            else
-            {
-                maximum = MyDateTime.GetDayCountOfMonth(year, month);
-            }
-            SetLimits(DayValue, minimum, maximum);
         }
 
         void ModifyDayValue()
@@ -254,62 +152,11 @@ namespace DaysCounter2
 
         void ModifyMonthLimits()
         {
-            if (YearValue.Value == null)
+            if (YearValue.Value is decimal year)
             {
-                return;
+                var (minimum, maximum) = EventDateFields.MonthRange(editedCalendar, (int)year);
+                SetLimits(MonthValue, minimum, maximum);
             }
-            int year = (int)YearValue.Value;
-            decimal minimum = 1;
-            decimal maximum = 12;
-            if (CalendarSelector.SelectedIndex == (int)CalendarTypes.ChineseLunisolar)
-            {
-                if (year == -4713)
-                {
-                    minimum = 10;
-                }
-                else if (LunisolarDateTime.GetLeapMonth(year) != 0)
-                {
-                    minimum = 0;
-                }
-            }
-            else if (CalendarSelector.SelectedIndex == (int)CalendarTypes.UmmAlQura)
-            {
-                if (year == FirstUmmAlQuraYear)
-                {
-                    minimum = FirstUmmAlQuraDate.Value.Month;
-                }
-                if (year == LastUmmAlQuraYear)
-                {
-                    maximum = LastUmmAlQuraDate.Value.Month;
-                }
-            }
-            else if (CalendarSelector.SelectedIndex == (int)CalendarTypes.Persian)
-            {
-                if (year == -5334)
-                {
-                    minimum = 9;
-                }
-                if (year == 9378)
-                {
-                    maximum = 10;
-                }
-            }
-            else if (CalendarSelector.SelectedIndex == (int)CalendarTypes.Hebrew)
-            {
-                if (year == -952)
-                {
-                    minimum = 4;
-                }
-                if (year == 13760)
-                {
-                    maximum = 2;
-                }
-                else if (HebrewCalendarHelper.IsLeapYear(year))
-                {
-                    maximum = 13;
-                }
-            }
-            SetLimits(MonthValue, minimum, maximum);
         }
 
         static void SetLimits(NumericUpDown control, decimal minimum, decimal maximum)
@@ -340,31 +187,8 @@ namespace DaysCounter2
 
         void ModifyYearLimits()
         {
-            if (CalendarSelector.SelectedIndex == (int)CalendarTypes.ChineseLunisolar)
-            {
-                YearValue.Minimum = -4713;
-                YearValue.Maximum = 9999;
-            }
-            else if (CalendarSelector.SelectedIndex == (int)CalendarTypes.UmmAlQura)
-            {
-                YearValue.Minimum = FirstUmmAlQuraYear;
-                YearValue.Maximum = LastUmmAlQuraYear;
-            }
-            else if (CalendarSelector.SelectedIndex == (int)CalendarTypes.Persian)
-            {
-                YearValue.Minimum = -5334;
-                YearValue.Maximum = 9378;
-            }
-            else if (CalendarSelector.SelectedIndex == (int)CalendarTypes.Hebrew)
-            {
-                YearValue.Minimum = -952;
-                YearValue.Maximum = 13760;
-            }
-            else
-            {
-                YearValue.Minimum = FirstGregorianYear;
-                YearValue.Maximum = LastGregorianYear;
-            }
+            var (minimum, maximum) = EventDateFields.YearRange(editedCalendar);
+            SetLimits(YearValue, minimum, maximum);
         }
 
         void ModifyYearValue()
@@ -385,8 +209,6 @@ namespace DaysCounter2
                 ? selectedZone.delta : defaultTimeZone;
         }
 
-        static bool IsInEditorRange(MyDateTime date) => date.year is >= FirstGregorianYear and <= LastGregorianYear;
-
         MyDateTime? GetInputDateTime()
         {
             if (!TryReadValue(YearValue, out int year) || !TryReadValue(MonthValue, out int month)
@@ -396,20 +218,7 @@ namespace DaysCounter2
                 return null;
             }
 
-            int timeZone = GetSelectedTimeZone();
-            MyDateTime result = editedCalendar switch
-            {
-                CalendarTypes.ChineseLunisolar => MyDateTime.FromJulianDay(
-                    new LunisolarDateTime(year, month, day, hour, minute, second, timeZone).GetJulianDay(), timeZone),
-                CalendarTypes.UmmAlQura => MyDateTime.FromJulianDay(
-                    new UmmAlQuraDateTime(year, month, day, hour, minute, second, timeZone).GetJulianDay(), timeZone),
-                CalendarTypes.Persian => MyDateTime.FromJulianDay(
-                    new PersianDateTime(year, month, day, hour, minute, second, timeZone).GetJulianDay(), timeZone),
-                CalendarTypes.Hebrew => MyDateTime.FromJulianDay(
-                    new HebrewDateTime(year, month, day, hour, minute, second, timeZone).GetJulianDay(), timeZone),
-                _ => new MyDateTime(year, month, day, hour, minute, second, timeZone),
-            };
-            return IsInEditorRange(result) && result.IsValidData() ? result : null;
+            return EventDateFields.ToDate(editedCalendar, year, month, day, hour, minute, second, GetSelectedTimeZone());
         }
 
         static bool TryReadValue(NumericUpDown control, out int value)

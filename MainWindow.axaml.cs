@@ -166,7 +166,7 @@ namespace DaysCounter2
         public void RefreshWindow(DateTime now)
         {
             CurrentTimeText.Text = Lang.Resources.ui_currentTime
-                + EventPresentation.FormatDateTime(now, culture, Lang.Resources.ui_outOfRange);
+                + EventPresentation.FormatDateTime(now, culture, Lang.Resources.ui_outOfRange, App.settings);
 
             if (TimerList.SelectedItems != null && TimerList.SelectedItems.Count > 1)
             {
@@ -231,9 +231,9 @@ namespace DaysCounter2
                 if (App.settings.destinationShowingMode != (byte)DestinationShowingModes.None
                     && (App.settings.destinationShowingMode != (byte)DestinationShowingModes.FutureOnly || delta >= 0))
                 {
-                    destinationText = EventPresentation.GetDestinationText(destinationJulian, culture, Lang.Resources.ui_outOfRange);
+                    destinationText = EventPresentation.GetDestinationText(destinationJulian, culture, Lang.Resources.ui_outOfRange, App.settings);
                 }
-                Color eventColor = EventPresentation.GetBackground(ev, delta);
+                Color eventColor = EventPresentation.GetBackground(ev, delta, App.settings);
                 Color surface = ColorSelector.Overlay(eventColor, listSurface);
                 bool useLightText = EventPresentation.UseLightText(EventPresentation.RelativeLuminance(surface));
 
