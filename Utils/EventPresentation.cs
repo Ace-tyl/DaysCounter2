@@ -8,17 +8,26 @@ namespace DaysCounter2.Utils
     internal static class EventPresentation
     {
         private const string DefaultDateTimeFormat = "yyyy-MM-dd HH:mm:ss";
-        private static readonly CultureInfo ArabicCulture = CreateCalendarCulture("ar-SA", new HijriCalendar());
+        private static readonly UmAlQuraCalendar PublishedUmmAlQuraCalendar = new();
+        private static readonly CultureInfo UmmAlQuraCulture = CreateCalendarCulture("ar-SA", PublishedUmmAlQuraCalendar);
         private static readonly CultureInfo PersianCulture = CreateCalendarCulture("fa", new PersianCalendar());
         private static readonly CultureInfo HebrewCulture = CreateCalendarCulture("he", new HebrewCalendar());
 
         internal static string FormatDateTime(DateTime dateTime, CultureInfo culture, string outOfRangeText)
         {
             SettingsManager settings = App.settings;
-            CultureInfo usedCulture = (DisplayCalendarTypes)settings.dateTimeCalendar switch
+            DisplayCalendarTypes displayCalendar = (DisplayCalendarTypes)settings.dateTimeCalendar;
+            if (displayCalendar == DisplayCalendarTypes.UmmAlQura
+                && (dateTime < PublishedUmmAlQuraCalendar.MinSupportedDateTime
+                    || dateTime > PublishedUmmAlQuraCalendar.MaxSupportedDateTime))
+            {
+                return outOfRangeText;
+            }
+
+            CultureInfo usedCulture = displayCalendar switch
             {
                 DisplayCalendarTypes.Gregorian => WithGregorianCalendar(culture),
-                DisplayCalendarTypes.AlHijri => ArabicCulture,
+                DisplayCalendarTypes.UmmAlQura => UmmAlQuraCulture,
                 DisplayCalendarTypes.Persian => PersianCulture,
                 DisplayCalendarTypes.Hebrew => HebrewCulture,
                 _ => culture,

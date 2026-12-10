@@ -53,7 +53,7 @@ In addition, the Chinese Lunisolar calendar and the Al-Hijri calendar (Islamic c
 
 The implementation of Chinese Lunisolar calendar referred to [liujiawm/php-calendar](https://github.com/liujiawm/php-calendar), which uses astronomical calculation methods to estimate the calendar instead of lookup table, so that the supported date range is as wide as using the Gregorian calendar. To input a date with leap month (闰月 in Chinese), input 0 as month (no matter what leap month it is this month). Note that the calculation method only guarantees accuracy between year -999 (1000 BC) to 3000. For years outside this range, the calendar can still be used but we cannot guarantee complete accuracy.
 
-The Al-Hijri calendar is using 30-year cycle tabular, and may be a 1-day discrepancy with the Umm-al-Qura calendar used by Saudi Arabia.
+The Al-Hijri option uses Saudi Arabia's Umm al-Qura calendar. The event editor and recurring events use the published .NET table and estimate dates outside it. The date display shows an out-of-range message for dates outside the table.
 
 ### Searching for Events
 

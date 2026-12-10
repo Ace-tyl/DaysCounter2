@@ -1,5 +1,4 @@
-﻿using DaysCounter2.Utils.AlHijri;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;

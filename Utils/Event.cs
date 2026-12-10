@@ -1,9 +1,9 @@
 ﻿using System;
 using Avalonia.Media;
-using DaysCounter2.Utils.AlHijri;
 using DaysCounter2.Utils.ChineseLunisolar;
 using DaysCounter2.Utils.Hebrew;
 using DaysCounter2.Utils.Persian;
+using DaysCounter2.Utils.UmmAlQura;
 
 namespace DaysCounter2.Utils
 {
@@ -22,7 +22,7 @@ namespace DaysCounter2.Utils
     {
         Gregorian = 0,
         ChineseLunisolar = 1,
-        AlHijri = 2,
+        UmmAlQura = 2,
         Persian = 3,
         Hebrew = 4,
     }
@@ -105,25 +105,6 @@ namespace DaysCounter2.Utils
                     }
                     destDateTime = MyDateTime.FromJulianDay(destLunar.GetJulianDay(), timeZone);
                 }
-                else if (calendar == CalendarTypes.AlHijri)
-                {
-                    AlHijriDateTime alHijri = AlHijriDateTime.FromJulianDay(destDateTime.GetJulianDay(), (int)destDateTime.timeZoneDelta);
-                    AlHijriDateTime nowAlHijri = AlHijriDateTime.FromJulianDay(nowJulian / 86400.0, (int)now.timeZoneDelta);
-                    int loopsCount = (nowAlHijri.year - alHijri.year + loopValue - 1) / loopValue;
-                    AlHijriDateTime alHijri2 = alHijri.Clone();
-                    alHijri2.year += loopsCount * loopValue;
-                    alHijri2.AdjustData();
-                    if (alHijri2.EarlierThan(nowAlHijri))
-                    {
-                        alHijri.year = alHijri2.year + loopValue;
-                        alHijri.AdjustData();
-                    }
-                    else
-                    {
-                        alHijri = alHijri2;
-                    }
-                    destDateTime = MyDateTime.FromJulianDay(alHijri.GetJulianDay(), alHijri.timeZoneDelta);
-                }
                 else if (calendar == CalendarTypes.Persian)
                 {
                     PersianDateTime persian = PersianDateTime.FromJulianDay(destDateTime.GetJulianDay(), (int)destDateTime.timeZoneDelta);
@@ -198,31 +179,6 @@ namespace DaysCounter2.Utils
                         destLunar.day = nday;
                     }
                     destDateTime = MyDateTime.FromJulianDay(destLunar.GetJulianDay(), timeZone);
-                }
-                else if (calendar == CalendarTypes.AlHijri)
-                {
-                    AlHijriDateTime alHijri = AlHijriDateTime.FromJulianDay(destDateTime.GetJulianDay(), (int)destDateTime.timeZoneDelta);
-                    AlHijriDateTime nowAlHijri = AlHijriDateTime.FromJulianDay(nowJulian / 86400.0, (int)now.timeZoneDelta);
-                    int dateTimeMonths = alHijri.year * 12 + alHijri.month - 1;
-                    int nowMonths = nowAlHijri.year * 12 + nowAlHijri.month - 1;
-                    int loopsCount = (nowMonths - dateTimeMonths + loopValue - 1) / loopValue;
-                    int destDateTimeMonths = dateTimeMonths + loopsCount * loopValue;
-                    AlHijriDateTime alHijri2 = alHijri.Clone();
-                    alHijri2.year = destDateTimeMonths / 12;
-                    alHijri2.month = destDateTimeMonths % 12 + 1;
-                    alHijri2.AdjustData();
-                    if (alHijri2.EarlierThan(nowAlHijri))
-                    {
-                        destDateTimeMonths += 1;
-                        alHijri.year = destDateTimeMonths / 12;
-                        alHijri.month = destDateTimeMonths % 12 + 1;
-                        alHijri.AdjustData();
-                    }
-                    else
-                    {
-                        alHijri = alHijri2;
-                    }
-                    destDateTime = MyDateTime.FromJulianDay(alHijri.GetJulianDay(), alHijri.timeZoneDelta);
                 }
                 else if (calendar == CalendarTypes.Persian)
                 {
@@ -317,8 +273,44 @@ namespace DaysCounter2.Utils
             return destJulian;
         }
 
+        long GetUmmAlQuraLoopDestination(long nowJulian)
+        {
+            MyDateTime initialDate = dateTime.Clone();
+            long initialJulian = initialDate.GetJulianSecond();
+            if (nowJulian <= initialJulian || loopValue <= 0)
+            {
+                return initialJulian;
+            }
+
+            int timeZone = initialDate.timeZoneDelta!.Value;
+            var initial = UmmAlQuraDateTime.FromJulianSecond(initialJulian, timeZone);
+            var current = UmmAlQuraDateTime.FromJulianSecond(nowJulian, timeZone);
+            long initialMonth = UmmAlQuraCalendar.ToLunation(initial.Year, initial.Month);
+            long currentMonth = UmmAlQuraCalendar.ToLunation(current.Year, current.Month);
+            long monthsPerLoop = loopType == LoopTypes.Years ? loopValue * 12L : loopValue;
+            long elapsedLoops = (currentMonth - initialMonth) / monthsPerLoop;
+            long destinationMonth = initialMonth + elapsedLoops * monthsPerLoop;
+            long destination = GetUmmAlQuraOccurrence(initial, destinationMonth);
+            return destination >= nowJulian
+                ? destination
+                : GetUmmAlQuraOccurrence(initial, destinationMonth + monthsPerLoop);
+        }
+
+        static long GetUmmAlQuraOccurrence(UmmAlQuraDateTime initial, long lunation)
+        {
+            var (year, month) = UmmAlQuraCalendar.GetYearAndMonth(lunation);
+            int day = Math.Min(initial.Day, UmmAlQuraDateTime.GetDayCountOfMonth(year, month));
+            return new UmmAlQuraDateTime(year, month, day, initial.Hour, initial.Minute,
+                initial.Second, initial.TimeZoneDelta).GetJulianSecond();
+        }
+
         public long GetDestinationJulian(MyDateTime now, long nowJulian)
         {
+            if (calendar == CalendarTypes.UmmAlQura && loopType is (LoopTypes.Months or LoopTypes.Years))
+            {
+                return GetUmmAlQuraLoopDestination(nowJulian);
+            }
+
             if (loopType != LoopTypes.None && dateTime.EarlierThan(now))
             {
                 return GetLoopDestJulian(now, nowJulian);

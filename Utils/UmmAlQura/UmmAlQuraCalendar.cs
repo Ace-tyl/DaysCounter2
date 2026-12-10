@@ -1,14 +1,15 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 
 namespace DaysCounter2.Utils.UmmAlQura
 {
-    /// <summary>Computes the Saudi civil calendar from astronomical rules.</summary>
+    /// <summary>Uses the Saudi civil calendar's published table and projects beyond it.</summary>
     /// <remarks>
     /// Rule history: https://astronomycenter.net/sau.html?l=en and
     /// https://webspace.science.uu.nl/~gent0113/islam/ummalqura_rules.htm.
-    /// The historic rules and far-date continuation provide estimates of civil month
-    /// beginnings. Observational or administrative adjustments are not modeled.
+    /// Outside the published table, month beginnings are estimated from the modern
+    /// astronomical rule. The far-date continuation uses mean lunations.
     /// </remarks>
     internal static class UmmAlQuraCalendar
     {
@@ -16,13 +17,11 @@ namespace DaysCounter2.Utils.UmmAlQura
         private const double MeccaLongitude = 39.8262;
         private const double MeccaUtcOffsetDays = 3.0 / 24;
 
-        // Meeus lunation 27 names Muharram 1423, whose civil day 1 was 2002-03-15.
+        // Meeus lunation 27 names Muharram 1423.
         private const int ReferenceYear = 1423;
         private const long ReferenceLunation = 27;
-        private const long ModernStartDay = 2452349;
-        private const long MoonsetOnlyStartLunation = ReferenceLunation - 36;
-        private const long MidnightRuleStartLunation = ReferenceLunation + (1392 - ReferenceYear) * 12 + 1;
-        private const long MoonsetOnlyStartDay = 2451286; // 1420-01-01, 1999-04-17
+        private const long ReferenceDay = 2452349; // 1423-01-01, 2002-03-15
+        private const long GregorianEpochDay = 1721426; // 0001-01-01, proleptic Gregorian
 
         // The series are approximations of physical orbits. Outside this broad interval
         // (~7700 BCE to 11700 CE), continue with mean lunations anchored to its endpoints.
@@ -32,10 +31,22 @@ namespace DaysCounter2.Utils.UmmAlQura
         private const long FirstRepresentableLunation = ((long)int.MinValue - ReferenceYear) * 12 + ReferenceLunation;
         private const long LastRepresentableLunation = ((long)int.MaxValue - ReferenceYear) * 12 + 11 + ReferenceLunation;
 
+        private static readonly UmAlQuraCalendar PublishedCalendar = new();
+        private static readonly long FirstPublishedLunation = GetPublishedLunation(PublishedCalendar.MinSupportedDateTime);
+        private static readonly long LastPublishedLunation = GetPublishedLunation(PublishedCalendar.MaxSupportedDateTime);
+        private static readonly long FirstPublishedDay = GregorianDay(PublishedCalendar.MinSupportedDateTime);
+        private static readonly long DayAfterPublishedTable = GregorianDay(PublishedCalendar.MaxSupportedDateTime) + 1;
+
         private static readonly object MonthStartsLock = new();
-        private static readonly List<long> EarlyStarts = [MidnightRuleStart(MidnightRuleStartLunation)];
-        private static readonly List<long> MoonsetOnlyStarts = [MoonsetOnlyStartDay];
-        private static readonly List<long> ModernStarts = [ModernStartDay];
+        private static readonly List<long> EarlyStarts = [FirstPublishedDay];
+        private static readonly List<long> FutureStarts = [DayAfterPublishedTable];
+
+        private static long GetPublishedLunation(DateTime date)
+        {
+            return ToLunation(PublishedCalendar.GetYear(date), PublishedCalendar.GetMonth(date));
+        }
+
+        private static long GregorianDay(DateTime date) => GregorianEpochDay + date.Ticks / TimeSpan.TicksPerDay;
 
         internal static long ToLunation(int year, int month)
         {
@@ -72,27 +83,21 @@ namespace DaysCounter2.Utils.UmmAlQura
                 return Extrapolate(LastAstronomicalLunation, GetMonthStart(LastAstronomicalLunation), lunation);
             }
 
-            if (lunation >= MidnightRuleStartLunation && lunation < MoonsetOnlyStartLunation)
+            if (lunation >= FirstPublishedLunation && lunation <= LastPublishedLunation)
             {
-                return MidnightRuleStart(lunation);
+                var (year, month) = GetYearAndMonth(lunation);
+                return GregorianDay(PublishedCalendar.ToDateTime(year, month, 1, 0, 0, 0, 0));
             }
 
             lock (MonthStartsLock)
             {
-                if (lunation < MidnightRuleStartLunation)
-                {
-                    return GetEarlyStart(lunation);
-                }
-
-                return lunation < ReferenceLunation
-                    ? GetForwardStart(MoonsetOnlyStarts, MoonsetOnlyStartLunation, lunation, moonsetOnly: true)
-                    : GetForwardStart(ModernStarts, ReferenceLunation, lunation, moonsetOnly: false);
+                return lunation < FirstPublishedLunation ? GetEarlyStart(lunation) : GetFutureStart(lunation);
             }
         }
 
         internal static long FindLunation(long civilDay)
         {
-            double estimate = Math.Floor((civilDay - (double)ModernStartDay) / Astronomy.MSM) + ReferenceLunation;
+            double estimate = Math.Floor((civilDay - (double)ReferenceDay) / Astronomy.MSM) + ReferenceLunation;
             long lunation = (long)Math.Clamp(estimate, FirstRepresentableLunation, LastRepresentableLunation);
             while (lunation > FirstRepresentableLunation && civilDay < GetMonthStart(lunation))
             {
@@ -112,40 +117,30 @@ namespace DaysCounter2.Utils.UmmAlQura
             return lunation;
         }
 
-        private static long GetForwardStart(List<long> starts, long firstLunation, long targetLunation, bool moonsetOnly)
+        private static long GetFutureStart(long targetLunation)
         {
+            long firstLunation = LastPublishedLunation + 1;
             int index = (int)(targetLunation - firstLunation);
-            while (starts.Count <= index)
+            while (FutureStarts.Count <= index)
             {
-                long lunation = firstLunation + starts.Count;
-                long previousStart = starts[^1];
+                long lunation = firstLunation + FutureStarts.Count;
+                long previousStart = FutureStarts[^1];
 
                 // Check at sunset on civil day 29 of the month that is ending.
-                double? conjunction = moonsetOnly ? null : NewMoonUt(lunation);
-                bool shortMonth = PassesSunsetRule(previousStart + 28, conjunction);
-                long start = previousStart + (shortMonth ? 29 : 30);
-
-                if (moonsetOnly)
-                {
-                    // Join the published boundary even if a near-horizon event changes the estimate.
-                    long monthsLeft = ReferenceLunation - lunation;
-                    start = Math.Clamp(start, ModernStartDay - 30 * monthsLeft, ModernStartDay - 29 * monthsLeft);
-                }
-
-                starts.Add(start);
+                bool shortMonth = PassesSunsetRule(previousStart + 28, NewMoonUt(lunation));
+                FutureStarts.Add(previousStart + (shortMonth ? 29 : 30));
             }
 
-            return starts[index];
+            return FutureStarts[index];
         }
 
         private static long GetEarlyStart(long targetLunation)
         {
-            // The early calendar did not consistently follow one known rule.
-            // Back-project the modern rule and join the first known rule era.
-            int index = (int)(MidnightRuleStartLunation - targetLunation);
+            // Back-project the modern rule, anchored to the first published month.
+            int index = (int)(FirstPublishedLunation - targetLunation);
             while (EarlyStarts.Count <= index)
             {
-                long lunation = MidnightRuleStartLunation - EarlyStarts.Count;
+                long lunation = FirstPublishedLunation - EarlyStarts.Count;
                 double conjunction = NewMoonUt(lunation);
                 long conjunctionDay = (long)Math.Floor(conjunction + 0.5 + MeccaUtcOffsetDays);
                 long predictedStart = conjunctionDay + (PassesSunsetRule(conjunctionDay, conjunction) ? 1 : 2);
@@ -157,18 +152,11 @@ namespace DaysCounter2.Utils.UmmAlQura
             return EarlyStarts[index];
         }
 
-        private static bool PassesSunsetRule(long civilDay, double? conjunction)
+        private static bool PassesSunsetRule(long civilDay, double conjunction)
         {
             double sunset = Astronomy.GetSunset(civilDay - 0.5, MeccaLatitude, MeccaLongitude);
-            return (conjunction is null || conjunction.Value < sunset)
+            return conjunction < sunset
                 && Astronomy.IsMoonAboveHorizon(sunset, MeccaLatitude, MeccaLongitude);
-        }
-
-        // From the rule-era boundary in March 1972 until 1420 AH, day 1 is the
-        // civil date after the UTC date of conjunction.
-        private static long MidnightRuleStart(long lunation)
-        {
-            return (long)Math.Floor(NewMoonUt(lunation) + 0.5) + 1;
         }
 
         private static double NewMoonUt(long lunation)
