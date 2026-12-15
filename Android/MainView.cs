@@ -156,7 +156,7 @@ internal sealed class MainView : UserControl
             visible.Add((ev, destination, destination - current));
         }
 
-        var ordered = visible.OrderBy(item => item.Delta < 0).ThenBy(item => item.Delta)
+        var ordered = visible.OrderBy(item => item.Delta < 0).ThenBy(item => Math.Abs(item.Delta))
             .ThenBy(item => item.Event.name, StringComparer.CurrentCulture).ToList();
         if (ordered.Count == 0)
         {
@@ -535,7 +535,7 @@ internal sealed class MainView : UserControl
         private Event current;
         private readonly TextBlock name = MobileApp.WithFontSize(new TextBlock { FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap }, 18);
         private readonly TextBlock timerText = MobileApp.WithFontSize(new TextBlock { TextWrapping = TextWrapping.Wrap }, 17);
-        private readonly TextBlock target = MobileApp.WithFontSize(new TextBlock { TextWrapping = TextWrapping.Wrap, Opacity = 0.75 }, 13);
+        private readonly TextBlock target = MobileApp.WithFontSize(new TextBlock { TextWrapping = TextWrapping.Wrap }, 13);
         private readonly TextBlock check = MobileApp.WithFontSize(new TextBlock { Text = "✓", Margin = new Thickness(10, 0, 0, 0) }, 23);
 
         internal EventRow(Event ev, Action<Event> tap, Action<Event> hold)
@@ -575,8 +575,9 @@ internal sealed class MainView : UserControl
             Color baseColor = dark ? Color.FromRgb(31, 35, 42) : Color.FromRgb(244, 246, 249);
             Color surface = EventPresentation.Overlay(EventPresentation.GetBackground(ev, delta, settings), baseColor);
             Background = new SolidColorBrush(surface);
-            IBrush foreground = EventPresentation.UseLightText(EventPresentation.RelativeLuminance(surface)) ? Brushes.White : Brushes.Black;
-            name.Foreground = timerText.Foreground = target.Foreground = check.Foreground = foreground;
+            var (foreground, muted) = EventPresentation.GetEventTextColors(surface, dark);
+            name.Foreground = timerText.Foreground = check.Foreground = foreground;
+            target.Foreground = new SolidColorBrush(muted);
             AutomationProperties.SetName(this, $"{ev.name}, {timerText.Text}");
             ShowSelection(selected);
         }

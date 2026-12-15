@@ -86,11 +86,9 @@ internal sealed class EventDetailView : UserControl
         Color themeColor = dark ? Color.FromRgb(31, 35, 42) : Color.FromRgb(244, 246, 249);
         Color background = EventPresentation.Overlay(EventPresentation.GetBackground(ev, delta, settings), themeColor);
         surface.Background = new SolidColorBrush(background);
-        bool light = EventPresentation.UseLightText(EventPresentation.RelativeLuminance(background));
-        IBrush foreground = light ? Brushes.White : Brushes.Black;
+        var (foreground, muted) = EventPresentation.GetEventTextColors(background, dark);
         title.Foreground = direction.Foreground = days.Foreground = subday.Foreground = foreground;
-        target.Foreground = foreground;
-        target.Opacity = 0.75;
+        target.Foreground = new SolidColorBrush(muted);
     }
 
     private static TextBlock Text(double size) => MobileApp.WithFontSize(new TextBlock

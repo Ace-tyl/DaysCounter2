@@ -91,18 +91,23 @@ namespace DaysCounter2.Utils
             return OverlayBrush(panelBackground, windowSurface);
         }
 
-        internal static double RelativeLuminance(Color color)
+        internal static (IBrush Foreground, Color Muted) GetEventTextColors(Color surface, bool darkTheme)
         {
-            return 0.2126 * LinearChannel(color.R) + 0.7152 * LinearChannel(color.G) + 0.0722 * LinearChannel(color.B);
+            double luminance = 0.2126 * LinearChannel(surface.R) + 0.7152 * LinearChannel(surface.G) + 0.0722 * LinearChannel(surface.B);
+            // Keep the theme's text color across the default gradients and switch on stronger custom colors.
+            bool useLightText = luminance < (darkTheme ? 0.26 : 0.175);
+
+            const double mutedContrast = 3.0;
+            const double offset = 0.05;
+            double gray = useLightText
+                ? Math.Max(LinearChannel(211), mutedContrast * (luminance + offset) - offset)
+                : Math.Min(LinearChannel(105), (luminance + offset) / mutedContrast - offset);
+            double srgb = gray <= 0.0031308 ? 12.92 * gray : 1.055 * Math.Pow(gray, 1 / 2.4) - 0.055;
+            byte channel = (byte)Math.Clamp(useLightText ? Math.Ceiling(srgb * 255) : Math.Floor(srgb * 255), 0, 255);
+            return (useLightText ? Brushes.White : Brushes.Black, Color.FromRgb(channel, channel, channel));
         }
 
-        internal static bool UseLightText(double luminance)
-        {
-            // At this luminance, black and white provide the same contrast.
-            return luminance < 0.179;
-        }
-
-        internal static double LinearChannel(byte channel)
+        private static double LinearChannel(byte channel)
         {
             double srgb = channel / 255.0;
             return srgb <= 0.04045 ? srgb / 12.92 : Math.Pow((srgb + 0.055) / 1.055, 2.4);

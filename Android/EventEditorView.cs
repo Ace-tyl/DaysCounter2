@@ -38,7 +38,6 @@ internal sealed class EventEditorView : UserControl
     private readonly Border colorSwatch;
     private readonly Button saveButton;
     private readonly Action<Event> save;
-    private readonly string? eventId;
     private CalendarTypes calendar;
     private Color color;
     private MobileColorPicker? colorPicker;
@@ -47,7 +46,6 @@ internal sealed class EventEditorView : UserControl
     public EventEditorView(Event? ev, Action<Event> save, Action cancel)
     {
         this.save = save;
-        eventId = ev?.uuid;
         color = ev is { customizeColor: true } ? ev.color : Color.FromRgb(102, 204, 255);
 
         var now = DateTime.Now;
@@ -372,10 +370,6 @@ internal sealed class EventEditorView : UserControl
             loopValue = count,
             customizeColor = customColor.IsChecked == true
         };
-        if (eventId is not null)
-        {
-            result.uuid = eventId;
-        }
         if (result.customizeColor)
         {
             result.color = color;

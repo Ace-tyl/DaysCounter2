@@ -4,6 +4,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using DaysCounter2.Utils;
@@ -29,6 +30,7 @@ namespace DaysCounter2
         public string destinationText { get; set; } = "";
         public IBrush brush { get; set; } = new SolidColorBrush();
         public IBrush foreground { get; set; } = Brushes.Black;
+        public IBrush destinationForeground { get; set; } = Brushes.Gray;
         public InlineCollection nameInlines { get; set; } = [];
         public Event correspondEvent { get; set; } = new Event();
     }
@@ -178,6 +180,7 @@ namespace DaysCounter2
             displayedEvents = [];
             string searchText = SearchBox.Text ?? "";
             Color listSurface = EventPresentation.GetSurfaceColor(this, TimerList.Background);
+            bool darkTheme = ActualThemeVariant == ThemeVariant.Dark;
             foreach (Event ev in events)
             {
                 // Try match search text
@@ -235,7 +238,7 @@ namespace DaysCounter2
                 }
                 Color eventColor = EventPresentation.GetBackground(ev, delta, App.settings);
                 Color surface = ColorSelector.Overlay(eventColor, listSurface);
-                bool useLightText = EventPresentation.UseLightText(EventPresentation.RelativeLuminance(surface));
+                var (foreground, muted) = EventPresentation.GetEventTextColors(surface, darkTheme);
 
                 // Add displayed event
                 displayedEvents.Add(new DisplayedEvent
@@ -246,7 +249,8 @@ namespace DaysCounter2
                     timerText = timerText,
                     destinationText = destinationText,
                     brush = new SolidColorBrush(eventColor),
-                    foreground = useLightText ? Brushes.White : Brushes.Black,
+                    foreground = foreground,
+                    destinationForeground = new SolidColorBrush(muted),
                     nameInlines = runs,
                     correspondEvent = ev,
                 });

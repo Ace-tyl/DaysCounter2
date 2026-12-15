@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Documents;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.Styling;
 using Avalonia.Threading;
 using DaysCounter2.Utils;
 using System;
@@ -108,26 +109,10 @@ namespace DaysCounter2
             Color listSurface = getListSurface?.Invoke() ?? EventPresentation.GetSurfaceColor(this);
             listSurfaceBrush.Color = listSurface;
             Color surface = ColorSelector.Overlay(eventColor, listSurface);
-            double luminance = EventPresentation.RelativeLuminance(surface);
-            bool useLightText = EventPresentation.UseLightText(luminance);
-            targetTimeBrush.Color = ReadableGray(luminance, useLightText);
-
-            IBrush foreground = useLightText ? Brushes.White : Brushes.Black;
+            var (foreground, muted) = EventPresentation.GetEventTextColors(surface, ActualThemeVariant == ThemeVariant.Dark);
+            targetTimeBrush.Color = muted;
             TextElement.SetForeground(DetailContent, foreground);
             CloseLabel.Foreground = foreground;
-        }
-
-        private static Color ReadableGray(double surfaceLuminance, bool useLightText)
-        {
-            const double contrast = 4.5;
-            const double offset = 0.05;
-            double gray = useLightText
-                ? Math.Max(EventPresentation.LinearChannel(211), contrast * (surfaceLuminance + offset) - offset)
-                : Math.Min(EventPresentation.LinearChannel(105), (surfaceLuminance + offset) / contrast - offset);
-
-            double srgb = gray <= 0.0031308 ? gray * 12.92 : 1.055 * Math.Pow(gray, 1 / 2.4) - 0.055;
-            byte channel = (byte)Math.Clamp(useLightText ? Math.Ceiling(srgb * 255) : Math.Floor(srgb * 255), 0, 255);
-            return Color.FromRgb(channel, channel, channel);
         }
 
         private void UpdateDirection(bool isPast)

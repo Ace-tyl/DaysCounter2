@@ -37,7 +37,7 @@
                     <Grid Background="{Binding brush}">
                         <Grid ColumnDefinitions="*,2.5*" ColumnSpacing="10" Margin="10,0,10,0">
                             <TextBlock Text="{Binding timerText}" Foreground="{Binding foreground}" VerticalAlignment="Center" Grid.Column="0" FontSize="18"></TextBlock>
-                            <TextBlock Text="{Binding destinationText}" Foreground="{Binding foreground}" VerticalAlignment="Center" HorizontalAlignment="Right" Grid.Column="1" FontSize="18"></TextBlock>
+                            <TextBlock Text="{Binding destinationText}" Foreground="{Binding destinationForeground}" VerticalAlignment="Center" HorizontalAlignment="Right" Grid.Column="1" FontSize="18"></TextBlock>
                             <TextBlock Inlines="{Binding nameInlines}" Foreground="{Binding foreground}" VerticalAlignment="Center" Grid.Column="1" FontSize="18"></TextBlock>
                         </Grid>
                     </Grid>
