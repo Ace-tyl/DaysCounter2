@@ -572,4 +572,187 @@ The operation is irrevocable!</value>
     <value>after</value>
     <comment>Use before or after to place the label relative to the countdown.</comment>
   </data>
+  <data name="workspace_CurrentWorkspace" xml:space="preserve">
+    <value>Current Workspace</value>
+  </data>
+  <data name="workspace_OnlineSync" xml:space="preserve">
+    <value>Online Sync</value>
+  </data>
+  <data name="workspace_EditWorkspaces" xml:space="preserve">
+    <value>Edit Workspaces</value>
+  </data>
+  <data name="workspace_FileWorkspace" xml:space="preserve">
+    <value>File: {0}</value>
+  </data>
+  <data name="workspace_FileError" xml:space="preserve">
+    <value>Could not read or save the file.</value>
+  </data>
+  <data name="workspace_AddWorkspace" xml:space="preserve">
+    <value>Add Workspace</value>
+  </data>
+  <data name="workspace_WorkspaceName" xml:space="preserve">
+    <value>Workspace Name</value>
+  </data>
+  <data name="workspace_DuplicateWorkspace" xml:space="preserve">
+    <value>A workspace with this name already exists.</value>
+  </data>
+  <data name="workspace_DeleteWorkspace" xml:space="preserve">
+    <value>Delete the workspace “{0}” and all its local events? This cannot be undone.</value>
+  </data>
+  <data name="workspace_Addresses" xml:space="preserve">
+    <value>Online Sync Addresses</value>
+  </data>
+  <data name="workspace_AddAddress" xml:space="preserve">
+    <value>Add Sync Address</value>
+  </data>
+  <data name="workspace_Website" xml:space="preserve">
+    <value>Online Sync Website</value>
+  </data>
+  <data name="workspace_PageName" xml:space="preserve">
+    <value>Page Name</value>
+  </data>
+  <data name="workspace_NameHint" xml:space="preserve">
+    <value>Case-sensitive, at least 4 characters. Avoid common phrases.</value>
+  </data>
+  <data name="workspace_Password" xml:space="preserve">
+    <value>Page Password</value>
+  </data>
+  <data name="workspace_PasswordHint" xml:space="preserve">
+    <value>At least 8 characters</value>
+  </data>
+  <data name="workspace_Occupied" xml:space="preserve">
+    <value>Page already in use</value>
+  </data>
+  <data name="workspace_WrongPassword" xml:space="preserve">
+    <value>Incorrect password</value>
+  </data>
+  <data name="workspace_DuplicateAddress" xml:space="preserve">
+    <value>This address is already on the list.</value>
+  </data>
+  <data name="workspace_DeleteAddress" xml:space="preserve">
+    <value>Remove this sync address?</value>
+  </data>
+  <data name="workspace_ReleaseAddress" xml:space="preserve">
+    <value>Address removed. Clear the page to release it?</value>
+  </data>
+  <data name="workspace_ClearPage" xml:space="preserve">
+    <value>Clear page</value>
+  </data>
+  <data name="workspace_ConfirmClearPage" xml:space="preserve">
+    <value>Clearing this page permanently deletes its online contents. Enter the page password for “{0}” to confirm.</value>
+  </data>
+  <data name="workspace_ReleaseFailed" xml:space="preserve">
+    <value>Could not confirm that the page was cleared.</value>
+  </data>
+  <data name="workspace_ReadFailed" xml:space="preserve">
+    <value>Read failed</value>
+  </data>
+  <data name="workspace_Outdated" xml:space="preserve">
+    <value>Out of date</value>
+  </data>
+  <data name="workspace_Latest" xml:space="preserve">
+    <value>Up to date</value>
+  </data>
+  <data name="workspace_Checking" xml:space="preserve">
+    <value>Checking…</value>
+  </data>
+  <data name="workspace_SyncPending" xml:space="preserve">
+    <value>Sync pending</value>
+  </data>
+  <data name="workspace_SyncComplete" xml:space="preserve">
+    <value>Sync complete</value>
+  </data>
+  <data name="workspace_SyncPartial" xml:space="preserve">
+    <value>Partially synced</value>
+  </data>
+  <data name="workspace_SyncError" xml:space="preserve">
+    <value>Sync failed</value>
+  </data>
+  <data name="workspace_SyncNeedsReview" xml:space="preserve">
+    <value>Sync conflict</value>
+  </data>
+  <data name="workspace_Syncing" xml:space="preserve">
+    <value>Syncing…</value>
+  </data>
+  <data name="workspace_NoAddresses" xml:space="preserve">
+    <value>No addresses added. Online sync is off for this workspace.</value>
+  </data>
+  <data name="workspace_Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="workspace_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="workspace_Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="workspace_No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="workspace_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="workspace_SyncFailed" xml:space="preserve">
+    <value>Could not complete the sync. Check the addresses and try again.</value>
+  </data>
+  <data name="workspace_SyncConflict" xml:space="preserve">
+    <value>Resolve Sync Conflict</value>
+  </data>
+  <data name="workspace_Local" xml:space="preserve">
+    <value>This device</value>
+  </data>
+  <data name="workspace_Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="workspace_Changes" xml:space="preserve">
+    <value>Changes to this workspace after merging</value>
+  </data>
+  <data name="workspace_StagedChanges" xml:space="preserve">
+    <value>Changes to the staged merge</value>
+  </data>
+  <data name="workspace_Added" xml:space="preserve">
+    <value>Events to add</value>
+  </data>
+  <data name="workspace_Removed" xml:space="preserve">
+    <value>Events to remove</value>
+  </data>
+  <data name="workspace_AllEvents" xml:space="preserve">
+    <value>All events in the selected version</value>
+  </data>
+  <data name="workspace_MergedEvents" xml:space="preserve">
+    <value>All events after merging</value>
+  </data>
+  <data name="workspace_UseVersion" xml:space="preserve">
+    <value>Merge with Current Workspace</value>
+  </data>
+  <data name="workspace_ConfirmVersion" xml:space="preserve">
+    <value>Merge the selected version with this workspace and save?</value>
+  </data>
+  <data name="workspace_ConfirmStage" xml:space="preserve">
+    <value>Stage this merge without saving it yet?</value>
+  </data>
+  <data name="workspace_MergeRules" xml:space="preserve">
+    <value>Events unique to either side will be kept. Events marked as deleted will stay deleted. If two events have the same ID but different content, both will be kept.</value>
+  </data>
+  <data name="workspace_MergeOneVersion" xml:space="preserve">
+    <value>This step only stages the selected version’s merge. All changes will be saved together after the final confirmation. Closing the conflict window early will discard all staged merges.</value>
+  </data>
+  <data name="workspace_SaveStaged" xml:space="preserve">
+    <value>Confirming the last merge will save all changes together. Closing the conflict window before confirming will discard all staged merges.</value>
+  </data>
+  <data name="workspace_StageAdded" xml:space="preserve">
+    <value>Merge staged. Review the remaining versions.</value>
+  </data>
+  <data name="workspace_StagedVersion" xml:space="preserve">
+    <value>Staged merge</value>
+  </data>
+  <data name="workspace_VersionChanged" xml:space="preserve">
+    <value>Some conflicts remain or the data has changed. Review the versions before continuing.</value>
+  </data>
+  <data name="workspace_ExportVersion" xml:space="preserve">
+    <value>Export Selected Version (.dc2e)</value>
+  </data>
+  <data name="workspace_CredentialsNotice" xml:space="preserve">
+    <value>Sync keys are stored in the workspace file. Do not share files that contain sync addresses.</value>
+  </data>
 </root>

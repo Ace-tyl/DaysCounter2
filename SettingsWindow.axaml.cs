@@ -1,5 +1,8 @@
 using System;
 using System.Diagnostics;
+using System.Linq;
+using Avalonia.Automation;
+using MsBox.Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using DaysCounter2.Utils;
@@ -16,13 +19,25 @@ namespace DaysCounter2
         Color pastColor { get; set; }
         Color distantColor { get; set; }
 
-        string fontName = "";
 
         IBrush? defaultBrush;
 
-        public SettingsWindow()
+        private readonly WorkspaceManager workspaces;
+        private Workspace[] choices = [];
+        private Workspace Selected => WorkspaceSelector.SelectedIndex >= 0
+            ? choices[WorkspaceSelector.SelectedIndex] : workspaces.Current;
+
+        public SettingsWindow() : this(new WorkspaceManager(App.appDataPath, App.settings)) { }
+
+        internal SettingsWindow(WorkspaceManager manager)
         {
+            workspaces = manager;
             InitializeComponent();
+            WorkspaceLabel.Text = WorkspaceText.Get("CurrentWorkspace");
+            AutomationProperties.SetName(WorkspaceSelector, WorkspaceLabel.Text);
+            OnlineSyncButton.Content = WorkspaceText.Get("OnlineSync");
+            WorkspacesButton.Content = WorkspaceText.Get("EditWorkspaces");
+            SetChoices(workspaces.Current);
             LanguageSelector.ItemsSource = LanguageManager.languages;
             LanguageSelector.SelectedIndex = LanguageManager.languages.FindIndex(x => x.id == App.settings.languageId);
             futureColor = App.settings.futureColor;
@@ -59,9 +74,44 @@ namespace DaysCounter2
             FontSelector.SelectedIndex = index;
         }
 
-        private void SaveButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        private void SetChoices(Workspace preferred)
         {
-            savedSettings = true;
+            choices = workspaces.Choices.ToArray();
+            WorkspaceSelector.ItemsSource = choices.Select(w => w.Name).ToArray();
+            WorkspaceSelector.SelectedIndex = Array.IndexOf(choices, choices.Contains(preferred) ? preferred : workspaces.Current);
+        }
+
+        private void WorkspaceDefault_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) =>
+            WorkspaceSelector.SelectedIndex = Array.IndexOf(choices, workspaces.Default);
+
+        private async void EditWorkspaces_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        {
+            var preferred = Selected;
+            await WorkspaceViews.EditWorkspacesAsync(this, workspaces);
+            SetChoices(preferred);
+        }
+
+        private async void OnlineSync_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        {
+            try
+            {
+                Selected.Load();
+                await WorkspaceViews.OnlineSyncAsync(this, Selected);
+            }
+            catch (Exception ex) when (EventFile.IsFileError(ex))
+            {
+                await MessageBoxManager.GetMessageBoxStandard(App.appName, WorkspaceText.Get("FileError")).ShowWindowDialogAsync(this);
+            }
+        }
+
+        private async void SaveButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        {
+            try { Selected.Load(); }
+            catch (Exception ex) when (EventFile.IsFileError(ex))
+            {
+                await MessageBoxManager.GetMessageBoxStandard(App.appName, WorkspaceText.Get("FileError")).ShowWindowDialogAsync(this);
+                return;
+            }
             if (LanguageSelector.SelectedItem != null)
             {
                 string selectedLanguageId = ((LanguageData)LanguageSelector.SelectedItem).id;
@@ -96,7 +146,16 @@ namespace DaysCounter2
                     fontModified = true;
                 }
             }
-            Close();
+            try
+            {
+                workspaces.Select(Selected);
+                savedSettings = true;
+                Close();
+            }
+            catch (Exception ex) when (EventFile.IsFileError(ex))
+            {
+                await MessageBoxManager.GetMessageBoxStandard(App.appName, WorkspaceText.Get("FileError")).ShowWindowDialogAsync(this);
+            }
         }
 
         private async void PickFutureColor_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)

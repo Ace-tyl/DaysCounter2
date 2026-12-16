@@ -11,9 +11,11 @@
     <DockPanel Margin="10" VerticalSpacing="10">
         <Grid DockPanel.Dock="Top">
             <DockPanel VerticalSpacing="10">
-                <TextBlock DockPanel.Dock="Top" HorizontalAlignment="Center" FontSize="30" x:Name="TitleText">Days Counter 2</TextBlock>
+                <TextBlock DockPanel.Dock="Top" HorizontalAlignment="Center" FontSize="30" TextTrimming="CharacterEllipsis" Margin="190,0" x:Name="TitleText">Days Counter 2</TextBlock>
                 <TextBlock DockPanel.Dock="Top" TextAlignment="Center" FontSize="20" x:Name="CurrentTimeText">This line displays current time</TextBlock>
             </DockPanel>
+            <TextBlock x:Name="SyncStatusText" HorizontalAlignment="Left" VerticalAlignment="Top" MaxWidth="180"
+                       FontSize="15" Foreground="Gray" TextWrapping="Wrap" />
             <TextBlock HorizontalAlignment="Right" TextAlignment="End" FontSize="15" Foreground="Gray" PointerPressed="VersionBlock_PointerPressed" Cursor="Hand" x:Name="VersionText"></TextBlock>
         </Grid>
         <TextBox DockPanel.Dock="Top" FontSize="18" x:Name="SearchBox" Watermark="{x:Static lang:Resources.ui_search}" TextChanged="SearchBox_TextChanged"></TextBox>

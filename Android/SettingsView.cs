@@ -21,7 +21,7 @@ internal sealed class SettingsView : UserControl
     private readonly Grid page;
     private MobileColorPicker? activePicker;
 
-    internal SettingsView(SettingsManager settings, Action saved, Action cancel)
+    internal SettingsView(SettingsManager settings, WorkspaceManager workspaces, Action saved, Action cancel)
     {
         var defaults = new SettingsManager();
         var destination = Choose(settings.destinationShowingMode,
@@ -126,16 +126,44 @@ internal sealed class SettingsView : UserControl
         var font = Choose(fontIndex + 1, [Lang.Resources.settings_font_default, .. fonts]);
         AutomationProperties.SetName(font, Lang.Resources.settings_font);
 
+        var choices = workspaces.Choices.ToList();
+        var selector = Choose(choices.IndexOf(workspaces.Current), choices,
+            item => new TextBlock { Text = item?.Name ?? "" });
+        AutomationProperties.SetName(selector, WorkspaceText.Get("CurrentWorkspace"));
+        var sync = FooterButton(WorkspaceText.Get("OnlineSync"));
+        var edit = FooterButton(WorkspaceText.Get("EditWorkspaces"));
+        var buttons = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*"), ColumnSpacing = 8 };
+        buttons.Children.Add(sync);
+        Grid.SetColumn(edit, 1);
+        buttons.Children.Add(edit);
+        var error = new TextBlock { Text = MobileText.FileError, TextWrapping = TextWrapping.Wrap, IsVisible = false };
+        Workspace Selected() => selector.SelectedItem as Workspace ?? workspaces.Current;
+        selector.SelectionChanged += (_, _) => error.IsVisible = false;
+        edit.Click += async (_, _) =>
+        {
+            var previous = Selected();
+            await WorkspaceViews.EditWorkspacesAsync(root, workspaces);
+            choices = workspaces.Choices.ToList();
+            selector.ItemsSource = choices;
+            selector.SelectedItem = choices.Contains(previous) ? previous : workspaces.Current;
+        };
+        sync.Click += async (_, _) =>
+        {
+            try
+            {
+                Selected().Load();
+                await WorkspaceViews.OnlineSyncAsync(root, Selected());
+            }
+            catch (Exception e) when (EventFile.IsFileError(e)) { error.IsVisible = true; }
+        };
+
         var form = Stack(24,
-            Setting(Lang.Resources.settings_destination, destination,
-                () => destination.SelectedIndex = defaults.destinationShowingMode),
-            Setting(Lang.Resources.settings_dateTimeFormat, Stack(8, calendar, format),
-                () =>
-                {
-                    format.Text = defaults.dateTimeFormat;
-                    calendar.SelectedIndex = defaults.dateTimeCalendar;
-                },
-                Lang.Resources.settings_dateTimeFormat_helpUrl),
+            Setting(Lang.Resources.settings_language, language,
+                () => language.SelectedIndex = 0),
+            Setting(Lang.Resources.settings_font, font,
+                () => font.SelectedIndex = 0),
+            Setting(WorkspaceText.Get("CurrentWorkspace"), Stack(8, selector, buttons, error),
+                () => selector.SelectedItem = workspaces.Default),
             Setting(Lang.Resources.settings_color, Stack(8, future, past, distant),
                 () =>
                 {
@@ -153,10 +181,15 @@ internal sealed class SettingsView : UserControl
                     gradientHigh.Value = (decimal)defaults.backgroundGradientHigh;
                     gradientLow.Value = (decimal)defaults.backgroundGradientLow;
                 }),
-            Setting(Lang.Resources.settings_language, language,
-                () => language.SelectedIndex = 0),
-            Setting(Lang.Resources.settings_font, font,
-                () => font.SelectedIndex = 0));
+            Setting(Lang.Resources.settings_destination, destination,
+                () => destination.SelectedIndex = defaults.destinationShowingMode),
+            Setting(Lang.Resources.settings_dateTimeFormat, Stack(8, calendar, format),
+                () =>
+                {
+                    format.Text = defaults.dateTimeFormat;
+                    calendar.SelectedIndex = defaults.dateTimeCalendar;
+                },
+                Lang.Resources.settings_dateTimeFormat_helpUrl));
         form.Margin = new Thickness(16, 6, 16, 20);
 
         var heading = MobileApp.WithFontSize(new TextBlock
@@ -189,6 +222,13 @@ internal sealed class SettingsView : UserControl
                 (double)(gradientHigh.Value ?? (decimal)defaults.backgroundGradientHigh));
             settings.languageId = LanguageManager.languages[language.SelectedIndex].id;
             settings.windowFont = font.SelectedIndex > 0 ? fonts[font.SelectedIndex - 1] : defaults.windowFont;
+            try { workspaces.Select(Selected()); }
+            catch (Exception e) when (EventFile.IsFileError(e))
+            {
+                error.IsVisible = true;
+                error.BringIntoView();
+                return;
+            }
             saved();
         };
         void UpdateFormat()
@@ -223,6 +263,7 @@ internal sealed class SettingsView : UserControl
 
     internal bool DismissOverlay()
     {
+        if (WorkspaceViews.TryGoBack(root)) return true;
         if (activePicker == null)
         {
             return false;

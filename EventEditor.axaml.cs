@@ -40,9 +40,9 @@ namespace DaysCounter2
             InitializeComponent();
             TimeZoneSelector.ItemsSource = timeZoneData;
             EventNameValue.Text = ev.name;
-            ev.dateTime.InitializeTimeZone();
-            defaultTimeZone = ev.dateTime.timeZoneDelta!.Value;
-            LoadDate(ev.dateTime, ev.calendar);
+            var date = ev.dateTime.Clone();
+            defaultTimeZone = date.timeZoneDelta!.Value;
+            LoadDate(date, ev.calendar);
             LoopCheck.IsChecked = (ev.loopType != LoopTypes.None);
             if (ev.loopType != LoopTypes.None)
             {

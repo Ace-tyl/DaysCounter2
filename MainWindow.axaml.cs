@@ -15,7 +15,7 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
-using System.Runtime.Serialization.Json;
+using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading;
 
@@ -38,8 +38,9 @@ namespace DaysCounter2
     public partial class MainWindow : Window
     {
         Thread? refreshThread, checkUpdateThread;
-        List<Event> events = [];
-        HashSet<string> eventUuids = [];
+        private WorkspaceManager workspaces = null!;
+        private readonly WorkspaceAutoSync autoSync;
+        private List<Event> events => workspaces?.Current.Events ?? [];
         List<DisplayedEvent> displayedEvents = [];
         ObservableCollection<DisplayedEvent> Displayed { get; set; } = [];
         string languageId = "";
@@ -48,54 +49,50 @@ namespace DaysCounter2
         bool updateFound = false;
         string? pressedEventUuid;
 
-        List<Event> ReadEvents(Stream stream)
-        {
-            List<Event> events = [];
-            try
-            {
-                DataContractJsonSerializer ser = new(typeof(List<Event>));
-                var result = ser.ReadObject(stream);
-                if (result != null)
-                {
-                    events = (List<Event>)result;
-                }
-            }
-            catch { }
-            stream.Close();
-            return events;
-        }
-
         public MainWindow()
         {
             InitializeComponent();
+            autoSync = new WorkspaceAutoSync(DisplayWorkspace, text => SyncStatusText.Text = text, ShowError,
+                (workspace, conflict) => WorkspaceViews.ConflictAsync(this, workspace, conflict));
             TimerList.AddHandler(PointerPressedEvent, TimerList_PointerPressed, RoutingStrategies.Tunnel);
         }
 
         private void Window_Loaded(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
         {
-            if (File.Exists(App.appFilePath))
+            workspaces = new WorkspaceManager(App.appDataPath, App.settings, App.fileName == "" ? null : App.appFilePath);
+            bool ready = true;
+            try { workspaces.Initialize(); }
+            catch (Exception ex) when (EventFile.IsFileError(ex))
             {
-                Stream stream = File.OpenRead(App.appFilePath);
-                events = ReadEvents(stream);
-                foreach (var ev in events)
-                {
-                    eventUuids.Add(ev.uuid);
-                }
+                ready = false;
+                ShowError(WorkspaceText.Get("FileError"));
             }
             refreshThread = new Thread(RefreshTimer);
             refreshThread.Start();
             languageId = App.settings.languageId;
-            if (App.fileName != "")
-            {
-                Title = App.appName + " - " + App.fileName + " (" + App.appFilePath + ")";
-                TitleText.Text = App.fileName;
-            }
             culture = CultureInfo.CreateSpecificCulture(languageId);
             VersionText.Text += Lang.Resources.ui_version + "\n" + updateChecker.currentVersion.ToString();
             UpdateExportButtonContent(events.Count);
             checkUpdateThread = new Thread(CheckForUpdate);
             checkUpdateThread.Start();
+            DisplayWorkspace();
+            if (ready) autoSync.Activate(workspaces.Current);
         }
+
+        private void DisplayWorkspace()
+        {
+            var current = workspaces.Current;
+            App.appFilePath = current.FilePath;
+            App.fileName = current.IsFile ? Path.GetFileNameWithoutExtension(current.FilePath) : "";
+            Title = current.IsFile ? $"{App.appName} - {App.fileName} ({current.FilePath})" : current.Name;
+            TitleText.Text = current.IsFile ? App.fileName : current.Name;
+            TimerList.SelectedIndex = -1;
+            pressedEventUuid = null;
+            RefreshWindow();
+        }
+
+        private async void ShowError(string message) =>
+            await MessageBoxManager.GetMessageBoxStandard(App.appName, message).ShowWindowDialogAsync(this);
 
         public async void CheckForUpdate()
         {
@@ -122,20 +119,14 @@ namespace DaysCounter2
             }
         }
 
-        void SaveEvents(List<Event>? exportedEvents = null, Stream? givenStream = null)
+        private void SaveEvents(List<Event> updated)
         {
-            Stream stream = givenStream ?? File.Open(App.appFilePath, FileMode.Create, FileAccess.Write);
-            DataContractJsonSerializer ser = new(typeof(List<Event>));
-            ser.WriteObject(stream, exportedEvents ?? events);
-            stream.Close();
-        }
-
-        void SaveSettings()
-        {
-            Stream stream = File.Open(App.appSettingsPath, FileMode.Create, FileAccess.Write);
-            DataContractJsonSerializer ser = new(typeof(SettingsManager));
-            ser.WriteObject(stream, App.settings);
-            stream.Close();
+            try
+            {
+                workspaces.Current.SaveEvents(updated);
+                DisplayWorkspace();
+            }
+            catch (Exception ex) when (EventFile.IsFileError(ex)) { ShowError(WorkspaceText.Get("FileError")); }
         }
 
         public void RefreshTimer()
@@ -149,7 +140,12 @@ namespace DaysCounter2
                     if (lastRefreshTime == null || now.Second != lastRefreshTime.Value.Second)
                     {
                         lastRefreshTime = now;
-                        Dispatcher.UIThread.Invoke(() => RefreshWindow(now));
+                        Dispatcher.UIThread.Invoke(() =>
+                        {
+                            RefreshWindow(now);
+                            if (!OwnedWindows.Any() && TimerList.SelectedItems?.Count is not > 1)
+                                autoSync.PollIfDue();
+                        });
                     }
                     Thread.Sleep(1000 - now.Millisecond);
                 }
@@ -295,11 +291,7 @@ namespace DaysCounter2
             await editor.ShowDialog(this);
             if (editor.savedEvent != null)
             {
-                events.Add(editor.savedEvent);
-                eventUuids.Add(editor.savedEvent.uuid);
-                TimerList.SelectedIndex = -1;
-                RefreshWindow();
-                SaveEvents();
+                SaveEvents([.. events, editor.savedEvent]);
             }
         }
 
@@ -381,32 +373,12 @@ namespace DaysCounter2
             {
                 return;
             }
-            int selectedItemsCount = TimerList.SelectedItems.Count;
-            var msgbox = MessageBoxManager.GetMessageBoxStandard(Lang.Resources.ui_delete_warn_title,
-                selectedItemsCount == 1 ? Lang.Resources.ui_delete_warn : string.Format(Lang.Resources.ui_delete_warn_multi, selectedItemsCount),
-                MsBox.Avalonia.Enums.ButtonEnum.YesNo);
-            var result = await msgbox.ShowWindowDialogAsync(this);
-            if (result != MsBox.Avalonia.Enums.ButtonResult.Yes)
-            {
-                return;
-            }
-            HashSet<string> selectedUuids = [];
-            foreach (var item in TimerList.SelectedItems)
-            {
-                selectedUuids.Add(((DisplayedEvent)item).uuid);
-            }
-            for (int i = 0; i < events.Count; i++)
-            {
-                if (selectedUuids.Contains(events[i].uuid))
-                {
-                    eventUuids.Remove(events[i].uuid);
-                    events.Remove(events[i]);
-                    i--;
-                }
-            }
-            TimerList.SelectedIndex = -1;
-            RefreshWindow();
-            SaveEvents();
+            var selectedUuids = TimerList.SelectedItems.Cast<DisplayedEvent>().Select(e => e.uuid).ToHashSet();
+            int selectedItemsCount = selectedUuids.Count;
+            string question = selectedItemsCount == 1 ? Lang.Resources.ui_delete_warn
+                : string.Format(Lang.Resources.ui_delete_warn_multi, selectedItemsCount);
+            if (!await WorkspaceViews.ConfirmAsync(this, question)) return;
+            SaveEvents(events.Where(ev => !selectedUuids.Contains(ev.uuid)).ToList());
         }
 
         private async void EditButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -416,34 +388,28 @@ namespace DaysCounter2
                 return;
             }
             string selectedUuid = ((DisplayedEvent)TimerList.SelectedItem).uuid;
-            foreach (Event ev in events)
+            var original = events.Find(ev => ev.uuid == selectedUuid);
+            if (original == null) return;
+            EventEditor editor = new(original);
+            await editor.ShowDialog(this);
+            if (editor.savedEvent != null)
             {
-                if (ev.uuid == selectedUuid)
-                {
-                    EventEditor editor = new(ev);
-                    await editor.ShowDialog(this);
-                    if (editor.savedEvent != null)
-                    {
-                        events.Remove(ev);
-                        eventUuids.Remove(ev.uuid);
-                        events.Add(editor.savedEvent);
-                        eventUuids.Add(editor.savedEvent.uuid);
-                        DateTime now = DateTime.Now;
-                        RefreshWindow(now);
-                        SaveEvents();
-                    }
-                    break;
-                }
+                var updated = events.Where(e => e.uuid != selectedUuid).ToList();
+                updated.Add(editor.savedEvent);
+                SaveEvents(updated);
             }
         }
 
         private async void SettingsButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
         {
-            SettingsWindow settingsWindow = new();
+            autoSync.EnterSettings();
+            var old = workspaces.Current;
+            SettingsWindow settingsWindow = new(workspaces);
             await settingsWindow.ShowDialog(this);
+            if (old != workspaces.Current) SearchBox.Text = "";
+            DisplayWorkspace();
             if (settingsWindow.savedSettings)
             {
-                SaveSettings();
                 if (settingsWindow.languageModified)
                 {
                     var msgbox = MessageBoxManager.GetMessageBoxStandard(Lang.Resources.ui_settings_language_title, Lang.Resources.ui_settings_language,
@@ -457,10 +423,12 @@ namespace DaysCounter2
                     await msgbox.ShowWindowDialogAsync(this);
                 }
             }
+            autoSync.Activate(workspaces.Current);
         }
 
         private void Window_Closing(object? sender, WindowClosingEventArgs e)
         {
+            autoSync.Stop();
             if (refreshThread == null)
             {
                 return;
@@ -528,9 +496,17 @@ namespace DaysCounter2
             });
             if (file != null)
             {
-                Stream stream = await file.OpenWriteAsync();
-                SaveEvents(exportedEvents, stream);
-                file.Dispose();
+                try
+                {
+                    using var stream = await file.OpenWriteAsync();
+                    EventFile.WriteExport(stream, exportedEvents);
+                }
+                catch (Exception ex) when (EventFile.IsFileError(ex))
+                {
+                    ShowError(WorkspaceText.Get("FileError"));
+                    return;
+                }
+                finally { file.Dispose(); }
                 var msgbox = MessageBoxManager.GetMessageBoxStandard(Lang.Resources.ui_export_complete_title,
                     string.Format(Lang.Resources.ui_export_complete, exportedEvents.Count));
                 await msgbox.ShowWindowDialogAsync(this);
@@ -547,8 +523,19 @@ namespace DaysCounter2
             });
             if (file != null && file.Count > 0)
             {
-                Stream stream = await file[0].OpenReadAsync();
-                List<Event> newEvents = ReadEvents(stream);
+                List<Event> newEvents;
+                try
+                {
+                    using var selected = file[0];
+                    using var stream = await selected.OpenReadAsync();
+                    newEvents = EventFile.ReadImport(stream);
+                }
+                catch (Exception ex) when (EventFile.IsFileError(ex))
+                {
+                    ShowError(WorkspaceText.Get("FileError"));
+                    return;
+                }
+                var eventUuids = events.Select(e => e.uuid).ToHashSet();
                 List<Event> willInsertEvents = [];
                 foreach (var ev in newEvents)
                 {
@@ -570,13 +557,8 @@ namespace DaysCounter2
                     var msgboxResult = await msgbox.ShowWindowDialogAsync(this);
                     if (msgboxResult == MsBox.Avalonia.Enums.ButtonResult.Ok)
                     {
-                        foreach (var ev in willInsertEvents)
-                        {
-                            events.Add(ev);
-                            eventUuids.Add(ev.uuid);
-                        }
-                        RefreshWindow();
-                        SaveEvents();
+                        var activeIds = events.Select(e => e.uuid).ToHashSet();
+                        SaveEvents([.. events, .. willInsertEvents.Where(e => activeIds.Add(e.uuid))]);
                     }
                 }
             }

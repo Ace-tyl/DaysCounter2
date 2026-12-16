@@ -29,7 +29,9 @@ namespace DaysCounter2.Utils
 
     public class Event
     {
+        [System.Text.Json.Serialization.JsonRequired]
         public string uuid = Guid.NewGuid().ToString(), name = "Unnamed";
+        [System.Text.Json.Serialization.JsonRequired]
         public MyDateTime dateTime = new MyDateTime();
         public LoopTypes loopType = LoopTypes.None;
         public int loopValue = 1;
@@ -37,6 +39,16 @@ namespace DaysCounter2.Utils
         public bool customizeColor = false;
         public byte color_a = 0, color_r = 0, color_g = 0, color_b = 0;
 
+        internal Event WithNewId() => WithId(Guid.NewGuid().ToString());
+
+        internal Event WithId(string id)
+        {
+            var copy = (Event)MemberwiseClone();
+            copy.uuid = id;
+            return copy;
+        }
+
+        [System.Text.Json.Serialization.JsonIgnore]
         public Color color
         {
             get
@@ -311,13 +323,16 @@ namespace DaysCounter2.Utils
                 return GetUmmAlQuraLoopDestination(nowJulian);
             }
 
-            if (loopType != LoopTypes.None && dateTime.EarlierThan(now))
+            // A missing offset in a legacy file means local time. Reading a countdown
+            // must not add an offset to a saved UUID on just one of the devices.
+            var start = dateTime.timeZoneDelta == null ? dateTime.Clone() : dateTime;
+            if (loopType != LoopTypes.None && start.EarlierThan(now))
             {
                 return GetLoopDestJulian(now, nowJulian);
             }
             else
             {
-                return dateTime.GetJulianSecond();
+                return start.GetJulianSecond();
             }
         }
 

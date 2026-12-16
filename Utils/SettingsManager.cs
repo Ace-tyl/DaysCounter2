@@ -1,4 +1,5 @@
 ﻿using Avalonia.Media;
+using System.Collections.Generic;
 
 namespace DaysCounter2.Utils
 {
@@ -24,9 +25,17 @@ namespace DaysCounter2.Utils
         Linear = 2,
     }
 
+    public sealed class WorkspaceEntry
+    {
+        public string name = "";
+        public string file = "";
+    }
+
     public class SettingsManager
     {
         public string languageId = "";
+        public string currentWorkspace = "";
+        public List<WorkspaceEntry> workspaces = [];
 
         public byte futureColor_a = 160, futureColor_r = 102, futureColor_g = 204, futureColor_b = 255;
         public byte pastColor_a = 160, pastColor_r = 238, pastColor_g = 0, pastColor_b = 0;

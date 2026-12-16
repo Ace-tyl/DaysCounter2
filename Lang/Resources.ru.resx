@@ -571,4 +571,187 @@
     <value>after</value>
     <comment>Use before or after to place the label relative to the countdown.</comment>
   </data>
+  <data name="workspace_CurrentWorkspace" xml:space="preserve">
+    <value>Текущее рабочее пространство</value>
+  </data>
+  <data name="workspace_OnlineSync" xml:space="preserve">
+    <value>Синхронизация онлайн</value>
+  </data>
+  <data name="workspace_EditWorkspaces" xml:space="preserve">
+    <value>Изменить рабочие пространства</value>
+  </data>
+  <data name="workspace_FileWorkspace" xml:space="preserve">
+    <value>Файл: {0}</value>
+  </data>
+  <data name="workspace_FileError" xml:space="preserve">
+    <value>Не удалось прочитать или сохранить файл.</value>
+  </data>
+  <data name="workspace_AddWorkspace" xml:space="preserve">
+    <value>Добавить рабочее пространство</value>
+  </data>
+  <data name="workspace_WorkspaceName" xml:space="preserve">
+    <value>Название рабочего пространства</value>
+  </data>
+  <data name="workspace_DuplicateWorkspace" xml:space="preserve">
+    <value>Рабочее пространство с таким названием уже существует.</value>
+  </data>
+  <data name="workspace_DeleteWorkspace" xml:space="preserve">
+    <value>Удалить рабочее пространство «{0}» и все его локальные события? Это действие нельзя отменить.</value>
+  </data>
+  <data name="workspace_Addresses" xml:space="preserve">
+    <value>Адреса онлайн-синхронизации</value>
+  </data>
+  <data name="workspace_AddAddress" xml:space="preserve">
+    <value>Добавить адрес синхронизации</value>
+  </data>
+  <data name="workspace_Website" xml:space="preserve">
+    <value>Сайт онлайн-синхронизации</value>
+  </data>
+  <data name="workspace_PageName" xml:space="preserve">
+    <value>Название страницы</value>
+  </data>
+  <data name="workspace_NameHint" xml:space="preserve">
+    <value>С учётом регистра, от 4 символов. Избегайте частых выражений.</value>
+  </data>
+  <data name="workspace_Password" xml:space="preserve">
+    <value>Пароль страницы</value>
+  </data>
+  <data name="workspace_PasswordHint" xml:space="preserve">
+    <value>Не менее 8 символов</value>
+  </data>
+  <data name="workspace_Occupied" xml:space="preserve">
+    <value>Страница уже занята</value>
+  </data>
+  <data name="workspace_WrongPassword" xml:space="preserve">
+    <value>Неверный пароль</value>
+  </data>
+  <data name="workspace_DuplicateAddress" xml:space="preserve">
+    <value>Этот адрес уже есть в списке.</value>
+  </data>
+  <data name="workspace_DeleteAddress" xml:space="preserve">
+    <value>Удалить этот адрес синхронизации?</value>
+  </data>
+  <data name="workspace_ReleaseAddress" xml:space="preserve">
+    <value>Адрес удалён. Очистить и освободить страницу?</value>
+  </data>
+  <data name="workspace_ClearPage" xml:space="preserve">
+    <value>Очистить страницу</value>
+  </data>
+  <data name="workspace_ConfirmClearPage" xml:space="preserve">
+    <value>Всё содержимое страницы будет удалено без возможности восстановления. Для подтверждения введите пароль страницы «{0}».</value>
+  </data>
+  <data name="workspace_ReleaseFailed" xml:space="preserve">
+    <value>Не удалось подтвердить очистку страницы.</value>
+  </data>
+  <data name="workspace_ReadFailed" xml:space="preserve">
+    <value>Ошибка чтения</value>
+  </data>
+  <data name="workspace_Outdated" xml:space="preserve">
+    <value>Данные устарели</value>
+  </data>
+  <data name="workspace_Latest" xml:space="preserve">
+    <value>Актуальные данные</value>
+  </data>
+  <data name="workspace_Checking" xml:space="preserve">
+    <value>Проверка…</value>
+  </data>
+  <data name="workspace_SyncPending" xml:space="preserve">
+    <value>Ожидание синхронизации</value>
+  </data>
+  <data name="workspace_SyncComplete" xml:space="preserve">
+    <value>Синхронизировано</value>
+  </data>
+  <data name="workspace_SyncPartial" xml:space="preserve">
+    <value>Частичная синхронизация</value>
+  </data>
+  <data name="workspace_SyncError" xml:space="preserve">
+    <value>Ошибка синхронизации</value>
+  </data>
+  <data name="workspace_SyncNeedsReview" xml:space="preserve">
+    <value>Конфликт синхронизации</value>
+  </data>
+  <data name="workspace_Syncing" xml:space="preserve">
+    <value>Синхронизация…</value>
+  </data>
+  <data name="workspace_NoAddresses" xml:space="preserve">
+    <value>Адресов нет. Онлайн-синхронизация для этого рабочего пространства отключена.</value>
+  </data>
+  <data name="workspace_Confirm" xml:space="preserve">
+    <value>Подтвердить</value>
+  </data>
+  <data name="workspace_Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="workspace_Yes" xml:space="preserve">
+    <value>Да</value>
+  </data>
+  <data name="workspace_No" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="workspace_Close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="workspace_SyncFailed" xml:space="preserve">
+    <value>Не удалось завершить синхронизацию. Проверьте адреса и повторите попытку.</value>
+  </data>
+  <data name="workspace_SyncConflict" xml:space="preserve">
+    <value>Разрешение конфликта синхронизации</value>
+  </data>
+  <data name="workspace_Local" xml:space="preserve">
+    <value>Это устройство</value>
+  </data>
+  <data name="workspace_Version" xml:space="preserve">
+    <value>Версия данных</value>
+  </data>
+  <data name="workspace_Changes" xml:space="preserve">
+    <value>Изменения в текущем рабочем пространстве после объединения</value>
+  </data>
+  <data name="workspace_StagedChanges" xml:space="preserve">
+    <value>Изменения относительно промежуточного результата</value>
+  </data>
+  <data name="workspace_Added" xml:space="preserve">
+    <value>Будут добавлены</value>
+  </data>
+  <data name="workspace_Removed" xml:space="preserve">
+    <value>Будут удалены</value>
+  </data>
+  <data name="workspace_AllEvents" xml:space="preserve">
+    <value>Все события выбранной версии</value>
+  </data>
+  <data name="workspace_MergedEvents" xml:space="preserve">
+    <value>Все события после объединения</value>
+  </data>
+  <data name="workspace_UseVersion" xml:space="preserve">
+    <value>Объединить с текущим рабочим пространством</value>
+  </data>
+  <data name="workspace_ConfirmVersion" xml:space="preserve">
+    <value>Объединить выбранную версию с текущим рабочим пространством и сохранить результат?</value>
+  </data>
+  <data name="workspace_ConfirmStage" xml:space="preserve">
+    <value>Временно сохранить результат этого объединения до окончательного подтверждения?</value>
+  </data>
+  <data name="workspace_MergeRules" xml:space="preserve">
+    <value>События, которые есть только с одной стороны, сохранятся. События, помеченные как удалённые, не восстановятся. Если у двух событий одинаковый ID, но разное содержимое, сохранятся оба.</value>
+  </data>
+  <data name="workspace_MergeOneVersion" xml:space="preserve">
+    <value>На этом шаге учитывается только выбранная версия. Все изменения сохранятся вместе после последнего подтверждения. Если закрыть окно разрешения конфликтов раньше, все промежуточные результаты будут потеряны.</value>
+  </data>
+  <data name="workspace_SaveStaged" xml:space="preserve">
+    <value>После подтверждения последнего объединения все изменения сохранятся вместе. Если закрыть окно разрешения конфликтов раньше, все промежуточные результаты будут потеряны.</value>
+  </data>
+  <data name="workspace_StageAdded" xml:space="preserve">
+    <value>Получен промежуточный результат. Проверьте остальные версии.</value>
+  </data>
+  <data name="workspace_StagedVersion" xml:space="preserve">
+    <value>Промежуточный результат объединения</value>
+  </data>
+  <data name="workspace_VersionChanged" xml:space="preserve">
+    <value>Остались конфликты или данные изменились. Проверьте версии ещё раз.</value>
+  </data>
+  <data name="workspace_ExportVersion" xml:space="preserve">
+    <value>Экспорт выбранной версии (.dc2e)</value>
+  </data>
+  <data name="workspace_CredentialsNotice" xml:space="preserve">
+    <value>Ключи синхронизации хранятся в файле рабочего пространства. Не передавайте файлы с адресами синхронизации другим людям.</value>
+  </data>
 </root>

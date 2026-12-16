@@ -23,7 +23,7 @@ namespace DaysCounter2
         {
             AvaloniaXamlLoader.Load(this);
 
-            appFilePath = Path.Combine(appDataPath, "days_counter_database.json");
+            appFilePath = Path.Combine(appDataPath, WorkspaceManager.DefaultFile);
             appSettingsPath = Path.Combine(appDataPath, "settings.json");
             if (!Directory.Exists(appDataPath))
             {
@@ -74,13 +74,13 @@ namespace DaysCounter2
                 if (desktop.Args != null && desktop.Args.Length > 0)
                 {
                     string name = desktop.Args[0];
-                    if (name.EndsWith(".dc2e") && File.Exists(name))
+                    if (name.EndsWith(".dc2e", StringComparison.OrdinalIgnoreCase) && File.Exists(name))
                     {
                         FileAttributes attributes = File.GetAttributes(name);
                         if (!attributes.HasFlag(FileAttributes.ReadOnly))
                         {
                             fileName = Path.GetFileNameWithoutExtension(name);
-                            appFilePath = name;
+                            appFilePath = Path.GetFullPath(name);
                         }
                     }
                 }

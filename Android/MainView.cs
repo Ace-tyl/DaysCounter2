@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Runtime.Serialization;
 using System.Threading.Tasks;
 using System.Text.RegularExpressions;
 using Avalonia;
@@ -29,9 +28,15 @@ internal sealed class MainView : UserControl
         MimeTypes = ["application/octet-stream", "application/json"],
     };
 
-    private readonly MobileFiles files;
+    private readonly WorkspaceManager workspaces;
+    private readonly WorkspaceAutoSync autoSync;
+    private readonly TextBlock syncStatus = MobileApp.WithFontSize(new TextBlock
+    {
+        TextWrapping = TextWrapping.Wrap, Foreground = Brushes.Gray, IsVisible = false
+    }, 13);
+    private Action? exitSettings;
     private readonly SettingsManager settings;
-    private readonly List<Event> events;
+    private List<Event> events => workspaces.Current.Events;
     private readonly HashSet<string> selected = [];
     private readonly Dictionary<string, EventRow> cards = [];
     private readonly Grid root = new();
@@ -51,17 +56,37 @@ internal sealed class MainView : UserControl
     internal MainView(MobileFiles files, SettingsManager settings)
     {
         MobileApp.WithFontSize(this, FontSize);
-        this.files = files;
         this.settings = settings;
-        events = files.ReadEvents().Where(ev => ev is not null && ev.dateTime?.IsValidData() == true)
-            .DistinctBy(ev => ev.uuid).ToList();
+        workspaces = new WorkspaceManager(files.DataPath, settings);
+        autoSync = new WorkspaceAutoSync(RefreshAfterSync, text =>
+        {
+            syncStatus.Text = text;
+            syncStatus.IsVisible = text.Length > 0;
+        }, message => ShowNotice(WorkspaceText.Get("OnlineSync"), message),
+            (workspace, conflict) => WorkspaceViews.ConflictAsync(root, workspace, conflict));
         Content = root;
+        bool ready = true;
+        try { workspaces.Initialize(); }
+        catch (Exception e) when (EventFile.IsFileError(e)) { ready = false; }
         BuildHome();
+        if (!ready) ShowNotice(MobileText.Actions, MobileText.FileError);
         search.TextChanged += (_, _) => Refresh(force: true);
         ActualThemeVariantChanged += (_, _) => Refresh(force: true);
-        timer.Tick += (_, _) => Refresh();
-        AttachedToVisualTree += (_, _) => Resume();
-        DetachedFromVisualTree += (_, _) => Pause();
+        timer.Tick += (_, _) =>
+        {
+            Refresh();
+            if (CanSyncHome) autoSync.PollIfDue();
+        };
+        AttachedToVisualTree += (_, _) =>
+        {
+            Resume();
+            if (ready) autoSync.Activate(workspaces.Current);
+        };
+        DetachedFromVisualTree += (_, _) =>
+        {
+            autoSync.Stop();
+            Pause();
+        };
     }
 
     private void BuildHome()
@@ -70,30 +95,26 @@ internal sealed class MainView : UserControl
             ?? FlowDirection.LeftToRight;
         FontFamily = string.IsNullOrWhiteSpace(settings.windowFont) ? FontFamily.Default : FontFamily.Parse(settings.windowFont);
         root.Children.Clear();
-        if (home != null)
-        {
-            foreach (var oldPanel in home.Children.OfType<Panel>())
-                oldPanel.Children.Clear();
-            if (done.Parent is Panel titlePanel)
-                titlePanel.Children.Remove(done);
-            // Reattach the persistent search, clock, selection button and rows to the localized layout.
-            if (rows.Parent is ScrollViewer oldScroll)
-                oldScroll.Content = null;
-        }
+        // The heading can be either pinned or part of the scrolling event list.
+        foreach (var control in new Control[] { done, nowLabel, syncStatus, search, rows })
+            if (control.Parent is Panel oldPanel)
+                oldPanel.Children.Remove(control);
 
-        home = new Grid { RowDefinitions = new RowDefinitions("Auto,*,Auto") };
+        var layout = home = new Grid { RowDefinitions = new RowDefinitions("Auto,*,Auto") };
         var heading = new StackPanel { Spacing = 4, Margin = new Thickness(16, 14, 16, 10) };
         var titleRow = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8 };
         titleRow.Children.Add(MobileApp.WithFontSize(new TextBlock
         {
-            Text = "Days Counter 2", FontWeight = FontWeight.SemiBold,
+            Text = workspaces.Current.Name, FontWeight = FontWeight.SemiBold,
             VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap,
+            MaxLines = 2, TextTrimming = TextTrimming.CharacterEllipsis,
         }, 26));
         done.Content = doneLabel;
         done.Click -= FinishSelection;
         done.Click += FinishSelection;
         Grid.SetColumn(done, 1);
         titleRow.Children.Add(done);
+        heading.Children.Add(syncStatus);
         heading.Children.Add(titleRow);
         heading.Children.Add(nowLabel);
         search.Watermark = TextResources.ui_search;
@@ -101,7 +122,8 @@ internal sealed class MainView : UserControl
         search.Margin = new Thickness(0, 8, 0, 0);
         heading.Children.Add(search);
         home.Children.Add(heading);
-        var scroll = new ScrollViewer { Content = rows };
+        var feed = new StackPanel { Children = { rows } };
+        var scroll = new ScrollViewer { Content = feed, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
         Grid.SetRow(scroll, 1);
         home.Children.Add(scroll);
 
@@ -110,6 +132,25 @@ internal sealed class MainView : UserControl
         actionButton.Margin = new Thickness(16, 8, 16, 12);
         Grid.SetRow(actionButton, 2);
         home.Children.Add(actionButton);
+        layout.LayoutUpdated += (_, _) =>
+        {
+            if (layout.Bounds.Height <= 0) return;
+            // Keep Actions accessible even with a large font or a short landscape viewport.
+            bool compact = layout.Bounds.Height < heading.DesiredSize.Height + actionButton.DesiredSize.Height + 96;
+            if (compact == (heading.Parent == feed)) return;
+            bool restoreFocus = search.IsFocused;
+            if (compact)
+            {
+                layout.Children.Remove(heading);
+                feed.Children.Insert(0, heading);
+            }
+            else
+            {
+                feed.Children.Remove(heading);
+                layout.Children.Insert(0, heading);
+            }
+            if (restoreFocus) search.Focus();
+        };
         root.Children.Add(home);
         UpdateSelection();
         Refresh(force: true);
@@ -117,11 +158,17 @@ internal sealed class MainView : UserControl
 
     internal void Refresh() => Refresh(force: false);
 
+    private bool CanSyncHome => page == null && overlay == null && selected.Count == 0
+        && root.Children.LastOrDefault() == home;
+
     internal void Resume()
     {
         Refresh();
-        if (TopLevel.GetTopLevel(this) != null)
-            timer.Start();
+        if (TopLevel.GetTopLevel(this) == null || timer.IsEnabled) return;
+        timer.Start();
+        // Cold starts sync on attachment. Resuming an already open home page
+        // from the launcher doesn't attach the view again.
+        if (CanSyncHome) autoSync.ResumeHome();
     }
 
     internal void Pause() => timer.Stop();
@@ -274,13 +321,17 @@ internal sealed class MainView : UserControl
 
     internal bool TryGoBack()
     {
+        if (WorkspaceViews.TryGoBack(root)) return true;
         if (overlay != null)
         {
             CloseOverlay();
             return true;
         }
-        if (page is SettingsView settingsView && settingsView.DismissOverlay())
+        if (page is SettingsView settingsView)
+        {
+            if (!settingsView.DismissOverlay()) exitSettings?.Invoke();
             return true;
+        }
         if (page is EventEditorView editor && editor.DismissColorPicker())
             return true;
         if (page != null)
@@ -316,16 +367,37 @@ internal sealed class MainView : UserControl
         }, BackToHome));
     }
 
+    private void RefreshAfterSync()
+    {
+        cards.Clear();
+        // Selection may have started while the page was downloading.
+        selected.IntersectWith(events.Select(ev => ev.uuid));
+        UpdateSelection();
+        Refresh(force: true);
+    }
+
     private void OpenSettings()
     {
-        OpenPage(new SettingsView(settings, () =>
+        autoSync.EnterSettings();
+        var previous = workspaces.Current;
+        void Finish()
         {
-            try { files.SaveSettings(settings); }
-            catch (Exception exception) when (IsFileException(exception)) { ShowNotice(TextResources.ui_settings, MobileText.FileError); return; }
-            MobileApp.ResourcesForLanguage(settings);
+            exitSettings = null;
+            bool switched = previous != workspaces.Current;
+            if (switched) search.Text = "";
+            selected.Clear();
+            cards.Clear();
+            UpdateSelection();
             BackToHome();
             BuildHome();
-        }, BackToHome));
+            autoSync.Activate(workspaces.Current);
+        }
+        exitSettings = Finish;
+        OpenPage(new SettingsView(settings, workspaces, () =>
+        {
+            MobileApp.ResourcesForLanguage(settings);
+            Finish();
+        }, Finish));
     }
 
     private void ShowMenu()
@@ -389,7 +461,7 @@ internal sealed class MainView : UserControl
                 return;
             using var file = picked[0];
             using Stream stream = await file.OpenReadAsync();
-            List<Event> imported = MobileFiles.ReadEventFile(stream);
+            List<Event> imported = EventFile.ReadImport(stream);
             var existing = events.Select(ev => ev.uuid).ToHashSet();
             List<Event> additions = imported
                 .Where(ev => ev is not null && ev.dateTime?.IsValidData() == true && existing.Add(ev.uuid)).ToList();
@@ -400,7 +472,8 @@ internal sealed class MainView : UserControl
             }
             ShowNotice(TextResources.ui_import, string.Format(TextResources.ui_import_warn, additions.Count, imported.Count - additions.Count), () =>
             {
-                if (TrySaveEvents([..events, ..additions]))
+                var activeIds = events.Select(e => e.uuid).ToHashSet();
+                if (TrySaveEvents([..events, ..additions.Where(e => activeIds.Add(e.uuid))]))
                 {
                     selected.Clear();
                     UpdateSelection();
@@ -436,7 +509,7 @@ internal sealed class MainView : UserControl
             if (file == null)
                 return;
             using (Stream stream = await file.OpenWriteAsync())
-                MobileFiles.WriteEventFile(stream, exported);
+                EventFile.WriteExport(stream, exported);
             ShowNotice(TextResources.ui_export_complete_title, string.Format(TextResources.ui_export_complete, exported.Count));
         }
         catch (Exception exception) when (IsFileException(exception))
@@ -449,10 +522,8 @@ internal sealed class MainView : UserControl
     {
         try
         {
-            files.SaveEvents(updated);
-            events.Clear();
-            events.AddRange(updated);
-            foreach (string uuid in cards.Keys.Except(updated.Select(ev => ev.uuid)).ToArray())
+            workspaces.Current.SaveEvents(updated);
+            foreach (string uuid in cards.Keys.Except(events.Select(ev => ev.uuid)).ToArray())
                 cards.Remove(uuid);
             return true;
         }
@@ -464,7 +535,7 @@ internal sealed class MainView : UserControl
     }
 
     private static bool IsFileException(Exception exception) =>
-        exception is IOException or InvalidOperationException or UnauthorizedAccessException or SerializationException;
+        EventFile.IsFileError(exception);
 
     private void ShowNotice(string title, string message, Action? apply = null, string? applyLabel = null)
     {
@@ -553,12 +624,21 @@ internal sealed class MainView : UserControl
             Child = grid;
             Gestures.SetIsHoldingEnabled(this, true);
             Gestures.SetIsHoldWithMouseEnabled(this, true);
-            Tapped += (_, args) => { args.Handled = true; tap(current); };
+            // Android can report a tap on release after a stationary long press.
+            // Reset on the next press, even if scrolling cancelled the previous hold.
+            bool held = false;
+            PointerPressed += (_, _) => held = false;
+            Tapped += (_, args) =>
+            {
+                args.Handled = true;
+                if (!held) tap(current);
+            };
             Holding += (_, args) =>
             {
-                if (args.HoldingState == HoldingState.Started)
-                    hold(current);
                 args.Handled = true;
+                if (args.HoldingState != HoldingState.Started || held) return;
+                held = true;
+                hold(current);
             };
         }
 

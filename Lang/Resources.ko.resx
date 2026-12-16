@@ -568,4 +568,187 @@
     <value>after</value>
     <comment>Use before or after to place the label relative to the countdown.</comment>
   </data>
+  <data name="workspace_CurrentWorkspace" xml:space="preserve">
+    <value>현재 작업 공간</value>
+  </data>
+  <data name="workspace_OnlineSync" xml:space="preserve">
+    <value>온라인 동기화</value>
+  </data>
+  <data name="workspace_EditWorkspaces" xml:space="preserve">
+    <value>작업 공간 편집</value>
+  </data>
+  <data name="workspace_FileWorkspace" xml:space="preserve">
+    <value>파일: {0}</value>
+  </data>
+  <data name="workspace_FileError" xml:space="preserve">
+    <value>파일을 읽거나 저장할 수 없습니다.</value>
+  </data>
+  <data name="workspace_AddWorkspace" xml:space="preserve">
+    <value>작업 공간 추가</value>
+  </data>
+  <data name="workspace_WorkspaceName" xml:space="preserve">
+    <value>작업 공간 이름</value>
+  </data>
+  <data name="workspace_DuplicateWorkspace" xml:space="preserve">
+    <value>이 이름의 작업 공간이 이미 있습니다.</value>
+  </data>
+  <data name="workspace_DeleteWorkspace" xml:space="preserve">
+    <value>‘{0}’ 작업 공간과 기기에 저장된 해당 이벤트를 모두 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.</value>
+  </data>
+  <data name="workspace_Addresses" xml:space="preserve">
+    <value>온라인 동기화 주소</value>
+  </data>
+  <data name="workspace_AddAddress" xml:space="preserve">
+    <value>동기화 주소 추가</value>
+  </data>
+  <data name="workspace_Website" xml:space="preserve">
+    <value>온라인 동기화 사이트</value>
+  </data>
+  <data name="workspace_PageName" xml:space="preserve">
+    <value>페이지 이름</value>
+  </data>
+  <data name="workspace_NameHint" xml:space="preserve">
+    <value>대소문자 구분, 4자 이상. 흔한 표현은 피하세요.</value>
+  </data>
+  <data name="workspace_Password" xml:space="preserve">
+    <value>페이지 비밀번호</value>
+  </data>
+  <data name="workspace_PasswordHint" xml:space="preserve">
+    <value>8자 이상</value>
+  </data>
+  <data name="workspace_Occupied" xml:space="preserve">
+    <value>이미 사용 중인 페이지입니다</value>
+  </data>
+  <data name="workspace_WrongPassword" xml:space="preserve">
+    <value>비밀번호가 올바르지 않습니다</value>
+  </data>
+  <data name="workspace_DuplicateAddress" xml:space="preserve">
+    <value>이미 추가된 동기화 주소입니다.</value>
+  </data>
+  <data name="workspace_DeleteAddress" xml:space="preserve">
+    <value>이 동기화 주소를 삭제하시겠습니까?</value>
+  </data>
+  <data name="workspace_ReleaseAddress" xml:space="preserve">
+    <value>주소를 삭제했습니다. 페이지의 내용을 지우고 해제하시겠습니까?</value>
+  </data>
+  <data name="workspace_ClearPage" xml:space="preserve">
+    <value>페이지 비우기</value>
+  </data>
+  <data name="workspace_ConfirmClearPage" xml:space="preserve">
+    <value>페이지의 모든 내용이 삭제되며 되돌릴 수 없습니다. 확인하려면 “{0}”의 페이지 비밀번호를 입력하세요.</value>
+  </data>
+  <data name="workspace_ReleaseFailed" xml:space="preserve">
+    <value>페이지가 비워졌는지 확인할 수 없습니다.</value>
+  </data>
+  <data name="workspace_ReadFailed" xml:space="preserve">
+    <value>읽기 실패</value>
+  </data>
+  <data name="workspace_Outdated" xml:space="preserve">
+    <value>오래된 데이터</value>
+  </data>
+  <data name="workspace_Latest" xml:space="preserve">
+    <value>최신 데이터</value>
+  </data>
+  <data name="workspace_Checking" xml:space="preserve">
+    <value>확인 중…</value>
+  </data>
+  <data name="workspace_SyncPending" xml:space="preserve">
+    <value>동기화 대기 중</value>
+  </data>
+  <data name="workspace_SyncComplete" xml:space="preserve">
+    <value>동기화 완료</value>
+  </data>
+  <data name="workspace_SyncPartial" xml:space="preserve">
+    <value>일부 동기화 실패</value>
+  </data>
+  <data name="workspace_SyncError" xml:space="preserve">
+    <value>동기화 실패</value>
+  </data>
+  <data name="workspace_SyncNeedsReview" xml:space="preserve">
+    <value>동기화 충돌</value>
+  </data>
+  <data name="workspace_Syncing" xml:space="preserve">
+    <value>동기화 중…</value>
+  </data>
+  <data name="workspace_NoAddresses" xml:space="preserve">
+    <value>추가된 주소가 없습니다. 이 작업 공간은 온라인으로 동기화되지 않습니다.</value>
+  </data>
+  <data name="workspace_Confirm" xml:space="preserve">
+    <value>확인</value>
+  </data>
+  <data name="workspace_Cancel" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="workspace_Yes" xml:space="preserve">
+    <value>예</value>
+  </data>
+  <data name="workspace_No" xml:space="preserve">
+    <value>아니요</value>
+  </data>
+  <data name="workspace_Close" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="workspace_SyncFailed" xml:space="preserve">
+    <value>동기화하지 못했습니다. 주소를 확인하고 다시 시도하세요.</value>
+  </data>
+  <data name="workspace_SyncConflict" xml:space="preserve">
+    <value>동기화 충돌 해결</value>
+  </data>
+  <data name="workspace_Local" xml:space="preserve">
+    <value>이 기기</value>
+  </data>
+  <data name="workspace_Version" xml:space="preserve">
+    <value>데이터 버전</value>
+  </data>
+  <data name="workspace_Changes" xml:space="preserve">
+    <value>병합 시 현재 작업 공간의 변경 사항</value>
+  </data>
+  <data name="workspace_StagedChanges" xml:space="preserve">
+    <value>임시로 보관한 병합 결과와의 차이</value>
+  </data>
+  <data name="workspace_Added" xml:space="preserve">
+    <value>추가할 이벤트</value>
+  </data>
+  <data name="workspace_Removed" xml:space="preserve">
+    <value>삭제할 이벤트</value>
+  </data>
+  <data name="workspace_AllEvents" xml:space="preserve">
+    <value>선택한 버전의 모든 이벤트</value>
+  </data>
+  <data name="workspace_MergedEvents" xml:space="preserve">
+    <value>병합 후 모든 이벤트</value>
+  </data>
+  <data name="workspace_UseVersion" xml:space="preserve">
+    <value>현재 작업 공간과 병합</value>
+  </data>
+  <data name="workspace_ConfirmVersion" xml:space="preserve">
+    <value>선택한 버전을 현재 작업 공간과 병합하고 저장하시겠습니까?</value>
+  </data>
+  <data name="workspace_ConfirmStage" xml:space="preserve">
+    <value>이번 병합 결과를 임시로 보관하시겠습니까?</value>
+  </data>
+  <data name="workspace_MergeRules" xml:space="preserve">
+    <value>한쪽에만 있는 이벤트는 유지됩니다. 삭제로 표시된 이벤트는 복원되지 않습니다. ID가 같아도 내용이 다르면 두 이벤트 모두 유지됩니다.</value>
+  </data>
+  <data name="workspace_MergeOneVersion" xml:space="preserve">
+    <value>이번에는 선택한 버전과 현재 작업 공간의 병합 결과만 임시로 보관합니다. 모든 병합을 확인한 후 한꺼번에 저장합니다. 도중에 충돌 해결 창을 닫으면 임시 보관한 결과가 모두 사라집니다.</value>
+  </data>
+  <data name="workspace_SaveStaged" xml:space="preserve">
+    <value>마지막 병합을 확인하면 모든 병합 결과가 한꺼번에 저장됩니다. 확인 전에 충돌 해결 창을 닫으면 임시 보관한 결과가 모두 사라집니다.</value>
+  </data>
+  <data name="workspace_StageAdded" xml:space="preserve">
+    <value>병합 결과를 임시로 보관했습니다. 나머지 버전을 확인하세요.</value>
+  </data>
+  <data name="workspace_StagedVersion" xml:space="preserve">
+    <value>임시로 보관한 병합 결과</value>
+  </data>
+  <data name="workspace_VersionChanged" xml:space="preserve">
+    <value>아직 충돌이 남아 있거나 데이터가 변경되었습니다. 각 버전을 다시 확인하세요.</value>
+  </data>
+  <data name="workspace_ExportVersion" xml:space="preserve">
+    <value>선택한 버전 내보내기 (.dc2e)</value>
+  </data>
+  <data name="workspace_CredentialsNotice" xml:space="preserve">
+    <value>동기화 키는 작업 공간 파일에 저장됩니다. 동기화 주소가 포함된 파일은 공유하지 마세요.</value>
+  </data>
 </root>

@@ -572,4 +572,187 @@ Operationen är oåterkallelig!</value>
     <value>after</value>
     <comment>Use before or after to place the label relative to the countdown.</comment>
   </data>
+  <data name="workspace_CurrentWorkspace" xml:space="preserve">
+    <value>Aktuell arbetsyta</value>
+  </data>
+  <data name="workspace_OnlineSync" xml:space="preserve">
+    <value>Synka online</value>
+  </data>
+  <data name="workspace_EditWorkspaces" xml:space="preserve">
+    <value>Redigera arbetsytor</value>
+  </data>
+  <data name="workspace_FileWorkspace" xml:space="preserve">
+    <value>Fil: {0}</value>
+  </data>
+  <data name="workspace_FileError" xml:space="preserve">
+    <value>Kunde inte läsa eller spara filen.</value>
+  </data>
+  <data name="workspace_AddWorkspace" xml:space="preserve">
+    <value>Lägg till arbetsyta</value>
+  </data>
+  <data name="workspace_WorkspaceName" xml:space="preserve">
+    <value>Arbetsytans namn</value>
+  </data>
+  <data name="workspace_DuplicateWorkspace" xml:space="preserve">
+    <value>En arbetsyta med detta namn finns redan.</value>
+  </data>
+  <data name="workspace_DeleteWorkspace" xml:space="preserve">
+    <value>Ta bort arbetsytan ”{0}” och alla dess lokala händelser? Det går inte att ångra.</value>
+  </data>
+  <data name="workspace_Addresses" xml:space="preserve">
+    <value>Adresser för synkning online</value>
+  </data>
+  <data name="workspace_AddAddress" xml:space="preserve">
+    <value>Lägg till synkadress</value>
+  </data>
+  <data name="workspace_Website" xml:space="preserve">
+    <value>Webbplats för synkning</value>
+  </data>
+  <data name="workspace_PageName" xml:space="preserve">
+    <value>Sidnamn</value>
+  </data>
+  <data name="workspace_NameHint" xml:space="preserve">
+    <value>Minst 4 tecken. Skiftlägeskänsligt. Undvik vanliga uttryck.</value>
+  </data>
+  <data name="workspace_Password" xml:space="preserve">
+    <value>Sidans lösenord</value>
+  </data>
+  <data name="workspace_PasswordHint" xml:space="preserve">
+    <value>Minst 8 tecken</value>
+  </data>
+  <data name="workspace_Occupied" xml:space="preserve">
+    <value>Sidan används redan</value>
+  </data>
+  <data name="workspace_WrongPassword" xml:space="preserve">
+    <value>Fel lösenord</value>
+  </data>
+  <data name="workspace_DuplicateAddress" xml:space="preserve">
+    <value>Adressen finns redan i listan.</value>
+  </data>
+  <data name="workspace_DeleteAddress" xml:space="preserve">
+    <value>Ta bort den här synkadressen?</value>
+  </data>
+  <data name="workspace_ReleaseAddress" xml:space="preserve">
+    <value>Adressen har tagits bort. Vill du tömma och frigöra sidan?</value>
+  </data>
+  <data name="workspace_ClearPage" xml:space="preserve">
+    <value>Töm sidan</value>
+  </data>
+  <data name="workspace_ConfirmClearPage" xml:space="preserve">
+    <value>Allt innehåll på sidan tas bort. Det går inte att ångra. Ange lösenordet för sidan ”{0}” för att bekräfta.</value>
+  </data>
+  <data name="workspace_ReleaseFailed" xml:space="preserve">
+    <value>Det gick inte att bekräfta att sidan har tömts.</value>
+  </data>
+  <data name="workspace_ReadFailed" xml:space="preserve">
+    <value>Kunde inte läsa</value>
+  </data>
+  <data name="workspace_Outdated" xml:space="preserve">
+    <value>Inaktuella data</value>
+  </data>
+  <data name="workspace_Latest" xml:space="preserve">
+    <value>Aktuella data</value>
+  </data>
+  <data name="workspace_Checking" xml:space="preserve">
+    <value>Kontrollerar…</value>
+  </data>
+  <data name="workspace_SyncPending" xml:space="preserve">
+    <value>Väntar på synkronisering</value>
+  </data>
+  <data name="workspace_SyncComplete" xml:space="preserve">
+    <value>Synkronisering klar</value>
+  </data>
+  <data name="workspace_SyncPartial" xml:space="preserve">
+    <value>Delvis synkroniserat</value>
+  </data>
+  <data name="workspace_SyncError" xml:space="preserve">
+    <value>Synkronisering misslyckades</value>
+  </data>
+  <data name="workspace_SyncNeedsReview" xml:space="preserve">
+    <value>Synkroniseringskonflikt</value>
+  </data>
+  <data name="workspace_Syncing" xml:space="preserve">
+    <value>Synkar…</value>
+  </data>
+  <data name="workspace_NoAddresses" xml:space="preserve">
+    <value>Inga adresser tillagda. Synkning online är avstängd för denna arbetsyta.</value>
+  </data>
+  <data name="workspace_Confirm" xml:space="preserve">
+    <value>Bekräfta</value>
+  </data>
+  <data name="workspace_Cancel" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+  <data name="workspace_Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="workspace_No" xml:space="preserve">
+    <value>Nej</value>
+  </data>
+  <data name="workspace_Close" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+  <data name="workspace_SyncFailed" xml:space="preserve">
+    <value>Synkningen kunde inte slutföras. Kontrollera adresserna och försök igen.</value>
+  </data>
+  <data name="workspace_SyncConflict" xml:space="preserve">
+    <value>Lös synkkonflikten</value>
+  </data>
+  <data name="workspace_Local" xml:space="preserve">
+    <value>Den här enheten</value>
+  </data>
+  <data name="workspace_Version" xml:space="preserve">
+    <value>Dataversion</value>
+  </data>
+  <data name="workspace_Changes" xml:space="preserve">
+    <value>Ändringar i den här arbetsytan efter sammanslagningen</value>
+  </data>
+  <data name="workspace_StagedChanges" xml:space="preserve">
+    <value>Ändringar jämfört med det tillfälliga resultatet</value>
+  </data>
+  <data name="workspace_Added" xml:space="preserve">
+    <value>Händelser att lägga till</value>
+  </data>
+  <data name="workspace_Removed" xml:space="preserve">
+    <value>Händelser att ta bort</value>
+  </data>
+  <data name="workspace_AllEvents" xml:space="preserve">
+    <value>Alla händelser i den valda versionen</value>
+  </data>
+  <data name="workspace_MergedEvents" xml:space="preserve">
+    <value>Alla händelser efter sammanslagningen</value>
+  </data>
+  <data name="workspace_UseVersion" xml:space="preserve">
+    <value>Slå ihop med aktuell arbetsyta</value>
+  </data>
+  <data name="workspace_ConfirmVersion" xml:space="preserve">
+    <value>Vill du slå ihop den valda versionen med den här arbetsytan och spara?</value>
+  </data>
+  <data name="workspace_ConfirmStage" xml:space="preserve">
+    <value>Vill du behålla resultatet av den här sammanslagningen tillfälligt?</value>
+  </data>
+  <data name="workspace_MergeRules" xml:space="preserve">
+    <value>Händelser som bara finns på ena sidan behålls. Händelser som markerats som borttagna återställs inte. Om två händelser har samma ID men olika innehåll behålls båda.</value>
+  </data>
+  <data name="workspace_MergeOneVersion" xml:space="preserve">
+    <value>I det här steget behålls bara resultatet av sammanslagningen med den valda versionen tillfälligt. Alla ändringar sparas samtidigt efter den sista bekräftelsen. Om du stänger konfliktfönstret tidigare försvinner alla tillfälliga resultat.</value>
+  </data>
+  <data name="workspace_SaveStaged" xml:space="preserve">
+    <value>När du bekräftar den sista sammanslagningen sparas alla ändringar samtidigt. Om du stänger konfliktfönstret innan du bekräftar försvinner alla tillfälliga resultat.</value>
+  </data>
+  <data name="workspace_StageAdded" xml:space="preserve">
+    <value>Resultatet av sammanslagningen är tillfälligt. Granska de återstående versionerna.</value>
+  </data>
+  <data name="workspace_StagedVersion" xml:space="preserve">
+    <value>Tillfälligt resultat av sammanslagningen</value>
+  </data>
+  <data name="workspace_VersionChanged" xml:space="preserve">
+    <value>Det finns fortfarande konflikter eller så har uppgifterna ändrats. Granska versionerna igen.</value>
+  </data>
+  <data name="workspace_ExportVersion" xml:space="preserve">
+    <value>Exportera vald version (.dc2e)</value>
+  </data>
+  <data name="workspace_CredentialsNotice" xml:space="preserve">
+    <value>Synknycklar sparas i arbetsytans fil. Dela inte filer som innehåller synkadresser.</value>
+  </data>
 </root>

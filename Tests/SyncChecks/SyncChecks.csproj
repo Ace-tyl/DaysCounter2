@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>DaysCounter2</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <Import Project="../../SharedSources.props" />
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.8" />
+    <PackageReference Include="System.Memory" Version="4.6.3" />
+    <PackageReference Include="Konscious.Security.Cryptography.Argon2" Version="1.3.1" />
+    <Compile Remove="../../Utils/WorkspaceViews/**/*.cs" />
+    <Compile Include="../../Utils/WorkspaceViews/WorkspaceText.cs" />
+    <Compile Include="../../Utils/WorkspaceViews/WorkspaceAutoSync.cs" />
+  </ItemGroup>
+</Project>
