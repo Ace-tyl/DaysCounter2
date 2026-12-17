@@ -44,6 +44,7 @@ internal sealed partial class Workspace
 
     private sealed class PageClient : IDisposable
     {
+        private static readonly string AppVersion = typeof(Workspace).Assembly.GetName().Version!.ToString(2);
         private readonly HttpClient http;
         private readonly ISyncSite site;
         internal SyncAddress Address { get; }
@@ -63,7 +64,7 @@ internal sealed partial class Workspace
                 DefaultVersionPolicy = HttpVersionPolicy.RequestVersionOrLower,
                 Timeout = TimeSpan.FromSeconds(16), MaxResponseContentBufferSize = 4 * 1024 * 1024
             };
-            http.DefaultRequestHeaders.UserAgent.ParseAdd("DaysCounter2/2.3 (+https://github.com/Ace-tyl/DaysCounter2)");
+            http.DefaultRequestHeaders.UserAgent.ParseAdd($"DaysCounter2/{AppVersion} (+https://github.com/Ace-tyl/DaysCounter2)");
             http.DefaultRequestHeaders.Accept.ParseAdd("text/html, application/xhtml+xml, application/json, */*");
             site = create(address.Site, http);
         }

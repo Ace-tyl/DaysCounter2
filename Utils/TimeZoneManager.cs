@@ -6,6 +6,7 @@ namespace DaysCounter2.Utils
     {
         public int delta { get; set; } = delta;
         public string name { get; set; } = name;
+        public string DisplayName => DisplayNumbers.Format(name);
         public string description { get; set; } = description;
     }
 

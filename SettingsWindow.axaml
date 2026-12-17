@@ -9,9 +9,29 @@
         x:Class="DaysCounter2.SettingsWindow"
         Width="1000" Height="450" MinWidth="1000" MinHeight="450" x:DataType="local:SettingsWindow" FontSize="18"
         Title="{x:Static lang:Resources.ui_settings}">
+    <Window.Styles>
+        <Style Selector="Button.defaultValue">
+            <Setter Property="Content" Value="{x:Static lang:Resources.settings_default}" />
+            <Setter Property="MinWidth" Value="100" />
+            <Setter Property="MaxWidth" Value="120" />
+            <Setter Property="MinHeight" Value="40" />
+            <Setter Property="Padding" Value="4" />
+            <Setter Property="ContentTemplate">
+                <DataTemplate x:DataType="x:String">
+                    <Viewbox StretchDirection="DownOnly">
+                        <TextBlock Text="{Binding}" />
+                    </Viewbox>
+                </DataTemplate>
+            </Setter>
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+    </Window.Styles>
     <DockPanel>
 		<Button DockPanel.Dock="Bottom" Height="40" HorizontalAlignment="Stretch" Margin="10" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Content="{x:Static lang:Resources.settings_save}" x:Name="SaveButton" Click="SaveButton_Click"></Button>
-        <Grid Margin="10" ColumnDefinitions="200,*,100" ColumnSpacing="10" RowDefinitions="40,40,Auto,40,40,40,40,*" RowSpacing="10">
+        <Grid Margin="10" ColumnDefinitions="200,*,Auto" ColumnSpacing="10" RowDefinitions="40,40,Auto,40,40,Auto,Auto,*" RowSpacing="10">
             <!-- Language -->
             <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Text="{x:Static lang:Resources.settings_language}"></TextBlock>
             <ComboBox Grid.Row="0" Grid.Column="1" x:DataType="utils:LanguageManager" ItemsSource="{Binding languages}" VerticalContentAlignment="Center" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" x:Name="LanguageSelector">
@@ -21,14 +41,14 @@
                     </DataTemplate>
                 </ComboBox.ItemTemplate>
             </ComboBox>
-            <Button Grid.Row="0" Grid.Column="2" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Content="{x:Static lang:Resources.settings_default}" Click="LangDefault_Click"></Button>
+            <Button Grid.Row="0" Grid.Column="2" Classes="defaultValue" Click="LangDefault_Click" />
             
             <!-- Display Font -->
             <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Text="{x:Static lang:Resources.settings_font}"></TextBlock>
             <ComboBox Grid.Row="1" Grid.Column="1" VerticalContentAlignment="Center" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" x:Name="FontSelector" SelectedIndex="0">
                 <ComboBoxItem Content="{x:Static lang:Resources.settings_font_default}"></ComboBoxItem>
             </ComboBox>
-            <Button Grid.Row="1" Grid.Column="2" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Content="{x:Static lang:Resources.settings_default}" Click="FontDefault_Click"></Button>
+            <Button Grid.Row="1" Grid.Column="2" Classes="defaultValue" Click="FontDefault_Click" />
             
             <!-- Workspace -->
             <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" x:Name="WorkspaceLabel" TextWrapping="Wrap" />
@@ -50,16 +70,7 @@
                 <Button Grid.Column="2" x:Name="WorkspacesButton" MinWidth="130" MaxWidth="210" ContentTemplate="{StaticResource WorkspaceAction}"
                         VerticalAlignment="Stretch" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Click="EditWorkspaces_Click" />
             </Grid>
-            <Button Grid.Row="2" Grid.Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Center"
-                    HorizontalContentAlignment="Center" Padding="3" Content="{x:Static lang:Resources.settings_default}" Click="WorkspaceDefault_Click">
-                <Button.ContentTemplate>
-                    <DataTemplate x:DataType="x:String">
-                        <Viewbox StretchDirection="DownOnly">
-                            <TextBlock Text="{Binding}" TextWrapping="Wrap" MaxWidth="118" TextAlignment="Center"/>
-                        </Viewbox>
-                    </DataTemplate>
-                </Button.ContentTemplate>
-            </Button>
+            <Button Grid.Row="2" Grid.Column="2" Classes="defaultValue" Click="WorkspaceDefault_Click" />
 
             <!-- Background Color -->
             <TextBlock Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Text="{x:Static lang:Resources.settings_color}"></TextBlock>
@@ -71,28 +82,28 @@
                 <TextBlock Grid.Column="3" VerticalAlignment="Center" Text="{x:Static lang:Resources.settings_color_past}"></TextBlock>
                 <TextBlock Grid.Column="5" VerticalAlignment="Center" Text="{x:Static lang:Resources.settings_color_distant}" x:Name="PickDistantColorText"></TextBlock>
             </Grid>
-            <Button Grid.Row="3" Grid.Column="2" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Content="{x:Static lang:Resources.settings_default}" Click="ColorDefault_Click"></Button>
+            <Button Grid.Row="3" Grid.Column="2" Classes="defaultValue" Click="ColorDefault_Click" />
             
             <!-- Background Gradient -->
             <TextBlock Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Text="{x:Static lang:Resources.settings_gradient}"></TextBlock>
             <DockPanel Grid.Row="4" Grid.Column="1" HorizontalSpacing="10">
-                <ComboBox DockPanel.Dock="Left" Width="150" VerticalContentAlignment="Center" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" x:Name="BackgroundGradientSelector" SelectedIndex="1" SelectionChanged="BackgroundGradientSelector_SelectionChanged">
+                <ComboBox DockPanel.Dock="Left" Width="180" VerticalContentAlignment="Center" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" x:Name="BackgroundGradientSelector" SelectedIndex="1" SelectionChanged="BackgroundGradientSelector_SelectionChanged">
                     <ComboBoxItem Content="{x:Static lang:Resources.settings_gradient_disabled}"></ComboBoxItem>
                     <ComboBoxItem Content="{x:Static lang:Resources.settings_gradient_logarithm}"></ComboBoxItem>
                     <ComboBoxItem Content="{x:Static lang:Resources.settings_gradient_linear}"></ComboBoxItem>
                 </ComboBox>
-                <Grid VerticalAlignment="Stretch" HorizontalAlignment="Stretch" x:Name="BackgroundGradientParameterGrid" ColumnDefinitions="150,*,*" ColumnSpacing="10">
+                <Grid VerticalAlignment="Stretch" HorizontalAlignment="Stretch" x:Name="BackgroundGradientParameterGrid" ColumnDefinitions="Auto,*,*" ColumnSpacing="10">
                     <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="{x:Static lang:Resources.settings_gradient_range}" TextAlignment="End"></TextBlock>
-                    <NumericUpDown Grid.Column="1" Minimum="0.1" Maximum="10000000" Increment="0.1" FormatString="0.0" Value="1.0" x:Name="BackgroundGradientLow" VerticalContentAlignment="Center" ValueChanged="BackgroundGradientLow_ValueChanged"></NumericUpDown>
-                    <NumericUpDown Grid.Column="2" Minimum="0.1" Maximum="10000000" Increment="0.1" FormatString="0.0" Value="1000.0" x:Name="BackgroundGradientHigh" VerticalContentAlignment="Center" ValueChanged="BackgroundGradientHigh_ValueChanged"></NumericUpDown>
+                    <NumericUpDown Grid.Column="1" Minimum="0.1" Maximum="10000000" Increment="0.1" FormatString="0.0" x:Name="BackgroundGradientLow" VerticalContentAlignment="Center"></NumericUpDown>
+                    <NumericUpDown Grid.Column="2" Minimum="0.1" Maximum="10000000" Increment="0.1" FormatString="0.0" x:Name="BackgroundGradientHigh" VerticalContentAlignment="Center"></NumericUpDown>
                 </Grid>
             </DockPanel>
-            <Button Grid.Row="4" Grid.Column="2" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Content="{x:Static lang:Resources.settings_default}" Click="GradientDefault_Click"></Button>
+            <Button Grid.Row="4" Grid.Column="2" Classes="defaultValue" Click="GradientDefault_Click" />
 
             <!-- Date Time Format -->
-            <TextBlock Grid.Row="5" Grid.Column="0" VerticalAlignment="Center" Text="{x:Static lang:Resources.settings_dateTimeFormat}" PointerPressed="DateTimeFormatText_PointerPressed" Cursor="Hand" TextDecorations="Underline"></TextBlock>
+            <TextBlock Grid.Row="5" Grid.Column="0" VerticalAlignment="Center" TextWrapping="Wrap" Text="{x:Static lang:Resources.settings_dateTimeFormat}" PointerPressed="DateTimeFormatText_PointerPressed" Cursor="Hand" TextDecorations="Underline"></TextBlock>
             <DockPanel Grid.Row="5" Grid.Column="1" HorizontalSpacing="10">
-                <ComboBox DockPanel.Dock="Right" VerticalAlignment="Stretch" Width="150" VerticalContentAlignment="Center" x:Name="DateTimeCalendarSelector" SelectedIndex="0">
+                <ComboBox DockPanel.Dock="Right" VerticalAlignment="Stretch" Width="190" VerticalContentAlignment="Center" x:Name="DateTimeCalendarSelector" SelectedIndex="0">
                     <ComboBoxItem Content="{x:Static lang:Resources.editor_calendar_gregorian}"></ComboBoxItem>
                     <ComboBoxItem Content="{x:Static lang:Resources.editor_calendar_alhijri}"></ComboBoxItem>
                     <ComboBoxItem Content="{x:Static lang:Resources.editor_calendar_persian}"></ComboBoxItem>
@@ -100,16 +111,16 @@
                 </ComboBox>
                 <TextBox VerticalAlignment="Stretch" VerticalContentAlignment="Center" x:Name="DateTimeFormatInput" TextChanged="DateTimeFormatInput_TextChanged"></TextBox>
             </DockPanel>
-            <Button Grid.Row="5" Grid.Column="2" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Content="{x:Static lang:Resources.settings_default}" Click="TimeFormatDefault_Click"></Button>
+            <Button Grid.Row="5" Grid.Column="2" Classes="defaultValue" Click="TimeFormatDefault_Click" />
             
             <!-- Show Destination Time -->
-            <TextBlock Grid.Row="6" Grid.Column="0" VerticalAlignment="Center" Text="{x:Static lang:Resources.settings_destination}"></TextBlock>
+            <TextBlock Grid.Row="6" Grid.Column="0" VerticalAlignment="Center" TextWrapping="Wrap" Text="{x:Static lang:Resources.settings_destination}"></TextBlock>
             <ComboBox Grid.Row="6" Grid.Column="1" VerticalContentAlignment="Center" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" x:Name="DestModeSelector" SelectedIndex="0">
                 <ComboBoxItem Content="{x:Static lang:Resources.settings_destination_always}"></ComboBoxItem>
                 <ComboBoxItem Content="{x:Static lang:Resources.settings_destination_future}"></ComboBoxItem>
                 <ComboBoxItem Content="{x:Static lang:Resources.settings_destination_none}"></ComboBoxItem>
             </ComboBox>
-            <Button Grid.Row="6" Grid.Column="2" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Content="{x:Static lang:Resources.settings_default}" Click="DestModeDefault_Click"></Button>
+            <Button Grid.Row="6" Grid.Column="2" Classes="defaultValue" Click="DestModeDefault_Click" />
         </Grid>
     </DockPanel>
 </Window>

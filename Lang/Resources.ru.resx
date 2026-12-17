@@ -754,4 +754,16 @@
   <data name="workspace_CredentialsNotice" xml:space="preserve">
     <value>Ключи синхронизации хранятся в файле рабочего пространства. Не передавайте файлы с адресами синхронизации другим людям.</value>
   </data>
+  <data name="mobile_Back" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="mobile_Actions" xml:space="preserve">
+    <value>Действия</value>
+  </data>
+  <data name="mobile_Done" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="mobile_NoEvents" xml:space="preserve">
+    <value>Нет событий</value>
+  </data>
 </root>

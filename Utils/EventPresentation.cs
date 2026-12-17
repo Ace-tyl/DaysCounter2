@@ -8,46 +8,29 @@ namespace DaysCounter2.Utils
     internal static class EventPresentation
     {
         private const string DefaultDateTimeFormat = "yyyy-MM-dd HH:mm:ss";
-        private static readonly UmAlQuraCalendar PublishedUmmAlQuraCalendar = new();
-        private static readonly CultureInfo UmmAlQuraCulture = CreateCalendarCulture("ar-SA", PublishedUmmAlQuraCalendar);
-        private static readonly CultureInfo PersianCulture = CreateCalendarCulture("fa", new PersianCalendar());
-        private static readonly CultureInfo HebrewCulture = CreateCalendarCulture("he", new HebrewCalendar());
 
         internal static string FormatDateTime(DateTime dateTime, CultureInfo culture, string outOfRangeText, SettingsManager settings)
         {
-            DisplayCalendarTypes displayCalendar = (DisplayCalendarTypes)settings.dateTimeCalendar;
-            if (displayCalendar == DisplayCalendarTypes.UmmAlQura
-                && (dateTime < PublishedUmmAlQuraCalendar.MinSupportedDateTime
-                    || dateTime > PublishedUmmAlQuraCalendar.MaxSupportedDateTime))
-            {
-                return outOfRangeText;
-            }
-
-            CultureInfo usedCulture = displayCalendar switch
-            {
-                DisplayCalendarTypes.Gregorian => WithGregorianCalendar(culture),
-                DisplayCalendarTypes.UmmAlQura => UmmAlQuraCulture,
-                DisplayCalendarTypes.Persian => PersianCulture,
-                DisplayCalendarTypes.Hebrew => HebrewCulture,
-                _ => culture,
-            };
-
+            var calendar = (DisplayCalendarTypes)settings.dateTimeCalendar;
+            var formatter = CalendarDateFormatter.For(culture, calendar);
+            if (!formatter.InRange(dateTime)) return outOfRangeText;
             try
             {
-                try
-                {
-                    return dateTime.ToString(settings.dateTimeFormat, usedCulture);
-                }
-                catch (FormatException)
-                {
-                    settings.dateTimeFormat = DefaultDateTimeFormat;
-                    return dateTime.ToString(DefaultDateTimeFormat, usedCulture);
-                }
+                return formatter.Format(dateTime, settings.dateTimeFormat);
             }
-            catch (ArgumentOutOfRangeException)
+            catch (FormatException)
             {
-                return outOfRangeText;
+                settings.dateTimeFormat = DefaultDateTimeFormat;
+                return formatter.Format(dateTime, DefaultDateTimeFormat);
             }
+        }
+
+        internal static string FormatTimer(long delta, CultureInfo culture)
+        {
+            long distance = Math.Abs(delta);
+            string format = delta < 0 ? Lang.Resources.ui_timerAgo : Lang.Resources.ui_timerLater;
+            return DisplayNumbers.Format(string.Format(culture, format,
+                distance / 86400, distance / 3600 % 24, distance / 60 % 60, distance % 60), culture);
         }
 
         internal static string GetDestinationText(long destinationJulian, CultureInfo culture, string outOfRangeText, SettingsManager settings)
@@ -125,26 +108,7 @@ namespace DaysCounter2.Utils
             return Overlay(Color.FromArgb(alpha, color.R, color.G, color.B), surface);
         }
 
-        private static CultureInfo CreateCalendarCulture(string name, Calendar calendar)
-        {
-            CultureInfo culture = CultureInfo.CreateSpecificCulture(name);
-            culture.DateTimeFormat.Calendar = calendar;
-            return culture;
-        }
-
-        private static CultureInfo WithGregorianCalendar(CultureInfo culture)
-        {
-            if (culture.DateTimeFormat.Calendar is GregorianCalendar
-                { CalendarType: GregorianCalendarTypes.Localized })
-            {
-                return culture;
-            }
-
-            CultureInfo copy = (CultureInfo)culture.Clone();
-            copy.DateTimeFormat.Calendar = new GregorianCalendar();
-            return copy;
-        }
-        internal static string SelectUnit(string label, long amount)
+        internal static string SelectUnit(string label, long amount, CultureInfo culture)
         {
             int firstSeparator = label.IndexOf('|');
             if (firstSeparator < 0)
@@ -155,7 +119,8 @@ namespace DaysCounter2.Utils
             int secondSeparator = label.IndexOf('|', firstSeparator + 1);
             if (secondSeparator < 0)
             {
-                return amount == 1 ? label[..firstSeparator] : label[(firstSeparator + 1)..];
+                bool singular = amount == 1 || (amount == 0 && culture.Name is "fr-FR" or "pt-BR");
+                return singular ? label[..firstSeparator] : label[(firstSeparator + 1)..];
             }
 
             // Russian uses one, few, and many for integer counts. Teens use many.

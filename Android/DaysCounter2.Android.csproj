@@ -8,9 +8,11 @@
     <Nullable>enable</Nullable>
     <ApplicationId>io.github.acetyl.dayscounter2</ApplicationId>
     <ApplicationTitle>Days Counter 2</ApplicationTitle>
-    <ApplicationDisplayVersion>2.3.0.20261210</ApplicationDisplayVersion>
-    <ApplicationVersion>20261210</ApplicationVersion>
-    <AssemblyVersion>2.3.0.0</AssemblyVersion>
+    <Version>2.4.0</Version>
+    <ApplicationDisplayVersion>2.4.0.20261217</ApplicationDisplayVersion>
+    <ApplicationVersion>20261217</ApplicationVersion>
+    <AssemblyVersion>$(Version).0</AssemblyVersion>
+    <InformationalVersion>$(ApplicationDisplayVersion)</InformationalVersion>
     <FileVersion>$(AssemblyVersion)</FileVersion>
     <AndroidPackageFormats>apk</AndroidPackageFormats>
     <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>

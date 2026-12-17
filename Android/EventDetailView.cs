@@ -100,7 +100,7 @@ internal sealed class EventDetailView : UserControl
     {
         if (text.Inlines!.Count > 0)
             text.Inlines.Add(new Run("  "));
-        text.Inlines.Add(new Run(amount.ToString(culture)) { FontWeight = FontWeight.SemiBold });
-        text.Inlines.Add(new Run("\u202f" + EventPresentation.SelectUnit(unit, amount)) { FontSize = MobileApp.ScaledFontSize(unitSize) });
+        text.Inlines.Add(new Run(DisplayNumbers.Format(amount.ToString(culture), culture)) { FontWeight = FontWeight.SemiBold });
+        text.Inlines.Add(new Run("\u202f" + EventPresentation.SelectUnit(unit, amount, culture)) { FontSize = MobileApp.ScaledFontSize(unitSize) });
     }
 }

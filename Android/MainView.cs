@@ -292,7 +292,7 @@ internal sealed class MainView : UserControl
     {
         frozenClock = selected.Count == 0 ? null : frozenClock ?? lastListSample;
         done.IsVisible = selected.Count > 0;
-        doneLabel.Text = selected.Count > 0 ? $"{MobileText.Done} ({selected.Count})" : MobileText.Done;
+        doneLabel.Text = selected.Count > 0 ? $"{MobileText.Done} ({DisplayNumbers.Format(selected.Count.ToString())})" : MobileText.Done;
         AutomationProperties.SetName(done, doneLabel.Text);
         foreach (var (uuid, card) in cards)
             card.ShowSelection(selected.Contains(uuid));
@@ -429,7 +429,7 @@ internal sealed class MainView : UserControl
 
     private void ConfirmDelete(List<Event> chosen)
     {
-        string message = chosen.Count == 1 ? TextResources.ui_delete_warn : string.Format(TextResources.ui_delete_warn_multi, chosen.Count);
+        string message = chosen.Count == 1 ? TextResources.ui_delete_warn : DisplayNumbers.Counts(TextResources.ui_delete_warn_multi, chosen.Count);
         ShowNotice(TextResources.ui_delete_warn_title, message, () =>
         {
             var removed = chosen.Select(ev => ev.uuid).ToHashSet();
@@ -467,10 +467,10 @@ internal sealed class MainView : UserControl
                 .Where(ev => ev is not null && ev.dateTime?.IsValidData() == true && existing.Add(ev.uuid)).ToList();
             if (additions.Count == 0)
             {
-                ShowNotice(TextResources.ui_import, string.Format(TextResources.ui_import_wasted, imported.Count));
+                ShowNotice(TextResources.ui_import, DisplayNumbers.Counts(TextResources.ui_import_wasted, imported.Count));
                 return;
             }
-            ShowNotice(TextResources.ui_import, string.Format(TextResources.ui_import_warn, additions.Count, imported.Count - additions.Count), () =>
+            ShowNotice(TextResources.ui_import, DisplayNumbers.Counts(TextResources.ui_import_warn, additions.Count, imported.Count - additions.Count), () =>
             {
                 var activeIds = events.Select(e => e.uuid).ToHashSet();
                 if (TrySaveEvents([..events, ..additions.Where(e => activeIds.Add(e.uuid))]))
@@ -510,7 +510,7 @@ internal sealed class MainView : UserControl
                 return;
             using (Stream stream = await file.OpenWriteAsync())
                 EventFile.WriteExport(stream, exported);
-            ShowNotice(TextResources.ui_export_complete_title, string.Format(TextResources.ui_export_complete, exported.Count));
+            ShowNotice(TextResources.ui_export_complete_title, DisplayNumbers.Counts(TextResources.ui_export_complete, exported.Count));
         }
         catch (Exception exception) when (IsFileException(exception))
         {
@@ -646,9 +646,7 @@ internal sealed class MainView : UserControl
         {
             current = ev;
             name.Text = ev.name;
-            long distance = Math.Abs(delta);
-            timerText.Text = string.Format(culture, delta >= 0 ? TextResources.ui_timerLater : TextResources.ui_timerAgo,
-                distance / 86400, distance / 3600 % 24, distance / 60 % 60, distance % 60);
+            timerText.Text = EventPresentation.FormatTimer(delta, culture);
             target.IsVisible = settings.destinationShowingMode != (byte)DestinationShowingModes.None
                 && (settings.destinationShowingMode != (byte)DestinationShowingModes.FutureOnly || delta >= 0);
             target.Text = target.IsVisible ? EventPresentation.GetDestinationText(destination, culture, TextResources.ui_outOfRange, settings) : "";

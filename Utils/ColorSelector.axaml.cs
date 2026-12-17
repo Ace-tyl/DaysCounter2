@@ -1,6 +1,6 @@
-using System;
 using Avalonia.Controls;
 using Avalonia.Media;
+using Avalonia.Styling;
 
 namespace DaysCounter2;
 
@@ -11,6 +11,14 @@ public partial class ColorSelector : Window
     public ColorSelector(Color initialColor)
     {
         InitializeComponent();
+        if (Utils.DisplayNumbers.InputConverter(Lang.Resources.Culture, "0") is { } converter)
+        {
+            // Localize only decimal channels. The hex code is a separate TextBox.
+            ColorPicker.Styles.Add(new Style(x => x.OfType<NumericUpDown>())
+            {
+                Setters = { new Setter(NumericUpDown.TextConverterProperty, converter) }
+            });
+        }
         ColorPicker.Color = initialColor;
     }
 

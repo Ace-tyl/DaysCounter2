@@ -751,4 +751,16 @@
   <data name="workspace_CredentialsNotice" xml:space="preserve">
     <value>同期キーはワークスペースのファイルに保存されます。同期先が含まれるファイルは共有しないでください。</value>
   </data>
+  <data name="mobile_Back" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="mobile_Actions" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="mobile_Done" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="mobile_NoEvents" xml:space="preserve">
+    <value>イベントなし</value>
+  </data>
 </root>

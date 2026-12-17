@@ -22,23 +22,33 @@ namespace DaysCounter2
             TimeZoneSelector.SelectedIndex = timeZoneData.FindIndex(x => x.delta == timeZoneDeltaValue);
         }
 
-        public EventEditor()
+        void InitializeEditor()
         {
             InitializeComponent();
+            var converter = DisplayNumbers.InputConverter(Lang.Resources.Culture, "0");
+            foreach (var input in new[] { YearValue, MonthValue, DayValue, HourValue, MinuteValue, SecondValue, LoopValue })
+            {
+                input.TextConverter = converter;
+            }
+            LoopValue.Value = 1;
             TimeZoneSelector.ItemsSource = timeZoneData;
+            PickColor.BorderBrush = new SolidColorBrush(Color.FromRgb(128, 128, 128));
+        }
+
+        public EventEditor()
+        {
+            InitializeEditor();
             DateTime now = DateTime.Now;
             defaultTimeZone = (int)TimeZoneInfo.Local.BaseUtcOffset.TotalMinutes;
             LoadDate(new MyDateTime(now.Year, now.Month, now.Day, timeZoneDelta: defaultTimeZone),
                 CalendarTypes.Gregorian);
-            PickColor.BorderBrush = new SolidColorBrush(Color.FromRgb(128, 128, 128));
             selectedColor = Color.FromRgb(102, 204, 255);
             SelectedColorChanged();
         }
 
         public EventEditor(Event ev)
         {
-            InitializeComponent();
-            TimeZoneSelector.ItemsSource = timeZoneData;
+            InitializeEditor();
             EventNameValue.Text = ev.name;
             var date = ev.dateTime.Clone();
             defaultTimeZone = date.timeZoneDelta!.Value;
@@ -50,7 +60,6 @@ namespace DaysCounter2
                 LoopValue.Value = ev.loopValue;
             }
             ColorCheck.IsChecked = ev.customizeColor;
-            PickColor.BorderBrush = new SolidColorBrush(Color.FromRgb(128, 128, 128));
             if (ev.customizeColor)
             {
                 selectedColor = ev.color;
@@ -108,7 +117,8 @@ namespace DaysCounter2
             {
                 PickColor.Foreground = new SolidColorBrush(Color.FromRgb(128, 128, 128));
             }
-            PickColor.Content = string.Format("A: {0}, R: {1}, G: {2}, B: {3}", selectedColor.A, selectedColor.R, selectedColor.G, selectedColor.B);
+            PickColor.Content = DisplayNumbers.Format(
+                $"A: {selectedColor.A}, R: {selectedColor.R}, G: {selectedColor.G}, B: {selectedColor.B}");
         }
 
         void ModifyDayLimits()
@@ -281,12 +291,12 @@ namespace DaysCounter2
             {
                 string era = editedCalendar is CalendarTypes.UmmAlQura or CalendarTypes.Persian
                     ? Lang.Resources.editor_year_bh : Lang.Resources.editor_year_bc;
-                YearText.Text += string.Format(era, 1 - year);
+                YearText.Text += DisplayNumbers.Format(string.Format(era, 1 - year));
             }
             if (editedCalendar == CalendarTypes.ChineseLunisolar && MonthValue.Value == 0)
             {
-                MonthText.Text += string.Format(Lang.Resources.editor_month_leap,
-                    LunisolarDateTime.GetLeapMonth((int)year));
+                MonthText.Text += DisplayNumbers.Format(string.Format(Lang.Resources.editor_month_leap,
+                    LunisolarDateTime.GetLeapMonth((int)year)));
             }
         }
 

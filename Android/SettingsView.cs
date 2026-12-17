@@ -58,20 +58,7 @@ internal sealed class SettingsView : UserControl
         AutomationProperties.SetName(gradientMode, Lang.Resources.settings_gradient);
         AutomationProperties.SetName(gradientLow, $"{Lang.Resources.settings_gradient_range} ↓");
         AutomationProperties.SetName(gradientHigh, $"{Lang.Resources.settings_gradient_range} ↑");
-        gradientLow.ValueChanged += (_, _) =>
-        {
-            if (gradientLow.Value > gradientHigh.Value)
-            {
-                gradientHigh.Value = gradientLow.Value;
-            }
-        };
-        gradientHigh.ValueChanged += (_, _) =>
-        {
-            if (gradientHigh.Value < gradientLow.Value)
-            {
-                gradientLow.Value = gradientHigh.Value;
-            }
-        };
+        var gradientRange = new GradientRange(gradientLow, gradientHigh);
 
         Color futureColor = settings.futureColor;
         Color pastColor = settings.pastColor;
@@ -216,6 +203,7 @@ internal sealed class SettingsView : UserControl
             settings.futureColor = futureColor;
             settings.pastColor = pastColor;
             settings.distantColor = distantColor;
+            gradientRange.Commit();
             settings.backgroundGradientMode = (byte)gradientMode.SelectedIndex;
             settings.backgroundGradientLow = (double)(gradientLow.Value ?? (decimal)defaults.backgroundGradientLow);
             settings.backgroundGradientHigh = Math.Max(settings.backgroundGradientLow,
@@ -388,6 +376,7 @@ internal sealed class SettingsView : UserControl
         Minimum = 0,
         Maximum = GradientMaximum,
         Increment = 0.1m,
+        TextConverter = DisplayNumbers.InputConverter(Lang.Resources.Culture, "0.0"),
         Value = (decimal)Math.Clamp(double.IsFinite(value) ? value : defaultValue, 0, (double)GradientMaximum),
         FormatString = "0.0",
         ClipValueToMinMax = true,

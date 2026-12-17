@@ -755,4 +755,16 @@ The operation is irrevocable!</value>
   <data name="workspace_CredentialsNotice" xml:space="preserve">
     <value>Sync keys are stored in the workspace file. Do not share files that contain sync addresses.</value>
   </data>
+  <data name="mobile_Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="mobile_Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="mobile_Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="mobile_NoEvents" xml:space="preserve">
+    <value>No events</value>
+  </data>
 </root>

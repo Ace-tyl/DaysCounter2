@@ -7,6 +7,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
+using DaysCounter2.Utils;
 
 namespace DaysCounter2.Mobile;
 
@@ -166,6 +167,9 @@ internal sealed class MobileColorPicker : UserControl
 
     private static Slider CreateChannel(string name, byte initial, out Grid row)
     {
+        static string ChannelText(double channel) =>
+            DisplayNumbers.Format(((int)Math.Round(channel)).ToString(CultureInfo.CurrentCulture));
+
         var slider = new Slider
         {
             Minimum = 0,
@@ -182,7 +186,7 @@ internal sealed class MobileColorPicker : UserControl
         var label = new TextBlock { Text = name, VerticalAlignment = VerticalAlignment.Center };
         var value = new TextBlock
         {
-            Text = initial.ToString(CultureInfo.CurrentCulture),
+            Text = ChannelText(initial),
             TextAlignment = TextAlignment.Right,
             VerticalAlignment = VerticalAlignment.Center,
         };
@@ -195,8 +199,7 @@ internal sealed class MobileColorPicker : UserControl
                 value.MinWidth = value.FontSize * 2.3;
             }
         };
-        slider.ValueChanged += (_, args) =>
-            value.Text = ((int)Math.Round(args.NewValue)).ToString(CultureInfo.CurrentCulture);
+        slider.ValueChanged += (_, args) => value.Text = ChannelText(args.NewValue);
         row = new Grid
         {
             ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"),

@@ -751,4 +751,16 @@
   <data name="workspace_CredentialsNotice" xml:space="preserve">
     <value>同步金鑰儲存在工作區檔案中。請勿分享含有同步位址的檔案。</value>
   </data>
+  <data name="mobile_Back" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="mobile_Actions" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="mobile_Done" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="mobile_NoEvents" xml:space="preserve">
+    <value>沒有事件</value>
+  </data>
 </root>

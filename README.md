@@ -1,59 +1,52 @@
 # Days Counter 2
 
-> It is a great honor to invite you to translate this software using Crowdin: https://crowdin.com/project/dayscounter2
-
-Welcome to use *Days Counter 2* !!!
-
-This software is a days counter timer which can count the time between a past or upcoming event and the present, accurate to second.
+Days Counter 2 counts down to upcoming events and shows how much time has passed since earlier ones, down to the second. It runs on Windows, Linux, macOS, and Android.
 
 ![Screenshot](assets/screenshot.jpg)
+
+## What's new in 2.4.0.20261217
+
+* Keep separate event lists in [workspaces](#workspaces) and choose which ones to [sync across devices](#online-sync). Sync is optional and off by default.
+* Use the app in seven more languages. German, Spanish, Persian, French, Hebrew, Indonesian, and Brazilian Portuguese bring the total to 16. The Hong Kong Traditional Chinese translation now uses Cantonese phrasing.
+* Display dates in your [interface language](#displaying-dates) when using the Al-Hijri, Persian, or Hebrew calendar. Arabic and Persian interfaces also use local digits for countdowns, dates, settings, and event counts.
+* On Android, past events now appear most recent first, just as they do on desktop. Both versions show target dates in gray and adjust text contrast to the event background.
 
 ## Usage
 
 ### Installation
 
-First, download the latest release from the [Releases](https://github.com/Ace-tyl/DaysCounter2/releases) page.
+Download the package for your device from [Releases](https://github.com/Ace-tyl/DaysCounter2/releases).
 
-For Windows users, extract **all** files from the downloaded zip file to the **same** folder. Double-click the `DaysCounter2.exe` to run.
-
-For Linux and macOS users, extract **all** files from the downloaded zip file to the **same** folder. Execute `chmod +x path/to/your/DaysCounter2` then double-click the `DaysCounter2` to run.
-
-For mobile installation and touch controls, see [Android](#android).
+* **Windows** — Extract all files from the ZIP into one folder and open `DaysCounter2.exe`.
+* **Linux** — Extract all files into one folder. In that folder, run `chmod +x DaysCounter2` and then `./DaysCounter2`.
+* **macOS** — The **macOS-Universal** ZIP works on both Intel and Apple silicon Macs. Extract it and open `DaysCounter2.app`. Separate Intel and ARM packages are also available.
+* **Android** — Download the APK and follow the [Android instructions](#android).
 
 ### Adding Events
 
-To add your first event, click the **New** button, and an event editor window appears. Input your event name and set your event datetime. You can set your event time zone if the event occurred / will occur in another time zone. You can also set a specific color for the event.
+Click **New**, enter a name, and set the event's date, time, and time zone. You can also choose a calendar and a custom color.
 
-If necessary, check the **Loop** checkbox and you can set a loop time to your event. When time passed an event with loop time set, the set loop time will be automatically added to event time. This can be used when you want to countdown to (including but not limited to):
+To repeat an event, check **Loop** and enter an interval. For example, choose 7 days for a weekly event or 1 year for a birthday. Once the scheduled time passes, the countdown advances to the next occurrence. Monthly and yearly repeats follow the event's calendar.
 
-* Weekends
-* Anniversaries such as your birthday
-* Festivals such as New Year
-
-After editing, click the **Save** button to save your edit. If you want to discard your edit, just close the editor window.
+Click **Save** to add the event to the current workspace. Close the editor to discard your changes.
 
 ### Editing or Deleting Events
 
-To edit an event, select the event and click the **Edit** button. The event editor window appears with the event information filled in, and you can start edit this event as described in *Adding Events*.
+Select one event and click **Edit** to change it. To remove one or more events, select them, click **Delete**, and confirm. On desktop, selecting multiple events pauses the countdowns until you return to a single selection or clear the selection.
 
-To delete an event, select the event and click the **Delete** button. You can also select multiple events. This step is irrevocable, so be cautious! Note that when you select multiple (at least 2) events, the timer refreshing will be paused until you deselect them or delete them.
-
-The operation to events list (adding, editing, deleting) is saved at once, so the events can be automatically loaded the next time you start this program.
+Changes are saved locally right away. In a synced workspace, deletions also reach other devices. Keep an [export](#exporting-and-importing-events) if you might need to restore an event.
 
 ### Event Date
 
-The event date can be set to a wide range, from 4713 BC to 9999 AD. The date is subject to the current **Gregorian calendar** by default, which was revised by Pope Gregory XIII in 1582 based on the existing Julian calendar. Specifically, the date is calculated as the following rules:
+The event editor's **Calendar** selector lets you enter dates in five calendars. The default **Gregorian** option supports dates from 4713 BC to AD 9999.
 
-* After Oct 15, 1582 (inclusive): The Gregorian calendar is applied, with 31 days in January, 28 or 29 days in February, 31 days in March, 30 days in April, 31 days in May, 30 days in June, 31 days in July, 31 days in August, 30 days in September, 31 days in October, 30 days in November, and 31 days in December. Among them, February has 29 days in leap years and 28 days in common years. A year is considered a leap year if it is a multiple of 400, or if it is a multiple of 4 but not a multiple of 100.
-* From Oct 5, 1582 to Oct 14, 1582 (inclusive): These dates do not exist and have been omitted. After Oct 4 of that year, the date becomes Oct 15.
-* Before Oct 4, 1582 (inclusive): The Julian calendar is applied, with the same number of days in each month as the Gregorian calendar, but a year is considered a leap year only if it is a multiple of 4.
-* Although the Julian calendar was only implemented in 45 BC and underwent several adjustments in its early stages, today humans are accustomed to using the final rules of the Julian calendar to deduce all dates before Oct 4, 1582. Note that the year 0 AD does not exist; that is, the year following 1 BC is 1 AD. Therefore, years such as 1 BC, 5 BC, 9 BC, 13 BC, and so on should be considered leap years.
+* Through October 4, 1582, the app uses Julian rules, with a leap year every four years. It applies these rules even to dates before the introduction of the Julian calendar.
+* October 15, 1582 follows October 4 directly. The editor skips October 5–14.
+* From October 15, 1582 onward, the app uses Gregorian rules. Years divisible by 4 are leap years, except for century years unless they are divisible by 400.
 
-When entering a year before the Common Era such as x BC, the number -(x - 1) is required to input. For example, Emperor Qin Shi Huang unified the six states in 221 BC, so the Year value should be set to -220 in order to add this event. A prompt will be displayed if you input a year before the Common Era (non-positive).
+For a year before AD 1, enter `0` for 1 BC, `-1` for 2 BC, and so on. For example, to record the unification of China in 221 BC, enter `-220` in **Year**. The editor shows a reminder when you enter a nonpositive year.
 
-The **Calendar** selector in the event editor also supports **Chinese Lunisolar**, **Al-Hijri** (Islamic), **Persian**, and **Hebrew** dates.
-
-The implementation of **Chinese Lunisolar** calendar referred to [liujiawm/php-calendar](https://github.com/liujiawm/php-calendar), which uses astronomical calculation methods to estimate the calendar instead of lookup table, so that the supported date range is as wide as using the Gregorian calendar. To input a date with leap month (闰月 in Chinese), input 0 as month (no matter what leap month it is this month). Note that the calculation method only guarantees accuracy between year -999 (1000 BC) to 3000. For years outside this range, the calendar can still be used but we cannot guarantee complete accuracy.
+The **Chinese Lunisolar** option calculates months using astronomical methods adapted from [liujiawm/php-calendar](https://github.com/liujiawm/php-calendar). Calendar calculations always use UTC+08:00, even when you set the event to another time zone. In a year with a leap month (闰月), enter `0` for that month. Dates outside 1000 BC to AD 3000 are estimates and may be less accurate.
 
 The **Al-Hijri** option uses Saudi Arabia's Umm al-Qura calendar. The event editor and recurring events use the published .NET table and estimate dates outside it.
 
@@ -61,83 +54,138 @@ The **Persian** option uses the Solar Hijri calendar. The app calculates the sta
 
 The **Hebrew** option uses the civil month order, with Tishrei as month `1`. Common years have 12 months, with Adar as month `6`. Leap years have 13 months, with Adar I as month `6` and Adar II as month `7`. The editor adjusts the available months and days when you change the year.
 
-Monthly and yearly repeats follow the event's calendar. To display the current time and destination times in either calendar, select **Al-Hijri**, **Persian** or **Hebrew** under **Settings → Date Time Format**. The formatted timestamps are limited to the range supported by the corresponding .NET calendar.
+### Displaying Dates
+
+Under **Settings → Date Time Format**, choose **Gregorian**, **Al-Hijri**, **Persian**, or **Hebrew**. This controls how the current time and target dates appear. The event's saved date, time zone, and repeat schedule stay the same.
+
+The app uses your interface language for month and weekday names. Enter `F` for a full date with the time, `D` for a long date, or a custom pattern such as `yyyy-MM-dd HH:mm:ss` (the default). For example, with Simplified Chinese and **Al-Hijri** selected, `yyyy年M月d日 dddd` displays December 16, 2026 as `1448年7月7日 星期三`. Hebrew calendar dates use traditional Hebrew numerals in the Hebrew interface.
+
+An event can still count down when its target date falls outside the display range. In that case, the list shows **Beyond Display Range**. The app can display targets from January 1, 1600 at 00:00 UTC through December 31, 9999 at 00:00 UTC, subject to the selected .NET calendar's own date range.
 
 ### Searching for Events
 
-To search some events you have added to events list, you can type your searching string in the search box and all events containing this string will be displayed.
-
-Furthermore, you can also use [regular expressions](https://en.wikipedia.org/wiki/Regular_expression) in the search box to make a more customized search. For example, you can type `^\d` in the search box to search for events with name beginning with a digit.
+Type part of an event name in the search box. You can also use [regular expressions](https://en.wikipedia.org/wiki/Regular_expression). For example, `^\d` finds names that begin with a digit.
 
 ### Exporting and Importing Events
 
-To share some events to the community or backup your event list, you can select some events and click the **Export** button. If no events are selected, this will let you to export all displayed events (note that it doesn't equal to all events since some events may be filtered by searching). Exported events are contained in a `.dc2e` file (Days Counter 2 Events file).
+**Export** saves the selected events to a `.dc2e` file. With nothing selected, it exports every event visible in the list. **Clear the search box and deselect all events to export every event in the workspace.** Exports use the original file format (format 1) and contain readable event data. They leave out sync addresses, keys, and deletion history.
 
-To import events to your events list, you can click the **Import** button. All events in the selected events file will be imported to your events list, except for those with the same UUID as an existing event.
+**Import** adds events from a format 1 or format 2 file to the current workspace. It skips event IDs (UUIDs) already in the list and ignores the file's deletions and sync settings. Saving an edit gives an event a new UUID, so importing an older copy can bring back the earlier version as a separate event.
 
-> The UUID of an event is determined at saving. Editing and re-saving the event will also modify its UUID, even if no changes are made.
+**Opening a file directly** on desktop creates a separate workspace labeled **File:** followed by the full path. Edits go back to that file. You can switch to a local workspace in **Settings → Current Workspace**.
 
-Besides, you can also open a `.dc2e` file with Days Counter 2. This turns the program into a viewer or editor of this `.dc2e` file. Only events from this file can be shown and all modifications will be directly sent into this file.
+> Only open trusted files directly. A format 2 file can contain sync addresses and keys, and opening it can start syncing automatically. To copy events from someone else's file, use **Import**.
 
 ### Viewing an Event Countdown
 
 On desktop, double-click an event in the list to open its own countdown window. The window shows the event name, target date and time, and the time remaining or elapsed in days, hours, minutes, and seconds. The timer updates every second, and the text scales when you resize the window. Click **Close Window** to return to the event list.
 
+### Workspaces
+
+A workspace has its own event list and sync addresses. For example, you can sync a family calendar between your phone and computer while keeping a work calendar on your computer only.
+
+1. Open **Settings** (on Android, **Actions → Settings**).
+2. Under **Current Workspace**, choose **Edit Workspaces → New**. Enter a unique name and choose **Confirm**.
+3. Close the workspace editor, select the new workspace from the list, and choose **Save Settings**.
+
+To switch lists later, select a different **Current Workspace** and save. **Edit Workspaces → Delete** removes the selected local workspace and its events after confirmation. It leaves online pages intact. The default **Days Counter 2** workspace cannot be deleted.
+
+If the default workspace still uses format 1, the app creates `days_counter_database.json.format1.bak` alongside the database on startup. The next change saves the workspace in format 2, which tracks the last change, deleted event IDs, and any sync addresses and keys.
+
+### Online Sync
+
+#### Connect two devices
+
+1. On the device with your events, open **Settings**, select the desired **Current Workspace**, and choose **Online Sync → New**.
+2. Choose **Jian.la**, **Rentry**, or **note.ms**. Enter a distinctive, case-sensitive **Page Name** of at least 4 characters and a **Page Password** of at least 8 characters. Choose a password different from the page name. The app generates the web address from the site and page name.
+3. Choose **Confirm** to check the page. Back in **Online Sync Addresses**, choose **Save** and wait for **Up to date**. Close the list and choose **Save Settings**.
+4. On the second device, start with an empty workspace if you want to keep its existing events separate. Repeat the steps using the **same website, page name, and password**. The local workspace names can differ.
+
+If you see **Page already in use**, choose a different page name. If you see **Incorrect password** when connecting a second device, check the site, spelling, capitalization, and password against the first device.
+
+The active workspace syncs when you open it and after you add, edit, delete, or import events. While the main screen is open, the app also checks about once a minute, gradually slowing to about once every five minutes when nothing changes or checks keep failing. Choose **Save** in **Online Sync Addresses** to check immediately.
+
+#### Check sync status and resolve conflicts
+
+You can add several addresses to one workspace. Each receives an encrypted copy of the same event list. Check the main screen for the overall status or open **Online Sync** to inspect each address.
+
+| Status          | Meaning                                                                                       |
+| --------------- | --------------------------------------------------------------------------------------------- |
+| **Up to date**  | The page has the latest data.                                                                 |
+| **Out of date** | The page needs an update. Check again after the next sync.                                    |
+| **Read failed** | The app could not read or decrypt the page. It skips that page and continues with the others. |
+
+The app can merge independent additions automatically. For example, if you add a birthday on your phone and a trip on your computer while offline, both events can appear on both devices after syncing.
+
+If **Resolve Sync Conflict** opens, select a version to review the proposed additions and removals, the selected event list, or the merged list. **Export Selected Version (.dc2e)** saves a copy before you decide. Choose **Merge with Current Workspace** to review and confirm the merge. Deleted IDs stay deleted. If both devices edited the same event, you may see both revisions in the merged list.
+
+When several versions need review, the app saves all merges together after the last confirmation. Closing the window earlier discards the pending merges.
+
+#### Disconnect a device or clear a page
+
+In **Online Sync**, select an address and choose **Delete**. Confirming removes the address from this workspace immediately. Choose **No** at the next prompt to keep the page for other devices.
+
+To remove the online copy, disconnect the other devices first so they cannot upload it again. On the last device, choose **Yes** when asked to clear the page, enter the original **Page Password**, and choose **Clear page**.
+
+#### What gets stored
+
+Days Counter 2 derives a key from your page password with Argon2id and encrypts the events, timestamp, and deleted IDs with AES-GCM before uploading them. The online copy excludes sync addresses and keys. The app derives a separate site password for Jian.la or edit code for Rentry. On note.ms, anyone with the URL can change or erase the encrypted text.
+
+**Keep workspace files private.** They contain readable events and the derived sync keys. The app does not save the original page password, so keep it for connecting another device or clearing a page. Use **Export** to share events and keep an independent backup in case a site becomes unavailable.
+
 ### Customization
 
-To customize this application, click the **Settings** button. The following properties can be customized:
+Open **Settings** to change these options. Choose **Default** beside a setting to reset it, then **Save Settings** to apply your changes. On desktop, restart the app after changing the language or font.
 
-* **Language**: Controls the display language of the software, default is English (United States). Supported languages:
+* **Language** sets the interface language. English (United States) is the default.
 
   * English (United States)
   * Simplified Chinese (Chinese Mainland)
   * Arabic (Saudi Arabia)
+  * German (Germany)
+  * Spanish (Spain)
+  * Persian (Iran)
+  * French (France)
+  * Hebrew (Israel)
+  * Indonesian (Indonesia)
   * Japanese (Japan)
   * Korean (Republic of Korea)
+  * Portuguese (Brazil)
   * Russian (Russia)
   * Swedish (Sweden)
   * Traditional Chinese (Hong Kong SAR)
   * Traditional Chinese (Chinese Taiwan)
 
-* **Date Time Format**: Controls the format of date time shown as the current time and destination time, default is `yyyy-MM-dd HH:mm:ss`.
+* **Display Font** lets you choose a font installed on your device.
 
-  * Date time earlier than Jan 1, 1600 0:00:00 UTC or later than Dec 31, 9999 0:00:00 UTC can't get displayed and will shown as Beyond Display Range, since the incompatibility of our Date Time module with the system Date Time module of C#.
+* **Current Workspace** selects the active [event list](#workspaces) and gives you access to its [sync addresses](#online-sync).
 
-* **Background Color**: Controls the background color of an event item. 3 configurable colors as follows:
+* **Background Color** sets the colors for **Future** (default `#66CCFF`), **Past** (default `#EE0000`), and **Distant** (default transparent) events. The first two default to an opacity of 160 out of 255. An event's custom color blends over this background.
 
-  * *Future*: The color of upcoming events, default is #66CCFF with opacity 160.
-  * *Past*: The color of events that have already passed, default is #EE0000 with opacity 160.
-  * *Distant*: The color of distant events, including distant future and distant past, default is transparent.
+* **Background Gradient** controls how the color fades toward **Distant** over the selected **Range (Days)**. Choose **Logarithm** (default), **Linear**, or **Disabled**. The default range is 1 to 1,000 days.
 
-  The color of an event will be interpolated between *Future/Past* and *Distant*, according to the timer.
+* **Show Destination Time** controls which events show their target date in the list. Choose **Always** (default), **Future Events Only**, or **None**.
 
-* **Background Gradient**: Controls how the color of an event interpolated between *Future/Past* and *Distant*:
-
-  * Disabled: No interpolation is used. The color of an event is either *Future* or *Past*.
-  * Logarithm: Using logarithmic functions for interpolation.
-  * Linear: Using linear interpolation.
-
-* **Show Destination Time**: Controls whether the program shows the destination time of an event on the main window, or only shows the destination time of future events. Default is to always show.
-
-* **Display Font**: Controls the display font of program, which means you can use your own font instead of the default font of Avalonia.
+* **Date Time Format** sets the [display calendar and date format](#displaying-dates).
 
 ## Android
 
-Transfer `DaysCounter2-Android.apk` to a device running Android 8.0 or later, then open the file to install it. If Android prompts you, allow the app you opened the APK from to install it.
+Download the Android APK from [Releases](https://github.com/Ace-tyl/DaysCounter2/releases) on a device running Android 8.0 or later. Open the file to install it. If Android prompts you, allow the app you opened the APK from to install it.
 
 * **Add an event.** Tap **Actions** at the bottom of the event list, then **New**. Enter a name, choose a calendar, and set the date, time, and time zone. The time zone picker shows UTC offsets. You can also set a repeat interval or an event color. Tap **Save** when finished.
 * **View a countdown.** With no events selected, tap an event to open its details. Tap **Close Window** to return to the list or **Edit** to change the event.
 * **Select, edit, or delete events.** Touch and hold an event to enter selection mode. Tap or hold an event to toggle its selection. Open **Actions** and choose **Edit** with one event selected, or **Delete** to remove the selected events after confirmation. The list countdowns pause while any event is selected. Tap **Done**, deselect all events, or use Android's Back control to resume them.
 * **Import or export events.** Choose **Import** or **Export** from **Actions**, then use Android's file picker to open or save a `.dc2e` file. These files also work with the desktop app. If nothing is selected, **Export** includes the events currently shown by the search filter.
 * **Change settings.** Open **Actions → Settings** to change the language, date format and display calendar, event colors, or font. Tap **Default** beside a setting to reset it, then **Save Settings** to apply your changes.
+* **Sync with a computer or another phone.** Go to **Actions → Settings → Current Workspace** and follow [Connect two devices](#connect-two-devices). Return to the main screen to resume automatic checks after the app has been in the background.
 
 ## Credits
 
-This project is based on [.NET 8](https://dotnet.microsoft.com/) and [Avalonia UI](https://avaloniaui.net/), and is packaged by [Costura.Fody](https://github.com/Fody/Costura).
+Days Counter 2 is built with [.NET 8](https://dotnet.microsoft.com/) and [Avalonia UI](https://avaloniaui.net/).
 
-Other NuGet packages used:
-
+* [Costura.Fody](https://github.com/Fody/Costura)
 * [MessageBox.Avalonia](https://github.com/CreateLab/MessageBox.Avalonia)
 * [AvaloniaColorPicker](https://github.com/arklumpus/AvaloniaColorPicker)
+* [Konscious.Security.Cryptography.Argon2](https://github.com/kmaragon/Konscious.Security.Cryptography)
 
 The icon of the software is [Astesia](https://arknights.wiki.gg/wiki/Astesia) from [Arknights](https://www.arknights.global/) (modified since version 2.3).

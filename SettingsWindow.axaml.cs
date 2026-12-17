@@ -23,6 +23,7 @@ namespace DaysCounter2
         IBrush? defaultBrush;
 
         private readonly WorkspaceManager workspaces;
+        private readonly GradientRange gradientRange;
         private Workspace[] choices = [];
         private Workspace Selected => WorkspaceSelector.SelectedIndex >= 0
             ? choices[WorkspaceSelector.SelectedIndex] : workspaces.Current;
@@ -50,6 +51,9 @@ namespace DaysCounter2
             PickPastColor.Background = new SolidColorBrush(pastColor);
             PickDistantColor.Background = new SolidColorBrush(distantColor);
             BackgroundGradientSelector.SelectedIndex = App.settings.backgroundGradientMode;
+            BackgroundGradientLow.TextConverter = BackgroundGradientHigh.TextConverter =
+                DisplayNumbers.InputConverter(Lang.Resources.Culture, "0.0");
+            gradientRange = new GradientRange(BackgroundGradientLow, BackgroundGradientHigh);
             BackgroundGradientLow.Value = (decimal)App.settings.backgroundGradientLow;
             BackgroundGradientHigh.Value = (decimal)App.settings.backgroundGradientHigh;
             DateTimeFormatInput.Text = App.settings.dateTimeFormat;
@@ -124,6 +128,7 @@ namespace DaysCounter2
             App.settings.futureColor = futureColor;
             App.settings.pastColor = pastColor;
             App.settings.distantColor = distantColor;
+            gradientRange.Commit();
             App.settings.backgroundGradientMode = (byte)BackgroundGradientSelector.SelectedIndex;
             App.settings.backgroundGradientLow = (double)(BackgroundGradientLow.Value ?? (decimal)1.0);
             App.settings.backgroundGradientHigh = (double)(BackgroundGradientHigh.Value ?? (decimal)1000.0);
@@ -259,22 +264,6 @@ namespace DaysCounter2
             BackgroundGradientSelector.SelectedIndex = (int)BackgroundGradientModes.Logarithm;
             BackgroundGradientLow.Value = (decimal)1.0;
             BackgroundGradientHigh.Value = (decimal)1000.0;
-        }
-
-        private void BackgroundGradientLow_ValueChanged(object? sender, NumericUpDownValueChangedEventArgs e)
-        {
-            if (BackgroundGradientLow.Value > BackgroundGradientHigh.Value)
-            {
-                BackgroundGradientHigh.Value = BackgroundGradientLow.Value;
-            }
-        }
-
-        private void BackgroundGradientHigh_ValueChanged(object? sender, NumericUpDownValueChangedEventArgs e)
-        {
-            if (BackgroundGradientLow.Value > BackgroundGradientHigh.Value)
-            {
-                BackgroundGradientLow.Value = BackgroundGradientHigh.Value;
-            }
         }
 
         private void BackgroundGradientSelector_SelectionChanged(object? sender, SelectionChangedEventArgs e)

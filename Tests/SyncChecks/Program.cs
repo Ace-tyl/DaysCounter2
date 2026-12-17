@@ -9,6 +9,7 @@ using DaysCounter2.Utils.Sync;
 var scratch = Directory.CreateTempSubdirectory("dayscounter2-sync-");
 try
 {
+    LanguageChecks.Run();
     CheckFiles(scratch.FullName);
     CheckWorkspaces(scratch.FullName);
     CheckVersions();

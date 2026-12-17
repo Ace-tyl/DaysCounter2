@@ -1,0 +1,770 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+
+    Version 2.0
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
+    associated with the data types.
+
+    Example:
+
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+
+    There are any number of "resheader" rows that contain simple
+    name/value pairs.
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
+    mimetype set.
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
+    extensible. For a given mimetype the value must be set accordingly:
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
+    read any of the formats listed below.
+
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ui_currentTime" xml:space="preserve">
+    <value>زمان کنونی: </value>
+  </data>
+  <data name="ui_delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="ui_edit" xml:space="preserve">
+    <value>ویرایش</value>
+  </data>
+  <data name="editor_date" xml:space="preserve">
+    <value>تاریخ رویداد:</value>
+  </data>
+  <data name="editor_date_day" xml:space="preserve">
+    <value>روز</value>
+  </data>
+  <data name="editor_date_month" xml:space="preserve">
+    <value>ماه</value>
+  </data>
+  <data name="editor_date_year" xml:space="preserve">
+    <value>سال</value>
+  </data>
+  <data name="editor_name" xml:space="preserve">
+    <value>نام رویداد:</value>
+  </data>
+  <data name="editor_title" xml:space="preserve">
+    <value>ویرایش رویداد</value>
+  </data>
+  <data name="ui_new" xml:space="preserve">
+    <value>جدید</value>
+  </data>
+  <data name="ui_settings" xml:space="preserve">
+    <value>تنظیمات</value>
+  </data>
+  <data name="ui_timerAgo" xml:space="preserve">
+    <value>{0} روز و {1} ساعت و {2} دقیقه و {3} ثانیه پیش</value>
+  </data>
+  <data name="ui_timerLater" xml:space="preserve">
+    <value>{0} روز و {1} ساعت و {2} دقیقه و {3} ثانیه دیگر</value>
+  </data>
+  <data name="ui_version" xml:space="preserve">
+    <value>نسخه</value>
+  </data>
+  <data name="editor_year_bc" xml:space="preserve">
+    <value> ({0:.} پیش از میلاد)</value>
+  </data>
+  <data name="editor_time" xml:space="preserve">
+    <value>زمان رویداد:</value>
+  </data>
+  <data name="editor_time_hour" xml:space="preserve">
+    <value>ساعت</value>
+  </data>
+  <data name="editor_time_minute" xml:space="preserve">
+    <value>دقیقه</value>
+  </data>
+  <data name="editor_time_second" xml:space="preserve">
+    <value>ثانیه</value>
+  </data>
+  <data name="editor_time_timeZone" xml:space="preserve">
+    <value>منطقهٔ زمانی</value>
+  </data>
+  <data name="editor_loop" xml:space="preserve">
+    <value>تکرار</value>
+  </data>
+  <data name="editor_loop_warn" xml:space="preserve">
+    <value>تکرار پس از گذشت زمان تعیین‌شده آغاز می‌شود.</value>
+  </data>
+  <data name="editor_loop_second" xml:space="preserve">
+    <value>ثانیه</value>
+  </data>
+  <data name="editor_loop_minute" xml:space="preserve">
+    <value>دقیقه</value>
+  </data>
+  <data name="editor_loop_hour" xml:space="preserve">
+    <value>ساعت</value>
+  </data>
+  <data name="editor_loop_day" xml:space="preserve">
+    <value>روز</value>
+  </data>
+  <data name="editor_loop_month" xml:space="preserve">
+    <value>ماه</value>
+  </data>
+  <data name="editor_loop_year" xml:space="preserve">
+    <value>سال</value>
+  </data>
+  <data name="editor_save" xml:space="preserve">
+    <value>ذخیره</value>
+  </data>
+  <data name="ui_delete_warn" xml:space="preserve">
+    <value>این رویداد حذف شود؟
+این کار برگشت‌پذیر نیست.</value>
+  </data>
+  <data name="timeZone_neg1200" xml:space="preserve">
+    <value>هر جای زمین (AoE)؛
+جزیرهٔ بیکر، جزیرهٔ هاولند</value>
+  </data>
+  <data name="timeZone_neg1100" xml:space="preserve">
+    <value>ساموآی آمریکا، جزیرهٔ جارویس، آب‌سنگ کینگمن، آب‌سنگ حلقوی میدوی، نیوئه، آب‌سنگ حلقوی پالمیرا</value>
+  </data>
+  <data name="timeZone_neg1000" xml:space="preserve">
+    <value>جزایر کوک، پلی‌نزی فرانسه (بیشتر مناطق)، آب‌سنگ حلقوی جانستون، ایالات متحده (هاوایی)؛
+ایالات متحده (جزایر آندریانوف، جزایر چهار کوه، جزایر نیر، جزایر رت) بدون ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_neg0930" xml:space="preserve">
+    <value>پلی‌نزی فرانسه (جزایر مارکیز)</value>
+  </data>
+  <data name="timeZone_neg0900" xml:space="preserve">
+    <value>پلی‌نزی فرانسه (جزایر گامبیه)؛
+ایالات متحده (آلاسکا (بیشتر مناطق)) بدون ساعت تابستانی؛
+ایالات متحده (جزایر آندریانوف، جزایر چهار کوه، جزایر نیر، جزایر رت) با ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_neg0800" xml:space="preserve">
+    <value>جزیرهٔ کلیپرتون، جزایر پیت‌کرن؛
+کانادا (بریتیش کلمبیا (بیشتر مناطق))، مکزیک (باخا کالیفرنیا)، ایالات متحده (کالیفرنیا، آیداهو (شمال)، نوادا (بیشتر مناطق)، اورگن (بیشتر مناطق)، واشینگتن) بدون ساعت تابستانی؛
+ایالات متحده (آلاسکا (بیشتر مناطق)) با ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_neg0700" xml:space="preserve">
+    <value>کانادا (بریتیش کلمبیا (شمال شرقی)، یوکان)، مکزیک (باخا کالیفرنیا سور، نایاریت (بیشتر مناطق)، سینالوآ، سونورا)، ایالات متحده (آریزونا (بیشتر مناطق))؛
+کانادا (آلبرتا، بریتیش کلمبیا (جنوب شرقی)، قلمروهای شمال غربی، نوناووت (غرب)، ساسکاچوان (ناحیهٔ لویدمینستر))، مکزیک (چی‌واوا (مرز شمال غربی))، ایالات متحده (آریزونا (سرزمین ناواهو)، کلرادو، آیداهو (بیشتر مناطق)، کانزاس (غرب)، مونتانا، نبراسکا (غرب)، نیومکزیکو، نوادا (مرز شمال شرقی)، داکوتای شمالی (جنوب غربی)، اورگن (شرق)، داکوتای جنوبی (غرب)، تگزاس (غرب)، یوتا، وایومینگ) بدون ساعت تابستانی؛
+کانادا (بریتیش کلمبیا (بیشتر مناطق))، مکزیک (باخا کالیفرنیا)، ایالات متحده (کالیفرنیا، آیداهو (شمال)، نوادا (بیشتر مناطق)، اورگن (بیشتر مناطق)، واشینگتن) با ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_neg0600" xml:space="preserve">
+    <value>بلیز، کانادا (ساسکاچوان (بیشتر مناطق))، کاستاریکا، اکوادور (گالاپاگوس)، السالوادور، گواتمالا، هندوراس، مکزیک (بیشتر مناطق)، نیکاراگوئه؛
+کانادا (منیتوبا، نوناووت (مرکز)، انتاریو (غرب))، شیلی (جزیرهٔ ایستر)، مکزیک (مرز شمال شرقی)، ایالات متحده (آلاباما، آرکانزاس، فلوریدا (شمال غربی)، ایلینوی، ایندیانا (شمال غربی، جنوب غربی)، آیووا، کانزاس (بیشتر مناطق)، کنتاکی (غرب)، لوئیزیانا، میشیگان (مرز شمال غربی)، مینه‌سوتا، می‌سی‌سی‌پی، میزوری، نبراسکا (بیشتر مناطق)، داکوتای شمالی (بیشتر مناطق)، اکلاهما، داکوتای جنوبی (بیشتر مناطق)، تنسی (بیشتر مناطق)، تگزاس (بیشتر مناطق)، ویسکانسین) بدون ساعت تابستانی؛
+کانادا (آلبرتا، بریتیش کلمبیا (جنوب شرقی)، قلمروهای شمال غربی، نوناووت (غرب)، ساسکاچوان (ناحیهٔ لویدمینستر))، مکزیک (چی‌واوا (مرز شمال غربی))، ایالات متحده (آریزونا (سرزمین ناواهو)، کلرادو، آیداهو (بیشتر مناطق)، کانزاس (غرب)، مونتانا، نبراسکا (غرب)، نیومکزیکو، نوادا (مرز شمال شرقی)، داکوتای شمالی (جنوب غربی)، اورگن (شرق)، داکوتای جنوبی (غرب)، تگزاس (غرب)، یوتا، وایومینگ) با ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_neg0500" xml:space="preserve">
+    <value>برزیل (آکری، آمازوناس (جنوب غربی))، کانادا (آتیکوکن، میشکیگوگامانگ، جزیرهٔ ساوت‌همپتون)، جزایر کِیمن، کلمبیا، اکوادور (بیشتر مناطق)، جامائیکا، مکزیک (کینتانا رو)، جزیرهٔ ناواسا، پاناما، پرو؛
+باهاما، کانادا (نوناووت (شرق)، انتاریو (بیشتر مناطق)، کبک (بیشتر مناطق))، کوبا، هائیتی، جزایر تورکس و کایکوس، ایالات متحده (کنتیکت، دلاور، ناحیهٔ کلمبیا، فلوریدا (بیشتر مناطق)، جورجیا، ایندیانا (بیشتر مناطق)، کنتاکی (شرق)، مین، مریلند، ماساچوست، میشیگان (بیشتر مناطق)، نیوهمپشایر، نیوجرسی، نیویورک، کارولینای شمالی، اوهایو، پنسیلوانیا، رود آیلند، کارولینای جنوبی، تنسی (شرق)، ورمانت، ویرجینیا، ویرجینیای غربی) بدون ساعت تابستانی؛
+کانادا (منیتوبا، نوناووت (مرکز)، انتاریو (غرب))، شیلی (جزیرهٔ ایستر)، مکزیک (مرز شمال شرقی)، ایالات متحده (آلاباما، آرکانزاس، فلوریدا (شمال غربی)، ایلینوی، ایندیانا (شمال غربی، جنوب غربی)، آیووا، کانزاس (بیشتر مناطق)، کنتاکی (غرب)، لوئیزیانا، میشیگان (مرز شمال غربی)، مینه‌سوتا، می‌سی‌سی‌پی، میزوری، نبراسکا (بیشتر مناطق)، داکوتای شمالی (بیشتر مناطق)، اکلاهما، داکوتای جنوبی (بیشتر مناطق)، تنسی (بیشتر مناطق)، تگزاس (بیشتر مناطق)، ویسکانسین) با ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_neg0400" xml:space="preserve">
+    <value>آنگویلا، آنتیگوا و باربودا، آروبا، باربادوس، بولیوی، برزیل (آمازوناس (بیشتر مناطق)، ماتو گروسو، ماتو گروسو دو سول، روندونیا، رورایما)، جزایر ویرجین بریتانیا، کانادا (کبک (شرق))، جزایر کارائیب هلند، کوراسائو، دومینیکا، جمهوری دومینیکن، گرنادا، گوادلوپ، گویان، مارتینیک، مونت‌سرات، پورتوریکو، سن بارتلمی، سنت کیتس و نویس، سنت لوسیا، سن مارتن، سنت وینسنت و گرنادین‌ها، سنت مارتن، ترینیداد و توباگو، جزایر ویرجین ایالات متحده، ونزوئلا؛
+برمودا، کانادا (لابرادور (بیشتر مناطق)، نیوبرانزویک، نوا اسکوشیا، جزیرهٔ پرنس ادوارد)، شیلی (بیشتر مناطق)، گرینلند (پایگاه فضایی پیتوفیک) بدون ساعت تابستانی؛
+باهاما، کانادا (نوناووت (شرق)، انتاریو (بیشتر مناطق)، کبک (بیشتر مناطق))، کوبا، هائیتی، جزایر تورکس و کایکوس، ایالات متحده (کنتیکت، دلاور، ناحیهٔ کلمبیا، فلوریدا (بیشتر مناطق)، جورجیا، ایندیانا (بیشتر مناطق)، کنتاکی (شرق)، مین، مریلند، ماساچوست، میشیگان (بیشتر مناطق)، نیوهمپشایر، نیوجرسی، نیویورک، کارولینای شمالی، اوهایو، پنسیلوانیا، رود آیلند، کارولینای جنوبی، تنسی (شرق)، ورمانت، ویرجینیا، ویرجینیای غربی) با ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_neg0330" xml:space="preserve">
+    <value>کانادا (نیوفاندلند، لابرادور (جنوب شرقی)) بدون ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_neg0300" xml:space="preserve">
+    <value>آرژانتین، برزیل (بیشتر مناطق)، شیلی (آیسن، ماژلان)، جزایر فالکلند، گویان فرانسه، پاراگوئه، سورینام، اروگوئه؛
+سن پیر و میکلون بدون ساعت تابستانی؛
+برمودا، کانادا (لابرادور (بیشتر مناطق)، نیوبرانزویک، نوا اسکوشیا، جزیرهٔ پرنس ادوارد)، شیلی (بیشتر مناطق)، گرینلند (پایگاه فضایی پیتوفیک) با ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_neg0230" xml:space="preserve">
+    <value>کانادا (نیوفاندلند، لابرادور (جنوب شرقی)) با ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_neg0200" xml:space="preserve">
+    <value>برزیل (فرناندو دی نورونیا)، جورجیای جنوبی و جزایر ساندویچ جنوبی؛
+گرینلند (بیشتر مناطق) بدون ساعت تابستانی؛
+سن پیر و میکلون با ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_neg0100" xml:space="preserve">
+    <value>کیپ‌ورد؛
+پرتغال (آزور) بدون ساعت تابستانی؛
+گرینلند (بیشتر مناطق) با ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_pos0000" xml:space="preserve">
+    <value>بورکینافاسو، گامبیا، غنا، گرینلند (پارک ملی (ساحل شرقی))، گینه، گینهٔ بیسائو، ایسلند، ساحل عاج، لیبریا، مالی، موریتانی، سنت هلنا، اسنشن و تریستان دا کونا، سنگال، سیرالئون، سائوتومه و پرنسیپ، توگو؛
+جزایر فارو، گرنزی، ایرلند، جزیرهٔ من، جرزی، پرتغال (بیشتر مناطق)، اسپانیا (جزایر قناری)، بریتانیا بدون ساعت تابستانی؛
+پرتغال (آزور) با ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_pos0048" xml:space="preserve">
+    <value>پادشاهی الئوره بدون ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_pos0100" xml:space="preserve">
+    <value>الجزایر، آنگولا، بنین، کامرون، جمهوری آفریقای مرکزی، چاد، جمهوری کنگو، جمهوری دموکراتیک کنگو (اکواتور، کینشاسا، کنگوی مرکزی، کوانگو، کویلو، مایی ندومبه، مونگالا، اوبانگی شمالی، اوبانگی جنوبی، چوآپا)، گینهٔ استوایی، گابن، مراکش، نیجر، نیجریه، تونس؛
+آلبانی، آندورا، اتریش، بلژیک، بوسنی و هرزگوین، کرواسی، جمهوری چک، دانمارک، فرانسه (بخش اروپایی)، آلمان، جبل‌الطارق، مجارستان، ایتالیا، لیختن‌اشتاین، لوکزامبورگ، مالت، موناکو، مونته‌نگرو، هلند (بخش اروپایی)، مقدونیهٔ شمالی، نروژ، لهستان، سان‌مارینو، صربستان، اسلواکی، اسلوونی، اسپانیا (بیشتر مناطق)، سوئد، سوئیس، واتیکان بدون ساعت تابستانی؛
+جزایر فارو، گرنزی، ایرلند، جزیرهٔ من، جرزی، پرتغال (بیشتر مناطق)، اسپانیا (جزایر قناری)، بریتانیا با ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_pos0148" xml:space="preserve">
+    <value>پادشاهی الئوره با ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_pos0200" xml:space="preserve">
+    <value>بوتسوانا، بوروندی، جمهوری دموکراتیک کنگو (بیشتر مناطق)، اسواتینی، لسوتو، لیبی، مالاوی، موزامبیک، نامیبیا، روسیه (کالینینگراد)، رواندا، آفریقای جنوبی (بیشتر مناطق)، سودان جنوبی، سودان، زامبیا، زیمبابوه؛
+آکروتیری و دکلیا، بلغارستان، قبرس، مصر، استونی، فنلاند، یونان، اسرائیل، لتونی، لبنان، لیتوانی، مولداوی، فلسطین، رومانی، اوکراین (بیشتر مناطق) بدون ساعت تابستانی؛
+آلبانی، آندورا، اتریش، بلژیک، بوسنی و هرزگوین، کرواسی، جمهوری چک، دانمارک، فرانسه (بخش اروپایی)، آلمان، جبل‌الطارق، مجارستان، ایتالیا، لیختن‌اشتاین، لوکزامبورگ، مالت، موناکو، مونته‌نگرو، هلند (بخش اروپایی)، مقدونیهٔ شمالی، نروژ، لهستان، سان‌مارینو، صربستان، اسلواکی، اسلوونی، اسپانیا (بیشتر مناطق)، سوئد، سوئیس، واتیکان با ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_pos0300" xml:space="preserve">
+    <value>بحرین، بلاروس، کومور، جیبوتی، اریتره، اتیوپی، سرزمین‌های جنوبی و جنوبگان فرانسه (جزایر پراکنده)، عراق، اردن، کنیا، کویت، ماداگاسکار، مایوت، قطر، روسیه (بیشتر بخش اروپایی)، عربستان سعودی، سومالی، آفریقای جنوبی (جزایر پرنس ادوارد)، سوریه، تانزانیا، ترکیه، اوگاندا، اوکراین (مناطق اشغالی)، یمن؛
+آکروتیری و دکلیا، بلغارستان، قبرس، مصر، استونی، فنلاند، یونان، اسرائیل، لتونی، لبنان، لیتوانی، مولداوی، فلسطین، رومانی، اوکراین (بیشتر مناطق) با ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_pos0330" xml:space="preserve">
+    <value>ایران</value>
+  </data>
+  <data name="timeZone_pos0400" xml:space="preserve">
+    <value>ارمنستان، جمهوری آذربایجان، سرزمین‌های جنوبی و جنوبگان فرانسه (جزایر کروزِه)، گرجستان، موریس، عمان، روسیه (آستراخان، سامارا، ساراتوف، اودمورتیا، اولیانوفسک)، رئونیون، سیشل، امارات متحدهٔ عربی</value>
+  </data>
+  <data name="timeZone_pos0430" xml:space="preserve">
+    <value>افغانستان</value>
+  </data>
+  <data name="timeZone_pos0500" xml:space="preserve">
+    <value>سرزمین‌های جنوبی و جنوبگان فرانسه (جزایر کرگولن، جزیرهٔ سن پل، جزیرهٔ آمستردام)، جزیرهٔ هرد و جزایر مک‌دونالد، قزاقستان، مالدیو، پاکستان، روسیه (باشقیرستان، چلیابینسک، خانتی مانسی، کورگان، اورنبورگ، پرم، سوردلوفسک، تیومن، یامالیا)، تاجیکستان، ترکمنستان، ازبکستان</value>
+  </data>
+  <data name="timeZone_pos0530" xml:space="preserve">
+    <value>هند، سری‌لانکا</value>
+  </data>
+  <data name="timeZone_pos0545" xml:space="preserve">
+    <value>نپال</value>
+  </data>
+  <data name="timeZone_pos0600" xml:space="preserve">
+    <value>بنگلادش، بوتان، قلمرو بریتانیا در اقیانوس هند، قرقیزستان، روسیه (اومسک)</value>
+  </data>
+  <data name="timeZone_pos0630" xml:space="preserve">
+    <value>جزایر کوکوس، میانمار (برمه)</value>
+  </data>
+  <data name="timeZone_pos0700" xml:space="preserve">
+    <value>کامبوج، جزیرهٔ کریسمس، اندونزی (سوماترا، جاوه، کالیمانتان غربی، کالیمانتان مرکزی)، لائوس، مغولستان (بایان اولگی، خوود، اووس)، روسیه (سرزمین آلتای، جمهوری آلتای، کمروو، خاکاسیا، کراسنویارسک، نووسیبیرسک، تومسک، تووا)، تایلند، ویتنام</value>
+  </data>
+  <data name="timeZone_pos0800" xml:space="preserve">
+    <value>استرالیا (استرالیای غربی)، برونئی، چین، اندونزی (کالیمانتان جنوبی، کالیمانتان شرقی، کالیمانتان شمالی، سولاوسی، جزایر سوندای کوچک)، مالزی، مغولستان (بیشتر مناطق)، فیلیپین، روسیه (بوریاتیا، ایرکوتسک)، سنگاپور</value>
+  </data>
+  <data name="timeZone_pos0845" xml:space="preserve">
+    <value>استرالیا (یوکلا)</value>
+  </data>
+  <data name="timeZone_pos0900" xml:space="preserve">
+    <value>اندونزی (جزایر ملوک، گینهٔ نو غربی)، ژاپن، کرهٔ شمالی، پالائو، روسیه (آمور، ساخا (بیشتر مناطق)، سرزمین زابایکالسکی)، کرهٔ جنوبی، تیمور-لسته</value>
+  </data>
+  <data name="timeZone_pos0930" xml:space="preserve">
+    <value>استرالیا (قلمرو شمالی)؛
+استرالیا (استرالیای جنوبی، شهرستان یانکووینا) بدون ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_pos1000" xml:space="preserve">
+    <value>استرالیا (کوئینزلند)، گوام، میکرونزی (چوک، یاپ)، جزایر ماریانای شمالی، پاپوا گینهٔ نو (بیشتر مناطق)، روسیه (استان خودمختار یهودی، خاباروفسک، پریمورسکی، ساخا (مرکز شرقی))؛
+استرالیا (قلمرو پایتخت استرالیا، قلمرو خلیج جرویس، نیو ساوت ولز (بیشتر مناطق)، تاسمانی، ویکتوریا) بدون ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_pos1030" xml:space="preserve">
+    <value>استرالیا (جزیرهٔ لرد هاو) بدون ساعت تابستانی؛
+استرالیا (استرالیای جنوبی، شهرستان یانکووینا) با ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_pos1100" xml:space="preserve">
+    <value>میکرونزی (کوسرائی، پوناپی)، کالدونیای جدید، پاپوا گینهٔ نو (بوگنویل)، روسیه (ماگادان، ساخا (شرق)، ساخالین)، جزایر سلیمان، وانواتو؛
+جزیرهٔ نورفولک بدون ساعت تابستانی؛
+استرالیا (قلمرو پایتخت استرالیا، قلمرو خلیج جرویس، جزیرهٔ لرد هاو، نیو ساوت ولز (بیشتر مناطق)، تاسمانی، ویکتوریا) با ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_pos1200" xml:space="preserve">
+    <value>فیجی، کیریباتی (جزایر گیلبرت)، جزایر مارشال، نائورو، روسیه (چوکوتکا، کامچاتکا)، تووالو، جزیرهٔ ویک، والیس و فوتونا؛
+نیوزیلند (بیشتر مناطق) بدون ساعت تابستانی؛
+جزیرهٔ نورفولک با ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_pos1245" xml:space="preserve">
+    <value>نیوزیلند (جزایر چتم) بدون ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_pos1300" xml:space="preserve">
+    <value>کیریباتی (جزایر فینیکس)، ساموآ، توکلائو، تونگا؛
+نیوزیلند (بیشتر مناطق) با ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_pos1345" xml:space="preserve">
+    <value>نیوزیلند (جزایر چتم) با ساعت تابستانی</value>
+  </data>
+  <data name="timeZone_pos1400" xml:space="preserve">
+    <value>کیریباتی (جزایر لاین)</value>
+  </data>
+  <data name="settings_language" xml:space="preserve">
+    <value>زبان</value>
+  </data>
+  <data name="settings_save" xml:space="preserve">
+    <value>ذخیرهٔ تنظیمات</value>
+  </data>
+  <data name="ui_settings_language" xml:space="preserve">
+    <value>برای اعمال زبان جدید، برنامه را ببندید و دوباره باز کنید.</value>
+  </data>
+  <data name="ui_settings_language_title" xml:space="preserve">
+    <value>زبان تغییر کرد</value>
+  </data>
+  <data name="ui_search" xml:space="preserve">
+    <value>جستجو…</value>
+  </data>
+  <data name="settings_color" xml:space="preserve">
+    <value>رنگ پس‌زمینه</value>
+  </data>
+  <data name="settings_color_future" xml:space="preserve">
+    <value>آینده</value>
+  </data>
+  <data name="settings_color_past" xml:space="preserve">
+    <value>گذشته</value>
+  </data>
+  <data name="settings_color_distant" xml:space="preserve">
+    <value>دور</value>
+  </data>
+  <data name="color_select" xml:space="preserve">
+    <value>انتخاب رنگ</value>
+  </data>
+  <data name="settings_dateTimeFormat" xml:space="preserve">
+    <value>قالب تاریخ و ساعت</value>
+  </data>
+  <data name="settings_dateTimeFormat_helpUrl" xml:space="preserve">
+    <value>https://learn.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings</value>
+  </data>
+  <data name="color_title" xml:space="preserve">
+    <value>انتخابگر رنگ</value>
+  </data>
+  <data name="settings_default" xml:space="preserve">
+    <value>پیش‌فرض</value>
+  </data>
+  <data name="settings_destination" xml:space="preserve">
+    <value>نمایش زمان رویداد</value>
+  </data>
+  <data name="settings_destination_always" xml:space="preserve">
+    <value>همیشه</value>
+  </data>
+  <data name="settings_destination_future" xml:space="preserve">
+    <value>فقط رویدادهای آینده</value>
+  </data>
+  <data name="settings_destination_none" xml:space="preserve">
+    <value>هرگز</value>
+  </data>
+  <data name="ui_outOfRange" xml:space="preserve">
+    <value>خارج از محدودهٔ نمایش</value>
+  </data>
+  <data name="settings_font" xml:space="preserve">
+    <value>قلم نمایش</value>
+  </data>
+  <data name="settings_font_default" xml:space="preserve">
+    <value>قلم پیش‌فرض</value>
+  </data>
+  <data name="ui_settings_font" xml:space="preserve">
+    <value>برای اعمال قلم جدید، برنامه را ببندید و دوباره باز کنید.</value>
+  </data>
+  <data name="ui_settings_font_title" xml:space="preserve">
+    <value>قلم تغییر کرد</value>
+  </data>
+  <data name="ui_delete_warn_multi" xml:space="preserve">
+    <value>این {0} رویداد حذف شوند؟
+این کار برگشت‌پذیر نیست.</value>
+  </data>
+  <data name="editor_calendar" xml:space="preserve">
+    <value>گاه‌شماری</value>
+  </data>
+  <data name="editor_calendar_gregorian" xml:space="preserve">
+    <value>میلادی</value>
+  </data>
+  <data name="editor_calendar_lunisolar" xml:space="preserve">
+    <value>چینی قمری-شمسی</value>
+  </data>
+  <data name="editor_month_leap" xml:space="preserve">
+    <value> (ماه کبیسهٔ {0})</value>
+  </data>
+  <data name="editor_calendar_alhijri" xml:space="preserve">
+    <value>هجری قمری</value>
+  </data>
+  <data name="editor_year_bh" xml:space="preserve">
+    <value> ({0:.} پیش از هجرت)</value>
+  </data>
+  <data name="settings_gradient" xml:space="preserve">
+    <value>شیب رنگ پس‌زمینه</value>
+  </data>
+  <data name="settings_gradient_logarithm" xml:space="preserve">
+    <value>لگاریتمی</value>
+  </data>
+  <data name="settings_gradient_linear" xml:space="preserve">
+    <value>خطی</value>
+  </data>
+  <data name="settings_gradient_disabled" xml:space="preserve">
+    <value>غیرفعال</value>
+  </data>
+  <data name="settings_gradient_range" xml:space="preserve">
+    <value>بازه (روز)</value>
+  </data>
+  <data name="editor_color" xml:space="preserve">
+    <value>رنگ رویداد</value>
+  </data>
+  <data name="editor_color_warn" xml:space="preserve">
+    <value>این رنگ با میزان کدری تعیین‌شده روی رنگ پس‌زمینه قرار می‌گیرد.</value>
+  </data>
+  <data name="ui_newVersion" xml:space="preserve">
+    <value>به‌روزرسانی موجود است</value>
+  </data>
+  <data name="ui_newestVersion" xml:space="preserve">
+    <value>آخرین نسخه</value>
+  </data>
+  <data name="ui_export_number" xml:space="preserve">
+    <value>خروجی از {0} رویداد</value>
+  </data>
+  <data name="ui_import" xml:space="preserve">
+    <value>وارد کردن</value>
+  </data>
+  <data name="ui_delete_number" xml:space="preserve">
+    <value>حذف {0} رویداد</value>
+  </data>
+  <data name="ui_export" xml:space="preserve">
+    <value>خروجی گرفتن</value>
+  </data>
+  <data name="ui_export_to" xml:space="preserve">
+    <value>ذخیرهٔ خروجی رویدادها در…</value>
+  </data>
+  <data name="ui_export_defaultFilename" xml:space="preserve">
+    <value>خروجی رویدادها</value>
+  </data>
+  <data name="ui_export_complete_title" xml:space="preserve">
+    <value>ذخیرهٔ خروجی انجام شد</value>
+  </data>
+  <data name="ui_export_complete" xml:space="preserve">
+    <value>خروجی {0} رویداد با موفقیت ذخیره شد.</value>
+  </data>
+  <data name="ui_import_warn" xml:space="preserve">
+    <value>{0} رویداد وارد می‌شود و {1} رویداد تکراری نادیده گرفته می‌شود.
+این کار برگشت‌پذیر نیست.</value>
+  </data>
+  <data name="ui_delete_warn_title" xml:space="preserve">
+    <value>هشدار</value>
+  </data>
+  <data name="ui_import_from" xml:space="preserve">
+    <value>وارد کردن رویدادها از…</value>
+  </data>
+  <data name="ui_import_wasted" xml:space="preserve">
+    <value>هیچ رویدادی وارد نمی‌شود. {0} رویداد تکراری نادیده گرفته می‌شود.</value>
+  </data>
+  <data name="editor_calendar_persian" xml:space="preserve">
+    <value>هجری شمسی</value>
+  </data>
+  <data name="editor_calendar_hebrew" xml:space="preserve">
+    <value>عبری</value>
+  </data>
+  <data name="editor_year_leap" xml:space="preserve">
+    <value> (کبیسه)</value>
+  </data>
+  <data name="editor_year_common" xml:space="preserve">
+    <value> (عادی)</value>
+  </data>
+  <data name="ui_event_detail_close" xml:space="preserve">
+    <value>بستن پنجره</value>
+  </data>
+  <data name="ui_event_detail_day" xml:space="preserve">
+    <value>روز</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_hour" xml:space="preserve">
+    <value>ساعت</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_minute" xml:space="preserve">
+    <value>دقیقه</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_second" xml:space="preserve">
+    <value>ثانیه</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_time_out_of_range" xml:space="preserve">
+    <value>زمان رویداد خارج از محدودهٔ نمایش است</value>
+  </data>
+  <data name="ui_event_detail_future" xml:space="preserve">
+    <value>دیگر</value>
+  </data>
+  <data name="ui_event_detail_future_position" xml:space="preserve">
+    <value>after</value>
+    <comment>Use before or after to place the label relative to the countdown.</comment>
+  </data>
+  <data name="ui_event_detail_past" xml:space="preserve">
+    <value>پیش</value>
+  </data>
+  <data name="ui_event_detail_past_position" xml:space="preserve">
+    <value>after</value>
+    <comment>Use before or after to place the label relative to the countdown.</comment>
+  </data>
+  <data name="workspace_CurrentWorkspace" xml:space="preserve">
+    <value>فضای کاری کنونی</value>
+  </data>
+  <data name="workspace_OnlineSync" xml:space="preserve">
+    <value>همگام‌سازی آنلاین</value>
+  </data>
+  <data name="workspace_EditWorkspaces" xml:space="preserve">
+    <value>ویرایش فضاهای کاری</value>
+  </data>
+  <data name="workspace_FileWorkspace" xml:space="preserve">
+    <value>فایل: {0}</value>
+  </data>
+  <data name="workspace_FileError" xml:space="preserve">
+    <value>خواندن یا ذخیره‌سازی فایل ممکن نشد.</value>
+  </data>
+  <data name="workspace_AddWorkspace" xml:space="preserve">
+    <value>افزودن فضای کاری</value>
+  </data>
+  <data name="workspace_WorkspaceName" xml:space="preserve">
+    <value>نام فضای کاری</value>
+  </data>
+  <data name="workspace_DuplicateWorkspace" xml:space="preserve">
+    <value>فضای کاری دیگری با این نام وجود دارد.</value>
+  </data>
+  <data name="workspace_DeleteWorkspace" xml:space="preserve">
+    <value>فضای کاری «{0}» و همهٔ رویدادهای محلی آن حذف شوند؟ این کار برگشت‌پذیر نیست.</value>
+  </data>
+  <data name="workspace_Addresses" xml:space="preserve">
+    <value>نشانی‌های همگام‌سازی آنلاین</value>
+  </data>
+  <data name="workspace_AddAddress" xml:space="preserve">
+    <value>افزودن نشانی همگام‌سازی</value>
+  </data>
+  <data name="workspace_Website" xml:space="preserve">
+    <value>سایت همگام‌سازی</value>
+  </data>
+  <data name="workspace_PageName" xml:space="preserve">
+    <value>نام صفحه</value>
+  </data>
+  <data name="workspace_NameHint" xml:space="preserve">
+    <value>حداقل ۴ نویسه، حساس به حروف بزرگ و کوچک. از عبارت‌های رایج استفاده نکنید.</value>
+  </data>
+  <data name="workspace_Password" xml:space="preserve">
+    <value>گذرواژهٔ صفحه</value>
+  </data>
+  <data name="workspace_PasswordHint" xml:space="preserve">
+    <value>حداقل ۸ نویسه</value>
+  </data>
+  <data name="workspace_Occupied" xml:space="preserve">
+    <value>این صفحه در حال استفاده است</value>
+  </data>
+  <data name="workspace_WrongPassword" xml:space="preserve">
+    <value>گذرواژه نادرست است</value>
+  </data>
+  <data name="workspace_DuplicateAddress" xml:space="preserve">
+    <value>این نشانی از قبل در فهرست است.</value>
+  </data>
+  <data name="workspace_DeleteAddress" xml:space="preserve">
+    <value>این نشانی همگام‌سازی حذف شود؟</value>
+  </data>
+  <data name="workspace_ReleaseAddress" xml:space="preserve">
+    <value>نشانی حذف شد. محتوای صفحه هم پاک شود تا صفحه آزاد شود؟</value>
+  </data>
+  <data name="workspace_ClearPage" xml:space="preserve">
+    <value>پاک کردن صفحه</value>
+  </data>
+  <data name="workspace_ConfirmClearPage" xml:space="preserve">
+    <value>تمام محتوای آنلاین صفحه برای همیشه پاک می‌شود. برای تأیید، گذرواژهٔ صفحهٔ «{0}» را وارد کنید.</value>
+  </data>
+  <data name="workspace_ReleaseFailed" xml:space="preserve">
+    <value>پاک شدن محتوای صفحه تأیید نشد.</value>
+  </data>
+  <data name="workspace_ReadFailed" xml:space="preserve">
+    <value>خواندن ناموفق بود</value>
+  </data>
+  <data name="workspace_Outdated" xml:space="preserve">
+    <value>قدیمی</value>
+  </data>
+  <data name="workspace_Latest" xml:space="preserve">
+    <value>به‌روز</value>
+  </data>
+  <data name="workspace_Checking" xml:space="preserve">
+    <value>در حال بررسی…</value>
+  </data>
+  <data name="workspace_SyncPending" xml:space="preserve">
+    <value>در انتظار همگام‌سازی</value>
+  </data>
+  <data name="workspace_SyncComplete" xml:space="preserve">
+    <value>همگام‌سازی انجام شد</value>
+  </data>
+  <data name="workspace_SyncPartial" xml:space="preserve">
+    <value>همگام‌سازی ناقص</value>
+  </data>
+  <data name="workspace_SyncError" xml:space="preserve">
+    <value>همگام‌سازی ناموفق بود</value>
+  </data>
+  <data name="workspace_SyncNeedsReview" xml:space="preserve">
+    <value>تداخل در همگام‌سازی</value>
+  </data>
+  <data name="workspace_Syncing" xml:space="preserve">
+    <value>در حال همگام‌سازی…</value>
+  </data>
+  <data name="workspace_NoAddresses" xml:space="preserve">
+    <value>نشانی‌ای اضافه نشده است. همگام‌سازی آنلاین این فضای کاری خاموش است.</value>
+  </data>
+  <data name="workspace_Confirm" xml:space="preserve">
+    <value>تأیید</value>
+  </data>
+  <data name="workspace_Cancel" xml:space="preserve">
+    <value>انصراف</value>
+  </data>
+  <data name="workspace_Yes" xml:space="preserve">
+    <value>بله</value>
+  </data>
+  <data name="workspace_No" xml:space="preserve">
+    <value>خیر</value>
+  </data>
+  <data name="workspace_Close" xml:space="preserve">
+    <value>بستن</value>
+  </data>
+  <data name="workspace_SyncFailed" xml:space="preserve">
+    <value>همگام‌سازی انجام نشد. نشانی‌ها را بررسی کنید و دوباره تلاش کنید.</value>
+  </data>
+  <data name="workspace_SyncConflict" xml:space="preserve">
+    <value>رفع تداخل همگام‌سازی</value>
+  </data>
+  <data name="workspace_Local" xml:space="preserve">
+    <value>این دستگاه</value>
+  </data>
+  <data name="workspace_Version" xml:space="preserve">
+    <value>نسخه</value>
+  </data>
+  <data name="workspace_Changes" xml:space="preserve">
+    <value>تغییرات فضای کاری پس از ادغام</value>
+  </data>
+  <data name="workspace_StagedChanges" xml:space="preserve">
+    <value>تغییرات نتیجهٔ موقت ادغام</value>
+  </data>
+  <data name="workspace_Added" xml:space="preserve">
+    <value>رویدادهایی که اضافه می‌شوند</value>
+  </data>
+  <data name="workspace_Removed" xml:space="preserve">
+    <value>رویدادهایی که حذف می‌شوند</value>
+  </data>
+  <data name="workspace_AllEvents" xml:space="preserve">
+    <value>همهٔ رویدادهای نسخهٔ انتخابی</value>
+  </data>
+  <data name="workspace_MergedEvents" xml:space="preserve">
+    <value>همهٔ رویدادها پس از ادغام</value>
+  </data>
+  <data name="workspace_UseVersion" xml:space="preserve">
+    <value>ادغام با فضای کاری کنونی</value>
+  </data>
+  <data name="workspace_ConfirmVersion" xml:space="preserve">
+    <value>نسخهٔ انتخابی با این فضای کاری ادغام و نتیجه ذخیره شود؟</value>
+  </data>
+  <data name="workspace_ConfirmStage" xml:space="preserve">
+    <value>این ادغام فعلاً به‌صورت موقت انجام شود؟</value>
+  </data>
+  <data name="workspace_MergeRules" xml:space="preserve">
+    <value>رویدادهای منحصر به هر طرف حفظ می‌شوند. رویدادهای علامت‌خورده برای حذف، حذف‌شده می‌مانند. اگر دو رویداد شناسهٔ یکسان و محتوای متفاوتی داشته باشند، هر دو حفظ می‌شوند.</value>
+  </data>
+  <data name="workspace_MergeOneVersion" xml:space="preserve">
+    <value>در این مرحله، ادغام نسخهٔ انتخابی موقتی است. همهٔ تغییرات پس از تأیید نهایی با هم ذخیره می‌شوند. اگر پیش از آن پنجرهٔ رفع تداخل را ببندید، همهٔ ادغام‌های موقت لغو می‌شوند.</value>
+  </data>
+  <data name="workspace_SaveStaged" xml:space="preserve">
+    <value>با تأیید آخرین ادغام، همهٔ تغییرات با هم ذخیره می‌شوند. اگر پیش از تأیید پنجرهٔ رفع تداخل را ببندید، همهٔ ادغام‌های موقت لغو می‌شوند.</value>
+  </data>
+  <data name="workspace_StageAdded" xml:space="preserve">
+    <value>ادغام موقت انجام شد. نسخه‌های باقی‌مانده را بررسی کنید.</value>
+  </data>
+  <data name="workspace_StagedVersion" xml:space="preserve">
+    <value>ادغام موقت</value>
+  </data>
+  <data name="workspace_VersionChanged" xml:space="preserve">
+    <value>هنوز تداخلی وجود دارد یا داده‌ها تغییر کرده‌اند. پیش از ادامه، نسخه‌ها را بررسی کنید.</value>
+  </data>
+  <data name="workspace_ExportVersion" xml:space="preserve">
+    <value>خروجی از نسخهٔ انتخابی (.dc2e)</value>
+  </data>
+  <data name="workspace_CredentialsNotice" xml:space="preserve">
+    <value>کلیدهای همگام‌سازی در فایل فضای کاری ذخیره می‌شوند. فایل‌های حاوی نشانی‌های همگام‌سازی را با دیگران به اشتراک نگذارید.</value>
+  </data>
+  <data name="mobile_Back" xml:space="preserve">
+    <value>بازگشت</value>
+  </data>
+  <data name="mobile_Actions" xml:space="preserve">
+    <value>عملیات</value>
+  </data>
+  <data name="mobile_Done" xml:space="preserve">
+    <value>انجام شد</value>
+  </data>
+  <data name="mobile_NoEvents" xml:space="preserve">
+    <value>رویدادی وجود ندارد</value>
+  </data>
+</root>

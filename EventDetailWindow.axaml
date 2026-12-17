@@ -7,12 +7,12 @@
     <Border x:Name="EventBackground">
         <Grid Margin="10" RowDefinitions="6*,1*" RowSpacing="10">
             <Viewbox x:Name="ContentScale" Stretch="Uniform">
-                <Grid x:Name="DetailContent" Width="528" Height="268" RowDefinitions="43,20,29,*,53,0">
+                <Grid x:Name="DetailContent" Width="528" Height="268" RowDefinitions="43,Auto,29,*,53,0">
                     <TextBlock x:Name="EventNameText" VerticalAlignment="Center"
                                FontSize="36" FontWeight="SemiBold" TextAlignment="Center"
                                TextTrimming="CharacterEllipsis" />
 
-                    <TextBlock x:Name="TargetTimeText" Grid.Row="1" VerticalAlignment="Center"
+                    <TextBlock x:Name="TargetTimeText" Grid.Row="1" MinHeight="20" VerticalAlignment="Center"
                                FontSize="16" Foreground="Gray" TextAlignment="Center"
                                TextTrimming="CharacterEllipsis" />
 

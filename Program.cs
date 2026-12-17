@@ -1,5 +1,6 @@
 ﻿using System;
 using Avalonia;
+using Avalonia.Media;
 
 namespace DaysCounter2
 {
@@ -14,9 +15,20 @@ namespace DaysCounter2
 
         // Avalonia configuration, don't remove; also used by visual designer.
         public static AppBuilder BuildAvaloniaApp()
-            => AppBuilder.Configure<App>()
-                .UsePlatformDetect()
-                .WithInterFont()
-                .LogToTrace();
+        {
+            var builder = AppBuilder.Configure<App>().UsePlatformDetect().WithInterFont();
+            if (OperatingSystem.IsMacOS())
+            {
+                // macOS can fall back to LastResort for Persian and Arabic text.
+                builder.With(new FontManagerOptions
+                {
+                    FontFallbacks =
+                    [
+                        new FontFallback { FontFamily = "Geeza Pro", UnicodeRange = UnicodeRange.Parse("U+0600-06FF") }
+                    ]
+                });
+            }
+            return builder.LogToTrace();
+        }
     }
 }

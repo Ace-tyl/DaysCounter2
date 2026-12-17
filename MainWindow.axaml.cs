@@ -215,16 +215,7 @@ namespace DaysCounter2
                 // Construct timer string
                 long destinationJulian = ev.GetDestinationJulian(myNow, myNowJulian);
                 long delta = destinationJulian - myNowJulian;
-                string timerText = "";
-                if (delta >= 0)
-                {
-                    timerText = string.Format(Lang.Resources.ui_timerLater, delta / 86400, delta / 3600 % 24, delta / 60 % 60, delta % 60);
-                }
-                else
-                {
-                    long fdelta = -delta;
-                    timerText = string.Format(Lang.Resources.ui_timerAgo, fdelta / 86400, fdelta / 3600 % 24, fdelta / 60 % 60, fdelta % 60);
-                }
+                string timerText = EventPresentation.FormatTimer(delta, culture);
                 // Construct destination text
                 string destinationText = "";
                 if (App.settings.destinationShowingMode != (byte)DestinationShowingModes.None
@@ -309,7 +300,7 @@ namespace DaysCounter2
             }
             else
             {
-                ExportButton.Content = string.Format(Lang.Resources.ui_export_number, items);
+                ExportButton.Content = DisplayNumbers.Counts(Lang.Resources.ui_export_number, items);
                 ExportButton.IsEnabled = true;
             }
         }
@@ -361,7 +352,7 @@ namespace DaysCounter2
                 else
                 {
                     EditButton.IsEnabled = false;
-                    DeleteButton.Content = string.Format(Lang.Resources.ui_delete_number, TimerList.SelectedItems.Count);
+                    DeleteButton.Content = DisplayNumbers.Counts(Lang.Resources.ui_delete_number, TimerList.SelectedItems.Count);
                     UpdateExportButtonContent(TimerList.SelectedItems.Count);
                 }
             }
@@ -376,7 +367,7 @@ namespace DaysCounter2
             var selectedUuids = TimerList.SelectedItems.Cast<DisplayedEvent>().Select(e => e.uuid).ToHashSet();
             int selectedItemsCount = selectedUuids.Count;
             string question = selectedItemsCount == 1 ? Lang.Resources.ui_delete_warn
-                : string.Format(Lang.Resources.ui_delete_warn_multi, selectedItemsCount);
+                : DisplayNumbers.Counts(Lang.Resources.ui_delete_warn_multi, selectedItemsCount);
             if (!await WorkspaceViews.ConfirmAsync(this, question)) return;
             SaveEvents(events.Where(ev => !selectedUuids.Contains(ev.uuid)).ToList());
         }
@@ -508,7 +499,7 @@ namespace DaysCounter2
                 }
                 finally { file.Dispose(); }
                 var msgbox = MessageBoxManager.GetMessageBoxStandard(Lang.Resources.ui_export_complete_title,
-                    string.Format(Lang.Resources.ui_export_complete, exportedEvents.Count));
+                    DisplayNumbers.Counts(Lang.Resources.ui_export_complete, exportedEvents.Count));
                 await msgbox.ShowWindowDialogAsync(this);
             }
         }
@@ -547,13 +538,13 @@ namespace DaysCounter2
                 if (willInsertEvents.Count == 0)
                 {
                     var msgbox = MessageBoxManager.GetMessageBoxStandard(Lang.Resources.ui_import,
-                        string.Format(Lang.Resources.ui_import_wasted, newEvents.Count));
+                        DisplayNumbers.Counts(Lang.Resources.ui_import_wasted, newEvents.Count));
                     await msgbox.ShowWindowDialogAsync(this);
                 }
                 else
                 {
                     var msgbox = MessageBoxManager.GetMessageBoxStandard(Lang.Resources.ui_import,
-                        string.Format(Lang.Resources.ui_import_warn, willInsertEvents.Count, newEvents.Count - willInsertEvents.Count), MsBox.Avalonia.Enums.ButtonEnum.OkCancel);
+                        DisplayNumbers.Counts(Lang.Resources.ui_import_warn, willInsertEvents.Count, newEvents.Count - willInsertEvents.Count), MsBox.Avalonia.Enums.ButtonEnum.OkCancel);
                     var msgboxResult = await msgbox.ShowWindowDialogAsync(this);
                     if (msgboxResult == MsBox.Avalonia.Enums.ButtonResult.Ok)
                     {

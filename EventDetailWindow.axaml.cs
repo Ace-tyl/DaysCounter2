@@ -31,7 +31,7 @@ namespace DaysCounter2
         {
             this.currentEvent = currentEvent;
             this.getListSurface = getListSurface;
-            culture = CultureInfo.CreateSpecificCulture(App.settings.languageId);
+            culture = CultureInfo.CreateSpecificCulture(Lang.Resources.Culture?.Name ?? App.settings.languageId);
 
             InitializeComponent();
             initialWidth = Width;
@@ -81,8 +81,7 @@ namespace DaysCounter2
             ShowAmount(MinuteNumber, MinuteUnit, minutes, Lang.Resources.ui_event_detail_minute);
             ShowAmount(SecondNumber, SecondUnit, seconds, Lang.Resources.ui_event_detail_second);
 
-            string duration = delta < 0 ? Lang.Resources.ui_timerAgo : Lang.Resources.ui_timerLater;
-            ToolTip.SetTip(DaysText, string.Format(culture, duration, days, hours, minutes, seconds));
+            ToolTip.SetTip(DaysText, EventPresentation.FormatTimer(delta, culture));
         }
 
         private void ResizeText(double width, double height)
@@ -130,8 +129,8 @@ namespace DaysCounter2
 
         private void ShowAmount(Run number, Run unit, long amount, string label)
         {
-            number.Text = amount.ToString(culture);
-            unit.Text = "\u202f" + EventPresentation.SelectUnit(label, amount);
+            number.Text = DisplayNumbers.Format(amount.ToString(culture), culture);
+            unit.Text = "\u202f" + EventPresentation.SelectUnit(label, amount, culture);
         }
 
         private void CloseWindowButton_Click(object? sender, RoutedEventArgs e)

@@ -1,0 +1,764 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+
+    Version 2.0
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
+    associated with the data types.
+
+    Example:
+
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+
+    There are any number of "resheader" rows that contain simple
+    name/value pairs.
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
+    mimetype set.
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
+    extensible. For a given mimetype the value must be set accordingly:
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
+    read any of the formats listed below.
+
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ui_currentTime" xml:space="preserve">
+    <value>Waktu saat ini: </value>
+  </data>
+  <data name="ui_delete" xml:space="preserve">
+    <value>Hapus</value>
+  </data>
+  <data name="ui_edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="editor_date" xml:space="preserve">
+    <value>Tanggal acara:</value>
+  </data>
+  <data name="editor_date_day" xml:space="preserve">
+    <value>Hari</value>
+  </data>
+  <data name="editor_date_month" xml:space="preserve">
+    <value>Bulan</value>
+  </data>
+  <data name="editor_date_year" xml:space="preserve">
+    <value>Tahun</value>
+  </data>
+  <data name="editor_name" xml:space="preserve">
+    <value>Nama acara:</value>
+  </data>
+  <data name="editor_title" xml:space="preserve">
+    <value>Edit acara</value>
+  </data>
+  <data name="ui_new" xml:space="preserve">
+    <value>Baru</value>
+  </data>
+  <data name="ui_settings" xml:space="preserve">
+    <value>Pengaturan</value>
+  </data>
+  <data name="ui_timerAgo" xml:space="preserve">
+    <value>{0} hari {1} jam {2} mnt {3} dtk lalu</value>
+  </data>
+  <data name="ui_timerLater" xml:space="preserve">
+    <value>{0} hari {1} jam {2} mnt {3} dtk lagi</value>
+  </data>
+  <data name="ui_version" xml:space="preserve">
+    <value>Versi</value>
+  </data>
+  <data name="editor_year_bc" xml:space="preserve">
+    <value> ({0:.} SM)</value>
+  </data>
+  <data name="editor_time" xml:space="preserve">
+    <value>Waktu acara:</value>
+  </data>
+  <data name="editor_time_hour" xml:space="preserve">
+    <value>Jam</value>
+  </data>
+  <data name="editor_time_minute" xml:space="preserve">
+    <value>Menit</value>
+  </data>
+  <data name="editor_time_second" xml:space="preserve">
+    <value>Detik</value>
+  </data>
+  <data name="editor_time_timeZone" xml:space="preserve">
+    <value>Zona waktu</value>
+  </data>
+  <data name="editor_loop" xml:space="preserve">
+    <value>Ulangi</value>
+  </data>
+  <data name="editor_loop_warn" xml:space="preserve">
+    <value>Pengulangan dimulai setelah waktu acara terlewati.</value>
+  </data>
+  <data name="editor_loop_second" xml:space="preserve">
+    <value>Detik</value>
+  </data>
+  <data name="editor_loop_minute" xml:space="preserve">
+    <value>Menit</value>
+  </data>
+  <data name="editor_loop_hour" xml:space="preserve">
+    <value>Jam</value>
+  </data>
+  <data name="editor_loop_day" xml:space="preserve">
+    <value>Hari</value>
+  </data>
+  <data name="editor_loop_month" xml:space="preserve">
+    <value>Bulan</value>
+  </data>
+  <data name="editor_loop_year" xml:space="preserve">
+    <value>Tahun</value>
+  </data>
+  <data name="editor_save" xml:space="preserve">
+    <value>Simpan</value>
+  </data>
+  <data name="ui_delete_warn" xml:space="preserve">
+    <value>Hapus acara ini?
+Tindakan ini tidak dapat dibatalkan!</value>
+  </data>
+  <data name="timeZone_neg1200" xml:space="preserve">
+    <value>Di mana saja di Bumi (AoE);
+Pulau Baker, Pulau Howland</value>
+  </data>
+  <data name="timeZone_neg1100" xml:space="preserve">
+    <value>Samoa Amerika, Pulau Jarvis, Karang Kingman, Atol Midway, Niue, Atol Palmyra</value>
+  </data>
+  <data name="timeZone_neg1000" xml:space="preserve">
+    <value>Kepulauan Cook, Polinesia Prancis (sebagian besar), Atol Johnston, Amerika Serikat (Hawaii);
+Amerika Serikat (Kepulauan Andreanof, Kepulauan Empat Gunung, Kepulauan Near, Kepulauan Rat) (waktu standar)</value>
+  </data>
+  <data name="timeZone_neg0930" xml:space="preserve">
+    <value>Polinesia Prancis (Kepulauan Marquesas)</value>
+  </data>
+  <data name="timeZone_neg0900" xml:space="preserve">
+    <value>Polinesia Prancis (Kepulauan Gambier);
+Amerika Serikat (sebagian besar Alaska) (waktu standar);
+Amerika Serikat (Kepulauan Andreanof, Kepulauan Empat Gunung, Kepulauan Near, Kepulauan Rat) (waktu musim panas)</value>
+  </data>
+  <data name="timeZone_neg0800" xml:space="preserve">
+    <value>Pulau Clipperton, Kepulauan Pitcairn;
+Kanada (sebagian besar British Columbia), Meksiko (Baja California), Amerika Serikat (California, Idaho utara, sebagian besar Nevada, sebagian besar Oregon, Washington) (waktu standar);
+Amerika Serikat (sebagian besar Alaska) (waktu musim panas)</value>
+  </data>
+  <data name="timeZone_neg0700" xml:space="preserve">
+    <value>Kanada (British Columbia timur laut, Yukon), Meksiko (Baja California Sur, sebagian besar Nayarit, Sinaloa, Sonora), Amerika Serikat (sebagian besar Arizona);
+Kanada (Alberta, British Columbia tenggara, Wilayah Barat Laut, Nunavut barat, wilayah Lloydminster di Saskatchewan), Meksiko (perbatasan barat laut Chihuahua), Amerika Serikat (wilayah Navajo di Arizona, Colorado, sebagian besar Idaho, Kansas barat, Montana, Nebraska barat, New Mexico, perbatasan timur laut Nevada, Dakota Utara barat daya, Oregon timur, Dakota Selatan barat, Texas barat, Utah, Wyoming) (waktu standar);
+Kanada (sebagian besar British Columbia), Meksiko (Baja California), Amerika Serikat (California, Idaho utara, sebagian besar Nevada, sebagian besar Oregon, Washington) (waktu musim panas)</value>
+  </data>
+  <data name="timeZone_neg0600" xml:space="preserve">
+    <value>Belize, Kanada (sebagian besar Saskatchewan), Kosta Rika, Ekuador (Galápagos), El Salvador, Guatemala, Honduras, sebagian besar Meksiko, Nikaragua;
+Kanada (Manitoba, Nunavut tengah, Ontario barat), Cile (Pulau Paskah), perbatasan timur laut Meksiko, Amerika Serikat (Alabama, Arkansas, Florida barat laut, Illinois, Indiana barat laut dan barat daya, Iowa, sebagian besar Kansas, Kentucky barat, Louisiana, perbatasan barat laut Michigan, Minnesota, Mississippi, Missouri, sebagian besar Nebraska, sebagian besar Dakota Utara, Oklahoma, sebagian besar Dakota Selatan, sebagian besar Tennessee, sebagian besar Texas, Wisconsin) (waktu standar);
+Kanada (Alberta, British Columbia tenggara, Wilayah Barat Laut, Nunavut barat, wilayah Lloydminster di Saskatchewan), Meksiko (perbatasan barat laut Chihuahua), Amerika Serikat (wilayah Navajo di Arizona, Colorado, sebagian besar Idaho, Kansas barat, Montana, Nebraska barat, New Mexico, perbatasan timur laut Nevada, Dakota Utara barat daya, Oregon timur, Dakota Selatan barat, Texas barat, Utah, Wyoming) (waktu musim panas)</value>
+  </data>
+  <data name="timeZone_neg0500" xml:space="preserve">
+    <value>Brasil (Acre, Amazonas barat daya), Kanada (Atikokan, Mishkeegogamang, Pulau Southampton), Kepulauan Cayman, Kolombia, sebagian besar Ekuador, Jamaika, Meksiko (Quintana Roo), Pulau Navassa, Panama, Peru;
+Bahama, Kanada (Nunavut timur, sebagian besar Ontario, sebagian besar Quebec), Kuba, Haiti, Kepulauan Turks dan Caicos, Amerika Serikat (Connecticut, Delaware, Distrik Columbia, sebagian besar Florida, Georgia, sebagian besar Indiana, Kentucky timur, Maine, Maryland, Massachusetts, sebagian besar Michigan, New Hampshire, New Jersey, New York, Carolina Utara, Ohio, Pennsylvania, Rhode Island, Carolina Selatan, Tennessee timur, Vermont, Virginia, Virginia Barat) (waktu standar);
+Kanada (Manitoba, Nunavut tengah, Ontario barat), Cile (Pulau Paskah), perbatasan timur laut Meksiko, Amerika Serikat (Alabama, Arkansas, Florida barat laut, Illinois, Indiana barat laut dan barat daya, Iowa, sebagian besar Kansas, Kentucky barat, Louisiana, perbatasan barat laut Michigan, Minnesota, Mississippi, Missouri, sebagian besar Nebraska, sebagian besar Dakota Utara, Oklahoma, sebagian besar Dakota Selatan, sebagian besar Tennessee, sebagian besar Texas, Wisconsin) (waktu musim panas)</value>
+  </data>
+  <data name="timeZone_neg0400" xml:space="preserve">
+    <value>Anguilla, Antigua dan Barbuda, Aruba, Barbados, Bolivia, Brasil (sebagian besar Amazonas, Mato Grosso, Mato Grosso do Sul, Rondônia, Roraima), Kepulauan Virgin Britania Raya, Kanada (Quebec timur), Belanda Karibia, Curaçao, Dominika, Republik Dominika, Grenada, Guadeloupe, Guyana, Martinik, Montserrat, Puerto Riko, Saint Barthélemy, Saint Kitts dan Nevis, Saint Lucia, Saint Martin, Saint Vincent dan Grenadine, Sint Maarten, Trinidad dan Tobago, Kepulauan Virgin Amerika Serikat, Venezuela;
+Bermuda, Kanada (sebagian besar Labrador, New Brunswick, Nova Scotia, Pulau Prince Edward), sebagian besar Cile, Greenland (Pangkalan Antariksa Pituffik) (waktu standar);
+Bahama, Kanada (Nunavut timur, sebagian besar Ontario, sebagian besar Quebec), Kuba, Haiti, Kepulauan Turks dan Caicos, Amerika Serikat (Connecticut, Delaware, Distrik Columbia, sebagian besar Florida, Georgia, sebagian besar Indiana, Kentucky timur, Maine, Maryland, Massachusetts, sebagian besar Michigan, New Hampshire, New Jersey, New York, Carolina Utara, Ohio, Pennsylvania, Rhode Island, Carolina Selatan, Tennessee timur, Vermont, Virginia, Virginia Barat) (waktu musim panas)</value>
+  </data>
+  <data name="timeZone_neg0330" xml:space="preserve">
+    <value>Kanada (Newfoundland, Labrador tenggara) (waktu standar)</value>
+  </data>
+  <data name="timeZone_neg0300" xml:space="preserve">
+    <value>Argentina, sebagian besar Brasil, Cile (Aysén, Magallanes), Kepulauan Falkland, Guyana Prancis, Paraguay, Suriname, Uruguay;
+Saint Pierre dan Miquelon (waktu standar);
+Bermuda, Kanada (sebagian besar Labrador, New Brunswick, Nova Scotia, Pulau Prince Edward), sebagian besar Cile, Greenland (Pangkalan Antariksa Pituffik) (waktu musim panas)</value>
+  </data>
+  <data name="timeZone_neg0230" xml:space="preserve">
+    <value>Kanada (Newfoundland, Labrador tenggara) (waktu musim panas)</value>
+  </data>
+  <data name="timeZone_neg0200" xml:space="preserve">
+    <value>Brasil (Fernando de Noronha), Georgia Selatan dan Kepulauan Sandwich Selatan;
+Sebagian besar Greenland (waktu standar);
+Saint Pierre dan Miquelon (waktu musim panas)</value>
+  </data>
+  <data name="timeZone_neg0100" xml:space="preserve">
+    <value>Tanjung Verde;
+Portugal (Azores) (waktu standar);
+Sebagian besar Greenland (waktu musim panas)</value>
+  </data>
+  <data name="timeZone_pos0000" xml:space="preserve">
+    <value>Burkina Faso, Gambia, Ghana, Greenland (pesisir timur taman nasional), Guinea, Guinea-Bissau, Islandia, Pantai Gading, Liberia, Mali, Mauritania, Saint Helena, Ascension dan Tristan da Cunha, Senegal, Sierra Leone, São Tomé dan Príncipe, Togo;
+Kepulauan Faroe, Guernsey, Irlandia, Pulau Man, Jersey, sebagian besar Portugal, Spanyol (Kepulauan Canaria), Britania Raya (waktu standar);
+Portugal (Azores) (waktu musim panas)</value>
+  </data>
+  <data name="timeZone_pos0048" xml:space="preserve">
+    <value>Kerajaan Elleore (waktu standar)</value>
+  </data>
+  <data name="timeZone_pos0100" xml:space="preserve">
+    <value>Aljazair, Angola, Benin, Kamerun, Republik Afrika Tengah, Chad, Republik Kongo, Republik Demokratik Kongo (Équateur, Kinshasa, Kongo Tengah, Kwango, Kwilu, Mai-Ndombe, Mongala, Nord-Ubangi, Sud-Ubangi, Tshuapa), Guinea Khatulistiwa, Gabon, Maroko, Niger, Nigeria, Tunisia;
+Albania, Andorra, Austria, Belgia, Bosnia dan Herzegovina, Kroasia, Ceko, Denmark, Prancis metropolitan, Jerman, Gibraltar, Hungaria, Italia, Liechtenstein, Luksemburg, Malta, Monako, Montenegro, Belanda (bagian Eropa), Makedonia Utara, Norwegia, Polandia, San Marino, Serbia, Slowakia, Slovenia, sebagian besar Spanyol, Swedia, Swiss, Vatikan (waktu standar);
+Kepulauan Faroe, Guernsey, Irlandia, Pulau Man, Jersey, sebagian besar Portugal, Spanyol (Kepulauan Canaria), Britania Raya (waktu musim panas)</value>
+  </data>
+  <data name="timeZone_pos0148" xml:space="preserve">
+    <value>Kerajaan Elleore (waktu musim panas)</value>
+  </data>
+  <data name="timeZone_pos0200" xml:space="preserve">
+    <value>Botswana, Burundi, sebagian besar Republik Demokratik Kongo, Eswatini, Lesotho, Libia, Malawi, Mozambik, Namibia, Rusia (Kaliningrad), Rwanda, sebagian besar Afrika Selatan, Sudan Selatan, Sudan, Zambia, Zimbabwe;
+Akrotiri dan Dhekelia, Bulgaria, Siprus, Mesir, Estonia, Finlandia, Yunani, Israel, Latvia, Lebanon, Lituania, Moldova, Palestina, Rumania, sebagian besar Ukraina (waktu standar);
+Albania, Andorra, Austria, Belgia, Bosnia dan Herzegovina, Kroasia, Ceko, Denmark, Prancis metropolitan, Jerman, Gibraltar, Hungaria, Italia, Liechtenstein, Luksemburg, Malta, Monako, Montenegro, Belanda (bagian Eropa), Makedonia Utara, Norwegia, Polandia, San Marino, Serbia, Slowakia, Slovenia, sebagian besar Spanyol, Swedia, Swiss, Vatikan (waktu musim panas)</value>
+  </data>
+  <data name="timeZone_pos0300" xml:space="preserve">
+    <value>Bahrain, Belarus, Komoro, Jibuti, Eritrea, Etiopia, Wilayah Selatan dan Antarktika Prancis (Kepulauan Tersebar), Irak, Yordania, Kenya, Kuwait, Madagaskar, Mayotte, Qatar, Rusia (sebagian besar wilayah Eropa), Arab Saudi, Somalia, Afrika Selatan (Kepulauan Prince Edward), Suriah, Tanzania, Turki, Uganda, Ukraina (wilayah pendudukan), Yaman;
+Akrotiri dan Dhekelia, Bulgaria, Siprus, Mesir, Estonia, Finlandia, Yunani, Israel, Latvia, Lebanon, Lituania, Moldova, Palestina, Rumania, sebagian besar Ukraina (waktu musim panas)</value>
+  </data>
+  <data name="timeZone_pos0330" xml:space="preserve">
+    <value>Iran</value>
+  </data>
+  <data name="timeZone_pos0400" xml:space="preserve">
+    <value>Armenia, Azerbaijan, Wilayah Selatan dan Antarktika Prancis (Kepulauan Crozet), Georgia, Mauritius, Oman, Rusia (Astrakhan, Samara, Saratov, Udmurtia, Ulyanovsk), Réunion, Seychelles, Uni Emirat Arab</value>
+  </data>
+  <data name="timeZone_pos0430" xml:space="preserve">
+    <value>Afganistan</value>
+  </data>
+  <data name="timeZone_pos0500" xml:space="preserve">
+    <value>Wilayah Selatan dan Antarktika Prancis (Kepulauan Kerguelen, Pulau Saint Paul, Pulau Amsterdam), Pulau Heard dan Kepulauan McDonald, Kazakhstan, Maladewa, Pakistan, Rusia (Bashkortostan, Chelyabinsk, Khanty-Mansi, Kurgan, Orenburg, Perm, Sverdlovsk, Tyumen, Yamalia), Tajikistan, Turkmenistan, Uzbekistan</value>
+  </data>
+  <data name="timeZone_pos0530" xml:space="preserve">
+    <value>India, Sri Lanka</value>
+  </data>
+  <data name="timeZone_pos0545" xml:space="preserve">
+    <value>Nepal</value>
+  </data>
+  <data name="timeZone_pos0600" xml:space="preserve">
+    <value>Bangladesh, Bhutan, Wilayah Samudra Hindia Britania, Kirgizstan, Rusia (Omsk)</value>
+  </data>
+  <data name="timeZone_pos0630" xml:space="preserve">
+    <value>Kepulauan Cocos, Myanmar</value>
+  </data>
+  <data name="timeZone_pos0700" xml:space="preserve">
+    <value>Kamboja, Pulau Natal, Indonesia (Sumatra, Jawa, Kalimantan Barat, Kalimantan Tengah), Laos, Mongolia (Bayan-Ölgii, Khovd, Uvs), Rusia (Krai Altai, Republik Altai, Kemerovo, Khakassia, Krasnoyarsk, Novosibirsk, Tomsk, Tuva), Thailand, Vietnam</value>
+  </data>
+  <data name="timeZone_pos0800" xml:space="preserve">
+    <value>Australia (Australia Barat), Brunei, Tiongkok, Indonesia (Kalimantan Selatan, Kalimantan Timur, Kalimantan Utara, Sulawesi, Kepulauan Sunda Kecil), Malaysia, sebagian besar Mongolia, Filipina, Rusia (Buryatia, Irkutsk), Singapura</value>
+  </data>
+  <data name="timeZone_pos0845" xml:space="preserve">
+    <value>Australia (Eucla)</value>
+  </data>
+  <data name="timeZone_pos0900" xml:space="preserve">
+    <value>Indonesia (Kepulauan Maluku, Papua bagian barat), Jepang, Korea Utara, Palau, Rusia (Amur, sebagian besar Sakha, Zabaykalsky), Korea Selatan, Timor Leste</value>
+  </data>
+  <data name="timeZone_pos0930" xml:space="preserve">
+    <value>Australia (Wilayah Utara);
+Australia (Australia Selatan, County Yancowinna) (waktu standar)</value>
+  </data>
+  <data name="timeZone_pos1000" xml:space="preserve">
+    <value>Australia (Queensland), Guam, Mikronesia (Chuuk, Yap), Kepulauan Mariana Utara, sebagian besar Papua Nugini, Rusia (Oblast Otonom Yahudi, Khabarovsk, Primorsky, Sakha tengah bagian timur);
+Australia (Wilayah Ibu Kota Australia, Wilayah Teluk Jervis, sebagian besar New South Wales, Tasmania, Victoria) (waktu standar)</value>
+  </data>
+  <data name="timeZone_pos1030" xml:space="preserve">
+    <value>Australia (Pulau Lord Howe) (waktu standar);
+Australia (Australia Selatan, County Yancowinna) (waktu musim panas)</value>
+  </data>
+  <data name="timeZone_pos1100" xml:space="preserve">
+    <value>Mikronesia (Kosrae, Pohnpei), Kaledonia Baru, Papua Nugini (Bougainville), Rusia (Magadan, Sakha timur, Sakhalin), Kepulauan Solomon, Vanuatu;
+Pulau Norfolk (waktu standar);
+Australia (Wilayah Ibu Kota Australia, Wilayah Teluk Jervis, Pulau Lord Howe, sebagian besar New South Wales, Tasmania, Victoria) (waktu musim panas)</value>
+  </data>
+  <data name="timeZone_pos1200" xml:space="preserve">
+    <value>Fiji, Kiribati (Kepulauan Gilbert), Kepulauan Marshall, Nauru, Rusia (Chukotka, Kamchatka), Tuvalu, Pulau Wake, Wallis dan Futuna;
+Sebagian besar Selandia Baru (waktu standar);
+Pulau Norfolk (waktu musim panas)</value>
+  </data>
+  <data name="timeZone_pos1245" xml:space="preserve">
+    <value>Selandia Baru (Kepulauan Chatham) (waktu standar)</value>
+  </data>
+  <data name="timeZone_pos1300" xml:space="preserve">
+    <value>Kiribati (Kepulauan Phoenix), Samoa, Tokelau, Tonga;
+Sebagian besar Selandia Baru (waktu musim panas)</value>
+  </data>
+  <data name="timeZone_pos1345" xml:space="preserve">
+    <value>Selandia Baru (Kepulauan Chatham) (waktu musim panas)</value>
+  </data>
+  <data name="timeZone_pos1400" xml:space="preserve">
+    <value>Kiribati (Kepulauan Line)</value>
+  </data>
+  <data name="settings_language" xml:space="preserve">
+    <value>Bahasa / Language</value>
+  </data>
+  <data name="settings_save" xml:space="preserve">
+    <value>Simpan pengaturan</value>
+  </data>
+  <data name="ui_settings_language" xml:space="preserve">
+    <value>Perubahan bahasa akan berlaku setelah aplikasi dimulai ulang.</value>
+  </data>
+  <data name="ui_settings_language_title" xml:space="preserve">
+    <value>Bahasa diubah</value>
+  </data>
+  <data name="ui_search" xml:space="preserve">
+    <value>Cari...</value>
+  </data>
+  <data name="settings_color" xml:space="preserve">
+    <value>Warna latar</value>
+  </data>
+  <data name="settings_color_future" xml:space="preserve">
+    <value>Mendatang</value>
+  </data>
+  <data name="settings_color_past" xml:space="preserve">
+    <value>Lampau</value>
+  </data>
+  <data name="settings_color_distant" xml:space="preserve">
+    <value>Jauh</value>
+  </data>
+  <data name="color_select" xml:space="preserve">
+    <value>Pilih warna</value>
+  </data>
+  <data name="settings_dateTimeFormat" xml:space="preserve">
+    <value>Format waktu</value>
+  </data>
+  <data name="settings_dateTimeFormat_helpUrl" xml:space="preserve">
+    <value>https://learn.microsoft.com/id-id/dotnet/standard/base-types/custom-date-and-time-format-strings</value>
+  </data>
+  <data name="color_title" xml:space="preserve">
+    <value>Pemilih warna</value>
+  </data>
+  <data name="settings_default" xml:space="preserve">
+    <value>Bawaan</value>
+  </data>
+  <data name="settings_destination" xml:space="preserve">
+    <value>Waktu tujuan</value>
+  </data>
+  <data name="settings_destination_always" xml:space="preserve">
+    <value>Selalu</value>
+  </data>
+  <data name="settings_destination_future" xml:space="preserve">
+    <value>Hanya acara mendatang</value>
+  </data>
+  <data name="settings_destination_none" xml:space="preserve">
+    <value>Jangan tampilkan</value>
+  </data>
+  <data name="ui_outOfRange" xml:space="preserve">
+    <value>Di luar rentang tampilan</value>
+  </data>
+  <data name="settings_font" xml:space="preserve">
+    <value>Font tampilan</value>
+  </data>
+  <data name="settings_font_default" xml:space="preserve">
+    <value>Font bawaan</value>
+  </data>
+  <data name="ui_settings_font" xml:space="preserve">
+    <value>Perubahan font akan berlaku setelah aplikasi dimulai ulang.</value>
+  </data>
+  <data name="ui_settings_font_title" xml:space="preserve">
+    <value>Font diubah</value>
+  </data>
+  <data name="ui_delete_warn_multi" xml:space="preserve">
+    <value>Hapus {0} acara ini?
+Tindakan ini tidak dapat dibatalkan!</value>
+  </data>
+  <data name="editor_calendar" xml:space="preserve">
+    <value>Kalender</value>
+  </data>
+  <data name="editor_calendar_gregorian" xml:space="preserve">
+    <value>Masehi</value>
+  </data>
+  <data name="editor_calendar_lunisolar" xml:space="preserve">
+    <value>Imlek</value>
+  </data>
+  <data name="editor_month_leap" xml:space="preserve">
+    <value> (Sisipan {0})</value>
+  </data>
+  <data name="editor_calendar_alhijri" xml:space="preserve">
+    <value>Hijriah</value>
+  </data>
+  <data name="editor_year_bh" xml:space="preserve">
+    <value> ({0:.} SH)</value>
+  </data>
+  <data name="settings_gradient" xml:space="preserve">
+    <value>Gradasi latar</value>
+  </data>
+  <data name="settings_gradient_logarithm" xml:space="preserve">
+    <value>Logaritmik</value>
+  </data>
+  <data name="settings_gradient_linear" xml:space="preserve">
+    <value>Linear</value>
+  </data>
+  <data name="settings_gradient_disabled" xml:space="preserve">
+    <value>Nonaktif</value>
+  </data>
+  <data name="settings_gradient_range" xml:space="preserve">
+    <value>Rentang (hari)</value>
+  </data>
+  <data name="editor_color" xml:space="preserve">
+    <value>Warna acara</value>
+  </data>
+  <data name="editor_color_warn" xml:space="preserve">
+    <value>Warna ini melapisi warna latar sesuai tingkat opasitas yang dipilih.</value>
+  </data>
+  <data name="ui_newVersion" xml:space="preserve">
+    <value>Pembaruan tersedia</value>
+  </data>
+  <data name="ui_newestVersion" xml:space="preserve">
+    <value>Versi terbaru</value>
+  </data>
+  <data name="ui_export_number" xml:space="preserve">
+    <value>Ekspor {0} acara</value>
+  </data>
+  <data name="ui_import" xml:space="preserve">
+    <value>Impor</value>
+  </data>
+  <data name="ui_delete_number" xml:space="preserve">
+    <value>Hapus {0} acara</value>
+  </data>
+  <data name="ui_export" xml:space="preserve">
+    <value>Ekspor</value>
+  </data>
+  <data name="ui_export_to" xml:space="preserve">
+    <value>Ekspor acara ke...</value>
+  </data>
+  <data name="ui_export_defaultFilename" xml:space="preserve">
+    <value>Acara yang diekspor</value>
+  </data>
+  <data name="ui_export_complete_title" xml:space="preserve">
+    <value>Ekspor selesai</value>
+  </data>
+  <data name="ui_export_complete" xml:space="preserve">
+    <value>{0} acara berhasil diekspor.</value>
+  </data>
+  <data name="ui_import_warn" xml:space="preserve">
+    <value>{0} acara akan diimpor dan {1} duplikat akan dilewati.
+Tindakan ini tidak dapat dibatalkan!</value>
+  </data>
+  <data name="ui_delete_warn_title" xml:space="preserve">
+    <value>Peringatan</value>
+  </data>
+  <data name="ui_import_from" xml:space="preserve">
+    <value>Impor acara dari...</value>
+  </data>
+  <data name="ui_import_wasted" xml:space="preserve">
+    <value>Tidak ada acara yang akan diimpor. {0} duplikat akan dilewati.</value>
+  </data>
+  <data name="editor_calendar_persian" xml:space="preserve">
+    <value>Persia</value>
+  </data>
+  <data name="editor_calendar_hebrew" xml:space="preserve">
+    <value>Ibrani</value>
+  </data>
+  <data name="editor_year_leap" xml:space="preserve">
+    <value> (Kabisat)</value>
+  </data>
+  <data name="editor_year_common" xml:space="preserve">
+    <value> (Biasa)</value>
+  </data>
+  <data name="ui_event_detail_close" xml:space="preserve">
+    <value>Tutup jendela</value>
+  </data>
+  <data name="ui_event_detail_day" xml:space="preserve">
+    <value>hari</value>
+  </data>
+  <data name="ui_event_detail_hour" xml:space="preserve">
+    <value>jam</value>
+  </data>
+  <data name="ui_event_detail_minute" xml:space="preserve">
+    <value>menit</value>
+  </data>
+  <data name="ui_event_detail_second" xml:space="preserve">
+    <value>detik</value>
+  </data>
+  <data name="ui_event_detail_time_out_of_range" xml:space="preserve">
+    <value>Waktu acara di luar rentang tampilan</value>
+  </data>
+  <data name="ui_event_detail_future" xml:space="preserve">
+    <value>lagi</value>
+  </data>
+  <data name="ui_event_detail_future_position" xml:space="preserve">
+    <value>after</value>
+  </data>
+  <data name="ui_event_detail_past" xml:space="preserve">
+    <value>lalu</value>
+  </data>
+  <data name="ui_event_detail_past_position" xml:space="preserve">
+    <value>after</value>
+  </data>
+  <data name="workspace_CurrentWorkspace" xml:space="preserve">
+    <value>Ruang kerja aktif</value>
+  </data>
+  <data name="workspace_OnlineSync" xml:space="preserve">
+    <value>Sinkronisasi daring</value>
+  </data>
+  <data name="workspace_EditWorkspaces" xml:space="preserve">
+    <value>Kelola ruang kerja</value>
+  </data>
+  <data name="workspace_FileWorkspace" xml:space="preserve">
+    <value>File: {0}</value>
+  </data>
+  <data name="workspace_FileError" xml:space="preserve">
+    <value>File tidak dapat dibaca atau disimpan.</value>
+  </data>
+  <data name="workspace_AddWorkspace" xml:space="preserve">
+    <value>Tambah ruang kerja</value>
+  </data>
+  <data name="workspace_WorkspaceName" xml:space="preserve">
+    <value>Nama ruang kerja</value>
+  </data>
+  <data name="workspace_DuplicateWorkspace" xml:space="preserve">
+    <value>Ruang kerja dengan nama ini sudah ada.</value>
+  </data>
+  <data name="workspace_DeleteWorkspace" xml:space="preserve">
+    <value>Hapus ruang kerja “{0}” beserta semua acara lokalnya? Tindakan ini tidak dapat dibatalkan.</value>
+  </data>
+  <data name="workspace_Addresses" xml:space="preserve">
+    <value>Alamat sinkronisasi daring</value>
+  </data>
+  <data name="workspace_AddAddress" xml:space="preserve">
+    <value>Tambah alamat sinkronisasi</value>
+  </data>
+  <data name="workspace_Website" xml:space="preserve">
+    <value>Situs sinkronisasi</value>
+  </data>
+  <data name="workspace_PageName" xml:space="preserve">
+    <value>Nama halaman</value>
+  </data>
+  <data name="workspace_NameHint" xml:space="preserve">
+    <value>Peka huruf besar dan kecil, minimal 4 karakter. Hindari frasa umum.</value>
+  </data>
+  <data name="workspace_Password" xml:space="preserve">
+    <value>Kata sandi halaman</value>
+  </data>
+  <data name="workspace_PasswordHint" xml:space="preserve">
+    <value>Minimal 8 karakter</value>
+  </data>
+  <data name="workspace_Occupied" xml:space="preserve">
+    <value>Halaman sudah digunakan</value>
+  </data>
+  <data name="workspace_WrongPassword" xml:space="preserve">
+    <value>Kata sandi salah</value>
+  </data>
+  <data name="workspace_DuplicateAddress" xml:space="preserve">
+    <value>Alamat ini sudah ada dalam daftar.</value>
+  </data>
+  <data name="workspace_DeleteAddress" xml:space="preserve">
+    <value>Hapus alamat sinkronisasi ini?</value>
+  </data>
+  <data name="workspace_ReleaseAddress" xml:space="preserve">
+    <value>Alamat dihapus. Kosongkan halaman agar dapat digunakan kembali?</value>
+  </data>
+  <data name="workspace_ClearPage" xml:space="preserve">
+    <value>Kosongkan halaman</value>
+  </data>
+  <data name="workspace_ConfirmClearPage" xml:space="preserve">
+    <value>Semua isi halaman ini akan dihapus secara permanen dari situs. Masukkan kata sandi halaman “{0}” untuk mengonfirmasi.</value>
+  </data>
+  <data name="workspace_ReleaseFailed" xml:space="preserve">
+    <value>Tidak dapat memastikan apakah halaman sudah dikosongkan.</value>
+  </data>
+  <data name="workspace_ReadFailed" xml:space="preserve">
+    <value>Gagal membaca</value>
+  </data>
+  <data name="workspace_Outdated" xml:space="preserve">
+    <value>Belum mutakhir</value>
+  </data>
+  <data name="workspace_Latest" xml:space="preserve">
+    <value>Mutakhir</value>
+  </data>
+  <data name="workspace_Checking" xml:space="preserve">
+    <value>Memeriksa…</value>
+  </data>
+  <data name="workspace_SyncPending" xml:space="preserve">
+    <value>Menunggu sinkronisasi</value>
+  </data>
+  <data name="workspace_SyncComplete" xml:space="preserve">
+    <value>Sinkronisasi selesai</value>
+  </data>
+  <data name="workspace_SyncPartial" xml:space="preserve">
+    <value>Sinkronisasi sebagian</value>
+  </data>
+  <data name="workspace_SyncError" xml:space="preserve">
+    <value>Sinkronisasi gagal</value>
+  </data>
+  <data name="workspace_SyncNeedsReview" xml:space="preserve">
+    <value>Konflik sinkronisasi</value>
+  </data>
+  <data name="workspace_Syncing" xml:space="preserve">
+    <value>Menyinkronkan…</value>
+  </data>
+  <data name="workspace_NoAddresses" xml:space="preserve">
+    <value>Belum ada alamat. Sinkronisasi daring nonaktif untuk ruang kerja ini.</value>
+  </data>
+  <data name="workspace_Confirm" xml:space="preserve">
+    <value>Konfirmasi</value>
+  </data>
+  <data name="workspace_Cancel" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="workspace_Yes" xml:space="preserve">
+    <value>Ya</value>
+  </data>
+  <data name="workspace_No" xml:space="preserve">
+    <value>Tidak</value>
+  </data>
+  <data name="workspace_Close" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="workspace_SyncFailed" xml:space="preserve">
+    <value>Sinkronisasi tidak dapat diselesaikan. Periksa alamat dan coba lagi.</value>
+  </data>
+  <data name="workspace_SyncConflict" xml:space="preserve">
+    <value>Atasi konflik sinkronisasi</value>
+  </data>
+  <data name="workspace_Local" xml:space="preserve">
+    <value>Perangkat ini</value>
+  </data>
+  <data name="workspace_Version" xml:space="preserve">
+    <value>Versi</value>
+  </data>
+  <data name="workspace_Changes" xml:space="preserve">
+    <value>Perubahan pada ruang kerja ini setelah penggabungan</value>
+  </data>
+  <data name="workspace_StagedChanges" xml:space="preserve">
+    <value>Perubahan pada hasil penggabungan sementara</value>
+  </data>
+  <data name="workspace_Added" xml:space="preserve">
+    <value>Acara yang akan ditambahkan</value>
+  </data>
+  <data name="workspace_Removed" xml:space="preserve">
+    <value>Acara yang akan dihapus</value>
+  </data>
+  <data name="workspace_AllEvents" xml:space="preserve">
+    <value>Semua acara dalam versi terpilih</value>
+  </data>
+  <data name="workspace_MergedEvents" xml:space="preserve">
+    <value>Semua acara setelah penggabungan</value>
+  </data>
+  <data name="workspace_UseVersion" xml:space="preserve">
+    <value>Gabungkan dengan ruang kerja aktif</value>
+  </data>
+  <data name="workspace_ConfirmVersion" xml:space="preserve">
+    <value>Gabungkan versi terpilih dengan ruang kerja ini dan simpan?</value>
+  </data>
+  <data name="workspace_ConfirmStage" xml:space="preserve">
+    <value>Gabungkan sementara tanpa menyimpan perubahan?</value>
+  </data>
+  <data name="workspace_MergeRules" xml:space="preserve">
+    <value>Acara yang hanya ada di salah satu versi akan dipertahankan. Acara yang ditandai sebagai dihapus akan tetap terhapus. Jika dua acara memiliki ID yang sama tetapi isinya berbeda, keduanya akan dipertahankan.</value>
+  </data>
+  <data name="workspace_MergeOneVersion" xml:space="preserve">
+    <value>Versi terpilih akan digabungkan sementara. Semua perubahan akan disimpan sekaligus setelah konfirmasi terakhir. Jika jendela konflik ditutup sebelum itu, semua hasil penggabungan sementara akan dibuang.</value>
+  </data>
+  <data name="workspace_SaveStaged" xml:space="preserve">
+    <value>Konfirmasi penggabungan terakhir akan menyimpan semua perubahan sekaligus. Jika jendela konflik ditutup sebelum konfirmasi, semua hasil penggabungan sementara akan dibuang.</value>
+  </data>
+  <data name="workspace_StageAdded" xml:space="preserve">
+    <value>Versi digabungkan sementara. Tinjau versi lainnya.</value>
+  </data>
+  <data name="workspace_StagedVersion" xml:space="preserve">
+    <value>Hasil penggabungan sementara</value>
+  </data>
+  <data name="workspace_VersionChanged" xml:space="preserve">
+    <value>Masih ada konflik atau data telah berubah. Tinjau kembali versi yang tersedia sebelum melanjutkan.</value>
+  </data>
+  <data name="workspace_ExportVersion" xml:space="preserve">
+    <value>Ekspor versi terpilih (.dc2e)</value>
+  </data>
+  <data name="workspace_CredentialsNotice" xml:space="preserve">
+    <value>Kunci sinkronisasi disimpan dalam file ruang kerja. Jangan bagikan file yang berisi alamat sinkronisasi.</value>
+  </data>
+  <data name="mobile_Back" xml:space="preserve">
+    <value>Kembali</value>
+  </data>
+  <data name="mobile_Actions" xml:space="preserve">
+    <value>Tindakan</value>
+  </data>
+  <data name="mobile_Done" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="mobile_NoEvents" xml:space="preserve">
+    <value>Tidak ada acara</value>
+  </data>
+</root>

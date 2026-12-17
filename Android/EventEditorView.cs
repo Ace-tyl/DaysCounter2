@@ -94,7 +94,7 @@ internal sealed class EventEditorView : UserControl
             timeZones.Add(new TimeZoneData(timeZone, label, string.Empty));
             timeZones.Sort((left, right) => left.delta.CompareTo(right.delta));
         }
-        timeZonePicker = Picker(Lang.Resources.editor_time_timeZone, timeZones.ConvertAll(zone => zone.name));
+        timeZonePicker = Picker(Lang.Resources.editor_time_timeZone, timeZones.ConvertAll(zone => zone.DisplayName));
         timeZonePicker.FlowDirection = FlowDirection.LeftToRight;
         form.Children.Add(Field(Label(Lang.Resources.editor_time_timeZone), timeZonePicker));
 
@@ -310,12 +310,13 @@ internal sealed class EventEditorView : UserControl
         {
             string era = calendar is CalendarTypes.UmmAlQura or CalendarTypes.Persian
                 ? Lang.Resources.editor_year_bh : Lang.Resources.editor_year_bc;
-            yearLabel.Text += string.Format(era, 1 - selectedYear);
+            yearLabel.Text += DisplayNumbers.Format(string.Format(era, 1 - selectedYear));
         }
 
         if (calendar == CalendarTypes.ChineseLunisolar && month.Value == 0)
         {
-            monthLabel.Text += string.Format(Lang.Resources.editor_month_leap, LunisolarDateTime.GetLeapMonth(selectedYear));
+            monthLabel.Text += DisplayNumbers.Format(string.Format(
+                Lang.Resources.editor_month_leap, LunisolarDateTime.GetLeapMonth(selectedYear)));
         }
     }
 
@@ -418,6 +419,7 @@ internal sealed class EventEditorView : UserControl
         {
             Minimum = minimum, Maximum = maximum, FormatString = format, MinHeight = 44,
             ShowButtonSpinner = false, ParsingNumberStyle = NumberStyles.Integer,
+            TextConverter = DisplayNumbers.InputConverter(Lang.Resources.Culture, format),
             FlowDirection = FlowDirection.LeftToRight
         }, 16);
         if (minimum >= 0)

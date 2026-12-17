@@ -42,8 +42,9 @@ internal static partial class WorkspaceViews
         {
             if (conflict.IsStaged && conflict.Local.SameAs(version)) return Get("StagedVersion");
             string sources = string.Join(", ", version.Sources);
-            return version.Timestamp == DateTimeOffset.UnixEpoch ? sources
-                : $"{version.Timestamp.ToLocalTime():yyyy-MM-dd HH:mm:ss.fff}  ·  {sources}";
+            if (version.Timestamp == DateTimeOffset.UnixEpoch) return sources;
+            string time = version.Timestamp.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss.fff");
+            return $"{DisplayNumbers.Format(time, R.Culture)}  ·  {sources}";
         }
         SyncVersion Selected() => choices[versions.SelectedIndex];
 
@@ -79,7 +80,7 @@ internal static partial class WorkspaceViews
 
         void AddEvents(string title, List<Event> events)
         {
-            preview.Children.Add(Label($"{title} ({events.Count})", true));
+            preview.Children.Add(Label($"{title} ({DisplayNumbers.Format(events.Count.ToString())})", true));
             foreach (var ev in events)
             {
                 var row = new StackPanel { Spacing = 2 };
@@ -141,7 +142,7 @@ internal static partial class WorkspaceViews
                 if (file == null) return;
                 using (var stream = await file.OpenWriteAsync())
                     EventFile.WriteExport(stream, chosen.Events);
-                dialog.Message(string.Format(R.ui_export_complete, chosen.Events.Count));
+                dialog.Message(DisplayNumbers.Counts(R.ui_export_complete, chosen.Events.Count));
             }
             catch (OperationCanceledException) { }
             catch (Exception) { dialog.Message(Get("FileError")); }
@@ -224,7 +225,8 @@ internal static partial class WorkspaceViews
             LoopTypes.Years => R.editor_loop_year,
             _ => "",
         };
-        return ev.loopType == LoopTypes.None ? time + "  ·  " + calendar
+        string summary = ev.loopType == LoopTypes.None ? time + "  ·  " + calendar
             : $"{time}  ·  {calendar}  ·  {R.editor_loop} {ev.loopValue} {unit}";
+        return DisplayNumbers.Format(summary, R.Culture);
     }
 }

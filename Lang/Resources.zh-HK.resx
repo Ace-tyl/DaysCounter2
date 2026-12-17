@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ui_currentTime" xml:space="preserve">
-    <value>當前時間：</value>
+    <value>而家時間：</value>
   </data>
   <data name="ui_delete" xml:space="preserve">
     <value>刪除</value>
@@ -145,16 +145,16 @@
     <value>編輯事件</value>
   </data>
   <data name="ui_new" xml:space="preserve">
-    <value>新建</value>
+    <value>新增</value>
   </data>
   <data name="ui_settings" xml:space="preserve">
     <value>設定</value>
   </data>
   <data name="ui_timerAgo" xml:space="preserve">
-    <value>{0} 日 {1} 個鐘 {2} 分 {3} 秒前</value>
+    <value>{0} 日 {1} 個鐘 {2} 分鐘 {3} 秒前</value>
   </data>
   <data name="ui_timerLater" xml:space="preserve">
-    <value>{0} 日 {1} 個鐘 {2} 分 {3} 秒後</value>
+    <value>{0} 日 {1} 個鐘 {2} 分鐘 {3} 秒後</value>
   </data>
   <data name="ui_version" xml:space="preserve">
     <value>版本</value>
@@ -178,10 +178,10 @@
     <value>時區</value>
   </data>
   <data name="editor_loop" xml:space="preserve">
-    <value>循環</value>
+    <value>重複</value>
   </data>
   <data name="editor_loop_warn" xml:space="preserve">
-    <value>只有過咗設定時間之後先會啟動循環。</value>
+    <value>過咗設定嘅時間，事件先會開始重複。</value>
   </data>
   <data name="editor_loop_second" xml:space="preserve">
     <value>秒</value>
@@ -190,7 +190,7 @@
     <value>分鐘</value>
   </data>
   <data name="editor_loop_hour" xml:space="preserve">
-    <value>鐘頭</value>
+    <value>個鐘</value>
   </data>
   <data name="editor_loop_day" xml:space="preserve">
     <value>日</value>
@@ -202,11 +202,11 @@
     <value>年</value>
   </data>
   <data name="editor_save" xml:space="preserve">
-    <value>保存</value>
+    <value>儲存</value>
   </data>
   <data name="ui_delete_warn" xml:space="preserve">
-    <value>你真係想刪除呢個事件？
-呢個操作係無法撤銷嘅！</value>
+    <value>係咪要刪除呢個事件？
+刪咗就還原唔到㗎喇！</value>
   </data>
   <data name="timeZone_neg1200" xml:space="preserve">
     <value>全球任何地方（AoE）；
@@ -373,16 +373,16 @@
     <value>語言 / Language</value>
   </data>
   <data name="settings_save" xml:space="preserve">
-    <value>保存設定</value>
+    <value>儲存設定</value>
   </data>
   <data name="ui_settings_language" xml:space="preserve">
-    <value>語言修改會喺程式重新啟動之後生效。</value>
+    <value>重新開啟程式之後，就會用新揀嘅語言。</value>
   </data>
   <data name="ui_settings_language_title" xml:space="preserve">
-    <value>語言修改咗</value>
+    <value>已更改語言</value>
   </data>
   <data name="ui_search" xml:space="preserve">
-    <value>搜尋...</value>
+    <value>搜尋…</value>
   </data>
   <data name="settings_color" xml:space="preserve">
     <value>背景顏色</value>
@@ -397,10 +397,10 @@
     <value>遙遠</value>
   </data>
   <data name="color_select" xml:space="preserve">
-    <value>選取顏色</value>
+    <value>揀顏色</value>
   </data>
   <data name="settings_dateTimeFormat" xml:space="preserve">
-    <value>日期時間格式</value>
+    <value>日期同時間格式</value>
   </data>
   <data name="settings_dateTimeFormat_helpUrl" xml:space="preserve">
     <value>https://learn.microsoft.com/zh-hk/dotnet/standard/base-types/custom-date-and-time-format-strings</value>
@@ -415,10 +415,10 @@
     <value>顯示目標時間</value>
   </data>
   <data name="settings_destination_always" xml:space="preserve">
-    <value>一律</value>
+    <value>全部都顯示</value>
   </data>
   <data name="settings_destination_future" xml:space="preserve">
-    <value>僅未來事件</value>
+    <value>淨係顯示未到嘅事件</value>
   </data>
   <data name="settings_destination_none" xml:space="preserve">
     <value>唔顯示</value>
@@ -433,14 +433,14 @@
     <value>預設字體</value>
   </data>
   <data name="ui_settings_font" xml:space="preserve">
-    <value>字體修改會喺程式重新啟動之後生效。</value>
+    <value>重新開啟程式之後，就會用新揀嘅字體。</value>
   </data>
   <data name="ui_settings_font_title" xml:space="preserve">
-    <value>字體修改咗</value>
+    <value>已更改字體</value>
   </data>
   <data name="ui_delete_warn_multi" xml:space="preserve">
-    <value>你係咪真係想刪除呢 {0} 個事件？
-呢個操作係無法撤銷嘅！</value>
+    <value>係咪要刪除呢 {0} 個事件？
+刪咗就還原唔到㗎喇！</value>
   </data>
   <data name="editor_calendar" xml:space="preserve">
     <value>日曆</value>
@@ -470,7 +470,7 @@
     <value>線性</value>
   </data>
   <data name="settings_gradient_disabled" xml:space="preserve">
-    <value>禁用</value>
+    <value>唔用漸變</value>
   </data>
   <data name="settings_gradient_range" xml:space="preserve">
     <value>範圍（日）</value>
@@ -479,13 +479,13 @@
     <value>事件顏色</value>
   </data>
   <data name="editor_color_warn" xml:space="preserve">
-    <value>呢個顏色會以指定嘅不透明度重疊喺背景顏色上面。</value>
+    <value>呢隻顏色會按你設定嘅不透明度，疊喺背景顏色上面。</value>
   </data>
   <data name="ui_newVersion" xml:space="preserve">
-    <value>有可用嘅更新</value>
+    <value>有新版本</value>
   </data>
   <data name="ui_newestVersion" xml:space="preserve">
-    <value>最新版本</value>
+    <value>已經係最新版本</value>
   </data>
   <data name="ui_export_number" xml:space="preserve">
     <value>匯出 {0} 個事件</value>
@@ -500,7 +500,7 @@
     <value>匯出</value>
   </data>
   <data name="ui_export_to" xml:space="preserve">
-    <value>將事件匯出到...</value>
+    <value>將事件匯出到…</value>
   </data>
   <data name="ui_export_defaultFilename" xml:space="preserve">
     <value>匯出嘅事件</value>
@@ -509,20 +509,20 @@
     <value>匯出完成</value>
   </data>
   <data name="ui_export_complete" xml:space="preserve">
-    <value>成功匯出咗 {0} 個文件。</value>
+    <value>成功匯出咗 {0} 個事件。</value>
   </data>
   <data name="ui_import_warn" xml:space="preserve">
-    <value>會匯入 {0} 個事件，而會省略 {1} 個重複嘅事件。
-呢個操作係無法撤銷嘅！</value>
+    <value>會匯入 {0} 個事件，跳過 {1} 個重複嘅事件。
+匯入咗就撤銷唔到㗎喇！</value>
   </data>
   <data name="ui_delete_warn_title" xml:space="preserve">
     <value>警告</value>
   </data>
   <data name="ui_import_from" xml:space="preserve">
-    <value>匯入事件...</value>
+    <value>匯入事件…</value>
   </data>
   <data name="ui_import_wasted" xml:space="preserve">
-    <value>唔會匯入任何事件，同埋會省略 {0} 個重複嘅事件。</value>
+    <value>冇新事件可以匯入，會跳過 {0} 個重複嘅事件。</value>
   </data>
   <data name="editor_calendar_persian" xml:space="preserve">
     <value>波斯曆</value>
@@ -546,7 +546,7 @@
     <value>個鐘</value>
   </data>
   <data name="ui_event_detail_minute" xml:space="preserve">
-    <value>分</value>
+    <value>分鐘</value>
   </data>
   <data name="ui_event_detail_second" xml:space="preserve">
     <value>秒</value>
@@ -555,24 +555,24 @@
     <value>事件時間超出顯示範圍</value>
   </data>
   <data name="ui_event_detail_future" xml:space="preserve">
-    <value>還有</value>
+    <value>仲有</value>
   </data>
   <data name="ui_event_detail_future_position" xml:space="preserve">
     <value>before</value>
     <comment>Use before or after to place the label relative to the countdown.</comment>
   </data>
   <data name="ui_event_detail_past" xml:space="preserve">
-    <value>已經</value>
+    <value>已經過咗</value>
   </data>
   <data name="ui_event_detail_past_position" xml:space="preserve">
     <value>before</value>
     <comment>Use before or after to place the label relative to the countdown.</comment>
   </data>
   <data name="workspace_CurrentWorkspace" xml:space="preserve">
-    <value>目前工作區</value>
+    <value>而家用緊嘅工作區</value>
   </data>
   <data name="workspace_OnlineSync" xml:space="preserve">
-    <value>線上同步</value>
+    <value>網上同步</value>
   </data>
   <data name="workspace_EditWorkspaces" xml:space="preserve">
     <value>編輯工作區</value>
@@ -581,97 +581,97 @@
     <value>檔案：{0}</value>
   </data>
   <data name="workspace_FileError" xml:space="preserve">
-    <value>無法讀取或儲存檔案。</value>
+    <value>讀取唔到或者儲存唔到檔案。</value>
   </data>
   <data name="workspace_AddWorkspace" xml:space="preserve">
-    <value>加入工作區</value>
+    <value>新增工作區</value>
   </data>
   <data name="workspace_WorkspaceName" xml:space="preserve">
     <value>工作區名稱</value>
   </data>
   <data name="workspace_DuplicateWorkspace" xml:space="preserve">
-    <value>已有同名的工作區。</value>
+    <value>已經有工作區用緊呢個名。</value>
   </data>
   <data name="workspace_DeleteWorkspace" xml:space="preserve">
-    <value>確定刪除工作區「{0}」及其中的所有本機事件？此操作無法復原。</value>
+    <value>係咪要刪除工作區「{0}」同入面所有喺呢部機儲存嘅事件？刪咗就還原唔到㗎喇！</value>
   </data>
   <data name="workspace_Addresses" xml:space="preserve">
-    <value>線上同步地址</value>
+    <value>網上同步網址</value>
   </data>
   <data name="workspace_AddAddress" xml:space="preserve">
-    <value>加入同步地址</value>
+    <value>加入同步網址</value>
   </data>
   <data name="workspace_Website" xml:space="preserve">
-    <value>線上同步網站</value>
+    <value>同步網站</value>
   </data>
   <data name="workspace_PageName" xml:space="preserve">
-    <value>頁面名稱</value>
+    <value>網頁名稱</value>
   </data>
   <data name="workspace_NameHint" xml:space="preserve">
-    <value>區分大小寫，至少 4 個字元，請勿使用常用詞語</value>
+    <value>分大小寫，最少 4 個字元，唔好用常見字詞</value>
   </data>
   <data name="workspace_Password" xml:space="preserve">
-    <value>頁面密碼</value>
+    <value>網頁密碼</value>
   </data>
   <data name="workspace_PasswordHint" xml:space="preserve">
-    <value>至少 8 個字元</value>
+    <value>最少 8 個字元</value>
   </data>
   <data name="workspace_Occupied" xml:space="preserve">
-    <value>頁面已被佔用</value>
+    <value>呢個網頁已經有人用緊</value>
   </data>
   <data name="workspace_WrongPassword" xml:space="preserve">
-    <value>密碼錯誤</value>
+    <value>密碼唔啱</value>
   </data>
   <data name="workspace_DuplicateAddress" xml:space="preserve">
-    <value>此同步地址已存在。</value>
+    <value>呢個同步網址已經喺清單入面。</value>
   </data>
   <data name="workspace_DeleteAddress" xml:space="preserve">
-    <value>確定刪除此同步地址？</value>
+    <value>係咪要移除呢個同步網址？</value>
   </data>
   <data name="workspace_ReleaseAddress" xml:space="preserve">
-    <value>此地址已刪除。是否釋放該頁面？</value>
+    <value>已經移除咗呢個網址。係咪要清空埋個網頁，等其他人可以用？</value>
   </data>
   <data name="workspace_ClearPage" xml:space="preserve">
-    <value>清空頁面</value>
+    <value>清空網頁</value>
   </data>
   <data name="workspace_ConfirmClearPage" xml:space="preserve">
-    <value>清空後，頁面上的所有內容都會被刪除，無法復原。請輸入「{0}」的頁面密碼以確認。</value>
+    <value>清空之後，網頁上面所有內容都會永久刪除，冇得還原。請輸入「{0}」嘅網頁密碼確認。</value>
   </data>
   <data name="workspace_ReleaseFailed" xml:space="preserve">
-    <value>無法確認頁面是否已清空。</value>
+    <value>確認唔到個網頁係咪已經清空咗。</value>
   </data>
   <data name="workspace_ReadFailed" xml:space="preserve">
-    <value>讀取失敗</value>
+    <value>讀取唔到</value>
   </data>
   <data name="workspace_Outdated" xml:space="preserve">
-    <value>資料過時</value>
+    <value>資料已過時</value>
   </data>
   <data name="workspace_Latest" xml:space="preserve">
     <value>最新資料</value>
   </data>
   <data name="workspace_Checking" xml:space="preserve">
-    <value>正在檢查…</value>
+    <value>檢查緊…</value>
   </data>
   <data name="workspace_SyncPending" xml:space="preserve">
-    <value>等待同步</value>
+    <value>等緊同步</value>
   </data>
   <data name="workspace_SyncComplete" xml:space="preserve">
     <value>同步完成</value>
   </data>
   <data name="workspace_SyncPartial" xml:space="preserve">
-    <value>部分同步失敗</value>
+    <value>有部分資料同步唔到</value>
   </data>
   <data name="workspace_SyncError" xml:space="preserve">
-    <value>同步失敗</value>
+    <value>同步唔到</value>
   </data>
   <data name="workspace_SyncNeedsReview" xml:space="preserve">
     <value>同步衝突</value>
   </data>
   <data name="workspace_Syncing" xml:space="preserve">
-    <value>正在同步…</value>
+    <value>同步緊…</value>
   </data>
   <data name="workspace_NoAddresses" xml:space="preserve">
-    <value>尚未加入同步地址，目前工作區未啟用線上同步。</value>
+    <value>仲未加入同步網址，呢個工作區暫時唔會喺網上同步。</value>
   </data>
   <data name="workspace_Confirm" xml:space="preserve">
     <value>確認</value>
@@ -680,75 +680,87 @@
     <value>取消</value>
   </data>
   <data name="workspace_Yes" xml:space="preserve">
-    <value>是</value>
+    <value>係</value>
   </data>
   <data name="workspace_No" xml:space="preserve">
-    <value>否</value>
+    <value>唔係</value>
   </data>
   <data name="workspace_Close" xml:space="preserve">
     <value>關閉</value>
   </data>
   <data name="workspace_SyncFailed" xml:space="preserve">
-    <value>同步未完成。請檢查同步地址並重試。</value>
+    <value>未能完成同步。請檢查同步網址，再試多次。</value>
   </data>
   <data name="workspace_SyncConflict" xml:space="preserve">
     <value>解決同步衝突</value>
   </data>
   <data name="workspace_Local" xml:space="preserve">
-    <value>本機</value>
+    <value>呢部機</value>
   </data>
   <data name="workspace_Version" xml:space="preserve">
     <value>資料版本</value>
   </data>
   <data name="workspace_Changes" xml:space="preserve">
-    <value>合併後目前工作區的變更</value>
+    <value>合併之後，呢個工作區有咩改動</value>
   </data>
   <data name="workspace_StagedChanges" xml:space="preserve">
-    <value>相對於暫存結果的變更</value>
+    <value>同暫存結果相比有咩改動</value>
   </data>
   <data name="workspace_Added" xml:space="preserve">
-    <value>將加入的事件</value>
+    <value>會加入嘅事件</value>
   </data>
   <data name="workspace_Removed" xml:space="preserve">
-    <value>將刪除的事件</value>
+    <value>會刪除嘅事件</value>
   </data>
   <data name="workspace_AllEvents" xml:space="preserve">
-    <value>所選版本的全部事件</value>
+    <value>揀咗嘅版本入面所有事件</value>
   </data>
   <data name="workspace_MergedEvents" xml:space="preserve">
-    <value>合併後的全部事件</value>
+    <value>合併之後嘅所有事件</value>
   </data>
   <data name="workspace_UseVersion" xml:space="preserve">
-    <value>與目前工作區合併</value>
+    <value>同呢個工作區合併</value>
   </data>
   <data name="workspace_ConfirmVersion" xml:space="preserve">
-    <value>確定將所選版本與目前工作區合併並儲存？</value>
+    <value>係咪要將你揀嘅版本同呢個工作區合併，再儲存結果？</value>
   </data>
   <data name="workspace_ConfirmStage" xml:space="preserve">
-    <value>確定暫存這次的合併結果？</value>
+    <value>係咪要暫存今次嘅合併結果，遲啲先儲存？</value>
   </data>
   <data name="workspace_MergeRules" xml:space="preserve">
-    <value>合併會保留雙方各自獨有的事件，已標記為刪除的事件不會還原。如果兩個事件的 ID 相同但內容不同，兩者都會保留。</value>
+    <value>淨係其中一邊有嘅事件會保留，標記咗刪除嘅事件就唔會還原。如果兩個事件嘅 ID 一樣，但係內容唔同，兩個都會保留。</value>
   </data>
   <data name="workspace_MergeOneVersion" xml:space="preserve">
-    <value>這次只會暫存所選版本與目前工作區的合併結果。全部確認後才會一次過儲存，提前關閉衝突視窗將放棄所有暫存的合併。</value>
+    <value>今次只會暫存你揀嘅版本同呢個工作區合併嘅結果。全部確認晒先會一次過儲存。如果中途閂咗衝突視窗，所有暫存嘅合併結果都會取消。</value>
   </data>
   <data name="workspace_SaveStaged" xml:space="preserve">
-    <value>確認最後一次合併後會一次過儲存所有合併結果。提前關閉衝突視窗將放棄所有暫存的合併。</value>
+    <value>確認埋最後一次合併，就會一次過儲存所有改動。如果確認之前閂咗衝突視窗，所有暫存嘅合併結果都會取消。</value>
   </data>
   <data name="workspace_StageAdded" xml:space="preserve">
-    <value>合併結果已暫存，請繼續核對其餘版本。</value>
+    <value>暫存咗今次嘅合併結果，請繼續核對其餘版本。</value>
   </data>
   <data name="workspace_StagedVersion" xml:space="preserve">
-    <value>暫存的合併結果</value>
+    <value>暫存咗嘅合併結果</value>
   </data>
   <data name="workspace_VersionChanged" xml:space="preserve">
-    <value>仍有衝突或資料已變更，請繼續核對各版本。</value>
+    <value>仲有衝突未解決，或者資料有改動。請再核對各個版本先繼續。</value>
   </data>
   <data name="workspace_ExportVersion" xml:space="preserve">
-    <value>匯出所選版本 (.dc2e)</value>
+    <value>匯出揀咗嘅版本 (.dc2e)</value>
   </data>
   <data name="workspace_CredentialsNotice" xml:space="preserve">
-    <value>同步金鑰儲存在工作區檔案中。請勿分享含有同步地址的檔案。</value>
+    <value>同步密鑰儲存喺工作區檔案入面。唔好將有同步網址嘅檔案分享畀其他人。</value>
+  </data>
+  <data name="mobile_Back" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="mobile_Actions" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="mobile_Done" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="mobile_NoEvents" xml:space="preserve">
+    <value>暫時冇事件</value>
   </data>
 </root>

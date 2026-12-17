@@ -755,4 +755,16 @@ Operationen är oåterkallelig!</value>
   <data name="workspace_CredentialsNotice" xml:space="preserve">
     <value>Synknycklar sparas i arbetsytans fil. Dela inte filer som innehåller synkadresser.</value>
   </data>
+  <data name="mobile_Back" xml:space="preserve">
+    <value>Tillbaka</value>
+  </data>
+  <data name="mobile_Actions" xml:space="preserve">
+    <value>Åtgärder</value>
+  </data>
+  <data name="mobile_Done" xml:space="preserve">
+    <value>Klar</value>
+  </data>
+  <data name="mobile_NoEvents" xml:space="preserve">
+    <value>Inga händelser</value>
+  </data>
 </root>

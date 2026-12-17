@@ -1,0 +1,770 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+
+    Version 2.0
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
+    associated with the data types.
+
+    Example:
+
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+
+    There are any number of "resheader" rows that contain simple
+    name/value pairs.
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
+    mimetype set.
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
+    extensible. For a given mimetype the value must be set accordingly:
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
+    read any of the formats listed below.
+
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ui_currentTime" xml:space="preserve">
+    <value>השעה כעת: </value>
+  </data>
+  <data name="ui_delete" xml:space="preserve">
+    <value>מחיקה</value>
+  </data>
+  <data name="ui_edit" xml:space="preserve">
+    <value>עריכה</value>
+  </data>
+  <data name="editor_date" xml:space="preserve">
+    <value>תאריך האירוע:</value>
+  </data>
+  <data name="editor_date_day" xml:space="preserve">
+    <value>יום</value>
+  </data>
+  <data name="editor_date_month" xml:space="preserve">
+    <value>חודש</value>
+  </data>
+  <data name="editor_date_year" xml:space="preserve">
+    <value>שנה</value>
+  </data>
+  <data name="editor_name" xml:space="preserve">
+    <value>שם האירוע:</value>
+  </data>
+  <data name="editor_title" xml:space="preserve">
+    <value>עריכת אירוע</value>
+  </data>
+  <data name="ui_new" xml:space="preserve">
+    <value>חדש</value>
+  </data>
+  <data name="ui_settings" xml:space="preserve">
+    <value>הגדרות</value>
+  </data>
+  <data name="ui_timerAgo" xml:space="preserve">
+    <value>לפני {0} י׳ {1} שע׳ {2} דק׳ {3} שנ׳</value>
+  </data>
+  <data name="ui_timerLater" xml:space="preserve">
+    <value>בעוד {0} י׳ {1} שע׳ {2} דק׳ {3} שנ׳</value>
+  </data>
+  <data name="ui_version" xml:space="preserve">
+    <value>גרסה</value>
+  </data>
+  <data name="editor_year_bc" xml:space="preserve">
+    <value> ({0:.} לפנה״ס)</value>
+  </data>
+  <data name="editor_time" xml:space="preserve">
+    <value>שעת האירוע:</value>
+  </data>
+  <data name="editor_time_hour" xml:space="preserve">
+    <value>שעה</value>
+  </data>
+  <data name="editor_time_minute" xml:space="preserve">
+    <value>דקה</value>
+  </data>
+  <data name="editor_time_second" xml:space="preserve">
+    <value>שנייה</value>
+  </data>
+  <data name="editor_time_timeZone" xml:space="preserve">
+    <value>אזור זמן</value>
+  </data>
+  <data name="editor_loop" xml:space="preserve">
+    <value>חזרה</value>
+  </data>
+  <data name="editor_loop_warn" xml:space="preserve">
+    <value>החזרה תתחיל רק לאחר המועד שנקבע.</value>
+  </data>
+  <data name="editor_loop_second" xml:space="preserve">
+    <value>שניות</value>
+  </data>
+  <data name="editor_loop_minute" xml:space="preserve">
+    <value>דקות</value>
+  </data>
+  <data name="editor_loop_hour" xml:space="preserve">
+    <value>שעות</value>
+  </data>
+  <data name="editor_loop_day" xml:space="preserve">
+    <value>ימים</value>
+  </data>
+  <data name="editor_loop_month" xml:space="preserve">
+    <value>חודשים</value>
+  </data>
+  <data name="editor_loop_year" xml:space="preserve">
+    <value>שנים</value>
+  </data>
+  <data name="editor_save" xml:space="preserve">
+    <value>שמירה</value>
+  </data>
+  <data name="ui_delete_warn" xml:space="preserve">
+    <value>למחוק את האירוע הזה?
+לא ניתן לבטל את הפעולה.</value>
+  </data>
+  <data name="timeZone_neg1200" xml:space="preserve">
+    <value>בכל מקום בכדור הארץ (AoE);
+האי בייקר, האי האולנד</value>
+  </data>
+  <data name="timeZone_neg1100" xml:space="preserve">
+    <value>סמואה האמריקנית, האי ג׳רוויס, שונית קינגמן, אטול מידוויי, ניווה, אטול פלמירה</value>
+  </data>
+  <data name="timeZone_neg1000" xml:space="preserve">
+    <value>איי קוק, פולינזיה הצרפתית (רוב השטח), אטול ג׳ונסטון, ארצות הברית (הוואי);
+ארצות הברית (איי אנדריאנוף, איי ארבעת ההרים, איי ניר, איי ראט) ללא שעון קיץ</value>
+  </data>
+  <data name="timeZone_neg0930" xml:space="preserve">
+    <value>פולינזיה הצרפתית (איי מרקיז)</value>
+  </data>
+  <data name="timeZone_neg0900" xml:space="preserve">
+    <value>פולינזיה הצרפתית (איי גמבייה);
+ארצות הברית (אלסקה (רוב השטח)) ללא שעון קיץ;
+ארצות הברית (איי אנדריאנוף, איי ארבעת ההרים, איי ניר, איי ראט) בשעון קיץ</value>
+  </data>
+  <data name="timeZone_neg0800" xml:space="preserve">
+    <value>האי קליפרטון, איי פיטקרן;
+קנדה (קולומביה הבריטית (רוב השטח)), מקסיקו (באחה קליפורניה), ארצות הברית (קליפורניה, איידהו (צפון), נבדה (רוב השטח), אורגון (רוב השטח), וושינגטון) ללא שעון קיץ;
+ארצות הברית (אלסקה (רוב השטח)) בשעון קיץ</value>
+  </data>
+  <data name="timeZone_neg0700" xml:space="preserve">
+    <value>קנדה (קולומביה הבריטית (צפון־מזרח), יוקון), מקסיקו (באחה קליפורניה הדרומית, נאיאריט (רוב השטח), סינלואה, סונורה), ארצות הברית (אריזונה (רוב השטח));
+קנדה (אלברטה, קולומביה הבריטית (דרום־מזרח), הטריטוריות הצפון־מערביות, נונאווט (מערב), ססקצ׳ואן (אזור לוידמינסטר)), מקסיקו (צ׳יוואווה (הגבול הצפון־מערבי)), ארצות הברית (אריזונה (אומת הנאוואחו), קולורדו, איידהו (רוב השטח), קנזס (מערב), מונטנה, נברסקה (מערב), ניו מקסיקו, נבדה (הגבול הצפון־מזרחי), דקוטה הצפונית (דרום־מערב), אורגון (מזרח), דקוטה הדרומית (מערב), טקסס (מערב), יוטה, ויומינג) ללא שעון קיץ;
+קנדה (קולומביה הבריטית (רוב השטח)), מקסיקו (באחה קליפורניה), ארצות הברית (קליפורניה, איידהו (צפון), נבדה (רוב השטח), אורגון (רוב השטח), וושינגטון) בשעון קיץ</value>
+  </data>
+  <data name="timeZone_neg0600" xml:space="preserve">
+    <value>בליז, קנדה (ססקצ׳ואן (רוב השטח)), קוסטה ריקה, אקוודור (איי גלאפגוס), אל סלבדור, גואטמלה, הונדורס, מקסיקו (רוב השטח), ניקרגואה;
+קנדה (מניטובה, נונאווט (מרכז), אונטריו (מערב)), צ׳ילה (אי הפסחא), מקסיקו (הגבול הצפון־מזרחי), ארצות הברית (אלבמה, ארקנסו, פלורידה (צפון־מערב), אילינוי, אינדיאנה (צפון־מערב, דרום־מערב), איווה, קנזס (רוב השטח), קנטקי (מערב), לואיזיאנה, מישיגן (הגבול הצפון־מערבי), מינסוטה, מיסיסיפי, מיזורי, נברסקה (רוב השטח), דקוטה הצפונית (רוב השטח), אוקלהומה, דקוטה הדרומית (רוב השטח), טנסי (רוב השטח), טקסס (רוב השטח), ויסקונסין) ללא שעון קיץ;
+קנדה (אלברטה, קולומביה הבריטית (דרום־מזרח), הטריטוריות הצפון־מערביות, נונאווט (מערב), ססקצ׳ואן (אזור לוידמינסטר)), מקסיקו (צ׳יוואווה (הגבול הצפון־מערבי)), ארצות הברית (אריזונה (אומת הנאוואחו), קולורדו, איידהו (רוב השטח), קנזס (מערב), מונטנה, נברסקה (מערב), ניו מקסיקו, נבדה (הגבול הצפון־מזרחי), דקוטה הצפונית (דרום־מערב), אורגון (מזרח), דקוטה הדרומית (מערב), טקסס (מערב), יוטה, ויומינג) בשעון קיץ</value>
+  </data>
+  <data name="timeZone_neg0500" xml:space="preserve">
+    <value>ברזיל (אקרי, אמזונאס (דרום־מערב)), קנדה (אטיקוקן, מישקיגוגמנג, האי סאות׳המפטון), איי קיימן, קולומביה, אקוודור (רוב השטח), ג׳מייקה, מקסיקו (קינטנה רו), האי נבאסה, פנמה, פרו;
+איי בהאמה, קנדה (נונאווט (מזרח), אונטריו (רוב השטח), קוויבק (רוב השטח)), קובה, האיטי, איי טרקס וקייקוס, ארצות הברית (קונטיקט, דלאוור, מחוז קולומביה, פלורידה (רוב השטח), ג׳ורג׳יה, אינדיאנה (רוב השטח), קנטקי (מזרח), מיין, מרילנד, מסצ׳וסטס, מישיגן (רוב השטח), ניו המפשייר, ניו ג׳רזי, ניו יורק, קרוליינה הצפונית, אוהיו, פנסילבניה, רוד איילנד, קרוליינה הדרומית, טנסי (מזרח), ורמונט, וירג׳יניה, וירג׳יניה המערבית) ללא שעון קיץ;
+קנדה (מניטובה, נונאווט (מרכז), אונטריו (מערב)), צ׳ילה (אי הפסחא), מקסיקו (הגבול הצפון־מזרחי), ארצות הברית (אלבמה, ארקנסו, פלורידה (צפון־מערב), אילינוי, אינדיאנה (צפון־מערב, דרום־מערב), איווה, קנזס (רוב השטח), קנטקי (מערב), לואיזיאנה, מישיגן (הגבול הצפון־מערבי), מינסוטה, מיסיסיפי, מיזורי, נברסקה (רוב השטח), דקוטה הצפונית (רוב השטח), אוקלהומה, דקוטה הדרומית (רוב השטח), טנסי (רוב השטח), טקסס (רוב השטח), ויסקונסין) בשעון קיץ</value>
+  </data>
+  <data name="timeZone_neg0400" xml:space="preserve">
+    <value>אנגווילה, אנטיגואה וברבודה, ארובה, ברבדוס, בוליביה, ברזיל (אמזונאס (רוב השטח), מאטו גרוסו, מאטו גרוסו דו סול, רונדוניה, רוריימה), איי הבתולה הבריטיים, קנדה (קוויבק (מזרח)), האיים הקריביים ההולנדיים, קוראסאו, דומיניקה, הרפובליקה הדומיניקנית, גרנדה, גוואדלופ, גיאנה, מרטיניק, מונסראט, פוארטו ריקו, סן ברתלמי, סנט קיטס ונוויס, סנט לוסיה, סן מרטן, סנט וינסנט והגרנדינים, סנט מארטן, טרינידד וטובגו, איי הבתולה של ארצות הברית, ונצואלה;
+ברמודה, קנדה (לברדור (רוב השטח), ניו ברנזוויק, נובה סקוטיה, אי הנסיך אדוארד), צ׳ילה (רוב השטח), גרינלנד (בסיס החלל פיטופיק) ללא שעון קיץ;
+איי בהאמה, קנדה (נונאווט (מזרח), אונטריו (רוב השטח), קוויבק (רוב השטח)), קובה, האיטי, איי טרקס וקייקוס, ארצות הברית (קונטיקט, דלאוור, מחוז קולומביה, פלורידה (רוב השטח), ג׳ורג׳יה, אינדיאנה (רוב השטח), קנטקי (מזרח), מיין, מרילנד, מסצ׳וסטס, מישיגן (רוב השטח), ניו המפשייר, ניו ג׳רזי, ניו יורק, קרוליינה הצפונית, אוהיו, פנסילבניה, רוד איילנד, קרוליינה הדרומית, טנסי (מזרח), ורמונט, וירג׳יניה, וירג׳יניה המערבית) בשעון קיץ</value>
+  </data>
+  <data name="timeZone_neg0330" xml:space="preserve">
+    <value>קנדה (ניופאונדלנד, לברדור (דרום־מזרח)) ללא שעון קיץ</value>
+  </data>
+  <data name="timeZone_neg0300" xml:space="preserve">
+    <value>ארגנטינה, ברזיל (רוב השטח), צ׳ילה (אייסן, מגאיאנס), איי פוקלנד, גיאנה הצרפתית, פרגוואי, סורינאם, אורוגוואי;
+סן פייר ומיקלון ללא שעון קיץ;
+ברמודה, קנדה (לברדור (רוב השטח), ניו ברנזוויק, נובה סקוטיה, אי הנסיך אדוארד), צ׳ילה (רוב השטח), גרינלנד (בסיס החלל פיטופיק) בשעון קיץ</value>
+  </data>
+  <data name="timeZone_neg0230" xml:space="preserve">
+    <value>קנדה (ניופאונדלנד, לברדור (דרום־מזרח)) בשעון קיץ</value>
+  </data>
+  <data name="timeZone_neg0200" xml:space="preserve">
+    <value>ברזיל (פרננדו די נורוניה), ג׳ורג׳יה הדרומית ואיי סנדוויץ׳ הדרומיים;
+גרינלנד (רוב השטח) ללא שעון קיץ;
+סן פייר ומיקלון בשעון קיץ</value>
+  </data>
+  <data name="timeZone_neg0100" xml:space="preserve">
+    <value>כף ורדה;
+פורטוגל (האיים האזוריים) ללא שעון קיץ;
+גרינלנד (רוב השטח) בשעון קיץ</value>
+  </data>
+  <data name="timeZone_pos0000" xml:space="preserve">
+    <value>בורקינה פאסו, גמביה, גאנה, גרינלנד (הפארק הלאומי (החוף המזרחי)), גינאה, גינאה-ביסאו, איסלנד, חוף השנהב, ליבריה, מאלי, מאוריטניה, סנט הלנה, אסנשן וטריסטן דה קונה, סנגל, סיירה לאון, סאו טומה ופרינסיפה, טוגו;
+איי פארו, גרנזי, אירלנד, האי מאן, ג׳רזי, פורטוגל (רוב השטח), ספרד (האיים הקנריים), בריטניה ללא שעון קיץ;
+פורטוגל (האיים האזוריים) בשעון קיץ</value>
+  </data>
+  <data name="timeZone_pos0048" xml:space="preserve">
+    <value>ממלכת אלאורה ללא שעון קיץ</value>
+  </data>
+  <data name="timeZone_pos0100" xml:space="preserve">
+    <value>אלג׳יריה, אנגולה, בנין, קמרון, הרפובליקה המרכז־אפריקאית, צ׳אד, הרפובליקה של קונגו, הרפובליקה הדמוקרטית של קונגו (אקוואטר, קינשאסה, קונגו סנטרל, קוואנגו, קווילו, מאי־נדומבה, מונגאלה, אובנגי הצפונית, אובנגי הדרומית, טשואפה), גינאה המשוונית, גבון, מרוקו, ניז׳ר, ניגריה, תוניסיה;
+אלבניה, אנדורה, אוסטריה, בלגיה, בוסניה והרצגובינה, קרואטיה, צ׳כיה, דנמרק, צרפת (החלק האירופי), גרמניה, גיברלטר, הונגריה, איטליה, ליכטנשטיין, לוקסמבורג, מלטה, מונקו, מונטנגרו, הולנד (החלק האירופי), מקדוניה הצפונית, נורווגיה, פולין, סן מרינו, סרביה, סלובקיה, סלובניה, ספרד (רוב השטח), שוודיה, שווייץ, הוותיקן ללא שעון קיץ;
+איי פארו, גרנזי, אירלנד, האי מאן, ג׳רזי, פורטוגל (רוב השטח), ספרד (האיים הקנריים), בריטניה בשעון קיץ</value>
+  </data>
+  <data name="timeZone_pos0148" xml:space="preserve">
+    <value>ממלכת אלאורה בשעון קיץ</value>
+  </data>
+  <data name="timeZone_pos0200" xml:space="preserve">
+    <value>בוטסואנה, בורונדי, הרפובליקה הדמוקרטית של קונגו (רוב השטח), אסוואטיני, לסוטו, לוב, מלאווי, מוזמביק, נמיביה, רוסיה (קלינינגרד), רואנדה, דרום אפריקה (רוב השטח), דרום סודן, סודן, זמביה, זימבבואה;
+אקרוטירי ודקליה, בולגריה, קפריסין, מצרים, אסטוניה, פינלנד, יוון, ישראל, לטביה, לבנון, ליטא, מולדובה, פלסטין, רומניה, אוקראינה (רוב השטח) ללא שעון קיץ;
+אלבניה, אנדורה, אוסטריה, בלגיה, בוסניה והרצגובינה, קרואטיה, צ׳כיה, דנמרק, צרפת (החלק האירופי), גרמניה, גיברלטר, הונגריה, איטליה, ליכטנשטיין, לוקסמבורג, מלטה, מונקו, מונטנגרו, הולנד (החלק האירופי), מקדוניה הצפונית, נורווגיה, פולין, סן מרינו, סרביה, סלובקיה, סלובניה, ספרד (רוב השטח), שוודיה, שווייץ, הוותיקן בשעון קיץ</value>
+  </data>
+  <data name="timeZone_pos0300" xml:space="preserve">
+    <value>בחריין, בלארוס, קומורו, ג׳יבוטי, אריתריאה, אתיופיה, הטריטוריות הדרומיות והאנטארקטיות של צרפת (האיים המפוזרים), עיראק, ירדן, קניה, כווית, מדגסקר, מאיוט, קטאר, רוסיה (רוב החלק האירופי), ערב הסעודית, סומליה, דרום אפריקה (איי הנסיך אדוארד), סוריה, טנזניה, טורקיה, אוגנדה, אוקראינה (השטחים הכבושים), תימן;
+אקרוטירי ודקליה, בולגריה, קפריסין, מצרים, אסטוניה, פינלנד, יוון, ישראל, לטביה, לבנון, ליטא, מולדובה, פלסטין, רומניה, אוקראינה (רוב השטח) בשעון קיץ</value>
+  </data>
+  <data name="timeZone_pos0330" xml:space="preserve">
+    <value>איראן</value>
+  </data>
+  <data name="timeZone_pos0400" xml:space="preserve">
+    <value>ארמניה, אזרבייג׳ן, הטריטוריות הדרומיות והאנטארקטיות של צרפת (איי קרוזה), גאורגיה, מאוריציוס, עומאן, רוסיה (אסטרחן, סמרה, סרטוב, אודמורטיה, אוליאנובסק), ראוניון, איי סיישל, איחוד האמירויות הערביות</value>
+  </data>
+  <data name="timeZone_pos0430" xml:space="preserve">
+    <value>אפגניסטן</value>
+  </data>
+  <data name="timeZone_pos0500" xml:space="preserve">
+    <value>הטריטוריות הדרומיות והאנטארקטיות של צרפת (איי קרגלן, האי סן פול, האי אמסטרדם), האי הרד ואיי מקדונלד, קזחסטן, האיים המלדיביים, פקיסטן, רוסיה (בשקורטוסטן, צ׳ליאבינסק, חנטי־מנסי, קורגן, אורנבורג, פרם, סברדלובסק, טיומן, ימליה), טג׳יקיסטן, טורקמניסטן, אוזבקיסטן</value>
+  </data>
+  <data name="timeZone_pos0530" xml:space="preserve">
+    <value>הודו, סרי לנקה</value>
+  </data>
+  <data name="timeZone_pos0545" xml:space="preserve">
+    <value>נפאל</value>
+  </data>
+  <data name="timeZone_pos0600" xml:space="preserve">
+    <value>בנגלדש, בהוטן, הטריטוריה הבריטית באוקיינוס ההודי, קירגיזסטן, רוסיה (אומסק)</value>
+  </data>
+  <data name="timeZone_pos0630" xml:space="preserve">
+    <value>איי קוקוס (קילינג), מיאנמר (בורמה)</value>
+  </data>
+  <data name="timeZone_pos0700" xml:space="preserve">
+    <value>קמבודיה, אי חג המולד, אינדונזיה (סומטרה, ג׳אווה, מערב קלימנטן, מרכז קלימנטן), לאוס, מונגוליה (באיאן אולגי, חובד, אובס), רוסיה (מחוז אלטאי, רפובליקת אלטאי, קמרובו, חקאסיה, קרסנויארסק, נובוסיבירסק, טומסק, טובה), תאילנד, וייטנאם</value>
+  </data>
+  <data name="timeZone_pos0800" xml:space="preserve">
+    <value>אוסטרליה (אוסטרליה המערבית), ברוניי, סין, אינדונזיה (דרום קלימנטן, מזרח קלימנטן, צפון קלימנטן, סולאווסי, איי סונדה הקטנים), מלזיה, מונגוליה (רוב השטח), הפיליפינים, רוסיה (בוריאטיה, אירקוטסק), סינגפור</value>
+  </data>
+  <data name="timeZone_pos0845" xml:space="preserve">
+    <value>אוסטרליה (יוקלה)</value>
+  </data>
+  <data name="timeZone_pos0900" xml:space="preserve">
+    <value>אינדונזיה (איי מאלוקו, מערב גינאה החדשה), יפן, קוריאה הצפונית, פלאו, רוסיה (אמור, סאחה (רוב השטח), מחוז עבר הבאיקל), קוריאה הדרומית, טימור-לסטה</value>
+  </data>
+  <data name="timeZone_pos0930" xml:space="preserve">
+    <value>אוסטרליה (הטריטוריה הצפונית);
+אוסטרליה (אוסטרליה הדרומית, מחוז ינקווינה) ללא שעון קיץ</value>
+  </data>
+  <data name="timeZone_pos1000" xml:space="preserve">
+    <value>אוסטרליה (קווינסלנד), גואם, מיקרונזיה (צ׳וק, יאפ), איי מריאנה הצפוניים, פפואה גינאה החדשה (רוב השטח), רוסיה (המחוז היהודי האוטונומי, חברובסק, פרימוריה, סאחה (מרכז־מזרח));
+אוסטרליה (טריטוריית הבירה האוסטרלית, טריטוריית מפרץ ג׳רוויס, ניו סאות׳ ויילס (רוב השטח), טסמניה, ויקטוריה) ללא שעון קיץ</value>
+  </data>
+  <data name="timeZone_pos1030" xml:space="preserve">
+    <value>אוסטרליה (האי לורד האו) ללא שעון קיץ;
+אוסטרליה (אוסטרליה הדרומית, מחוז ינקווינה) בשעון קיץ</value>
+  </data>
+  <data name="timeZone_pos1100" xml:space="preserve">
+    <value>מיקרונזיה (קוסראה, פונפיי), קלדוניה החדשה, פפואה גינאה החדשה (בוגנוויל), רוסיה (מגדן, סאחה (מזרח), סחלין), איי שלמה, ונואטו;
+האי נורפוק ללא שעון קיץ;
+אוסטרליה (טריטוריית הבירה האוסטרלית, טריטוריית מפרץ ג׳רוויס, האי לורד האו, ניו סאות׳ ויילס (רוב השטח), טסמניה, ויקטוריה) בשעון קיץ</value>
+  </data>
+  <data name="timeZone_pos1200" xml:space="preserve">
+    <value>פיג׳י, קיריבאטי (איי גילברט), איי מרשל, נאורו, רוסיה (צ׳וקוטקה, קמצ׳טקה), טובאלו, האי וייק, ואליס ופוטונה;
+ניו זילנד (רוב השטח) ללא שעון קיץ;
+האי נורפוק בשעון קיץ</value>
+  </data>
+  <data name="timeZone_pos1245" xml:space="preserve">
+    <value>ניו זילנד (איי צ׳טם) ללא שעון קיץ</value>
+  </data>
+  <data name="timeZone_pos1300" xml:space="preserve">
+    <value>קיריבאטי (איי פניקס), סמואה, טוקלאו, טונגה;
+ניו זילנד (רוב השטח) בשעון קיץ</value>
+  </data>
+  <data name="timeZone_pos1345" xml:space="preserve">
+    <value>ניו זילנד (איי צ׳טם) בשעון קיץ</value>
+  </data>
+  <data name="timeZone_pos1400" xml:space="preserve">
+    <value>קיריבאטי (איי ליין)</value>
+  </data>
+  <data name="settings_language" xml:space="preserve">
+    <value>שפה</value>
+  </data>
+  <data name="settings_save" xml:space="preserve">
+    <value>שמירת הגדרות</value>
+  </data>
+  <data name="ui_settings_language" xml:space="preserve">
+    <value>השפה החדשה תיכנס לתוקף בהפעלה הבאה של היישום.</value>
+  </data>
+  <data name="ui_settings_language_title" xml:space="preserve">
+    <value>השפה השתנתה</value>
+  </data>
+  <data name="ui_search" xml:space="preserve">
+    <value>חיפוש…</value>
+  </data>
+  <data name="settings_color" xml:space="preserve">
+    <value>צבע הרקע</value>
+  </data>
+  <data name="settings_color_future" xml:space="preserve">
+    <value>עתיד</value>
+  </data>
+  <data name="settings_color_past" xml:space="preserve">
+    <value>עבר</value>
+  </data>
+  <data name="settings_color_distant" xml:space="preserve">
+    <value>רחוק</value>
+  </data>
+  <data name="color_select" xml:space="preserve">
+    <value>בחירת צבע</value>
+  </data>
+  <data name="settings_dateTimeFormat" xml:space="preserve">
+    <value>תבנית תאריך ושעה</value>
+  </data>
+  <data name="settings_dateTimeFormat_helpUrl" xml:space="preserve">
+    <value>https://learn.microsoft.com/he-il/dotnet/standard/base-types/custom-date-and-time-format-strings</value>
+  </data>
+  <data name="color_title" xml:space="preserve">
+    <value>בורר צבעים</value>
+  </data>
+  <data name="settings_default" xml:space="preserve">
+    <value>ברירת מחדל</value>
+  </data>
+  <data name="settings_destination" xml:space="preserve">
+    <value>הצגת מועד האירוע</value>
+  </data>
+  <data name="settings_destination_always" xml:space="preserve">
+    <value>תמיד</value>
+  </data>
+  <data name="settings_destination_future" xml:space="preserve">
+    <value>רק לאירועים עתידיים</value>
+  </data>
+  <data name="settings_destination_none" xml:space="preserve">
+    <value>אף פעם</value>
+  </data>
+  <data name="ui_outOfRange" xml:space="preserve">
+    <value>מחוץ לטווח התצוגה</value>
+  </data>
+  <data name="settings_font" xml:space="preserve">
+    <value>גופן התצוגה</value>
+  </data>
+  <data name="settings_font_default" xml:space="preserve">
+    <value>גופן ברירת המחדל</value>
+  </data>
+  <data name="ui_settings_font" xml:space="preserve">
+    <value>הגופן החדש ייכנס לתוקף בהפעלה הבאה של היישום.</value>
+  </data>
+  <data name="ui_settings_font_title" xml:space="preserve">
+    <value>הגופן השתנה</value>
+  </data>
+  <data name="ui_delete_warn_multi" xml:space="preserve">
+    <value>למחוק את {0} האירועים האלה?
+לא ניתן לבטל את הפעולה.</value>
+  </data>
+  <data name="editor_calendar" xml:space="preserve">
+    <value>לוח שנה</value>
+  </data>
+  <data name="editor_calendar_gregorian" xml:space="preserve">
+    <value>גרגוריאני</value>
+  </data>
+  <data name="editor_calendar_lunisolar" xml:space="preserve">
+    <value>סיני ירחי־שמשי</value>
+  </data>
+  <data name="editor_month_leap" xml:space="preserve">
+    <value> (חודש {0} מעובר)</value>
+  </data>
+  <data name="editor_calendar_alhijri" xml:space="preserve">
+    <value>מוסלמי</value>
+  </data>
+  <data name="editor_year_bh" xml:space="preserve">
+    <value> ({0:.} לפני ההג׳רה)</value>
+  </data>
+  <data name="settings_gradient" xml:space="preserve">
+    <value>מעבר צבע ברקע</value>
+  </data>
+  <data name="settings_gradient_logarithm" xml:space="preserve">
+    <value>לוגריתמי</value>
+  </data>
+  <data name="settings_gradient_linear" xml:space="preserve">
+    <value>ליניארי</value>
+  </data>
+  <data name="settings_gradient_disabled" xml:space="preserve">
+    <value>כבוי</value>
+  </data>
+  <data name="settings_gradient_range" xml:space="preserve">
+    <value>טווח (ימים)</value>
+  </data>
+  <data name="editor_color" xml:space="preserve">
+    <value>צבע האירוע</value>
+  </data>
+  <data name="editor_color_warn" xml:space="preserve">
+    <value>צבע זה יתווסף מעל צבע הרקע ברמת האטימות שנקבעה.</value>
+  </data>
+  <data name="ui_newVersion" xml:space="preserve">
+    <value>עדכון זמין</value>
+  </data>
+  <data name="ui_newestVersion" xml:space="preserve">
+    <value>הגרסה העדכנית</value>
+  </data>
+  <data name="ui_export_number" xml:space="preserve">
+    <value>ייצוא ({0})</value>
+  </data>
+  <data name="ui_import" xml:space="preserve">
+    <value>ייבוא</value>
+  </data>
+  <data name="ui_delete_number" xml:space="preserve">
+    <value>מחיקה ({0})</value>
+  </data>
+  <data name="ui_export" xml:space="preserve">
+    <value>ייצוא</value>
+  </data>
+  <data name="ui_export_to" xml:space="preserve">
+    <value>ייצוא אירועים אל…</value>
+  </data>
+  <data name="ui_export_defaultFilename" xml:space="preserve">
+    <value>אירועים שיוצאו</value>
+  </data>
+  <data name="ui_export_complete_title" xml:space="preserve">
+    <value>הייצוא הושלם</value>
+  </data>
+  <data name="ui_export_complete" xml:space="preserve">
+    <value>מספר האירועים שיוצאו בהצלחה: {0}.</value>
+  </data>
+  <data name="ui_import_warn" xml:space="preserve">
+    <value>אירועים לייבוא: {0}. כפילויות שידולגו: {1}.
+לא ניתן לבטל את הפעולה.</value>
+  </data>
+  <data name="ui_delete_warn_title" xml:space="preserve">
+    <value>אזהרה</value>
+  </data>
+  <data name="ui_import_from" xml:space="preserve">
+    <value>ייבוא אירועים מתוך…</value>
+  </data>
+  <data name="ui_import_wasted" xml:space="preserve">
+    <value>לא ייובאו אירועים. מספר הכפילויות שידולגו: {0}.</value>
+  </data>
+  <data name="editor_calendar_persian" xml:space="preserve">
+    <value>פרסי</value>
+  </data>
+  <data name="editor_calendar_hebrew" xml:space="preserve">
+    <value>עברי</value>
+  </data>
+  <data name="editor_year_leap" xml:space="preserve">
+    <value> (שנה מעוברת)</value>
+  </data>
+  <data name="editor_year_common" xml:space="preserve">
+    <value> (שנה פשוטה)</value>
+  </data>
+  <data name="ui_event_detail_close" xml:space="preserve">
+    <value>סגירת החלון</value>
+  </data>
+  <data name="ui_event_detail_day" xml:space="preserve">
+    <value>יום|ימים</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_hour" xml:space="preserve">
+    <value>שעה|שעות</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_minute" xml:space="preserve">
+    <value>דקה|דקות</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_second" xml:space="preserve">
+    <value>שנייה|שניות</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_time_out_of_range" xml:space="preserve">
+    <value>מועד האירוע מחוץ לטווח התצוגה</value>
+  </data>
+  <data name="ui_event_detail_future" xml:space="preserve">
+    <value>בעוד</value>
+  </data>
+  <data name="ui_event_detail_future_position" xml:space="preserve">
+    <value>before</value>
+    <comment>Use before or after to place the label relative to the countdown.</comment>
+  </data>
+  <data name="ui_event_detail_past" xml:space="preserve">
+    <value>לפני</value>
+  </data>
+  <data name="ui_event_detail_past_position" xml:space="preserve">
+    <value>before</value>
+    <comment>Use before or after to place the label relative to the countdown.</comment>
+  </data>
+  <data name="workspace_CurrentWorkspace" xml:space="preserve">
+    <value>סביבת העבודה הנוכחית</value>
+  </data>
+  <data name="workspace_OnlineSync" xml:space="preserve">
+    <value>סנכרון מקוון</value>
+  </data>
+  <data name="workspace_EditWorkspaces" xml:space="preserve">
+    <value>עריכת סביבות עבודה</value>
+  </data>
+  <data name="workspace_FileWorkspace" xml:space="preserve">
+    <value>קובץ: {0}</value>
+  </data>
+  <data name="workspace_FileError" xml:space="preserve">
+    <value>לא ניתן לקרוא או לשמור את הקובץ.</value>
+  </data>
+  <data name="workspace_AddWorkspace" xml:space="preserve">
+    <value>הוספת סביבת עבודה</value>
+  </data>
+  <data name="workspace_WorkspaceName" xml:space="preserve">
+    <value>שם סביבת העבודה</value>
+  </data>
+  <data name="workspace_DuplicateWorkspace" xml:space="preserve">
+    <value>כבר קיימת סביבת עבודה בשם זה.</value>
+  </data>
+  <data name="workspace_DeleteWorkspace" xml:space="preserve">
+    <value>למחוק את סביבת העבודה ״{0}״ ואת כל האירועים המקומיים שלה? לא ניתן לבטל את הפעולה.</value>
+  </data>
+  <data name="workspace_Addresses" xml:space="preserve">
+    <value>כתובות לסנכרון מקוון</value>
+  </data>
+  <data name="workspace_AddAddress" xml:space="preserve">
+    <value>הוספת כתובת סנכרון</value>
+  </data>
+  <data name="workspace_Website" xml:space="preserve">
+    <value>אתר לסנכרון מקוון</value>
+  </data>
+  <data name="workspace_PageName" xml:space="preserve">
+    <value>שם הדף</value>
+  </data>
+  <data name="workspace_NameHint" xml:space="preserve">
+    <value>לפחות 4 תווים. יש הבדל בין אותיות גדולות לקטנות. רצוי להימנע מביטויים נפוצים.</value>
+  </data>
+  <data name="workspace_Password" xml:space="preserve">
+    <value>סיסמת הדף</value>
+  </data>
+  <data name="workspace_PasswordHint" xml:space="preserve">
+    <value>לפחות 8 תווים</value>
+  </data>
+  <data name="workspace_Occupied" xml:space="preserve">
+    <value>הדף כבר בשימוש</value>
+  </data>
+  <data name="workspace_WrongPassword" xml:space="preserve">
+    <value>סיסמה שגויה</value>
+  </data>
+  <data name="workspace_DuplicateAddress" xml:space="preserve">
+    <value>כתובת זו כבר נמצאת ברשימה.</value>
+  </data>
+  <data name="workspace_DeleteAddress" xml:space="preserve">
+    <value>להסיר את כתובת הסנכרון הזו?</value>
+  </data>
+  <data name="workspace_ReleaseAddress" xml:space="preserve">
+    <value>הכתובת הוסרה. למחוק גם את תוכן הדף כדי לפנות אותו?</value>
+  </data>
+  <data name="workspace_ClearPage" xml:space="preserve">
+    <value>ניקוי הדף</value>
+  </data>
+  <data name="workspace_ConfirmClearPage" xml:space="preserve">
+    <value>כל התוכן המקוון של הדף יימחק לצמיתות. לאישור יש להזין את הסיסמה של הדף ״{0}״.</value>
+  </data>
+  <data name="workspace_ReleaseFailed" xml:space="preserve">
+    <value>לא ניתן לאמת שתוכן הדף נמחק.</value>
+  </data>
+  <data name="workspace_ReadFailed" xml:space="preserve">
+    <value>הקריאה נכשלה</value>
+  </data>
+  <data name="workspace_Outdated" xml:space="preserve">
+    <value>לא מעודכן</value>
+  </data>
+  <data name="workspace_Latest" xml:space="preserve">
+    <value>מעודכן</value>
+  </data>
+  <data name="workspace_Checking" xml:space="preserve">
+    <value>מתבצעת בדיקה…</value>
+  </data>
+  <data name="workspace_SyncPending" xml:space="preserve">
+    <value>ממתין לסנכרון</value>
+  </data>
+  <data name="workspace_SyncComplete" xml:space="preserve">
+    <value>הסנכרון הושלם</value>
+  </data>
+  <data name="workspace_SyncPartial" xml:space="preserve">
+    <value>סנכרון חלקי</value>
+  </data>
+  <data name="workspace_SyncError" xml:space="preserve">
+    <value>הסנכרון נכשל</value>
+  </data>
+  <data name="workspace_SyncNeedsReview" xml:space="preserve">
+    <value>התנגשות בסנכרון</value>
+  </data>
+  <data name="workspace_Syncing" xml:space="preserve">
+    <value>מתבצע סנכרון…</value>
+  </data>
+  <data name="workspace_NoAddresses" xml:space="preserve">
+    <value>לא נוספו כתובות. הסנכרון המקוון כבוי בסביבת עבודה זו.</value>
+  </data>
+  <data name="workspace_Confirm" xml:space="preserve">
+    <value>אישור</value>
+  </data>
+  <data name="workspace_Cancel" xml:space="preserve">
+    <value>ביטול</value>
+  </data>
+  <data name="workspace_Yes" xml:space="preserve">
+    <value>כן</value>
+  </data>
+  <data name="workspace_No" xml:space="preserve">
+    <value>לא</value>
+  </data>
+  <data name="workspace_Close" xml:space="preserve">
+    <value>סגירה</value>
+  </data>
+  <data name="workspace_SyncFailed" xml:space="preserve">
+    <value>לא ניתן להשלים את הסנכרון. יש לבדוק את הכתובות ולנסות שוב.</value>
+  </data>
+  <data name="workspace_SyncConflict" xml:space="preserve">
+    <value>פתרון התנגשות בסנכרון</value>
+  </data>
+  <data name="workspace_Local" xml:space="preserve">
+    <value>המכשיר הזה</value>
+  </data>
+  <data name="workspace_Version" xml:space="preserve">
+    <value>גרסה</value>
+  </data>
+  <data name="workspace_Changes" xml:space="preserve">
+    <value>שינויים בסביבת העבודה לאחר המיזוג</value>
+  </data>
+  <data name="workspace_StagedChanges" xml:space="preserve">
+    <value>שינויים במיזוג הזמני</value>
+  </data>
+  <data name="workspace_Added" xml:space="preserve">
+    <value>אירועים שיתווספו</value>
+  </data>
+  <data name="workspace_Removed" xml:space="preserve">
+    <value>אירועים שיוסרו</value>
+  </data>
+  <data name="workspace_AllEvents" xml:space="preserve">
+    <value>כל האירועים בגרסה שנבחרה</value>
+  </data>
+  <data name="workspace_MergedEvents" xml:space="preserve">
+    <value>כל האירועים לאחר המיזוג</value>
+  </data>
+  <data name="workspace_UseVersion" xml:space="preserve">
+    <value>מיזוג עם סביבת העבודה הנוכחית</value>
+  </data>
+  <data name="workspace_ConfirmVersion" xml:space="preserve">
+    <value>למזג את הגרסה שנבחרה עם סביבת העבודה ולשמור?</value>
+  </data>
+  <data name="workspace_ConfirmStage" xml:space="preserve">
+    <value>לבצע מיזוג זמני בלי לשמור בינתיים?</value>
+  </data>
+  <data name="workspace_MergeRules" xml:space="preserve">
+    <value>אירועים שקיימים רק בצד אחד יישמרו. אירועים שסומנו כמחוקים יישארו מחוקים. אם לשני אירועים יש אותו מזהה אך תוכן שונה, שניהם יישמרו.</value>
+  </data>
+  <data name="workspace_MergeOneVersion" xml:space="preserve">
+    <value>בשלב זה הגרסה שנבחרה תמוזג באופן זמני. כל השינויים יישמרו יחד לאחר האישור הסופי. סגירת חלון ההתנגשות לפני האישור תבטל את כל המיזוגים הזמניים.</value>
+  </data>
+  <data name="workspace_SaveStaged" xml:space="preserve">
+    <value>אישור המיזוג האחרון ישמור את כל השינויים יחד. סגירת חלון ההתנגשות לפני האישור תבטל את כל המיזוגים הזמניים.</value>
+  </data>
+  <data name="workspace_StageAdded" xml:space="preserve">
+    <value>המיזוג הזמני בוצע. יש לבדוק את שאר הגרסאות.</value>
+  </data>
+  <data name="workspace_StagedVersion" xml:space="preserve">
+    <value>מיזוג זמני</value>
+  </data>
+  <data name="workspace_VersionChanged" xml:space="preserve">
+    <value>נותרו התנגשויות או שהנתונים השתנו. יש לבדוק את הגרסאות לפני ההמשך.</value>
+  </data>
+  <data name="workspace_ExportVersion" xml:space="preserve">
+    <value>ייצוא הגרסה שנבחרה (.dc2e)</value>
+  </data>
+  <data name="workspace_CredentialsNotice" xml:space="preserve">
+    <value>מפתחות הסנכרון נשמרים בקובץ סביבת העבודה. אין לשתף קבצים שמכילים כתובות סנכרון.</value>
+  </data>
+  <data name="mobile_Back" xml:space="preserve">
+    <value>חזרה</value>
+  </data>
+  <data name="mobile_Actions" xml:space="preserve">
+    <value>פעולות</value>
+  </data>
+  <data name="mobile_Done" xml:space="preserve">
+    <value>סיום</value>
+  </data>
+  <data name="mobile_NoEvents" xml:space="preserve">
+    <value>אין אירועים</value>
+  </data>
+</root>

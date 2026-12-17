@@ -160,7 +160,7 @@
     <value>الإصدار</value>
   </data>
   <data name="editor_year_bc" xml:space="preserve">
-    <value>(قبل الميلاد {0:.})</value>
+    <value> (قبل الميلاد {0:.})</value>
   </data>
   <data name="editor_time" xml:space="preserve">
     <value>وقت الحدث:</value>
@@ -750,5 +750,17 @@
   </data>
   <data name="workspace_CredentialsNotice" xml:space="preserve">
     <value>تُحفظ مفاتيح المزامنة في ملف مساحة العمل. لا تشارك ملفات تحتوي على عناوين المزامنة.</value>
+  </data>
+  <data name="mobile_Back" xml:space="preserve">
+    <value>رجوع</value>
+  </data>
+  <data name="mobile_Actions" xml:space="preserve">
+    <value>إجراءات</value>
+  </data>
+  <data name="mobile_Done" xml:space="preserve">
+    <value>تم</value>
+  </data>
+  <data name="mobile_NoEvents" xml:space="preserve">
+    <value>لا أحداث</value>
   </data>
 </root>

@@ -1,0 +1,770 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+
+    Version 2.0
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
+    associated with the data types.
+
+    Example:
+
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+
+    There are any number of "resheader" rows that contain simple
+    name/value pairs.
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
+    mimetype set.
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
+    extensible. For a given mimetype the value must be set accordingly:
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
+    read any of the formats listed below.
+
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ui_currentTime" xml:space="preserve">
+    <value>Aktuelle Uhrzeit: </value>
+  </data>
+  <data name="ui_delete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="ui_edit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="editor_date" xml:space="preserve">
+    <value>Datum:</value>
+  </data>
+  <data name="editor_date_day" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="editor_date_month" xml:space="preserve">
+    <value>Monat</value>
+  </data>
+  <data name="editor_date_year" xml:space="preserve">
+    <value>Jahr</value>
+  </data>
+  <data name="editor_name" xml:space="preserve">
+    <value>Ereignisname:</value>
+  </data>
+  <data name="editor_title" xml:space="preserve">
+    <value>Ereignis bearbeiten</value>
+  </data>
+  <data name="ui_new" xml:space="preserve">
+    <value>Neu</value>
+  </data>
+  <data name="ui_settings" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="ui_timerAgo" xml:space="preserve">
+    <value>vor {0} T. {1} Std. {2} Min. {3} Sek.</value>
+  </data>
+  <data name="ui_timerLater" xml:space="preserve">
+    <value>in {0} T. {1} Std. {2} Min. {3} Sek.</value>
+  </data>
+  <data name="ui_version" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="editor_year_bc" xml:space="preserve">
+    <value> ({0:.} v. Chr.)</value>
+  </data>
+  <data name="editor_time" xml:space="preserve">
+    <value>Uhrzeit:</value>
+  </data>
+  <data name="editor_time_hour" xml:space="preserve">
+    <value>Stunde</value>
+  </data>
+  <data name="editor_time_minute" xml:space="preserve">
+    <value>Minute</value>
+  </data>
+  <data name="editor_time_second" xml:space="preserve">
+    <value>Sekunde</value>
+  </data>
+  <data name="editor_time_timeZone" xml:space="preserve">
+    <value>Zeitzone</value>
+  </data>
+  <data name="editor_loop" xml:space="preserve">
+    <value>Wiederholen</value>
+  </data>
+  <data name="editor_loop_warn" xml:space="preserve">
+    <value>Die Wiederholung beginnt erst nach dem eingestellten Zeitpunkt.</value>
+  </data>
+  <data name="editor_loop_second" xml:space="preserve">
+    <value>Sekunde(n)</value>
+  </data>
+  <data name="editor_loop_minute" xml:space="preserve">
+    <value>Minute(n)</value>
+  </data>
+  <data name="editor_loop_hour" xml:space="preserve">
+    <value>Stunde(n)</value>
+  </data>
+  <data name="editor_loop_day" xml:space="preserve">
+    <value>Tag(e)</value>
+  </data>
+  <data name="editor_loop_month" xml:space="preserve">
+    <value>Monat(e)</value>
+  </data>
+  <data name="editor_loop_year" xml:space="preserve">
+    <value>Jahr(e)</value>
+  </data>
+  <data name="editor_save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="ui_delete_warn" xml:space="preserve">
+    <value>Dieses Ereignis wirklich löschen?
+Das lässt sich nicht rückgängig machen.</value>
+  </data>
+  <data name="timeZone_neg1200" xml:space="preserve">
+    <value>Überall auf der Erde (AoE);
+Bakerinsel, Howlandinsel</value>
+  </data>
+  <data name="timeZone_neg1100" xml:space="preserve">
+    <value>Amerikanisch-Samoa, Jarvisinsel, Kingmanriff, Midwayinseln, Niue, Palmyra-Atoll</value>
+  </data>
+  <data name="timeZone_neg1000" xml:space="preserve">
+    <value>Cookinseln, Französisch-Polynesien (größtenteils), Johnston-Atoll, USA (Hawaii);
+USA (Andreanof Islands, Islands of Four Mountains, Near Islands, Rat Islands) (ohne Sommerzeit)</value>
+  </data>
+  <data name="timeZone_neg0930" xml:space="preserve">
+    <value>Französisch-Polynesien (Marquesas-Inseln)</value>
+  </data>
+  <data name="timeZone_neg0900" xml:space="preserve">
+    <value>Französisch-Polynesien (Gambierinseln);
+USA (größter Teil Alaskas) (ohne Sommerzeit);
+USA (Andreanof Islands, Islands of Four Mountains, Near Islands, Rat Islands) (mit Sommerzeit)</value>
+  </data>
+  <data name="timeZone_neg0800" xml:space="preserve">
+    <value>Clipperton-Insel, Pitcairninseln;
+Kanada (größter Teil von British Columbia), Mexiko (Baja California), USA (Kalifornien, Norden von Idaho, größter Teil von Nevada und Oregon, Washington) (ohne Sommerzeit);
+USA (größter Teil Alaskas) (mit Sommerzeit)</value>
+  </data>
+  <data name="timeZone_neg0700" xml:space="preserve">
+    <value>Kanada (Nordosten von British Columbia, Yukon), Mexiko (Baja California Sur, größter Teil von Nayarit, Sinaloa, Sonora), USA (größter Teil von Arizona);
+Kanada (Alberta, Südosten von British Columbia, Nordwest-Territorien, Westen von Nunavut, Gebiet um Lloydminster in Saskatchewan), Mexiko (Nordwestgrenze von Chihuahua), USA (Navajo Nation in Arizona, Colorado, größter Teil von Idaho, Westen von Kansas, Montana, Westen von Nebraska, New Mexico, Nordostgrenze von Nevada, Südwesten von North Dakota, Osten von Oregon, Westen von South Dakota, Westen von Texas, Utah, Wyoming) (ohne Sommerzeit);
+Kanada (größter Teil von British Columbia), Mexiko (Baja California), USA (Kalifornien, Norden von Idaho, größter Teil von Nevada und Oregon, Washington) (mit Sommerzeit)</value>
+  </data>
+  <data name="timeZone_neg0600" xml:space="preserve">
+    <value>Belize, Kanada (größter Teil von Saskatchewan), Costa Rica, Ecuador (Galapagosinseln), El Salvador, Guatemala, Honduras, Mexiko (größtenteils), Nicaragua;
+Kanada (Manitoba, mittleres Nunavut, Westen von Ontario), Chile (Osterinsel), Mexiko (Nordostgrenze), USA (Alabama, Arkansas, Nordwesten von Florida, Illinois, Nordwesten und Südwesten von Indiana, Iowa, größter Teil von Kansas, Westen von Kentucky, Louisiana, Nordwestgrenze von Michigan, Minnesota, Mississippi, Missouri, größter Teil von Nebraska, größter Teil von North Dakota, Oklahoma, größter Teil von South Dakota, größter Teil von Tennessee, größter Teil von Texas, Wisconsin) (ohne Sommerzeit);
+Kanada (Alberta, Südosten von British Columbia, Nordwest-Territorien, Westen von Nunavut, Gebiet um Lloydminster in Saskatchewan), Mexiko (Nordwestgrenze von Chihuahua), USA (Navajo Nation in Arizona, Colorado, größter Teil von Idaho, Westen von Kansas, Montana, Westen von Nebraska, New Mexico, Nordostgrenze von Nevada, Südwesten von North Dakota, Osten von Oregon, Westen von South Dakota, Westen von Texas, Utah, Wyoming) (mit Sommerzeit)</value>
+  </data>
+  <data name="timeZone_neg0500" xml:space="preserve">
+    <value>Brasilien (Acre, Südwesten von Amazonas), Kanada (Atikokan, Mishkeegogamang, Southampton Island), Kaimaninseln, Kolumbien, Ecuador (größtenteils), Jamaika, Mexiko (Quintana Roo), Navassa-Insel, Panama, Peru;
+Bahamas, Kanada (Osten von Nunavut, größter Teil von Ontario, größter Teil von Québec), Kuba, Haiti, Turks- und Caicosinseln, USA (Connecticut, Delaware, District of Columbia, größter Teil von Florida, Georgia, größter Teil von Indiana, Osten von Kentucky, Maine, Maryland, Massachusetts, größter Teil von Michigan, New Hampshire, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Rhode Island, South Carolina, Osten von Tennessee, Vermont, Virginia, West Virginia) (ohne Sommerzeit);
+Kanada (Manitoba, mittleres Nunavut, Westen von Ontario), Chile (Osterinsel), Mexiko (Nordostgrenze), USA (Alabama, Arkansas, Nordwesten von Florida, Illinois, Nordwesten und Südwesten von Indiana, Iowa, größter Teil von Kansas, Westen von Kentucky, Louisiana, Nordwestgrenze von Michigan, Minnesota, Mississippi, Missouri, größter Teil von Nebraska, größter Teil von North Dakota, Oklahoma, größter Teil von South Dakota, größter Teil von Tennessee, größter Teil von Texas, Wisconsin) (mit Sommerzeit)</value>
+  </data>
+  <data name="timeZone_neg0400" xml:space="preserve">
+    <value>Anguilla, Antigua und Barbuda, Aruba, Barbados, Bolivien, Brasilien (größter Teil von Amazonas, Mato Grosso, Mato Grosso do Sul, Rondônia, Roraima), Britische Jungferninseln, Kanada (Osten von Québec), Karibische Niederlande, Curaçao, Dominica, Dominikanische Republik, Grenada, Guadeloupe, Guyana, Martinique, Montserrat, Puerto Rico, Saint-Barthélemy, St. Kitts und Nevis, St. Lucia, Saint-Martin, St. Vincent und die Grenadinen, Sint Maarten, Trinidad und Tobago, Amerikanische Jungferninseln, Venezuela;
+Bermuda, Kanada (größter Teil von Labrador, New Brunswick, Nova Scotia, Prince Edward Island), Chile (größtenteils), Grönland (Pituffik Space Base) (ohne Sommerzeit);
+Bahamas, Kanada (Osten von Nunavut, größter Teil von Ontario, größter Teil von Québec), Kuba, Haiti, Turks- und Caicosinseln, USA (Connecticut, Delaware, District of Columbia, größter Teil von Florida, Georgia, größter Teil von Indiana, Osten von Kentucky, Maine, Maryland, Massachusetts, größter Teil von Michigan, New Hampshire, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Rhode Island, South Carolina, Osten von Tennessee, Vermont, Virginia, West Virginia) (mit Sommerzeit)</value>
+  </data>
+  <data name="timeZone_neg0330" xml:space="preserve">
+    <value>Kanada (Neufundland, Südosten von Labrador) (ohne Sommerzeit)</value>
+  </data>
+  <data name="timeZone_neg0300" xml:space="preserve">
+    <value>Argentinien, Brasilien (größtenteils), Chile (Aysén, Magallanes), Falklandinseln, Französisch-Guayana, Paraguay, Suriname, Uruguay;
+Saint-Pierre und Miquelon (ohne Sommerzeit);
+Bermuda, Kanada (größter Teil von Labrador, New Brunswick, Nova Scotia, Prince Edward Island), Chile (größtenteils), Grönland (Pituffik Space Base) (mit Sommerzeit)</value>
+  </data>
+  <data name="timeZone_neg0230" xml:space="preserve">
+    <value>Kanada (Neufundland, Südosten von Labrador) (mit Sommerzeit)</value>
+  </data>
+  <data name="timeZone_neg0200" xml:space="preserve">
+    <value>Brasilien (Fernando de Noronha), Südgeorgien und die Südlichen Sandwichinseln;
+Grönland (größtenteils) (ohne Sommerzeit);
+Saint-Pierre und Miquelon (mit Sommerzeit)</value>
+  </data>
+  <data name="timeZone_neg0100" xml:space="preserve">
+    <value>Kap Verde;
+Portugal (Azoren) (ohne Sommerzeit);
+Grönland (größtenteils) (mit Sommerzeit)</value>
+  </data>
+  <data name="timeZone_pos0000" xml:space="preserve">
+    <value>Burkina Faso, Gambia, Ghana, Grönland (Ostküste des Nationalparks), Guinea, Guinea-Bissau, Island, Elfenbeinküste, Liberia, Mali, Mauretanien, St. Helena, Ascension und Tristan da Cunha, Senegal, Sierra Leone, São Tomé und Príncipe, Togo;
+Färöer, Guernsey, Irland, Isle of Man, Jersey, Portugal (größtenteils), Spanien (Kanarische Inseln), Vereinigtes Königreich (ohne Sommerzeit);
+Portugal (Azoren) (mit Sommerzeit)</value>
+  </data>
+  <data name="timeZone_pos0048" xml:space="preserve">
+    <value>Königreich Elleore (ohne Sommerzeit)</value>
+  </data>
+  <data name="timeZone_pos0100" xml:space="preserve">
+    <value>Algerien, Angola, Benin, Kamerun, Zentralafrikanische Republik, Tschad, Republik Kongo, Demokratische Republik Kongo (Équateur, Kinshasa, Kongo Central, Kwango, Kwilu, Mai-Ndombe, Mongala, Nord-Ubangi, Sud-Ubangi, Tshuapa), Äquatorialguinea, Gabun, Marokko, Niger, Nigeria, Tunesien;
+Albanien, Andorra, Österreich, Belgien, Bosnien und Herzegowina, Kroatien, Tschechien, Dänemark, Frankreich (europäischer Teil), Deutschland, Gibraltar, Ungarn, Italien, Liechtenstein, Luxemburg, Malta, Monaco, Montenegro, Niederlande (europäischer Teil), Nordmazedonien, Norwegen, Polen, San Marino, Serbien, Slowakei, Slowenien, Spanien (größtenteils), Schweden, Schweiz, Vatikanstadt (ohne Sommerzeit);
+Färöer, Guernsey, Irland, Isle of Man, Jersey, Portugal (größtenteils), Spanien (Kanarische Inseln), Vereinigtes Königreich (mit Sommerzeit)</value>
+  </data>
+  <data name="timeZone_pos0148" xml:space="preserve">
+    <value>Königreich Elleore (mit Sommerzeit)</value>
+  </data>
+  <data name="timeZone_pos0200" xml:space="preserve">
+    <value>Botswana, Burundi, Demokratische Republik Kongo (größtenteils), Eswatini, Lesotho, Libyen, Malawi, Mosambik, Namibia, Russland (Kaliningrad), Ruanda, Südafrika (größtenteils), Südsudan, Sudan, Sambia, Simbabwe;
+Akrotiri und Dekelia, Bulgarien, Zypern, Ägypten, Estland, Finnland, Griechenland, Israel, Lettland, Libanon, Litauen, Republik Moldau, Palästina, Rumänien, Ukraine (größtenteils) (ohne Sommerzeit);
+Albanien, Andorra, Österreich, Belgien, Bosnien und Herzegowina, Kroatien, Tschechien, Dänemark, Frankreich (europäischer Teil), Deutschland, Gibraltar, Ungarn, Italien, Liechtenstein, Luxemburg, Malta, Monaco, Montenegro, Niederlande (europäischer Teil), Nordmazedonien, Norwegen, Polen, San Marino, Serbien, Slowakei, Slowenien, Spanien (größtenteils), Schweden, Schweiz, Vatikanstadt (mit Sommerzeit)</value>
+  </data>
+  <data name="timeZone_pos0300" xml:space="preserve">
+    <value>Bahrain, Belarus, Komoren, Dschibuti, Eritrea, Äthiopien, Französische Süd- und Antarktisgebiete (Îles Éparses), Irak, Jordanien, Kenia, Kuwait, Madagaskar, Mayotte, Katar, Russland (größter Teil des europäischen Gebiets), Saudi-Arabien, Somalia, Südafrika (Prinz-Edward-Inseln), Syrien, Tansania, Türkei, Uganda, Ukraine (besetzte Gebiete), Jemen;
+Akrotiri und Dekelia, Bulgarien, Zypern, Ägypten, Estland, Finnland, Griechenland, Israel, Lettland, Libanon, Litauen, Republik Moldau, Palästina, Rumänien, Ukraine (größtenteils) (mit Sommerzeit)</value>
+  </data>
+  <data name="timeZone_pos0330" xml:space="preserve">
+    <value>Iran</value>
+  </data>
+  <data name="timeZone_pos0400" xml:space="preserve">
+    <value>Armenien, Aserbaidschan, Französische Süd- und Antarktisgebiete (Crozetinseln), Georgien, Mauritius, Oman, Russland (Astrachan, Samara, Saratow, Udmurtien, Uljanowsk), Réunion, Seychellen, Vereinigte Arabische Emirate</value>
+  </data>
+  <data name="timeZone_pos0430" xml:space="preserve">
+    <value>Afghanistan</value>
+  </data>
+  <data name="timeZone_pos0500" xml:space="preserve">
+    <value>Französische Süd- und Antarktisgebiete (Kerguelen, Sankt-Paul-Insel, Amsterdam-Insel), Heard und McDonaldinseln, Kasachstan, Malediven, Pakistan, Russland (Baschkortostan, Tscheljabinsk, Chanty und Mansen, Kurgan, Orenburg, Perm, Swerdlowsk, Tjumen, Jamal-Nenzen), Tadschikistan, Turkmenistan, Usbekistan</value>
+  </data>
+  <data name="timeZone_pos0530" xml:space="preserve">
+    <value>Indien, Sri Lanka</value>
+  </data>
+  <data name="timeZone_pos0545" xml:space="preserve">
+    <value>Nepal</value>
+  </data>
+  <data name="timeZone_pos0600" xml:space="preserve">
+    <value>Bangladesch, Bhutan, Britisches Territorium im Indischen Ozean, Kirgisistan, Russland (Omsk)</value>
+  </data>
+  <data name="timeZone_pos0630" xml:space="preserve">
+    <value>Kokosinseln, Myanmar</value>
+  </data>
+  <data name="timeZone_pos0700" xml:space="preserve">
+    <value>Kambodscha, Weihnachtsinsel, Indonesien (Sumatra, Java, West- und Zentralkalimantan), Laos, Mongolei (Bajan-Ölgii, Chowd, Uws), Russland (Region Altai, Republik Altai, Kemerowo, Chakassien, Krasnojarsk, Nowosibirsk, Tomsk, Tuwa), Thailand, Vietnam</value>
+  </data>
+  <data name="timeZone_pos0800" xml:space="preserve">
+    <value>Australien (Westaustralien), Brunei, China, Indonesien (Süd-, Ost- und Nordkalimantan, Sulawesi, Kleine Sundainseln), Malaysia, Mongolei (größtenteils), Philippinen, Russland (Burjatien, Irkutsk), Singapur</value>
+  </data>
+  <data name="timeZone_pos0845" xml:space="preserve">
+    <value>Australien (Eucla)</value>
+  </data>
+  <data name="timeZone_pos0900" xml:space="preserve">
+    <value>Indonesien (Molukken, Westneuguinea), Japan, Nordkorea, Palau, Russland (Amur, größter Teil von Sacha, Region Transbaikalien), Südkorea, Timor-Leste</value>
+  </data>
+  <data name="timeZone_pos0930" xml:space="preserve">
+    <value>Australien (Northern Territory);
+Australien (Südaustralien, Yancowinna County) (ohne Sommerzeit)</value>
+  </data>
+  <data name="timeZone_pos1000" xml:space="preserve">
+    <value>Australien (Queensland), Guam, Mikronesien (Chuuk, Yap), Nördliche Marianen, Papua-Neuguinea (größtenteils), Russland (Jüdische Autonome Oblast, Chabarowsk, Region Primorje, mittlerer Osten von Sacha);
+Australien (Australisches Hauptstadtterritorium, Jervis Bay Territory, größter Teil von New South Wales, Tasmanien, Victoria) (ohne Sommerzeit)</value>
+  </data>
+  <data name="timeZone_pos1030" xml:space="preserve">
+    <value>Australien (Lord-Howe-Insel) (ohne Sommerzeit);
+Australien (Südaustralien, Yancowinna County) (mit Sommerzeit)</value>
+  </data>
+  <data name="timeZone_pos1100" xml:space="preserve">
+    <value>Mikronesien (Kosrae, Pohnpei), Neukaledonien, Papua-Neuguinea (Bougainville), Russland (Magadan, Osten von Sacha, Sachalin), Salomonen, Vanuatu;
+Norfolkinsel (ohne Sommerzeit);
+Australien (Australisches Hauptstadtterritorium, Jervis Bay Territory, Lord-Howe-Insel, größter Teil von New South Wales, Tasmanien, Victoria) (mit Sommerzeit)</value>
+  </data>
+  <data name="timeZone_pos1200" xml:space="preserve">
+    <value>Fidschi, Kiribati (Gilbertinseln), Marshallinseln, Nauru, Russland (Tschukotka, Kamtschatka), Tuvalu, Wake-Atoll, Wallis und Futuna;
+Neuseeland (größtenteils) (ohne Sommerzeit);
+Norfolkinsel (mit Sommerzeit)</value>
+  </data>
+  <data name="timeZone_pos1245" xml:space="preserve">
+    <value>Neuseeland (Chathaminseln) (ohne Sommerzeit)</value>
+  </data>
+  <data name="timeZone_pos1300" xml:space="preserve">
+    <value>Kiribati (Phoenixinseln), Samoa, Tokelau, Tonga;
+Neuseeland (größtenteils) (mit Sommerzeit)</value>
+  </data>
+  <data name="timeZone_pos1345" xml:space="preserve">
+    <value>Neuseeland (Chathaminseln) (mit Sommerzeit)</value>
+  </data>
+  <data name="timeZone_pos1400" xml:space="preserve">
+    <value>Kiribati (Linieninseln)</value>
+  </data>
+  <data name="settings_language" xml:space="preserve">
+    <value>Sprache / Language</value>
+  </data>
+  <data name="settings_save" xml:space="preserve">
+    <value>Einstellungen speichern</value>
+  </data>
+  <data name="ui_settings_language" xml:space="preserve">
+    <value>Die neue Sprache wird nach dem Neustart der App verwendet.</value>
+  </data>
+  <data name="ui_settings_language_title" xml:space="preserve">
+    <value>Sprache geändert</value>
+  </data>
+  <data name="ui_search" xml:space="preserve">
+    <value>Suchen…</value>
+  </data>
+  <data name="settings_color" xml:space="preserve">
+    <value>Hintergrundfarbe</value>
+  </data>
+  <data name="settings_color_future" xml:space="preserve">
+    <value>Zukunft</value>
+  </data>
+  <data name="settings_color_past" xml:space="preserve">
+    <value>Vergangenheit</value>
+  </data>
+  <data name="settings_color_distant" xml:space="preserve">
+    <value>Weit entfernt</value>
+  </data>
+  <data name="color_select" xml:space="preserve">
+    <value>Farbe auswählen</value>
+  </data>
+  <data name="settings_dateTimeFormat" xml:space="preserve">
+    <value>Datums-/Zeitformat</value>
+  </data>
+  <data name="settings_dateTimeFormat_helpUrl" xml:space="preserve">
+    <value>https://learn.microsoft.com/de-de/dotnet/standard/base-types/custom-date-and-time-format-strings</value>
+  </data>
+  <data name="color_title" xml:space="preserve">
+    <value>Farbauswahl</value>
+  </data>
+  <data name="settings_default" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="settings_destination" xml:space="preserve">
+    <value>Zielzeit anzeigen</value>
+  </data>
+  <data name="settings_destination_always" xml:space="preserve">
+    <value>Immer</value>
+  </data>
+  <data name="settings_destination_future" xml:space="preserve">
+    <value>Nur bei künftigen Ereignissen</value>
+  </data>
+  <data name="settings_destination_none" xml:space="preserve">
+    <value>Nie</value>
+  </data>
+  <data name="ui_outOfRange" xml:space="preserve">
+    <value>Außerhalb des Anzeigebereichs</value>
+  </data>
+  <data name="settings_font" xml:space="preserve">
+    <value>Schriftart</value>
+  </data>
+  <data name="settings_font_default" xml:space="preserve">
+    <value>Standardschriftart</value>
+  </data>
+  <data name="ui_settings_font" xml:space="preserve">
+    <value>Die neue Schriftart wird nach dem Neustart der App verwendet.</value>
+  </data>
+  <data name="ui_settings_font_title" xml:space="preserve">
+    <value>Schriftart geändert</value>
+  </data>
+  <data name="ui_delete_warn_multi" xml:space="preserve">
+    <value>Diese {0} Ereignisse wirklich löschen?
+Das lässt sich nicht rückgängig machen.</value>
+  </data>
+  <data name="editor_calendar" xml:space="preserve">
+    <value>Kalender</value>
+  </data>
+  <data name="editor_calendar_gregorian" xml:space="preserve">
+    <value>Gregorianisch</value>
+  </data>
+  <data name="editor_calendar_lunisolar" xml:space="preserve">
+    <value>Chinesisch</value>
+  </data>
+  <data name="editor_month_leap" xml:space="preserve">
+    <value> (Schaltm. {0})</value>
+  </data>
+  <data name="editor_calendar_alhijri" xml:space="preserve">
+    <value>Islamisch</value>
+  </data>
+  <data name="editor_year_bh" xml:space="preserve">
+    <value> ({0:.} v. d. H.)</value>
+  </data>
+  <data name="settings_gradient" xml:space="preserve">
+    <value>Farbverlauf</value>
+  </data>
+  <data name="settings_gradient_logarithm" xml:space="preserve">
+    <value>Logarithmisch</value>
+  </data>
+  <data name="settings_gradient_linear" xml:space="preserve">
+    <value>Linear</value>
+  </data>
+  <data name="settings_gradient_disabled" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="settings_gradient_range" xml:space="preserve">
+    <value>Bereich (Tage)</value>
+  </data>
+  <data name="editor_color" xml:space="preserve">
+    <value>Ereignisfarbe</value>
+  </data>
+  <data name="editor_color_warn" xml:space="preserve">
+    <value>Die Farbe wird mit der gewählten Deckkraft über die Hintergrundfarbe gelegt.</value>
+  </data>
+  <data name="ui_newVersion" xml:space="preserve">
+    <value>Update verfügbar</value>
+  </data>
+  <data name="ui_newestVersion" xml:space="preserve">
+    <value>Aktuelle Version</value>
+  </data>
+  <data name="ui_export_number" xml:space="preserve">
+    <value>Exportieren ({0})</value>
+  </data>
+  <data name="ui_import" xml:space="preserve">
+    <value>Importieren</value>
+  </data>
+  <data name="ui_delete_number" xml:space="preserve">
+    <value>Löschen ({0})</value>
+  </data>
+  <data name="ui_export" xml:space="preserve">
+    <value>Exportieren</value>
+  </data>
+  <data name="ui_export_to" xml:space="preserve">
+    <value>Ereignisse exportieren nach…</value>
+  </data>
+  <data name="ui_export_defaultFilename" xml:space="preserve">
+    <value>Exportierte Ereignisse</value>
+  </data>
+  <data name="ui_export_complete_title" xml:space="preserve">
+    <value>Export abgeschlossen</value>
+  </data>
+  <data name="ui_export_complete" xml:space="preserve">
+    <value>Erfolgreich exportierte Ereignisse: {0}</value>
+  </data>
+  <data name="ui_import_warn" xml:space="preserve">
+    <value>Zu importierende Ereignisse: {0}. Übersprungene Duplikate: {1}.
+Der Import lässt sich nicht rückgängig machen.</value>
+  </data>
+  <data name="ui_delete_warn_title" xml:space="preserve">
+    <value>Warnung</value>
+  </data>
+  <data name="ui_import_from" xml:space="preserve">
+    <value>Ereignisse importieren aus…</value>
+  </data>
+  <data name="ui_import_wasted" xml:space="preserve">
+    <value>Keine neuen Ereignisse zum Importieren. Übersprungene Duplikate: {0}</value>
+  </data>
+  <data name="editor_calendar_persian" xml:space="preserve">
+    <value>Persisch</value>
+  </data>
+  <data name="editor_calendar_hebrew" xml:space="preserve">
+    <value>Hebräisch</value>
+  </data>
+  <data name="editor_year_leap" xml:space="preserve">
+    <value> (Schaltjahr)</value>
+  </data>
+  <data name="editor_year_common" xml:space="preserve">
+    <value> (Gemeinjahr)</value>
+  </data>
+  <data name="ui_event_detail_close" xml:space="preserve">
+    <value>Fenster schließen</value>
+  </data>
+  <data name="ui_event_detail_day" xml:space="preserve">
+    <value>Tag|Tagen</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_hour" xml:space="preserve">
+    <value>Stunde|Stunden</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_minute" xml:space="preserve">
+    <value>Minute|Minuten</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_second" xml:space="preserve">
+    <value>Sekunde|Sekunden</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_time_out_of_range" xml:space="preserve">
+    <value>Der Zeitpunkt des Ereignisses liegt außerhalb des Anzeigebereichs.</value>
+  </data>
+  <data name="ui_event_detail_future" xml:space="preserve">
+    <value>in</value>
+  </data>
+  <data name="ui_event_detail_future_position" xml:space="preserve">
+    <value>before</value>
+    <comment>Use before or after to place the label relative to the countdown.</comment>
+  </data>
+  <data name="ui_event_detail_past" xml:space="preserve">
+    <value>vor</value>
+  </data>
+  <data name="ui_event_detail_past_position" xml:space="preserve">
+    <value>before</value>
+    <comment>Use before or after to place the label relative to the countdown.</comment>
+  </data>
+  <data name="workspace_CurrentWorkspace" xml:space="preserve">
+    <value>Aktueller Arbeitsbereich</value>
+  </data>
+  <data name="workspace_OnlineSync" xml:space="preserve">
+    <value>Online-Sync</value>
+  </data>
+  <data name="workspace_EditWorkspaces" xml:space="preserve">
+    <value>Arbeitsbereiche verwalten</value>
+  </data>
+  <data name="workspace_FileWorkspace" xml:space="preserve">
+    <value>Datei: {0}</value>
+  </data>
+  <data name="workspace_FileError" xml:space="preserve">
+    <value>Die Datei konnte nicht gelesen oder gespeichert werden.</value>
+  </data>
+  <data name="workspace_AddWorkspace" xml:space="preserve">
+    <value>Arbeitsbereich hinzufügen</value>
+  </data>
+  <data name="workspace_WorkspaceName" xml:space="preserve">
+    <value>Name des Arbeitsbereichs</value>
+  </data>
+  <data name="workspace_DuplicateWorkspace" xml:space="preserve">
+    <value>Ein Arbeitsbereich mit diesem Namen ist bereits vorhanden.</value>
+  </data>
+  <data name="workspace_DeleteWorkspace" xml:space="preserve">
+    <value>Arbeitsbereich „{0}“ und alle darin gespeicherten lokalen Ereignisse löschen? Das lässt sich nicht rückgängig machen.</value>
+  </data>
+  <data name="workspace_Addresses" xml:space="preserve">
+    <value>Adressen für den Online-Sync</value>
+  </data>
+  <data name="workspace_AddAddress" xml:space="preserve">
+    <value>Sync-Adresse hinzufügen</value>
+  </data>
+  <data name="workspace_Website" xml:space="preserve">
+    <value>Sync-Dienst</value>
+  </data>
+  <data name="workspace_PageName" xml:space="preserve">
+    <value>Seitenname</value>
+  </data>
+  <data name="workspace_NameHint" xml:space="preserve">
+    <value>Mindestens 4 Zeichen. Groß- und Kleinschreibung beachten. Keine gängigen Ausdrücke verwenden.</value>
+  </data>
+  <data name="workspace_Password" xml:space="preserve">
+    <value>Seitenpasswort</value>
+  </data>
+  <data name="workspace_PasswordHint" xml:space="preserve">
+    <value>Mindestens 8 Zeichen</value>
+  </data>
+  <data name="workspace_Occupied" xml:space="preserve">
+    <value>Seite bereits belegt</value>
+  </data>
+  <data name="workspace_WrongPassword" xml:space="preserve">
+    <value>Falsches Passwort</value>
+  </data>
+  <data name="workspace_DuplicateAddress" xml:space="preserve">
+    <value>Diese Adresse steht bereits in der Liste.</value>
+  </data>
+  <data name="workspace_DeleteAddress" xml:space="preserve">
+    <value>Diese Sync-Adresse entfernen?</value>
+  </data>
+  <data name="workspace_ReleaseAddress" xml:space="preserve">
+    <value>Adresse entfernt. Seite leeren und freigeben?</value>
+  </data>
+  <data name="workspace_ClearPage" xml:space="preserve">
+    <value>Seite leeren</value>
+  </data>
+  <data name="workspace_ConfirmClearPage" xml:space="preserve">
+    <value>Alle Online-Inhalte der Seite werden unwiderruflich gelöscht. Geben Sie zur Bestätigung das Passwort für „{0}“ ein.</value>
+  </data>
+  <data name="workspace_ReleaseFailed" xml:space="preserve">
+    <value>Es ließ sich nicht bestätigen, dass die Seite geleert wurde.</value>
+  </data>
+  <data name="workspace_ReadFailed" xml:space="preserve">
+    <value>Lesen fehlgeschlagen</value>
+  </data>
+  <data name="workspace_Outdated" xml:space="preserve">
+    <value>Veraltet</value>
+  </data>
+  <data name="workspace_Latest" xml:space="preserve">
+    <value>Aktuell</value>
+  </data>
+  <data name="workspace_Checking" xml:space="preserve">
+    <value>Wird geprüft…</value>
+  </data>
+  <data name="workspace_SyncPending" xml:space="preserve">
+    <value>Sync ausstehend</value>
+  </data>
+  <data name="workspace_SyncComplete" xml:space="preserve">
+    <value>Synchronisiert</value>
+  </data>
+  <data name="workspace_SyncPartial" xml:space="preserve">
+    <value>Teilweise synchronisiert</value>
+  </data>
+  <data name="workspace_SyncError" xml:space="preserve">
+    <value>Sync fehlgeschlagen</value>
+  </data>
+  <data name="workspace_SyncNeedsReview" xml:space="preserve">
+    <value>Sync-Konflikt</value>
+  </data>
+  <data name="workspace_Syncing" xml:space="preserve">
+    <value>Synchronisierung läuft…</value>
+  </data>
+  <data name="workspace_NoAddresses" xml:space="preserve">
+    <value>Keine Adressen hinzugefügt. Der Online-Sync ist für diesen Arbeitsbereich deaktiviert.</value>
+  </data>
+  <data name="workspace_Confirm" xml:space="preserve">
+    <value>Bestätigen</value>
+  </data>
+  <data name="workspace_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="workspace_Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="workspace_No" xml:space="preserve">
+    <value>Nein</value>
+  </data>
+  <data name="workspace_Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="workspace_SyncFailed" xml:space="preserve">
+    <value>Synchronisierung fehlgeschlagen. Prüfen Sie die Adressen und versuchen Sie es erneut.</value>
+  </data>
+  <data name="workspace_SyncConflict" xml:space="preserve">
+    <value>Sync-Konflikt lösen</value>
+  </data>
+  <data name="workspace_Local" xml:space="preserve">
+    <value>Dieses Gerät</value>
+  </data>
+  <data name="workspace_Version" xml:space="preserve">
+    <value>Datenversion</value>
+  </data>
+  <data name="workspace_Changes" xml:space="preserve">
+    <value>Änderungen im Arbeitsbereich nach dem Zusammenführen</value>
+  </data>
+  <data name="workspace_StagedChanges" xml:space="preserve">
+    <value>Änderungen gegenüber dem vorläufigen Ergebnis</value>
+  </data>
+  <data name="workspace_Added" xml:space="preserve">
+    <value>Hinzuzufügende Ereignisse</value>
+  </data>
+  <data name="workspace_Removed" xml:space="preserve">
+    <value>Zu entfernende Ereignisse</value>
+  </data>
+  <data name="workspace_AllEvents" xml:space="preserve">
+    <value>Alle Ereignisse der gewählten Version</value>
+  </data>
+  <data name="workspace_MergedEvents" xml:space="preserve">
+    <value>Alle Ereignisse nach dem Zusammenführen</value>
+  </data>
+  <data name="workspace_UseVersion" xml:space="preserve">
+    <value>Mit aktuellem Arbeitsbereich zusammenführen</value>
+  </data>
+  <data name="workspace_ConfirmVersion" xml:space="preserve">
+    <value>Gewählte Version mit diesem Arbeitsbereich zusammenführen und speichern?</value>
+  </data>
+  <data name="workspace_ConfirmStage" xml:space="preserve">
+    <value>Diese Version vorläufig zusammenführen, ohne das Ergebnis zu speichern?</value>
+  </data>
+  <data name="workspace_MergeRules" xml:space="preserve">
+    <value>Ereignisse, die nur auf einer Seite vorkommen, bleiben erhalten. Als gelöscht markierte Ereignisse bleiben gelöscht. Haben zwei Ereignisse dieselbe ID, aber unterschiedliche Inhalte, bleiben beide erhalten.</value>
+  </data>
+  <data name="workspace_MergeOneVersion" xml:space="preserve">
+    <value>Die gewählte Version wird zunächst nur vorläufig zusammengeführt. Alle Änderungen werden erst nach der letzten Bestätigung gespeichert. Wenn Sie dieses Fenster vorher schließen, gehen alle vorläufigen Ergebnisse verloren.</value>
+  </data>
+  <data name="workspace_SaveStaged" xml:space="preserve">
+    <value>Mit der letzten Bestätigung werden alle Änderungen zusammen gespeichert. Wenn Sie dieses Fenster vorher schließen, gehen alle vorläufigen Ergebnisse verloren.</value>
+  </data>
+  <data name="workspace_StageAdded" xml:space="preserve">
+    <value>Vorläufig zusammengeführt. Prüfen Sie die übrigen Versionen.</value>
+  </data>
+  <data name="workspace_StagedVersion" xml:space="preserve">
+    <value>Vorläufiges Ergebnis</value>
+  </data>
+  <data name="workspace_VersionChanged" xml:space="preserve">
+    <value>Es gibt noch Konflikte oder die Daten haben sich geändert. Prüfen Sie die Versionen erneut.</value>
+  </data>
+  <data name="workspace_ExportVersion" xml:space="preserve">
+    <value>Gewählte Version exportieren (.dc2e)</value>
+  </data>
+  <data name="workspace_CredentialsNotice" xml:space="preserve">
+    <value>Die Sync-Schlüssel sind in der Arbeitsbereichsdatei gespeichert. Geben Sie Dateien mit Sync-Adressen nicht weiter.</value>
+  </data>
+  <data name="mobile_Back" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="mobile_Actions" xml:space="preserve">
+    <value>Aktionen</value>
+  </data>
+  <data name="mobile_Done" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="mobile_NoEvents" xml:space="preserve">
+    <value>Keine Ereignisse</value>
+  </data>
+</root>

@@ -9,8 +9,9 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <ApplicationIcon>Resources/icon.ico</ApplicationIcon>
     <Platforms>AnyCPU;x64;ARM64</Platforms>
-    <FileVersion>2.3.0.20261210</FileVersion>
-    <AssemblyVersion></AssemblyVersion>
+    <Version>2.4.0</Version>
+    <FileVersion>2.4.0.20261217</FileVersion>
+    <InformationalVersion>$(FileVersion)</InformationalVersion>
 	<GenerateSatelliteAssembliesForCore>true</GenerateSatelliteAssembliesForCore>
 	<Product>Days Counter 2</Product>
 	<Authors>SodiumCl10</Authors>
