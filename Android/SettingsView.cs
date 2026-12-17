@@ -345,6 +345,8 @@ internal sealed class SettingsView : UserControl
     {
         var template = new FuncDataTemplate<T>((item, _) =>
         {
+            // Avalonia clears the item while recycling an off-screen ComboBox row.
+            if (item is null) return null;
             var label = show(item);
             label.TextWrapping = TextWrapping.Wrap;
             return label;
