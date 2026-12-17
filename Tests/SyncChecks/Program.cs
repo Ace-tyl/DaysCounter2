@@ -10,6 +10,7 @@ var scratch = Directory.CreateTempSubdirectory("dayscounter2-sync-");
 try
 {
     LanguageChecks.Run();
+    CheckClockOffsets();
     await UpdateChecks.RunAsync(scratch.FullName);
     CheckFiles(scratch.FullName);
     CheckWorkspaces(scratch.FullName);
@@ -49,6 +50,39 @@ static Event MakeEvent(string name) => new()
     loopValue = 2, loopType = LoopTypes.Years, calendar = CalendarTypes.Persian,
     customizeColor = true, color_a = 127, color_b = 153, color_g = 86, color_r = 11
 };
+
+static void CheckClockOffsets()
+{
+    // New York, including the two distinct occurrences of 01:30 in November.
+    var summer = new DateTimeOffset(2026, 7, 1, 12, 0, 0, TimeSpan.FromHours(-4));
+    var now = new MyDateTime(summer);
+    var current = now.GetJulianSecond();
+    var upcoming = new Event { dateTime = new MyDateTime(2026, 7, 1, 12, 30, 0, -240) };
+    Check(upcoming.GetDelta(now, current) == 1800);
+    upcoming.loopType = LoopTypes.Days;
+    Check(upcoming.GetDelta(now, current) == 1800);
+
+    var saved = new Event { dateTime = new MyDateTime(2026, 7, 1, 12, 30, 0, -300) };
+    var original = JsonSerializer.Serialize(saved, EventFile.Json);
+    Check(saved.GetDelta(now, current) == 5400);
+    Check(JsonSerializer.Serialize(saved, EventFile.Json) == original);
+
+    var spring = new DateTimeOffset(2026, 3, 8, 1, 59, 59, TimeSpan.FromHours(-5));
+    var afterJump = spring.AddSeconds(1).ToOffset(TimeSpan.FromHours(-4));
+    Check(new MyDateTime(afterJump).GetJulianSecond() - new MyDateTime(spring).GetJulianSecond() == 1);
+    var first = new DateTimeOffset(2026, 11, 1, 1, 30, 0, TimeSpan.FromHours(-4));
+    var second = first.AddHours(1).ToOffset(TimeSpan.FromHours(-5));
+    Check(new MyDateTime(second).GetJulianSecond() - new MyDateTime(first).GetJulianSecond() == 3600);
+    foreach (var clock in new[] { summer, spring, afterJump, first, second, summer.ToOffset(TimeSpan.FromMinutes(630)) })
+    {
+        var date = EventDateFields.NewEventDate(clock);
+        Check(date.timeZoneDelta == clock.Offset.TotalMinutes);
+        Check((date.year, date.month, date.day) == (clock.Year, clock.Month, clock.Day));
+        Check((date.hour, date.minute, date.second) == (0, 0, 0));
+        Check(new MyDateTime(clock).GetJulianSecond() == new MyDateTime(clock.ToUniversalTime()).GetJulianSecond());
+    }
+    Console.WriteLine("PASS countdown, recurrence, editor defaults, DST transitions and unchanged saved offsets");
+}
 
 static void CheckFiles(string folder)
 {

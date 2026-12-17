@@ -9,16 +9,15 @@ namespace DaysCounter2.Utils
 
         public MyDateTime() { }
 
+        // Keep the sampled offset, including which occurrence of a repeated hour we are in.
+        public MyDateTime(DateTimeOffset clock) : this(clock.DateTime, clock.Offset) { }
+
         public MyDateTime(DateTime dateTime, TimeZoneInfo timeZone)
-        {
-            year = dateTime.Year;
-            month = dateTime.Month;
-            day = dateTime.Day;
-            hour = dateTime.Hour;
-            minute = dateTime.Minute;
-            second = dateTime.Second;
-            timeZoneDelta = (int)timeZone.BaseUtcOffset.TotalMinutes;
-        }
+            : this(dateTime, timeZone.GetUtcOffset(dateTime)) { }
+
+        private MyDateTime(DateTime dateTime, TimeSpan offset)
+            : this(dateTime.Year, dateTime.Month, dateTime.Day, dateTime.Hour, dateTime.Minute,
+                dateTime.Second, (int)offset.TotalMinutes) { }
 
         public MyDateTime(int year, int month, int day, int hour = 0, int minute = 0, int second = 0, int? timeZoneDelta = null)
         {

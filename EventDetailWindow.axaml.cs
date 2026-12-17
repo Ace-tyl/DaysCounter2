@@ -60,7 +60,7 @@ namespace DaysCounter2
 
         private void RefreshDuration()
         {
-            MyDateTime now = new(DateTime.Now, TimeZoneInfo.Local);
+            MyDateTime now = new(DateTimeOffset.Now);
             long nowJulian = now.GetJulianSecond();
             long destinationJulian = currentEvent.GetDestinationJulian(now, nowJulian);
             long delta = destinationJulian - nowJulian;

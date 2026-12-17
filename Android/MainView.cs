@@ -205,7 +205,7 @@ internal sealed class MainView : UserControl
     {
         DateTimeOffset clock = DateTimeOffset.Now;
         CultureInfo culture = TextResources.Culture ?? CultureInfo.InvariantCulture;
-        nowLabel.Text = TextResources.ui_currentTime + EventPresentation.FormatDateTime(clock.DateTime, culture,
+        nowLabel.Text = TextResources.ui_currentTime + EventPresentation.FormatDateTime(clock.LocalDateTime, culture,
             TextResources.ui_outOfRange, settings);
 
         if (page is EventDetailView detail)
@@ -218,7 +218,7 @@ internal sealed class MainView : UserControl
 
         clock = frozenClock ?? clock;
         lastListSample = clock;
-        var now = new MyDateTime(clock.Year, clock.Month, clock.Day, clock.Hour, clock.Minute, clock.Second, (int)clock.Offset.TotalMinutes);
+        var now = new MyDateTime(clock);
         long current = now.GetJulianSecond();
         string filter = search.Text?.Trim() ?? "";
         Regex? pattern = TryGetPattern(filter);

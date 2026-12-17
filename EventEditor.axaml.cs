@@ -38,10 +38,9 @@ namespace DaysCounter2
         public EventEditor()
         {
             InitializeEditor();
-            DateTime now = DateTime.Now;
-            defaultTimeZone = (int)TimeZoneInfo.Local.BaseUtcOffset.TotalMinutes;
-            LoadDate(new MyDateTime(now.Year, now.Month, now.Day, timeZoneDelta: defaultTimeZone),
-                CalendarTypes.Gregorian);
+            var date = EventDateFields.NewEventDate(DateTimeOffset.Now);
+            defaultTimeZone = date.timeZoneDelta!.Value;
+            LoadDate(date, CalendarTypes.Gregorian);
             selectedColor = Color.FromRgb(102, 204, 255);
             SelectedColorChanged();
         }

@@ -56,7 +56,7 @@ internal sealed class EventDetailView : UserControl
     internal void Refresh(DateTimeOffset clock, bool dark)
     {
         CultureInfo culture = TextResources.Culture ?? CultureInfo.InvariantCulture;
-        MyDateTime now = new(clock.Year, clock.Month, clock.Day, clock.Hour, clock.Minute, clock.Second, (int)clock.Offset.TotalMinutes);
+        MyDateTime now = new(clock);
         long current = now.GetJulianSecond();
         long destination = ev.GetDestinationJulian(now, current);
         long delta = destination - current;

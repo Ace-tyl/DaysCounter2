@@ -64,7 +64,7 @@ namespace DaysCounter2
                 ShowError(WorkspaceText.Get("FileError"));
             }
             refreshTimer.Tick += RefreshTimer;
-            refreshTimer.Interval = TimeSpan.FromMilliseconds(1000 - DateTime.Now.Millisecond);
+            refreshTimer.Interval = TimeSpan.FromMilliseconds(1000 - DateTimeOffset.Now.Millisecond);
             refreshTimer.Start();
             languageId = App.settings.languageId;
             culture = CultureInfo.CreateSpecificCulture(languageId);
@@ -101,7 +101,7 @@ namespace DaysCounter2
 
         private void RefreshTimer(object? sender, EventArgs e)
         {
-            var now = DateTime.Now;
+            var now = DateTimeOffset.Now;
             refreshTimer.Interval = TimeSpan.FromMilliseconds(1000 - now.Millisecond);
             RefreshWindow(now);
             if (!OwnedWindows.Any() && TimerList.SelectedItems?.Count is not > 1)
@@ -113,20 +113,20 @@ namespace DaysCounter2
 
         public void RefreshWindow()
         {
-            RefreshWindow(DateTime.Now);
+            RefreshWindow(DateTimeOffset.Now);
         }
 
-        public void RefreshWindow(DateTime now)
+        public void RefreshWindow(DateTimeOffset now)
         {
             CurrentTimeText.Text = Lang.Resources.ui_currentTime
-                + EventPresentation.FormatDateTime(now, culture, Lang.Resources.ui_outOfRange, App.settings);
+                + EventPresentation.FormatDateTime(now.LocalDateTime, culture, Lang.Resources.ui_outOfRange, App.settings);
 
             if (TimerList.SelectedItems != null && TimerList.SelectedItems.Count > 1)
             {
                 return;
             }
 
-            MyDateTime myNow = new(now, TimeZoneInfo.Local);
+            MyDateTime myNow = new(now);
             long myNowJulian = myNow.GetJulianSecond();
             displayedEvents = [];
             string searchText = SearchBox.Text ?? "";

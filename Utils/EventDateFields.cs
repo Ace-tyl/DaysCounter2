@@ -11,6 +11,10 @@ namespace DaysCounter2.Utils
         internal const int FirstGregorianYear = -4712;
         internal const int LastGregorianYear = 9999;
 
+        // The editor starts at 00:00 but defaults to the offset in effect when it opens.
+        internal static MyDateTime NewEventDate(DateTimeOffset clock) =>
+            new(clock.Year, clock.Month, clock.Day, timeZoneDelta: (int)clock.Offset.TotalMinutes);
+
         // Calculate the exact month and day only when the user edits a boundary year.
         private const int FirstUmmAlQuraYear = -5498;
         private const int LastUmmAlQuraYear = 9666;
