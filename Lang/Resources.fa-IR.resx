@@ -767,4 +767,55 @@
   <data name="mobile_NoEvents" xml:space="preserve">
     <value>رویدادی وجود ندارد</value>
   </data>
+  <data name="update_Title" xml:space="preserve">
+    <value>به‌روزرسانی برنامه</value>
+  </data>
+  <data name="update_Ready" xml:space="preserve">
+    <value>نسخهٔ {0} دانلود شد. اکنون نصب شود؟ اگر «خیر» را انتخاب کنید، به‌روزرسانی هنگام خروج از برنامه نصب می‌شود.</value>
+  </data>
+  <data name="update_ReadyAndroid" xml:space="preserve">
+    <value>نسخهٔ {0} دانلود شد. اکنون نصب شود؟ اگر «خیر» را انتخاب کنید، وقتی در صفحهٔ اصلی برای خروج از برنامه دکمهٔ بازگشت را می‌زنید، صفحهٔ نصب اندروید باز می‌شود.</value>
+  </data>
+  <data name="update_Permission" xml:space="preserve">
+    <value>به Days Counter 2 اجازه دهید برنامه‌ها را از این منبع نصب کند، سپس برای ادامه به برنامه برگردید.</value>
+  </data>
+  <data name="update_InstallFailed" xml:space="preserve">
+    <value>نصب به‌روزرسانی انجام نشد. آخرین نسخه را به‌صورت دستی دانلود و نصب کنید.</value>
+  </data>
+  <data name="update_DownloadFailed" xml:space="preserve">
+    <value>دانلود به‌روزرسانی یا بررسی صحت آن انجام نشد.</value>
+  </data>
+  <data name="update_Downloading" xml:space="preserve">
+    <value>در حال دانلود به‌روزرسانی…</value>
+  </data>
+  <data name="update_Deferred" xml:space="preserve">
+    <value>نصب هنگام خروج</value>
+  </data>
+  <data name="update_Manual" xml:space="preserve">
+    <value>برای دانلود دستی کلیک کنید</value>
+  </data>
+  <data name="update_InstallNow" xml:space="preserve">
+    <value>نصب اکنون</value>
+  </data>
+  <data name="update_CheckOnly" xml:space="preserve">
+    <value>فقط بررسی به‌روزرسانی‌ها</value>
+  </data>
+  <data name="update_Off" xml:space="preserve">
+    <value>خاموش</value>
+  </data>
+  <data name="update_Auto" xml:space="preserve">
+    <value>دانلود خودکار و درخواست تأیید پیش از نصب</value>
+  </data>
+  <data name="update_CheckNow" xml:space="preserve">
+    <value>بررسی به‌روزرسانی‌ها</value>
+  </data>
+  <data name="update_Checking" xml:space="preserve">
+    <value>در حال بررسی به‌روزرسانی‌ها…</value>
+  </data>
+  <data name="update_CheckFailed" xml:space="preserve">
+    <value>بررسی به‌روزرسانی‌ها انجام نشد.</value>
+  </data>
+  <data name="update_Download" xml:space="preserve">
+    <value>دانلود به‌روزرسانی</value>
+  </data>
 </root>

@@ -767,4 +767,55 @@ Cette action est irréversible.</value>
   <data name="mobile_NoEvents" xml:space="preserve">
     <value>Aucun événement</value>
   </data>
+  <data name="update_Title" xml:space="preserve">
+    <value>Mise à jour du logiciel</value>
+  </data>
+  <data name="update_Ready" xml:space="preserve">
+    <value>La version {0} a été téléchargée. L’installer maintenant ? Si vous choisissez « Non », elle sera installée à la fermeture de l’application.</value>
+  </data>
+  <data name="update_ReadyAndroid" xml:space="preserve">
+    <value>La version {0} a été téléchargée. L’installer maintenant ? Si vous choisissez « Non », le programme d’installation d’Android s’ouvrira quand vous quitterez l’application avec le bouton Retour de l’écran principal.</value>
+  </data>
+  <data name="update_Permission" xml:space="preserve">
+    <value>Autorisez Days Counter 2 à installer des applications depuis cette source, puis revenez à l’application pour continuer.</value>
+  </data>
+  <data name="update_InstallFailed" xml:space="preserve">
+    <value>Impossible d’installer la mise à jour. Téléchargez et installez la dernière version manuellement.</value>
+  </data>
+  <data name="update_DownloadFailed" xml:space="preserve">
+    <value>Impossible de télécharger ou de vérifier la mise à jour.</value>
+  </data>
+  <data name="update_Downloading" xml:space="preserve">
+    <value>Téléchargement en cours…</value>
+  </data>
+  <data name="update_Deferred" xml:space="preserve">
+    <value>Installer à la fermeture</value>
+  </data>
+  <data name="update_Manual" xml:space="preserve">
+    <value>Cliquez pour télécharger manuellement</value>
+  </data>
+  <data name="update_InstallNow" xml:space="preserve">
+    <value>Installer maintenant</value>
+  </data>
+  <data name="update_CheckOnly" xml:space="preserve">
+    <value>Rechercher les mises à jour uniquement</value>
+  </data>
+  <data name="update_Off" xml:space="preserve">
+    <value>Désactivé</value>
+  </data>
+  <data name="update_Auto" xml:space="preserve">
+    <value>Télécharger automatiquement et demander avant d’installer</value>
+  </data>
+  <data name="update_CheckNow" xml:space="preserve">
+    <value>Rechercher des mises à jour</value>
+  </data>
+  <data name="update_Checking" xml:space="preserve">
+    <value>Recherche de mises à jour…</value>
+  </data>
+  <data name="update_CheckFailed" xml:space="preserve">
+    <value>Impossible de rechercher des mises à jour.</value>
+  </data>
+  <data name="update_Download" xml:space="preserve">
+    <value>Télécharger la mise à jour</value>
+  </data>
 </root>

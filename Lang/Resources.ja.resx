@@ -763,4 +763,55 @@
   <data name="mobile_NoEvents" xml:space="preserve">
     <value>イベントなし</value>
   </data>
+  <data name="update_Title" xml:space="preserve">
+    <value>ソフトウェアの更新</value>
+  </data>
+  <data name="update_Ready" xml:space="preserve">
+    <value>バージョン {0} をダウンロードしました。今すぐインストールしますか？「いいえ」を選ぶと、アプリの終了時にインストールされます。</value>
+  </data>
+  <data name="update_ReadyAndroid" xml:space="preserve">
+    <value>バージョン {0} をダウンロードしました。今すぐインストールしますか？「いいえ」を選ぶと、メイン画面で「戻る」を押してアプリを終了する際に、システムのインストール画面が開きます。</value>
+  </data>
+  <data name="update_Permission" xml:space="preserve">
+    <value>Days Counter 2 にこの提供元からのアプリのインストールを許可し、アプリに戻って続行してください。</value>
+  </data>
+  <data name="update_InstallFailed" xml:space="preserve">
+    <value>更新をインストールできませんでした。最新版を手動でダウンロードしてインストールしてください。</value>
+  </data>
+  <data name="update_DownloadFailed" xml:space="preserve">
+    <value>更新のダウンロードまたは検証に失敗しました。</value>
+  </data>
+  <data name="update_Downloading" xml:space="preserve">
+    <value>アップデートをダウンロード中…</value>
+  </data>
+  <data name="update_Deferred" xml:space="preserve">
+    <value>終了時にインストール</value>
+  </data>
+  <data name="update_Manual" xml:space="preserve">
+    <value>クリックして手動でダウンロード</value>
+  </data>
+  <data name="update_InstallNow" xml:space="preserve">
+    <value>今すぐインストール</value>
+  </data>
+  <data name="update_CheckOnly" xml:space="preserve">
+    <value>更新の確認のみ</value>
+  </data>
+  <data name="update_Off" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="update_Auto" xml:space="preserve">
+    <value>自動でダウンロードし、インストール前に確認</value>
+  </data>
+  <data name="update_CheckNow" xml:space="preserve">
+    <value>更新を確認</value>
+  </data>
+  <data name="update_Checking" xml:space="preserve">
+    <value>更新を確認中…</value>
+  </data>
+  <data name="update_CheckFailed" xml:space="preserve">
+    <value>更新を確認できませんでした。</value>
+  </data>
+  <data name="update_Download" xml:space="preserve">
+    <value>アップデートをダウンロード</value>
+  </data>
 </root>

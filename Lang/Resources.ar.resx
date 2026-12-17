@@ -763,4 +763,55 @@
   <data name="mobile_NoEvents" xml:space="preserve">
     <value>لا أحداث</value>
   </data>
+  <data name="update_Title" xml:space="preserve">
+    <value>تحديث التطبيق</value>
+  </data>
+  <data name="update_Ready" xml:space="preserve">
+    <value>تم تنزيل الإصدار {0}. هل تريد تثبيته الآن؟ إذا اخترت «لا»، فسيتم تثبيت التحديث عند الخروج من التطبيق.</value>
+  </data>
+  <data name="update_ReadyAndroid" xml:space="preserve">
+    <value>تم تنزيل الإصدار {0}. هل تريد تثبيته الآن؟ إذا اخترت «لا»، فستظهر شاشة تثبيت التطبيقات في Android عند الضغط على زر الرجوع في الشاشة الرئيسية للخروج من التطبيق.</value>
+  </data>
+  <data name="update_Permission" xml:space="preserve">
+    <value>اسمح لتطبيق Days Counter 2 بتثبيت التطبيقات من هذا المصدر، ثم ارجع إلى التطبيق للمتابعة.</value>
+  </data>
+  <data name="update_InstallFailed" xml:space="preserve">
+    <value>تعذّر تثبيت التحديث. نزّل أحدث إصدار وثبّته يدويًا.</value>
+  </data>
+  <data name="update_DownloadFailed" xml:space="preserve">
+    <value>تعذّر تنزيل التحديث أو التحقّق من سلامته.</value>
+  </data>
+  <data name="update_Downloading" xml:space="preserve">
+    <value>جارٍ تنزيل التحديث…</value>
+  </data>
+  <data name="update_Deferred" xml:space="preserve">
+    <value>التثبيت عند الخروج</value>
+  </data>
+  <data name="update_Manual" xml:space="preserve">
+    <value>انقر للتنزيل يدويًا</value>
+  </data>
+  <data name="update_InstallNow" xml:space="preserve">
+    <value>التثبيت الآن</value>
+  </data>
+  <data name="update_CheckOnly" xml:space="preserve">
+    <value>البحث عن تحديثات فقط</value>
+  </data>
+  <data name="update_Off" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="update_Auto" xml:space="preserve">
+    <value>التنزيل تلقائيًا وطلب الإذن قبل التثبيت</value>
+  </data>
+  <data name="update_CheckNow" xml:space="preserve">
+    <value>البحث عن تحديثات</value>
+  </data>
+  <data name="update_Checking" xml:space="preserve">
+    <value>جارٍ البحث عن تحديثات…</value>
+  </data>
+  <data name="update_CheckFailed" xml:space="preserve">
+    <value>تعذّر البحث عن تحديثات.</value>
+  </data>
+  <data name="update_Download" xml:space="preserve">
+    <value>تنزيل التحديث</value>
+  </data>
 </root>

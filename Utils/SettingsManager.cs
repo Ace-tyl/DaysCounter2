@@ -35,6 +35,8 @@ namespace DaysCounter2.Utils
     {
         public string languageId = "";
         public string currentWorkspace = "";
+        // 0 = download and ask, 1 = check only, 2 = off. Missing fields deserialize as zero.
+        public byte updateMode = 0;
         public List<WorkspaceEntry> workspaces = [];
 
         public byte futureColor_a = 160, futureColor_r = 102, futureColor_g = 204, futureColor_b = 255;

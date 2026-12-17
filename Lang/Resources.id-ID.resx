@@ -761,4 +761,55 @@ Tindakan ini tidak dapat dibatalkan!</value>
   <data name="mobile_NoEvents" xml:space="preserve">
     <value>Tidak ada acara</value>
   </data>
+  <data name="update_Title" xml:space="preserve">
+    <value>Pembaruan perangkat lunak</value>
+  </data>
+  <data name="update_Ready" xml:space="preserve">
+    <value>Versi {0} sudah diunduh. Instal sekarang? Jika Anda memilih “Tidak”, pembaruan akan diinstal saat Anda keluar dari aplikasi.</value>
+  </data>
+  <data name="update_ReadyAndroid" xml:space="preserve">
+    <value>Versi {0} sudah diunduh. Instal sekarang? Jika Anda memilih “Tidak”, layar penginstalan sistem akan terbuka saat Anda menekan tombol Kembali di layar utama untuk keluar dari aplikasi.</value>
+  </data>
+  <data name="update_Permission" xml:space="preserve">
+    <value>Izinkan Days Counter 2 menginstal aplikasi dari sumber ini, lalu kembali untuk melanjutkan.</value>
+  </data>
+  <data name="update_InstallFailed" xml:space="preserve">
+    <value>Pembaruan tidak dapat diinstal. Unduh dan instal versi terbaru secara manual.</value>
+  </data>
+  <data name="update_DownloadFailed" xml:space="preserve">
+    <value>Pembaruan gagal diunduh atau diverifikasi.</value>
+  </data>
+  <data name="update_Downloading" xml:space="preserve">
+    <value>Mengunduh pembaruan…</value>
+  </data>
+  <data name="update_Deferred" xml:space="preserve">
+    <value>Instal saat keluar</value>
+  </data>
+  <data name="update_Manual" xml:space="preserve">
+    <value>Klik untuk mengunduh secara manual</value>
+  </data>
+  <data name="update_InstallNow" xml:space="preserve">
+    <value>Instal sekarang</value>
+  </data>
+  <data name="update_CheckOnly" xml:space="preserve">
+    <value>Hanya periksa pembaruan</value>
+  </data>
+  <data name="update_Off" xml:space="preserve">
+    <value>Nonaktif</value>
+  </data>
+  <data name="update_Auto" xml:space="preserve">
+    <value>Unduh otomatis dan tanyakan sebelum menginstal</value>
+  </data>
+  <data name="update_CheckNow" xml:space="preserve">
+    <value>Periksa pembaruan</value>
+  </data>
+  <data name="update_Checking" xml:space="preserve">
+    <value>Memeriksa pembaruan…</value>
+  </data>
+  <data name="update_CheckFailed" xml:space="preserve">
+    <value>Gagal memeriksa pembaruan.</value>
+  </data>
+  <data name="update_Download" xml:space="preserve">
+    <value>Unduh pembaruan</value>
+  </data>
 </root>

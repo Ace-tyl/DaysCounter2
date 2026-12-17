@@ -767,4 +767,55 @@ Operationen är oåterkallelig!</value>
   <data name="mobile_NoEvents" xml:space="preserve">
     <value>Inga händelser</value>
   </data>
+  <data name="update_Title" xml:space="preserve">
+    <value>Programuppdatering</value>
+  </data>
+  <data name="update_Ready" xml:space="preserve">
+    <value>Version {0} har hämtats. Vill du installera den nu? Om du väljer ”Nej” installeras uppdateringen när du avslutar appen.</value>
+  </data>
+  <data name="update_ReadyAndroid" xml:space="preserve">
+    <value>Version {0} har hämtats. Vill du installera den nu? Om du väljer ”Nej” öppnas installationsprogrammet för Android när du trycker på Bakåt på huvudskärmen för att avsluta appen.</value>
+  </data>
+  <data name="update_Permission" xml:space="preserve">
+    <value>Tillåt att Days Counter 2 installerar appar från den här källan. Gå sedan tillbaka till appen för att fortsätta.</value>
+  </data>
+  <data name="update_InstallFailed" xml:space="preserve">
+    <value>Det gick inte att installera uppdateringen. Hämta och installera den senaste versionen manuellt.</value>
+  </data>
+  <data name="update_DownloadFailed" xml:space="preserve">
+    <value>Det gick inte att hämta eller verifiera uppdateringen.</value>
+  </data>
+  <data name="update_Downloading" xml:space="preserve">
+    <value>Hämtar uppdatering…</value>
+  </data>
+  <data name="update_Deferred" xml:space="preserve">
+    <value>Installera vid avslut</value>
+  </data>
+  <data name="update_Manual" xml:space="preserve">
+    <value>Klicka för att hämta manuellt</value>
+  </data>
+  <data name="update_InstallNow" xml:space="preserve">
+    <value>Installera nu</value>
+  </data>
+  <data name="update_CheckOnly" xml:space="preserve">
+    <value>Sök bara efter uppdateringar</value>
+  </data>
+  <data name="update_Off" xml:space="preserve">
+    <value>Av</value>
+  </data>
+  <data name="update_Auto" xml:space="preserve">
+    <value>Hämta automatiskt och fråga före installation</value>
+  </data>
+  <data name="update_CheckNow" xml:space="preserve">
+    <value>Sök efter uppdateringar</value>
+  </data>
+  <data name="update_Checking" xml:space="preserve">
+    <value>Söker efter uppdateringar…</value>
+  </data>
+  <data name="update_CheckFailed" xml:space="preserve">
+    <value>Det gick inte att söka efter uppdateringar.</value>
+  </data>
+  <data name="update_Download" xml:space="preserve">
+    <value>Hämta uppdateringen</value>
+  </data>
 </root>

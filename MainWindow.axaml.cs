@@ -12,12 +12,10 @@ using MsBox.Avalonia;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
-using System.Threading;
 
 namespace DaysCounter2
 {
@@ -37,7 +35,7 @@ namespace DaysCounter2
 
     public partial class MainWindow : Window
     {
-        Thread? refreshThread, checkUpdateThread;
+        private readonly DispatcherTimer refreshTimer = new();
         private WorkspaceManager workspaces = null!;
         private readonly WorkspaceAutoSync autoSync;
         private List<Event> events => workspaces?.Current.Events ?? [];
@@ -45,8 +43,6 @@ namespace DaysCounter2
         ObservableCollection<DisplayedEvent> Displayed { get; set; } = [];
         string languageId = "";
         CultureInfo culture = CultureInfo.InvariantCulture;
-        UpdateChecker updateChecker = new();
-        bool updateFound = false;
         string? pressedEventUuid;
 
         public MainWindow()
@@ -67,16 +63,15 @@ namespace DaysCounter2
                 ready = false;
                 ShowError(WorkspaceText.Get("FileError"));
             }
-            refreshThread = new Thread(RefreshTimer);
-            refreshThread.Start();
+            refreshTimer.Tick += RefreshTimer;
+            refreshTimer.Interval = TimeSpan.FromMilliseconds(1000 - DateTime.Now.Millisecond);
+            refreshTimer.Start();
             languageId = App.settings.languageId;
             culture = CultureInfo.CreateSpecificCulture(languageId);
-            VersionText.Text += Lang.Resources.ui_version + "\n" + updateChecker.currentVersion.ToString();
             UpdateExportButtonContent(events.Count);
-            checkUpdateThread = new Thread(CheckForUpdate);
-            checkUpdateThread.Start();
             DisplayWorkspace();
             if (ready) autoSync.Activate(workspaces.Current);
+            StartUpdateCheck();
         }
 
         private void DisplayWorkspace()
@@ -94,31 +89,6 @@ namespace DaysCounter2
         private async void ShowError(string message) =>
             await MessageBoxManager.GetMessageBoxStandard(App.appName, message).ShowWindowDialogAsync(this);
 
-        public async void CheckForUpdate()
-        {
-            await updateChecker.GetNewestVersion();
-            if (updateChecker.checkFailed)
-            {
-                return;
-            }
-            if (updateChecker.currentVersion.EarlierThan(updateChecker.newestVersion))
-            {
-                updateFound = true;
-                Dispatcher.UIThread.Invoke(() =>
-                {
-                    VersionText.Text += "\n" + Lang.Resources.ui_newVersion + "\n" + updateChecker.newestVersion.ToString();
-                    VersionText.Foreground = new SolidColorBrush(Color.FromRgb(255, 0, 0));
-                });
-            }
-            else
-            {
-                Dispatcher.UIThread.Invoke(() =>
-                {
-                    VersionText.Text += "\n" + Lang.Resources.ui_newestVersion;
-                });
-            }
-        }
-
         private void SaveEvents(List<Event> updated)
         {
             try
@@ -129,30 +99,15 @@ namespace DaysCounter2
             catch (Exception ex) when (EventFile.IsFileError(ex)) { ShowError(WorkspaceText.Get("FileError")); }
         }
 
-        public void RefreshTimer()
+        private void RefreshTimer(object? sender, EventArgs e)
         {
-            DateTime? lastRefreshTime = null;
-            try
+            var now = DateTime.Now;
+            refreshTimer.Interval = TimeSpan.FromMilliseconds(1000 - now.Millisecond);
+            RefreshWindow(now);
+            if (!OwnedWindows.Any() && TimerList.SelectedItems?.Count is not > 1)
             {
-                while (true)
-                {
-                    DateTime now = DateTime.Now;
-                    if (lastRefreshTime == null || now.Second != lastRefreshTime.Value.Second)
-                    {
-                        lastRefreshTime = now;
-                        Dispatcher.UIThread.Invoke(() =>
-                        {
-                            RefreshWindow(now);
-                            if (!OwnedWindows.Any() && TimerList.SelectedItems?.Count is not > 1)
-                                autoSync.PollIfDue();
-                        });
-                    }
-                    Thread.Sleep(1000 - now.Millisecond);
-                }
-            }
-            catch (ThreadInterruptedException)
-            {
-                return;
+                TryPromptUpdate();
+                if (!promptingUpdate) autoSync.PollIfDue();
             }
         }
 
@@ -393,6 +348,7 @@ namespace DaysCounter2
 
         private async void SettingsButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
         {
+            var previousMode = App.settings.updateMode;
             autoSync.EnterSettings();
             var old = workspaces.Current;
             SettingsWindow settingsWindow = new(workspaces);
@@ -415,27 +371,14 @@ namespace DaysCounter2
                 }
             }
             autoSync.Activate(workspaces.Current);
+            if (previousMode != App.settings.updateMode) StartUpdateCheck();
         }
 
-        private void Window_Closing(object? sender, WindowClosingEventArgs e)
+        private void Window_Closed(object? sender, EventArgs e)
         {
+            refreshTimer.Stop();
             autoSync.Stop();
-            if (refreshThread == null)
-            {
-                return;
-            }
-            refreshThread.Interrupt();
-            refreshThread.Join();
-        }
-
-        private void VersionBlock_PointerPressed(object? sender, Avalonia.Input.PointerPressedEventArgs e)
-        {
-            string startUrl = string.Format("https://github.com/{0}", App.githubRepo);
-            if (updateFound)
-            {
-                startUrl = updateChecker.releaseUrl;
-            }
-            Process.Start(new ProcessStartInfo() { FileName = startUrl, UseShellExecute = true });
+            FinishUpdates();
         }
 
         private void SearchBox_TextChanged(object? sender, TextChangedEventArgs e)

@@ -763,4 +763,55 @@
   <data name="mobile_NoEvents" xml:space="preserve">
     <value>没有事件</value>
   </data>
+  <data name="update_Title" xml:space="preserve">
+    <value>软件更新</value>
+  </data>
+  <data name="update_Ready" xml:space="preserve">
+    <value>版本 {0} 已下载。是否现在安装？选择“否”将在退出应用时安装。</value>
+  </data>
+  <data name="update_ReadyAndroid" xml:space="preserve">
+    <value>版本 {0} 已下载。是否现在安装？如果选择“否”，在主界面按返回键退出时将打开系统安装界面。</value>
+  </data>
+  <data name="update_Permission" xml:space="preserve">
+    <value>请允许 Days Counter 2 安装来自此来源的应用，然后返回继续。</value>
+  </data>
+  <data name="update_InstallFailed" xml:space="preserve">
+    <value>无法安装更新。请手动下载并安装最新版本。</value>
+  </data>
+  <data name="update_DownloadFailed" xml:space="preserve">
+    <value>更新下载或校验失败。</value>
+  </data>
+  <data name="update_Downloading" xml:space="preserve">
+    <value>正在下载更新…</value>
+  </data>
+  <data name="update_Deferred" xml:space="preserve">
+    <value>退出时安装</value>
+  </data>
+  <data name="update_Manual" xml:space="preserve">
+    <value>点击手动下载</value>
+  </data>
+  <data name="update_InstallNow" xml:space="preserve">
+    <value>立即安装</value>
+  </data>
+  <data name="update_CheckOnly" xml:space="preserve">
+    <value>仅检查更新</value>
+  </data>
+  <data name="update_Off" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="update_Auto" xml:space="preserve">
+    <value>自动下载并询问是否安装</value>
+  </data>
+  <data name="update_CheckNow" xml:space="preserve">
+    <value>检查更新</value>
+  </data>
+  <data name="update_Checking" xml:space="preserve">
+    <value>正在检查更新…</value>
+  </data>
+  <data name="update_CheckFailed" xml:space="preserve">
+    <value>检查更新失败。</value>
+  </data>
+  <data name="update_Download" xml:space="preserve">
+    <value>下载更新</value>
+  </data>
 </root>

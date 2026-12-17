@@ -767,4 +767,55 @@ Esta acción no se puede deshacer.</value>
   <data name="mobile_NoEvents" xml:space="preserve">
     <value>No hay eventos</value>
   </data>
+  <data name="update_Title" xml:space="preserve">
+    <value>Actualización de software</value>
+  </data>
+  <data name="update_Ready" xml:space="preserve">
+    <value>Se ha descargado la versión {0}. ¿Quieres instalarla ahora? Si eliges «No», se instalará al salir de la aplicación.</value>
+  </data>
+  <data name="update_ReadyAndroid" xml:space="preserve">
+    <value>Se ha descargado la versión {0}. ¿Quieres instalarla ahora? Si eliges «No», se abrirá el instalador de Android cuando pulses Atrás en la pantalla principal para salir de la aplicación.</value>
+  </data>
+  <data name="update_Permission" xml:space="preserve">
+    <value>Permite que Days Counter 2 instale aplicaciones de esta fuente y vuelve a la aplicación para continuar.</value>
+  </data>
+  <data name="update_InstallFailed" xml:space="preserve">
+    <value>No se ha podido instalar la actualización. Descarga e instala la última versión manualmente.</value>
+  </data>
+  <data name="update_DownloadFailed" xml:space="preserve">
+    <value>No se ha podido descargar o verificar la actualización.</value>
+  </data>
+  <data name="update_Downloading" xml:space="preserve">
+    <value>Descargando actualización…</value>
+  </data>
+  <data name="update_Deferred" xml:space="preserve">
+    <value>Instalar al salir</value>
+  </data>
+  <data name="update_Manual" xml:space="preserve">
+    <value>Haz clic para descargar manualmente</value>
+  </data>
+  <data name="update_InstallNow" xml:space="preserve">
+    <value>Instalar ahora</value>
+  </data>
+  <data name="update_CheckOnly" xml:space="preserve">
+    <value>Solo buscar actualizaciones</value>
+  </data>
+  <data name="update_Off" xml:space="preserve">
+    <value>Desactivado</value>
+  </data>
+  <data name="update_Auto" xml:space="preserve">
+    <value>Descargar automáticamente y preguntar antes de instalar</value>
+  </data>
+  <data name="update_CheckNow" xml:space="preserve">
+    <value>Buscar actualizaciones</value>
+  </data>
+  <data name="update_Checking" xml:space="preserve">
+    <value>Buscando actualizaciones…</value>
+  </data>
+  <data name="update_CheckFailed" xml:space="preserve">
+    <value>No se han podido buscar actualizaciones.</value>
+  </data>
+  <data name="update_Download" xml:space="preserve">
+    <value>Descargar actualización</value>
+  </data>
 </root>

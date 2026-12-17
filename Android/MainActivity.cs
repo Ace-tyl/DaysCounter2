@@ -20,6 +20,8 @@ namespace DaysCounter2.Mobile;
     ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.UiMode | ConfigChanges.FontScale)]
 public sealed class MainActivity : AvaloniaMainActivity
 {
+    private AndroidUpdater? updater;
+
     protected override AppBuilder CreateAppBuilder() => AppBuilder.Configure<MobileApp>()
         .UseAndroid()
         .WithInterFont();
@@ -28,7 +30,7 @@ public sealed class MainActivity : AvaloniaMainActivity
     {
         ApplyFontScale();
         base.OnCreate(savedInstanceState);
-        OnBackPressedDispatcher.AddCallback(this, new NavigateBack(OnBackPressedDispatcher));
+        OnBackPressedDispatcher.AddCallback(this, new NavigateBack(this));
     }
 
     public override void OnConfigurationChanged(Configuration newConfig)
@@ -51,6 +53,11 @@ public sealed class MainActivity : AvaloniaMainActivity
     {
         base.OnResume();
         MobileApp.RefreshCurrentView();
+        if (MobileApp.CurrentView is { } view && CacheDir is { } cache)
+        {
+            updater ??= new AndroidUpdater(this, view, cache.AbsolutePath);
+            updater.Resume();
+        }
     }
 
     protected override void OnPause()
@@ -59,15 +66,21 @@ public sealed class MainActivity : AvaloniaMainActivity
         base.OnPause();
     }
 
-    private sealed class NavigateBack(OnBackPressedDispatcher dispatcher) : OnBackPressedCallback(true)
+    protected override void OnDestroy()
+    {
+        updater?.Dispose();
+        base.OnDestroy();
+    }
+
+    private sealed class NavigateBack(MainActivity activity) : OnBackPressedCallback(true)
     {
         public override void HandleOnBackPressed()
         {
-            if (MobileApp.TryGoBack())
+            if (MobileApp.TryGoBack() || activity.updater?.TryInstallOnExit() == true)
                 return;
 
             Enabled = false;
-            try { dispatcher.OnBackPressed(); }
+            try { activity.OnBackPressedDispatcher.OnBackPressed(); }
             finally { Enabled = true; }
         }
     }

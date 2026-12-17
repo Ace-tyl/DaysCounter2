@@ -6,6 +6,7 @@ using MsBox.Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using DaysCounter2.Utils;
+using DaysCounter2.Utils.Updates;
 
 namespace DaysCounter2
 {
@@ -60,6 +61,10 @@ namespace DaysCounter2
             DateTimeCalendarSelector.SelectedIndex = App.settings.dateTimeCalendar;
             defaultBrush = DateTimeFormatInput.Foreground;
             DestModeSelector.SelectedIndex = App.settings.destinationShowingMode;
+            UpdateLabel.Text = UpdateText.Get("Title");
+            AutomationProperties.SetName(UpdateModeSelector, UpdateLabel.Text);
+            UpdateModeSelector.ItemsSource = new[] { UpdateText.Get("Auto"), UpdateText.Get("CheckOnly"), UpdateText.Get("Off") };
+            UpdateModeSelector.SelectedIndex = Math.Min((int)App.settings.updateMode, 2);
             var systemFonts = FontManager.Current.SystemFonts;
             int index = 0;
             foreach (var font in systemFonts)
@@ -135,6 +140,7 @@ namespace DaysCounter2
             App.settings.dateTimeFormat = DateTimeFormatInput.Text ?? "yyyy-MM-dd HH:mm:ss";
             App.settings.dateTimeCalendar = (byte)DateTimeCalendarSelector.SelectedIndex;
             App.settings.destinationShowingMode = (byte)DestModeSelector.SelectedIndex;
+            App.settings.updateMode = (byte)UpdateModeSelector.SelectedIndex;
             string oldFamilyName = App.settings.windowFont;
             if (FontSelector.SelectedItem != null)
             {
@@ -248,6 +254,9 @@ namespace DaysCounter2
             PickPastColor.Background = new SolidColorBrush(pastColor);
             PickDistantColor.Background = new SolidColorBrush(distantColor);
         }
+
+        private void UpdateDefault_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) =>
+            UpdateModeSelector.SelectedIndex = 0;
 
         private void DestModeDefault_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
         {

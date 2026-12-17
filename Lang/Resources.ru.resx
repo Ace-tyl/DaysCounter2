@@ -766,4 +766,55 @@
   <data name="mobile_NoEvents" xml:space="preserve">
     <value>Нет событий</value>
   </data>
+  <data name="update_Title" xml:space="preserve">
+    <value>Обновление приложения</value>
+  </data>
+  <data name="update_Ready" xml:space="preserve">
+    <value>Версия {0} загружена. Установить её сейчас? Если выбрать «Нет», обновление установится при выходе из приложения.</value>
+  </data>
+  <data name="update_ReadyAndroid" xml:space="preserve">
+    <value>Версия {0} загружена. Установить её сейчас? Если выбрать «Нет», установщик Android откроется, когда вы нажмёте «Назад» на главном экране для выхода из приложения.</value>
+  </data>
+  <data name="update_Permission" xml:space="preserve">
+    <value>Разрешите Days Counter 2 устанавливать приложения из этого источника, затем вернитесь в приложение, чтобы продолжить.</value>
+  </data>
+  <data name="update_InstallFailed" xml:space="preserve">
+    <value>Не удалось установить обновление. Скачайте и установите последнюю версию вручную.</value>
+  </data>
+  <data name="update_DownloadFailed" xml:space="preserve">
+    <value>Не удалось скачать или проверить обновление.</value>
+  </data>
+  <data name="update_Downloading" xml:space="preserve">
+    <value>Загрузка обновления…</value>
+  </data>
+  <data name="update_Deferred" xml:space="preserve">
+    <value>Установить при выходе</value>
+  </data>
+  <data name="update_Manual" xml:space="preserve">
+    <value>Нажмите, чтобы скачать вручную</value>
+  </data>
+  <data name="update_InstallNow" xml:space="preserve">
+    <value>Установить сейчас</value>
+  </data>
+  <data name="update_CheckOnly" xml:space="preserve">
+    <value>Только проверять наличие обновлений</value>
+  </data>
+  <data name="update_Off" xml:space="preserve">
+    <value>Отключено</value>
+  </data>
+  <data name="update_Auto" xml:space="preserve">
+    <value>Скачивать автоматически и спрашивать перед установкой</value>
+  </data>
+  <data name="update_CheckNow" xml:space="preserve">
+    <value>Проверить обновления</value>
+  </data>
+  <data name="update_Checking" xml:space="preserve">
+    <value>Проверка обновлений…</value>
+  </data>
+  <data name="update_CheckFailed" xml:space="preserve">
+    <value>Не удалось проверить наличие обновлений.</value>
+  </data>
+  <data name="update_Download" xml:space="preserve">
+    <value>Скачать обновление</value>
+  </data>
 </root>

@@ -17,6 +17,7 @@ using Avalonia.Styling;
 using Avalonia.Threading;
 using TextResources = DaysCounter2.Lang.Resources;
 using DaysCounter2.Utils;
+using DaysCounter2.Utils.Updates;
 
 namespace DaysCounter2.Mobile;
 
@@ -48,6 +49,8 @@ internal sealed class MainView : UserControl
     private readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromSeconds(1) };
 
     private Control? overlay;
+    private Button? updateButton;
+    private bool updateNotice;
     private Control? page;
     private DateTimeOffset lastListSample;
     private DateTimeOffset? frozenClock;
@@ -76,6 +79,8 @@ internal sealed class MainView : UserControl
         {
             Refresh();
             if (CanSyncHome) autoSync.PollIfDue();
+            UpdateTick?.Invoke();
+            RefreshUpdateButton();
         };
         AttachedToVisualTree += (_, _) =>
         {
@@ -160,6 +165,29 @@ internal sealed class MainView : UserControl
 
     private bool CanSyncHome => page == null && overlay == null && selected.Count == 0
         && root.Children.LastOrDefault() == home;
+
+    internal byte UpdateMode => settings.updateMode;
+    internal bool CanInstallUpdate => timer.IsEnabled && CanSyncHome && workspaces.Current.Activity != SyncActivity.Syncing;
+    internal bool CanPromptUpdate => CanInstallUpdate && !search.IsFocused;
+    internal event Action? UpdateTick;
+    internal Func<(string Label, Action? Click)>? UpdateMenu { get; set; }
+
+    internal void CloseUpdateNotice()
+    {
+        if (updateNotice) CloseOverlay();
+    }
+
+    private void RefreshUpdateButton()
+    {
+        if (updateButton == null || UpdateMenu == null) return;
+        var (label, click) = UpdateMenu();
+        updateButton.IsEnabled = click != null;
+        if (updateButton.Content is TextBlock text && text.Text != label)
+        {
+            text.Text = label;
+            AutomationProperties.SetName(updateButton, label);
+        }
+    }
 
     internal void Resume()
     {
@@ -391,6 +419,7 @@ internal sealed class MainView : UserControl
             BackToHome();
             BuildHome();
             autoSync.Activate(workspaces.Current);
+            UpdateTick?.Invoke();
         }
         exitSettings = Finish;
         OpenPage(new SettingsView(settings, workspaces, () =>
@@ -415,6 +444,15 @@ internal sealed class MainView : UserControl
         AddAction(TextResources.ui_export, async () => await Export(chosen), 1, 1, chosen.Count > 0 || events.Count > 0);
         AddAction(TextResources.ui_settings, OpenSettings, 2, 0);
         AddAction(TextResources.ui_delete, () => ConfirmDelete(chosen), 2, 1, chosen.Count > 0);
+        if (chosen.Count == 0 && UpdateMenu != null)
+        {
+            actions.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+            updateButton = ActionButton("", () => { CloseOverlay(); UpdateMenu?.Invoke().Click?.Invoke(); });
+            RefreshUpdateButton();
+            Grid.SetRow(updateButton, 3);
+            Grid.SetColumnSpan(updateButton, 2);
+            actions.Children.Add(updateButton);
+        }
         ShowSheet(MobileText.Actions, actions);
 
         void AddAction(string label, Action action, int row, int column, bool enabled = true)
@@ -537,16 +575,24 @@ internal sealed class MainView : UserControl
     private static bool IsFileException(Exception exception) =>
         EventFile.IsFileError(exception);
 
-    private void ShowNotice(string title, string message, Action? apply = null, string? applyLabel = null)
+    internal void ShowUpdateNotice(string message, Action? apply = null, string? applyLabel = null,
+        Action? cancel = null, string? cancelLabel = null)
+    {
+        ShowNotice(UpdateText.Get("Title"), message, apply, applyLabel, cancel, cancelLabel);
+        updateNotice = true;
+    }
+
+    private void ShowNotice(string title, string message, Action? apply = null, string? applyLabel = null,
+        Action? cancel = null, string? cancelLabel = null)
     {
         var content = new StackPanel { Spacing = 12 };
         content.Children.Add(new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap });
         if (apply != null)
             content.Children.Add(ActionButton(applyLabel ?? MobileText.Done, () => { CloseOverlay(); apply(); }));
-        ShowSheet(title, content);
+        ShowSheet(title, content, cancel, cancelLabel);
     }
 
-    private void ShowSheet(string title, Control content)
+    private void ShowSheet(string title, Control content, Action? onCancel = null, string? cancelLabel = null)
     {
         CloseOverlay();
         var layer = new Grid();
@@ -565,7 +611,7 @@ internal sealed class MainView : UserControl
         {
             Content = stack, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
         });
-        var cancel = ActionButton(MobileText.Cancel, CloseOverlay);
+        var cancel = ActionButton(cancelLabel ?? MobileText.Cancel, () => { CloseOverlay(); onCancel?.Invoke(); });
         Grid.SetRow(cancel, 1);
         sheetContent.Children.Add(cancel);
         var sheet = new Border
@@ -586,6 +632,8 @@ internal sealed class MainView : UserControl
             return;
         root.Children.Remove(overlay);
         overlay = null;
+        updateNotice = false;
+        updateButton = null;
     }
 
     internal static Button ActionButton(string text, Action action)

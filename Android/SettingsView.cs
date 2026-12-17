@@ -11,6 +11,7 @@ using Avalonia.Data;
 using Avalonia.Layout;
 using Avalonia.Media;
 using DaysCounter2.Utils;
+using DaysCounter2.Utils.Updates;
 
 namespace DaysCounter2.Mobile;
 
@@ -24,6 +25,8 @@ internal sealed class SettingsView : UserControl
     internal SettingsView(SettingsManager settings, WorkspaceManager workspaces, Action saved, Action cancel)
     {
         var defaults = new SettingsManager();
+        var updates = Choose(settings.updateMode, UpdateText.Get("Auto"), UpdateText.Get("CheckOnly"), UpdateText.Get("Off"));
+        AutomationProperties.SetName(updates, UpdateText.Get("Title"));
         var destination = Choose(settings.destinationShowingMode,
             Lang.Resources.settings_destination_always,
             Lang.Resources.settings_destination_future,
@@ -176,7 +179,8 @@ internal sealed class SettingsView : UserControl
                     format.Text = defaults.dateTimeFormat;
                     calendar.SelectedIndex = defaults.dateTimeCalendar;
                 },
-                Lang.Resources.settings_dateTimeFormat_helpUrl));
+                Lang.Resources.settings_dateTimeFormat_helpUrl),
+            Setting(UpdateText.Get("Title"), updates, () => updates.SelectedIndex = defaults.updateMode));
         form.Margin = new Thickness(16, 6, 16, 20);
 
         var heading = MobileApp.WithFontSize(new TextBlock
@@ -210,6 +214,7 @@ internal sealed class SettingsView : UserControl
                 (double)(gradientHigh.Value ?? (decimal)defaults.backgroundGradientHigh));
             settings.languageId = LanguageManager.languages[language.SelectedIndex].id;
             settings.windowFont = font.SelectedIndex > 0 ? fonts[font.SelectedIndex - 1] : defaults.windowFont;
+            settings.updateMode = (byte)updates.SelectedIndex;
             try { workspaces.Select(Selected()); }
             catch (Exception e) when (EventFile.IsFileError(e))
             {

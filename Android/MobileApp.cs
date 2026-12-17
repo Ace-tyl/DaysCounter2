@@ -150,11 +150,13 @@ public sealed class MobileApp : Application
         Lang.Resources.Culture = CultureInfo.GetCultureInfo(language.id);
     }
 
-    public static bool TryGoBack() => (Current as MobileApp)?.mainView?.TryGoBack() == true;
+    internal static MainView? CurrentView => (Current as MobileApp)?.mainView;
 
-    public static void RefreshCurrentView() => (Current as MobileApp)?.mainView?.Resume();
+    public static bool TryGoBack() => CurrentView?.TryGoBack() == true;
 
-    public static void PauseCurrentView() => (Current as MobileApp)?.mainView?.Pause();
+    public static void RefreshCurrentView() => CurrentView?.Resume();
+
+    public static void PauseCurrentView() => CurrentView?.Pause();
 
     private sealed class FontPreferences : INotifyPropertyChanged
     {

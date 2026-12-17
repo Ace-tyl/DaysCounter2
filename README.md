@@ -22,6 +22,15 @@ Download the package for your device from [Releases](https://github.com/Ace-tyl/
 * **macOS** — The **macOS-Universal** ZIP works on both Intel and Apple silicon Macs. Extract it and open `DaysCounter2.app`. Separate Intel and ARM packages are also available.
 * **Android** — Download the APK and follow the [Android instructions](#android).
 
+### Software updates
+
+In builds with **Settings → Software Update**, the default is **Download automatically and ask before installing**. At startup, the app checks the latest stable GitHub release and downloads the package for your platform. You can choose **Only check for updates** or **Off** to stop automatic downloads.
+
+* **Desktop** — Choose **Yes** to close the app and install immediately. Choose **No** to keep working and install when you close the app. To install sooner, click the version in the top right. Open the app again after installation.
+* **Android** — Choose **Yes** to open the system installer, or **No** to open it when you press **Back** to exit from the main screen. Switching apps does not start an installation. Android may ask you to allow installs from this source. Confirm the update in the system installer.
+
+The app checks the package size and SHA-256 digest against the GitHub release. Android also checks the package name, version code and signing certificate. Desktop updates require a writable installation folder. If verification or installation fails, use [Releases](https://github.com/Ace-tyl/DaysCounter2/releases) to update manually.
+
 ### Adding Events
 
 Click **New**, enter a name, and set the event's date, time, and time zone. You can also choose a calendar and a custom color.

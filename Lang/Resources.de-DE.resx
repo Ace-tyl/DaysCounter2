@@ -767,4 +767,55 @@ Der Import lässt sich nicht rückgängig machen.</value>
   <data name="mobile_NoEvents" xml:space="preserve">
     <value>Keine Ereignisse</value>
   </data>
+  <data name="update_Title" xml:space="preserve">
+    <value>Softwareupdate</value>
+  </data>
+  <data name="update_Ready" xml:space="preserve">
+    <value>Version {0} wurde heruntergeladen. Jetzt installieren? Wenn Sie „Nein“ wählen, wird das Update beim Beenden der App installiert.</value>
+  </data>
+  <data name="update_ReadyAndroid" xml:space="preserve">
+    <value>Version {0} wurde heruntergeladen. Jetzt installieren? Wenn Sie „Nein“ wählen, öffnet sich das Installationsprogramm von Android, sobald Sie die App auf dem Hauptbildschirm mit „Zurück“ beenden.</value>
+  </data>
+  <data name="update_Permission" xml:space="preserve">
+    <value>Erlauben Sie Days Counter 2, Apps aus dieser Quelle zu installieren. Kehren Sie dann zur App zurück, um fortzufahren.</value>
+  </data>
+  <data name="update_InstallFailed" xml:space="preserve">
+    <value>Das Update konnte nicht installiert werden. Laden Sie die neueste Version manuell herunter und installieren Sie sie.</value>
+  </data>
+  <data name="update_DownloadFailed" xml:space="preserve">
+    <value>Das Update konnte nicht heruntergeladen oder überprüft werden.</value>
+  </data>
+  <data name="update_Downloading" xml:space="preserve">
+    <value>Update wird heruntergeladen…</value>
+  </data>
+  <data name="update_Deferred" xml:space="preserve">
+    <value>Beim Beenden installieren</value>
+  </data>
+  <data name="update_Manual" xml:space="preserve">
+    <value>Zum manuellen Download klicken</value>
+  </data>
+  <data name="update_InstallNow" xml:space="preserve">
+    <value>Jetzt installieren</value>
+  </data>
+  <data name="update_CheckOnly" xml:space="preserve">
+    <value>Nur nach Updates suchen</value>
+  </data>
+  <data name="update_Off" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="update_Auto" xml:space="preserve">
+    <value>Automatisch herunterladen und vor der Installation fragen</value>
+  </data>
+  <data name="update_CheckNow" xml:space="preserve">
+    <value>Nach Updates suchen</value>
+  </data>
+  <data name="update_Checking" xml:space="preserve">
+    <value>Suche nach Updates…</value>
+  </data>
+  <data name="update_CheckFailed" xml:space="preserve">
+    <value>Suche nach Updates fehlgeschlagen.</value>
+  </data>
+  <data name="update_Download" xml:space="preserve">
+    <value>Update herunterladen</value>
+  </data>
 </root>
