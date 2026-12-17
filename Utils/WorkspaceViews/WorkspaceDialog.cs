@@ -7,8 +7,6 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Documents;
-using Avalonia.Controls.Templates;
-using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -264,17 +262,11 @@ internal static partial class WorkspaceViews
 
     private static ComboBox Selector()
     {
-        var template = new FuncDataTemplate<string>((text, _) => Label(text));
         var box = new ComboBox
         {
-            VerticalContentAlignment = VerticalAlignment.Center, ItemTemplate = template,
-            SelectionBoxItemTemplate = template, MaxDropDownHeight = 350,
+            VerticalContentAlignment = VerticalAlignment.Center, MaxDropDownHeight = 350,
         };
-        box.TemplateApplied += (_, e) =>
-        {
-            if (e.NameScope.Find<Popup>("PART_Popup") is { } popup)
-                popup.Bind(Layoutable.MaxWidthProperty, new Binding("Bounds.Width") { Source = box });
-        };
+        WrappedSelector.Configure<string>(box, text => Label(text));
         return box;
     }
 

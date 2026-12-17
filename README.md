@@ -67,13 +67,15 @@ The **Hebrew** option uses the civil month order, with Tishrei as month `1`. Com
 
 Under **Settings → Date Time Format**, choose **Gregorian**, **Al-Hijri**, **Persian**, or **Hebrew**. This controls how the current time and target dates appear. The event's saved date, time zone, and repeat schedule stay the same.
 
+**Preview** shows the current date and time as you change the format, calendar, or language. If the format is invalid, correct it or choose **Default** before saving.
+
 The app uses your interface language for month and weekday names. Enter `F` for a full date with the time, `D` for a long date, or a custom pattern such as `yyyy-MM-dd HH:mm:ss` (the default). For example, with Simplified Chinese and **Al-Hijri** selected, `yyyy年M月d日 dddd` displays December 16, 2026 as `1448年7月7日 星期三`. Hebrew calendar dates use traditional Hebrew numerals in the Hebrew interface.
 
 An event can still count down when its target date falls outside the display range. In that case, the list shows **Beyond Display Range**. The app can display targets from January 1, 1600 at 00:00 UTC through December 31, 9999 at 00:00 UTC, subject to the selected .NET calendar's own date range.
 
 ### Searching for Events
 
-Type part of an event name in the search box. You can also use [regular expressions](https://en.wikipedia.org/wiki/Regular_expression). For example, `^\d` finds names that begin with a digit.
+Type part of an event name in the search box. Search ignores case and tries a literal match first. You can also use [regular expressions](https://en.wikipedia.org/wiki/Regular_expression). For example, `^\d` finds names that begin with a digit. Select **×** to clear the search. Very long, invalid, or slow expressions fall back to literal matching.
 
 ### Exporting and Importing Events
 
@@ -97,7 +99,9 @@ A workspace has its own event list and sync addresses. For example, you can sync
 2. Under **Current Workspace**, choose **Edit Workspaces → New**. Enter a unique name and choose **Confirm**.
 3. Close the workspace editor, select the new workspace from the list, and choose **Save Settings**.
 
-To switch lists later, select a different **Current Workspace** and save. **Edit Workspaces → Delete** removes the selected local workspace and its events after confirmation. It leaves online pages intact. The default **Days Counter 2** workspace cannot be deleted.
+To switch lists, click or tap the workspace name on the main screen, then choose a workspace. A check mark identifies the current one. Switching clears the search and selection. You can also switch through **Settings → Current Workspace**.
+
+**Edit Workspaces → Delete** removes the selected local workspace and its events after confirmation. It leaves online pages intact. The default **Days Counter 2** workspace cannot be deleted.
 
 If the default workspace still uses format 1, the app creates `days_counter_database.json.format1.bak` alongside the database on startup. The next change saves the workspace in format 2, which tracks the last change, deleted event IDs, and any sync addresses and keys.
 
@@ -112,7 +116,9 @@ If the default workspace still uses format 1, the app creates `days_counter_data
 
 If you see **Page already in use**, choose a different page name. If you see **Incorrect password** when connecting a second device, check the site, spelling, capitalization, and password against the first device.
 
-The active workspace syncs when you open it and after you add, edit, delete, or import events. While the main screen is open, the app also checks about once a minute, gradually slowing to about once every five minutes when nothing changes or checks keep failing. Choose **Save** in **Online Sync Addresses** to check immediately.
+The active workspace syncs when you open it and after you add, edit, delete, or import events. While the main screen is open, the app also checks about once a minute, gradually slowing to about once every five minutes when nothing changes or checks keep failing.
+
+To sync immediately, click or tap the sync status on the main screen. After all addresses sync successfully, the status shows the local completion time for that workspace. You can also choose **Save** in **Online Sync Addresses** to sync.
 
 #### Check sync status and resolve conflicts
 

@@ -68,6 +68,16 @@ internal static class LanguageChecks
         var sample = new DateTime(2026, 12, 16, 11, 45, 14);
         var original = culture.DateTimeFormat.Calendar;
         var settings = new SettingsManager();
+        foreach (var kind in Enum.GetValues<DisplayCalendarTypes>())
+        {
+            settings.dateTimeCalendar = (byte)kind;
+            settings.dateTimeFormat = "F";
+            string expected = EventPresentation.FormatDateTime(sample, culture, "!", settings);
+            if (DateTimeFormatPreview.Format(sample, culture, kind, "F") != expected ||
+                DateTimeFormatPreview.Format(sample, culture, kind, "yyyy '") != null ||
+                DateTimeFormatPreview.Format(sample, culture, kind, " ") != null)
+                throw new InvalidOperationException($"Invalid date preview for {culture.Name}/{kind}.");
+        }
         string Format(DateTime date, string pattern)
         {
             settings.dateTimeFormat = pattern;

@@ -812,4 +812,22 @@ Tindakan ini tidak dapat dibatalkan!</value>
   <data name="update_Download" xml:space="preserve">
     <value>Unduh pembaruan</value>
   </data>
+  <data name="ui_clearSearch" xml:space="preserve">
+    <value>Hapus pencarian</value>
+  </data>
+  <data name="ui_noMatches" xml:space="preserve">
+    <value>Tidak ada acara yang cocok</value>
+  </data>
+  <data name="ui_syncNow" xml:space="preserve">
+    <value>Sinkronkan sekarang</value>
+  </data>
+  <data name="ui_switchWorkspace" xml:space="preserve">
+    <value>Ganti ruang kerja</value>
+  </data>
+  <data name="ui_invalidFormat" xml:space="preserve">
+    <value>Format tanggal dan waktu tidak valid</value>
+  </data>
+  <data name="ui_datePreview" xml:space="preserve">
+    <value>Pratinjau</value>
+  </data>
 </root>

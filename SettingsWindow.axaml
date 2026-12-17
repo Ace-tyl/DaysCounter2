@@ -7,7 +7,7 @@
         xmlns:local="using:DaysCounter2"
         mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="500"
         x:Class="DaysCounter2.SettingsWindow"
-        Width="1000" Height="520" MinWidth="1000" MinHeight="500" x:DataType="local:SettingsWindow" FontSize="18"
+        Width="1000" Height="560" MinWidth="1000" MinHeight="500" x:DataType="local:SettingsWindow" FontSize="18"
         Title="{x:Static lang:Resources.ui_settings}">
     <Window.Styles>
         <Style Selector="Button.defaultValue">
@@ -32,7 +32,7 @@
     <DockPanel>
 		<Button DockPanel.Dock="Bottom" Height="40" HorizontalAlignment="Stretch" Margin="10" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Content="{x:Static lang:Resources.settings_save}" x:Name="SaveButton" Click="SaveButton_Click"></Button>
         <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-        <Grid Margin="10" ColumnDefinitions="200,*,Auto" ColumnSpacing="10" RowDefinitions="40,40,Auto,40,40,Auto,Auto,Auto" RowSpacing="10">
+        <Grid Margin="10" ColumnDefinitions="200,*,Auto" ColumnSpacing="10" RowDefinitions="40,40,Auto,40,40,Auto,Auto,Auto,Auto" RowSpacing="10">
             <!-- Language -->
             <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Text="{x:Static lang:Resources.settings_language}"></TextBlock>
             <ComboBox Grid.Row="0" Grid.Column="1" x:DataType="utils:LanguageManager" ItemsSource="{Binding languages}" VerticalContentAlignment="Center" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" x:Name="LanguageSelector">
@@ -110,23 +110,25 @@
                     <ComboBoxItem Content="{x:Static lang:Resources.editor_calendar_persian}"></ComboBoxItem>
                     <ComboBoxItem Content="{x:Static lang:Resources.editor_calendar_hebrew}"></ComboBoxItem>
                 </ComboBox>
-                <TextBox VerticalAlignment="Stretch" VerticalContentAlignment="Center" x:Name="DateTimeFormatInput" TextChanged="DateTimeFormatInput_TextChanged"></TextBox>
+                <TextBox VerticalAlignment="Stretch" VerticalContentAlignment="Center" FlowDirection="LeftToRight" x:Name="DateTimeFormatInput" />
             </DockPanel>
             <Button Grid.Row="5" Grid.Column="2" Classes="defaultValue" Click="TimeFormatDefault_Click" />
+            <TextBlock Grid.Row="6" Grid.Column="0" x:Name="DatePreviewLabel" TextWrapping="Wrap" Opacity="0.75" />
+            <TextBlock Grid.Row="6" Grid.Column="1" x:Name="DatePreview" TextWrapping="Wrap" />
             
             <!-- Show Destination Time -->
-            <TextBlock Grid.Row="6" Grid.Column="0" VerticalAlignment="Center" TextWrapping="Wrap" Text="{x:Static lang:Resources.settings_destination}"></TextBlock>
-            <ComboBox Grid.Row="6" Grid.Column="1" VerticalContentAlignment="Center" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" x:Name="DestModeSelector" SelectedIndex="0">
+            <TextBlock Grid.Row="7" Grid.Column="0" VerticalAlignment="Center" TextWrapping="Wrap" Text="{x:Static lang:Resources.settings_destination}"></TextBlock>
+            <ComboBox Grid.Row="7" Grid.Column="1" VerticalContentAlignment="Center" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" x:Name="DestModeSelector" SelectedIndex="0">
                 <ComboBoxItem Content="{x:Static lang:Resources.settings_destination_always}"></ComboBoxItem>
                 <ComboBoxItem Content="{x:Static lang:Resources.settings_destination_future}"></ComboBoxItem>
                 <ComboBoxItem Content="{x:Static lang:Resources.settings_destination_none}"></ComboBoxItem>
             </ComboBox>
-            <Button Grid.Row="6" Grid.Column="2" Classes="defaultValue" Click="DestModeDefault_Click" />
+            <Button Grid.Row="7" Grid.Column="2" Classes="defaultValue" Click="DestModeDefault_Click" />
 
-            <TextBlock Grid.Row="7" Grid.Column="0" x:Name="UpdateLabel" TextWrapping="Wrap" VerticalAlignment="Center" />
-            <ComboBox Grid.Row="7" Grid.Column="1" x:Name="UpdateModeSelector" HorizontalAlignment="Stretch"
+            <TextBlock Grid.Row="8" Grid.Column="0" x:Name="UpdateLabel" TextWrapping="Wrap" VerticalAlignment="Center" />
+            <ComboBox Grid.Row="8" Grid.Column="1" x:Name="UpdateModeSelector" HorizontalAlignment="Stretch"
                       VerticalAlignment="Stretch" VerticalContentAlignment="Center" />
-            <Button Grid.Row="7" Grid.Column="2" Classes="defaultValue" Click="UpdateDefault_Click" />
+            <Button Grid.Row="8" Grid.Column="2" Classes="defaultValue" Click="UpdateDefault_Click" />
         </Grid>
         </ScrollViewer>
     </DockPanel>

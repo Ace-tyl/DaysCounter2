@@ -1,13 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
-using Avalonia.Controls.Templates;
-using Avalonia.Data;
 using Avalonia.Layout;
 using Avalonia.Media;
 using DaysCounter2.Utils;
@@ -46,6 +42,8 @@ internal sealed class SettingsView : UserControl
         };
         AutomationProperties.SetName(calendar, Lang.Resources.editor_calendar);
         AutomationProperties.SetName(format, Lang.Resources.settings_dateTimeFormat);
+        var previewLabel = new TextBlock { Text = HomeText.Get("datePreview"), TextWrapping = TextWrapping.Wrap, Opacity = 0.75 };
+        var preview = new TextBlock { TextWrapping = TextWrapping.Wrap };
 
         var gradientMode = Choose(settings.backgroundGradientMode,
             Lang.Resources.settings_gradient_disabled,
@@ -118,7 +116,7 @@ internal sealed class SettingsView : UserControl
 
         var choices = workspaces.Choices.ToList();
         var selector = Choose(choices.IndexOf(workspaces.Current), choices,
-            item => new TextBlock { Text = item?.Name ?? "" });
+            item => new TextBlock { Text = item.Name });
         AutomationProperties.SetName(selector, WorkspaceText.Get("CurrentWorkspace"));
         var sync = FooterButton(WorkspaceText.Get("OnlineSync"));
         var edit = FooterButton(WorkspaceText.Get("EditWorkspaces"));
@@ -173,7 +171,7 @@ internal sealed class SettingsView : UserControl
                 }),
             Setting(Lang.Resources.settings_destination, destination,
                 () => destination.SelectedIndex = defaults.destinationShowingMode),
-            Setting(Lang.Resources.settings_dateTimeFormat, Stack(8, calendar, format),
+            Setting(Lang.Resources.settings_dateTimeFormat, Stack(8, calendar, format, Stack(3, previewLabel, preview)),
                 () =>
                 {
                     format.Text = defaults.dateTimeFormat;
@@ -192,11 +190,12 @@ internal sealed class SettingsView : UserControl
         }, 25);
         var cancelButton = FooterButton(MobileText.Cancel);
         var save = FooterButton(Lang.Resources.settings_save);
+        DateTimeFormatPreview.Attach(format, calendar, language, preview, save);
         save.Classes.Add("accent");
         cancelButton.Click += (_, _) => cancel();
         save.Click += (_, _) =>
         {
-            if (!IsDateFormatValid(format.Text))
+            if (!save.IsEnabled || language.SelectedItem is not LanguageData selectedLanguage)
             {
                 return;
             }
@@ -212,7 +211,7 @@ internal sealed class SettingsView : UserControl
             settings.backgroundGradientLow = (double)(gradientLow.Value ?? (decimal)defaults.backgroundGradientLow);
             settings.backgroundGradientHigh = Math.Max(settings.backgroundGradientLow,
                 (double)(gradientHigh.Value ?? (decimal)defaults.backgroundGradientHigh));
-            settings.languageId = LanguageManager.languages[language.SelectedIndex].id;
+            settings.languageId = selectedLanguage.id;
             settings.windowFont = font.SelectedIndex > 0 ? fonts[font.SelectedIndex - 1] : defaults.windowFont;
             settings.updateMode = (byte)updates.SelectedIndex;
             try { workspaces.Select(Selected()); }
@@ -224,20 +223,6 @@ internal sealed class SettingsView : UserControl
             }
             saved();
         };
-        void UpdateFormat()
-        {
-            save.IsEnabled = IsDateFormatValid(format.Text);
-            if (save.IsEnabled)
-            {
-                format.ClearValue(TemplatedControl.BorderBrushProperty);
-            }
-            else
-            {
-                format.BorderBrush = Brushes.IndianRed;
-            }
-        }
-        format.TextChanged += (_, _) => UpdateFormat();
-        UpdateFormat();
 
         var actions = new Grid
         {
@@ -348,33 +333,16 @@ internal sealed class SettingsView : UserControl
 
     private static ComboBox Choose<T>(int index, IReadOnlyList<T> items, Func<T, TextBlock> show)
     {
-        var template = new FuncDataTemplate<T>((item, _) =>
-        {
-            // Avalonia clears the item while recycling an off-screen ComboBox row.
-            if (item is null) return null;
-            var label = show(item);
-            label.TextWrapping = TextWrapping.Wrap;
-            return label;
-        });
         var box = new ComboBox
         {
             ItemsSource = items,
-            ItemTemplate = template,
-            SelectionBoxItemTemplate = template,
-            SelectedIndex = Math.Clamp(index, 0, items.Count - 1),
+            SelectedIndex = items.Count == 0 ? -1 : Math.Clamp(index, 0, items.Count - 1),
             MinHeight = 48,
             MaxDropDownHeight = 360,
             HorizontalAlignment = HorizontalAlignment.Stretch,
             VerticalContentAlignment = VerticalAlignment.Center,
         };
-        // Match the popup to the field width so its labels wrap on narrow screens.
-        box.TemplateApplied += (_, args) =>
-        {
-            if (args.NameScope.Find<Popup>("PART_Popup") is { } popup)
-            {
-                popup.Bind(Layoutable.MaxWidthProperty, new Binding("Bounds.Width") { Source = box });
-            }
-        };
+        WrappedSelector.Configure(box, show);
         return box;
     }
 
@@ -409,22 +377,5 @@ internal sealed class SettingsView : UserControl
             stack.Children.Add(child);
         }
         return stack;
-    }
-
-    private static bool IsDateFormatValid(string? format)
-    {
-        if (string.IsNullOrWhiteSpace(format))
-        {
-            return false;
-        }
-        try
-        {
-            _ = DateTime.Now.ToString(format, CultureInfo.CurrentCulture);
-            return true;
-        }
-        catch (FormatException)
-        {
-            return false;
-        }
     }
 }

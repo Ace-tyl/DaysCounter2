@@ -818,4 +818,22 @@ Cette action est irréversible.</value>
   <data name="update_Download" xml:space="preserve">
     <value>Télécharger la mise à jour</value>
   </data>
+  <data name="ui_clearSearch" xml:space="preserve">
+    <value>Effacer la recherche</value>
+  </data>
+  <data name="ui_noMatches" xml:space="preserve">
+    <value>Aucun événement correspondant</value>
+  </data>
+  <data name="ui_syncNow" xml:space="preserve">
+    <value>Synchroniser maintenant</value>
+  </data>
+  <data name="ui_switchWorkspace" xml:space="preserve">
+    <value>Changer d’espace de travail</value>
+  </data>
+  <data name="ui_invalidFormat" xml:space="preserve">
+    <value>Format de date et d’heure incorrect</value>
+  </data>
+  <data name="ui_datePreview" xml:space="preserve">
+    <value>Aperçu</value>
+  </data>
 </root>

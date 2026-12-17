@@ -818,4 +818,22 @@ Der Import lässt sich nicht rückgängig machen.</value>
   <data name="update_Download" xml:space="preserve">
     <value>Update herunterladen</value>
   </data>
+  <data name="ui_clearSearch" xml:space="preserve">
+    <value>Suche leeren</value>
+  </data>
+  <data name="ui_noMatches" xml:space="preserve">
+    <value>Keine passenden Ereignisse</value>
+  </data>
+  <data name="ui_syncNow" xml:space="preserve">
+    <value>Jetzt synchronisieren</value>
+  </data>
+  <data name="ui_switchWorkspace" xml:space="preserve">
+    <value>Arbeitsbereich wechseln</value>
+  </data>
+  <data name="ui_invalidFormat" xml:space="preserve">
+    <value>Ungültiges Datums- und Zeitformat</value>
+  </data>
+  <data name="ui_datePreview" xml:space="preserve">
+    <value>Vorschau</value>
+  </data>
 </root>

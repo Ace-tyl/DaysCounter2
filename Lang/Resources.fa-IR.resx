@@ -818,4 +818,22 @@
   <data name="update_Download" xml:space="preserve">
     <value>دانلود به‌روزرسانی</value>
   </data>
+  <data name="ui_clearSearch" xml:space="preserve">
+    <value>پاک کردن جستجو</value>
+  </data>
+  <data name="ui_noMatches" xml:space="preserve">
+    <value>رویداد منطبقی پیدا نشد</value>
+  </data>
+  <data name="ui_syncNow" xml:space="preserve">
+    <value>همگام‌سازی اکنون</value>
+  </data>
+  <data name="ui_switchWorkspace" xml:space="preserve">
+    <value>تغییر فضای کاری</value>
+  </data>
+  <data name="ui_invalidFormat" xml:space="preserve">
+    <value>قالب تاریخ و ساعت نامعتبر است</value>
+  </data>
+  <data name="ui_datePreview" xml:space="preserve">
+    <value>پیش‌نمایش</value>
+  </data>
 </root>

@@ -818,4 +818,22 @@ Operationen är oåterkallelig!</value>
   <data name="update_Download" xml:space="preserve">
     <value>Hämta uppdateringen</value>
   </data>
+  <data name="ui_clearSearch" xml:space="preserve">
+    <value>Rensa sökningen</value>
+  </data>
+  <data name="ui_noMatches" xml:space="preserve">
+    <value>Inga matchande händelser</value>
+  </data>
+  <data name="ui_syncNow" xml:space="preserve">
+    <value>Synka nu</value>
+  </data>
+  <data name="ui_switchWorkspace" xml:space="preserve">
+    <value>Byt arbetsyta</value>
+  </data>
+  <data name="ui_invalidFormat" xml:space="preserve">
+    <value>Ogiltigt datum- och tidsformat</value>
+  </data>
+  <data name="ui_datePreview" xml:space="preserve">
+    <value>Förhandsvisning</value>
+  </data>
 </root>

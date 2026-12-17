@@ -814,4 +814,22 @@
   <data name="update_Download" xml:space="preserve">
     <value>업데이트 다운로드</value>
   </data>
+  <data name="ui_clearSearch" xml:space="preserve">
+    <value>검색어 지우기</value>
+  </data>
+  <data name="ui_noMatches" xml:space="preserve">
+    <value>일치하는 이벤트가 없습니다</value>
+  </data>
+  <data name="ui_syncNow" xml:space="preserve">
+    <value>지금 동기화</value>
+  </data>
+  <data name="ui_switchWorkspace" xml:space="preserve">
+    <value>작업 공간 전환</value>
+  </data>
+  <data name="ui_invalidFormat" xml:space="preserve">
+    <value>날짜와 시간 형식이 올바르지 않습니다</value>
+  </data>
+  <data name="ui_datePreview" xml:space="preserve">
+    <value>미리 보기</value>
+  </data>
 </root>

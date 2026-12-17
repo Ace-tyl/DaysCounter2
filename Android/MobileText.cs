@@ -10,7 +10,6 @@ internal static class MobileText
     internal static string Back => Get(nameof(Back));
     internal static string Actions => Get(nameof(Actions));
     internal static string Done => Get(nameof(Done));
-    internal static string NoEvents => Get(nameof(NoEvents));
     internal static string FileError => WorkspaceText.Get("FileError");
 
     private static string Get(string key) =>

@@ -814,4 +814,22 @@
   <data name="update_Download" xml:space="preserve">
     <value>下載更新</value>
   </data>
+  <data name="ui_clearSearch" xml:space="preserve">
+    <value>清除搜尋內容</value>
+  </data>
+  <data name="ui_noMatches" xml:space="preserve">
+    <value>搵唔到相符嘅事件</value>
+  </data>
+  <data name="ui_syncNow" xml:space="preserve">
+    <value>即刻同步</value>
+  </data>
+  <data name="ui_switchWorkspace" xml:space="preserve">
+    <value>切換工作區</value>
+  </data>
+  <data name="ui_invalidFormat" xml:space="preserve">
+    <value>日期同時間格式唔啱</value>
+  </data>
+  <data name="ui_datePreview" xml:space="preserve">
+    <value>預覽</value>
+  </data>
 </root>

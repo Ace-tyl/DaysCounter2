@@ -814,4 +814,22 @@
   <data name="update_Download" xml:space="preserve">
     <value>تنزيل التحديث</value>
   </data>
+  <data name="ui_clearSearch" xml:space="preserve">
+    <value>مسح البحث</value>
+  </data>
+  <data name="ui_noMatches" xml:space="preserve">
+    <value>لا توجد أحداث مطابقة</value>
+  </data>
+  <data name="ui_syncNow" xml:space="preserve">
+    <value>مزامنة الآن</value>
+  </data>
+  <data name="ui_switchWorkspace" xml:space="preserve">
+    <value>تبديل مساحة العمل</value>
+  </data>
+  <data name="ui_invalidFormat" xml:space="preserve">
+    <value>تنسيق التاريخ والوقت غير صالح</value>
+  </data>
+  <data name="ui_datePreview" xml:space="preserve">
+    <value>معاينة</value>
+  </data>
 </root>

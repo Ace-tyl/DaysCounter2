@@ -11,6 +11,7 @@ try
 {
     LanguageChecks.Run();
     CheckClockOffsets();
+    SearchChecks.Run();
     await UpdateChecks.RunAsync(scratch.FullName);
     CheckFiles(scratch.FullName);
     CheckWorkspaces(scratch.FullName);
@@ -24,6 +25,7 @@ try
     await CheckStagingAsync(scratch.FullName);
     await CheckExternalSyncAsync(scratch.FullName);
     CheckAutoSync(scratch.FullName);
+    ManualSyncChecks.Run(scratch.FullName);
     CheckPolling(scratch.FullName);
     Console.WriteLine("All offline sync checks passed.");
 }
@@ -670,7 +672,8 @@ static void CheckAutoSync(string folder)
     Check(page.Writes == 1 && address.Status == SyncStatus.Latest);
     var stored = address.Decode(page.Text);
     Check(stored.Events.Single().uuid == edit.uuid && stored.DeletedUuids.SetEquals([remoteEvent.uuid]));
-    Check(states.Contains(WorkspaceText.Get("Syncing")) && states.Last() == WorkspaceText.Get("SyncComplete"));
+    Check(states.Contains(WorkspaceText.Get("Syncing")) &&
+        states.Last().StartsWith(WorkspaceText.Get("SyncComplete") + " · ", StringComparison.Ordinal));
     int reads = page.Reads;
     page.OnRead = null;
     auto.Activate(ws);

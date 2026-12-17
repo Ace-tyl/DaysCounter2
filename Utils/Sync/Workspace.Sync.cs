@@ -17,6 +17,7 @@ internal sealed partial class Workspace
     public event Action? AutoSyncRequested;
     public SyncActivity Activity { get; private set; }
     public bool LastSyncChanged { get; private set; }
+    public DateTimeOffset? LastSuccessfulSync { get; private set; }
 
     private void SetActivity(SyncActivity activity)
     {
@@ -24,9 +25,11 @@ internal sealed partial class Workspace
         SyncStateChanged?.Invoke();
     }
 
-    private void ReportResult()
+    private void ReportResult(bool syncFinished = false)
     {
         int current = Addresses.Count(a => a.Status == SyncStatus.Latest);
+        if (syncFinished && current > 0 && current == Addresses.Count)
+            LastSuccessfulSync = clock.GetUtcNow();
         SetActivity(current == Addresses.Count ? SyncActivity.Complete :
             current > 0 ? SyncActivity.Partial : SyncActivity.Failed);
     }
@@ -272,7 +275,7 @@ internal sealed partial class Workspace
                             if (data.MergeBase != fingerprint)
                                 Store(WorkspaceFile.From(data, Addresses, fingerprint));
                         }
-                        ReportResult();
+                        ReportResult(syncFinished: true);
                         return null;
                     }
                     previous = null;
@@ -283,7 +286,7 @@ internal sealed partial class Workspace
                     foreach (var client in clients) client.Dispose();
                 }
             }
-            ReportResult();
+            ReportResult(syncFinished: true);
             return null;
         }
         catch

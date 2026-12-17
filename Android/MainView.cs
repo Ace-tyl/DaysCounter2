@@ -4,7 +4,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Text.RegularExpressions;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -33,8 +32,14 @@ internal sealed class MainView : UserControl
     private readonly WorkspaceAutoSync autoSync;
     private readonly TextBlock syncStatus = MobileApp.WithFontSize(new TextBlock
     {
-        TextWrapping = TextWrapping.Wrap, Foreground = Brushes.Gray, IsVisible = false
+        TextWrapping = TextWrapping.Wrap, Foreground = Brushes.Gray
     }, 13);
+    private readonly Button syncButton = new()
+    {
+        IsVisible = false, Padding = new Thickness(0), MinHeight = 36,
+        HorizontalAlignment = HorizontalAlignment.Left, HorizontalContentAlignment = HorizontalAlignment.Left,
+        Background = Brushes.Transparent, BorderThickness = new Thickness(0)
+    };
     private Action? exitSettings;
     private readonly SettingsManager settings;
     private List<Event> events => workspaces.Current.Events;
@@ -43,6 +48,8 @@ internal sealed class MainView : UserControl
     private readonly Grid root = new();
     private readonly TextBlock nowLabel = MobileApp.WithFontSize(new TextBlock { TextWrapping = TextWrapping.Wrap, Opacity = 0.7 }, 13);
     private readonly TextBox search = new();
+    private readonly EventSearch eventSearch = new();
+    private readonly Button clearSearch;
     private readonly StackPanel rows = new() { Spacing = 10, Margin = new Thickness(16, 4, 16, 12) };
     private readonly Button done = new() { MinHeight = 44 };
     private readonly TextBlock doneLabel = MobileApp.ButtonText(string.Empty);
@@ -61,12 +68,17 @@ internal sealed class MainView : UserControl
         MobileApp.WithFontSize(this, FontSize);
         this.settings = settings;
         workspaces = new WorkspaceManager(files.DataPath, settings);
+        clearSearch = HomeControls.AddClearButton(search, 40);
+        syncButton.Content = syncStatus;
         autoSync = new WorkspaceAutoSync(RefreshAfterSync, text =>
         {
             syncStatus.Text = text;
-            syncStatus.IsVisible = text.Length > 0;
+            syncButton.IsVisible = text.Length > 0;
+            syncButton.IsEnabled = selected.Count == 0 && workspaces.Current.Activity != SyncActivity.Syncing;
+            AutomationProperties.SetName(syncButton, $"{HomeText.Get("syncNow")} · {text}");
         }, message => ShowNotice(WorkspaceText.Get("OnlineSync"), message),
             (workspace, conflict) => WorkspaceViews.ConflictAsync(root, workspace, conflict));
+        syncButton.Click += (_, _) => { if (CanSyncHome) autoSync.SyncNow(); };
         Content = root;
         bool ready = true;
         try { workspaces.Initialize(); }
@@ -101,27 +113,45 @@ internal sealed class MainView : UserControl
         FontFamily = string.IsNullOrWhiteSpace(settings.windowFont) ? FontFamily.Default : FontFamily.Parse(settings.windowFont);
         root.Children.Clear();
         // The heading can be either pinned or part of the scrolling event list.
-        foreach (var control in new Control[] { done, nowLabel, syncStatus, search, rows })
+        foreach (var control in new Control[] { done, nowLabel, syncButton, search, rows })
             if (control.Parent is Panel oldPanel)
                 oldPanel.Children.Remove(control);
 
         var layout = home = new Grid { RowDefinitions = new RowDefinitions("Auto,*,Auto") };
         var heading = new StackPanel { Spacing = 4, Margin = new Thickness(16, 14, 16, 10) };
         var titleRow = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8 };
-        titleRow.Children.Add(MobileApp.WithFontSize(new TextBlock
+        var title = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8 };
+        title.Children.Add(MobileApp.WithFontSize(new TextBlock
         {
             Text = workspaces.Current.Name, FontWeight = FontWeight.SemiBold,
             VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap,
             MaxLines = 2, TextTrimming = TextTrimming.CharacterEllipsis,
         }, 26));
+        var chevron = new PathIcon
+        {
+            Width = 13, Height = 8, Opacity = 0.65, VerticalAlignment = VerticalAlignment.Center,
+            Data = Geometry.Parse("M0,2 L2,0 7,5 12,0 14,2 7,9 Z")
+        };
+        Grid.SetColumn(chevron, 1);
+        title.Children.Add(chevron);
+        var workspaceButton = new Button
+        {
+            Content = title, Padding = new Thickness(0), MinHeight = 44, HorizontalAlignment = HorizontalAlignment.Left,
+            Background = Brushes.Transparent, BorderThickness = new Thickness(0)
+        };
+        AutomationProperties.SetName(workspaceButton, $"{HomeText.Get("switchWorkspace")} · {workspaces.Current.Name}");
+        workspaceButton.Click += (_, _) => ShowSheet(HomeText.Get("switchWorkspace"),
+            HomeControls.WorkspaceOptions(workspaces, SwitchWorkspace, 48));
+        titleRow.Children.Add(workspaceButton);
         done.Content = doneLabel;
         done.Click -= FinishSelection;
         done.Click += FinishSelection;
         Grid.SetColumn(done, 1);
         titleRow.Children.Add(done);
-        heading.Children.Add(syncStatus);
+        heading.Children.Add(syncButton);
         heading.Children.Add(titleRow);
         heading.Children.Add(nowLabel);
+        AutomationProperties.SetName(clearSearch, HomeText.Get("clearSearch"));
         search.Watermark = TextResources.ui_search;
         search.MinHeight = 44;
         search.Margin = new Thickness(0, 8, 0, 0);
@@ -220,13 +250,10 @@ internal sealed class MainView : UserControl
         lastListSample = clock;
         var now = new MyDateTime(clock);
         long current = now.GetJulianSecond();
-        string filter = search.Text?.Trim() ?? "";
-        Regex? pattern = TryGetPattern(filter);
-        var visible = new List<(Event Event, long Destination, long Delta)>();
-        foreach (Event ev in events)
+        var matches = eventSearch.Filter(events, search.Text);
+        var visible = new List<(Event Event, long Destination, long Delta)>(matches.Count);
+        foreach (var (ev, _, _) in matches)
         {
-            if (!Matches(ev.name, filter, pattern))
-                continue;
             long destination = ev.GetDestinationJulian(now, current);
             visible.Add((ev, destination, destination - current));
         }
@@ -235,18 +262,19 @@ internal sealed class MainView : UserControl
             .ThenBy(item => item.Event.name, StringComparer.CurrentCulture).ToList();
         if (ordered.Count == 0)
         {
+            var message = HomeText.Get(events.Count == 0 ? "noEvents" : "noMatches");
             if (rows.Children.Count != 1 || rows.Children[0] is not TextBlock)
             {
                 rows.Children.Clear();
                 rows.Children.Add(new TextBlock
                 {
-                    Text = MobileText.NoEvents, Opacity = 0.7, TextWrapping = TextWrapping.Wrap,
+                    Text = message, Opacity = 0.7, TextWrapping = TextWrapping.Wrap,
                     TextAlignment = TextAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center,
                     Margin = new Thickness(0, 28, 0, 16)
                 });
             }
             else if (rows.Children[0] is TextBlock empty)
-                empty.Text = MobileText.NoEvents;
+                empty.Text = message;
             return;
         }
 
@@ -270,22 +298,6 @@ internal sealed class MainView : UserControl
     }
 
     private bool IsDark => ActualThemeVariant == ThemeVariant.Dark;
-
-    private static Regex? TryGetPattern(string filter)
-    {
-        if (filter.Length == 0)
-            return null;
-        try { return new Regex(filter, RegexOptions.IgnoreCase, TimeSpan.FromMilliseconds(25)); }
-        catch (ArgumentException) { return null; }
-    }
-
-    private static bool Matches(string name, string filter, Regex? pattern)
-    {
-        if (name.Contains(filter, StringComparison.CurrentCultureIgnoreCase))
-            return true;
-        try { return pattern?.IsMatch(name) == true; }
-        catch (RegexMatchTimeoutException) { return false; }
-    }
 
     private void TapEvent(Event ev)
     {
@@ -319,6 +331,7 @@ internal sealed class MainView : UserControl
     private void UpdateSelection()
     {
         frozenClock = selected.Count == 0 ? null : frozenClock ?? lastListSample;
+        syncButton.IsEnabled = selected.Count == 0 && workspaces.Current.Activity != SyncActivity.Syncing;
         done.IsVisible = selected.Count > 0;
         doneLabel.Text = selected.Count > 0 ? $"{MobileText.Done} ({DisplayNumbers.Format(selected.Count.ToString())})" : MobileText.Done;
         AutomationProperties.SetName(done, doneLabel.Text);
@@ -404,6 +417,30 @@ internal sealed class MainView : UserControl
         Refresh(force: true);
     }
 
+    private void SwitchWorkspace(Workspace next)
+    {
+        CloseOverlay();
+        if (next == workspaces.Current) return;
+        try { workspaces.Select(next); }
+        catch (Exception ex) when (EventFile.IsFileError(ex))
+        {
+            ShowNotice(HomeText.Get("switchWorkspace"), MobileText.FileError);
+            return;
+        }
+        ReloadHome(switched: true);
+    }
+
+    private void ReloadHome(bool switched)
+    {
+        if (switched) search.Clear();
+        selected.Clear();
+        cards.Clear();
+        page = null;
+        BuildHome();
+        autoSync.Activate(workspaces.Current);
+        UpdateTick?.Invoke();
+    }
+
     private void OpenSettings()
     {
         autoSync.EnterSettings();
@@ -411,15 +448,7 @@ internal sealed class MainView : UserControl
         void Finish()
         {
             exitSettings = null;
-            bool switched = previous != workspaces.Current;
-            if (switched) search.Text = "";
-            selected.Clear();
-            cards.Clear();
-            UpdateSelection();
-            BackToHome();
-            BuildHome();
-            autoSync.Activate(workspaces.Current);
-            UpdateTick?.Invoke();
+            ReloadHome(previous != workspaces.Current);
         }
         exitSettings = Finish;
         OpenPage(new SettingsView(settings, workspaces, () =>
@@ -441,7 +470,8 @@ internal sealed class MainView : UserControl
         AddAction(TextResources.ui_new, () => OpenEditor(null), 0, 0);
         AddAction(TextResources.ui_edit, () => OpenEditor(chosen.Single()), 0, 1, chosen.Count == 1);
         AddAction(TextResources.ui_import, async () => await Import(), 1, 0);
-        AddAction(TextResources.ui_export, async () => await Export(chosen), 1, 1, chosen.Count > 0 || events.Count > 0);
+        AddAction(TextResources.ui_export, async () => await Export(chosen), 1, 1,
+            chosen.Count > 0 || eventSearch.Filter(events, search.Text).Count > 0);
         AddAction(TextResources.ui_settings, OpenSettings, 2, 0);
         AddAction(TextResources.ui_delete, () => ConfirmDelete(chosen), 2, 1, chosen.Count > 0);
         if (chosen.Count == 0 && UpdateMenu != null)
@@ -535,8 +565,8 @@ internal sealed class MainView : UserControl
         }
         try
         {
-            List<Event> exported = chosen.Count > 0 ? chosen : events.Where(ev => cards.TryGetValue(ev.uuid, out var card)
-                && rows.Children.Contains(card)).ToList();
+            List<Event> exported = chosen.Count > 0 ? chosen :
+                eventSearch.Filter(events, search.Text).Select(match => match.Event).ToList();
             if (exported.Count == 0)
                 return;
             using var file = await storage.SaveFilePickerAsync(new FilePickerSaveOptions

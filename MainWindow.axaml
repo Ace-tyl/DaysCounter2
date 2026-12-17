@@ -11,11 +11,19 @@
     <DockPanel Margin="10" VerticalSpacing="10">
         <Grid DockPanel.Dock="Top">
             <DockPanel VerticalSpacing="10">
-                <TextBlock DockPanel.Dock="Top" HorizontalAlignment="Center" FontSize="30" TextTrimming="CharacterEllipsis" Margin="260,0" x:Name="TitleText">Days Counter 2</TextBlock>
+                <Button DockPanel.Dock="Top" x:Name="WorkspaceButton" HorizontalAlignment="Center" Margin="260,0"
+                        Padding="4,0" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="WorkspaceButton_Click">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <TextBlock FontSize="30" TextTrimming="CharacterEllipsis" x:Name="TitleText">Days Counter 2</TextBlock>
+                        <PathIcon Grid.Column="1" Width="13" Height="8" VerticalAlignment="Center" Opacity="0.65" Data="M0,2 L2,0 7,5 12,0 14,2 7,9 Z" />
+                    </Grid>
+                </Button>
                 <TextBlock DockPanel.Dock="Top" TextAlignment="Center" FontSize="20" x:Name="CurrentTimeText">This line displays current time</TextBlock>
             </DockPanel>
-            <TextBlock x:Name="SyncStatusText" HorizontalAlignment="Left" VerticalAlignment="Top" MaxWidth="180"
-                       FontSize="15" Foreground="Gray" TextWrapping="Wrap" />
+            <Button x:Name="SyncButton" IsVisible="False" HorizontalAlignment="Left" VerticalAlignment="Top"
+                    Background="Transparent" BorderThickness="0" Cursor="Hand" Padding="2" Click="SyncButton_Click">
+                <TextBlock x:Name="SyncStatusText" MaxWidth="246" FontSize="15" Foreground="Gray" TextWrapping="Wrap" />
+            </Button>
             <TextBlock HorizontalAlignment="Right" TextAlignment="End" MaxWidth="250" TextTrimming="CharacterEllipsis"
                        FontSize="15" Foreground="Gray" PointerPressed="VersionBlock_PointerPressed" Cursor="Hand" x:Name="VersionText" />
         </Grid>
@@ -28,24 +36,28 @@
             <Button Grid.Column="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" FontSize="18" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" x:Name="ImportButton" Click="ImportButton_Click" Content="{x:Static lang:Resources.ui_import}"></Button>
             <Button Grid.Column="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" FontSize="18" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Content="{x:Static lang:Resources.ui_settings}" Click="SettingsButton_Click"></Button>
         </Grid>
-        <ListBox x:Name="TimerList" ItemsSource="{Binding Displayed}" SelectionChanged="TimerList_SelectionChanged" Padding="0" SelectionMode="Multiple">
-            <ListBox.Styles>
-                <Style Selector="ListBoxItem">
-                    <Setter Property="Padding" Value="0"></Setter>
-                    <Setter Property="Height" Value="40"></Setter>
-                </Style>
-            </ListBox.Styles>
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <Grid Background="{Binding brush}">
-                        <Grid ColumnDefinitions="*,2.5*" ColumnSpacing="10" Margin="10,0,10,0">
-                            <TextBlock Text="{Binding timerText}" Foreground="{Binding foreground}" VerticalAlignment="Center" Grid.Column="0" FontSize="18"></TextBlock>
-                            <TextBlock Text="{Binding destinationText}" Foreground="{Binding destinationForeground}" VerticalAlignment="Center" HorizontalAlignment="Right" Grid.Column="1" FontSize="18"></TextBlock>
-                            <TextBlock Inlines="{Binding nameInlines}" Foreground="{Binding foreground}" VerticalAlignment="Center" Grid.Column="1" FontSize="18"></TextBlock>
+        <Grid>
+            <ListBox x:Name="TimerList" SelectionChanged="TimerList_SelectionChanged" Padding="0" SelectionMode="Multiple">
+                <ListBox.Styles>
+                    <Style Selector="ListBoxItem">
+                        <Setter Property="Padding" Value="0"></Setter>
+                        <Setter Property="Height" Value="40"></Setter>
+                    </Style>
+                </ListBox.Styles>
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="local:DisplayedEvent">
+                        <Grid Background="{Binding brush}">
+                            <Grid ColumnDefinitions="*,2.5*" ColumnSpacing="10" Margin="10,0,10,0">
+                                <TextBlock Text="{Binding timerText}" Foreground="{Binding foreground}" VerticalAlignment="Center" Grid.Column="0" FontSize="18"></TextBlock>
+                                <TextBlock Text="{Binding destinationText}" Foreground="{Binding destinationForeground}" VerticalAlignment="Center" HorizontalAlignment="Right" Grid.Column="1" FontSize="18"></TextBlock>
+                                <TextBlock Inlines="{Binding nameInlines}" Foreground="{Binding foreground}" VerticalAlignment="Center" Grid.Column="1" FontSize="18"></TextBlock>
+                            </Grid>
                         </Grid>
-                    </Grid>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock x:Name="EmptyListText" IsHitTestVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       TextWrapping="Wrap" FontSize="18" Opacity="0.7" IsVisible="False" />
+        </Grid>
     </DockPanel>
 </Window>

@@ -818,4 +818,22 @@ Esta acción no se puede deshacer.</value>
   <data name="update_Download" xml:space="preserve">
     <value>Descargar actualización</value>
   </data>
+  <data name="ui_clearSearch" xml:space="preserve">
+    <value>Borrar búsqueda</value>
+  </data>
+  <data name="ui_noMatches" xml:space="preserve">
+    <value>No hay eventos que coincidan</value>
+  </data>
+  <data name="ui_syncNow" xml:space="preserve">
+    <value>Sincronizar ahora</value>
+  </data>
+  <data name="ui_switchWorkspace" xml:space="preserve">
+    <value>Cambiar de espacio de trabajo</value>
+  </data>
+  <data name="ui_invalidFormat" xml:space="preserve">
+    <value>Formato de fecha y hora no válido</value>
+  </data>
+  <data name="ui_datePreview" xml:space="preserve">
+    <value>Vista previa</value>
+  </data>
 </root>

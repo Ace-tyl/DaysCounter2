@@ -1,4 +1,6 @@
+using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Documents;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -11,26 +13,75 @@ using DaysCounter2.Utils;
 using MsBox.Avalonia;
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Text.RegularExpressions;
 
 namespace DaysCounter2
 {
-    public class DisplayedEvent
+    public sealed class DisplayedEvent : INotifyPropertyChanged
     {
-        public string uuid { get; set; } = "";
-        public string name { get; set; } = "";
-        public long delta { get; set; }
-        public string timerText { get; set; } = "";
-        public string destinationText { get; set; } = "";
-        public IBrush brush { get; set; } = new SolidColorBrush();
-        public IBrush foreground { get; set; } = Brushes.Black;
-        public IBrush destinationForeground { get; set; } = Brushes.Gray;
-        public InlineCollection nameInlines { get; set; } = [];
-        public Event correspondEvent { get; set; } = new Event();
+        public string uuid => correspondEvent.uuid;
+        public string name => correspondEvent.name;
+        public long delta { get; private set; }
+        public string timerText { get; private set; } = "";
+        public string destinationText { get; private set; } = "";
+        public SolidColorBrush brush { get; } = new();
+        public IBrush foreground { get; private set; } = Brushes.Black;
+        public SolidColorBrush destinationForeground { get; } = new();
+        public InlineCollection nameInlines { get; } = [];
+        public Event correspondEvent { get; }
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        internal DisplayedEvent(Event ev, int index, int length)
+        {
+            correspondEvent = ev;
+            if (length == 0)
+            {
+                nameInlines.Add(new Run(ev.name));
+                return;
+            }
+            if (index > 0) nameInlines.Add(new Run(ev.name[..index]));
+            nameInlines.Add(new Run(ev.name.Substring(index, length)) { TextDecorations = TextDecorations.Underline });
+            if (index + length < ev.name.Length) nameInlines.Add(new Run(ev.name[(index + length)..]));
+        }
+
+        internal void Refresh(MyDateTime now, long current, CultureInfo culture, Color listSurface, bool dark)
+        {
+            long destination = correspondEvent.GetDestinationJulian(now, current);
+            delta = destination - current;
+            var timer = EventPresentation.FormatTimer(delta, culture);
+            if (timerText != timer)
+            {
+                timerText = timer;
+                PropertyChanged?.Invoke(this, new(nameof(timerText)));
+            }
+            var mode = (DestinationShowingModes)App.settings.destinationShowingMode;
+            var target = mode == DestinationShowingModes.None || mode == DestinationShowingModes.FutureOnly && delta < 0
+                ? "" : EventPresentation.GetDestinationText(destination, culture, Lang.Resources.ui_outOfRange, App.settings);
+            if (destinationText != target)
+            {
+                destinationText = target;
+                PropertyChanged?.Invoke(this, new(nameof(destinationText)));
+            }
+            brush.Color = EventPresentation.GetBackground(correspondEvent, delta, App.settings);
+            var surface = ColorSelector.Overlay(brush.Color, listSurface);
+            var (normal, muted) = EventPresentation.GetEventTextColors(surface, dark);
+            destinationForeground.Color = muted;
+            if (foreground != normal)
+            {
+                foreground = normal;
+                PropertyChanged?.Invoke(this, new(nameof(foreground)));
+            }
+        }
+
+        internal static int Compare(DisplayedEvent a, DisplayedEvent b)
+        {
+            if ((a.delta < 0) != (b.delta < 0)) return a.delta < 0 ? 1 : -1;
+            if (a.delta == b.delta) return a.name.CompareTo(b.name);
+            return a.delta < 0 ? b.delta.CompareTo(a.delta) : a.delta.CompareTo(b.delta);
+        }
     }
 
     public partial class MainWindow : Window
@@ -39,8 +90,10 @@ namespace DaysCounter2
         private WorkspaceManager workspaces = null!;
         private readonly WorkspaceAutoSync autoSync;
         private List<Event> events => workspaces?.Current.Events ?? [];
-        List<DisplayedEvent> displayedEvents = [];
-        ObservableCollection<DisplayedEvent> Displayed { get; set; } = [];
+        private readonly EventSearch eventSearch = new();
+        private IReadOnlyList<(Event Event, int Index, int Length)>? matches;
+        private readonly List<DisplayedEvent> displayedEvents = [];
+        private readonly Flyout workspacePicker = new();
         string languageId = "";
         CultureInfo culture = CultureInfo.InvariantCulture;
         string? pressedEventUuid;
@@ -48,7 +101,11 @@ namespace DaysCounter2
         public MainWindow()
         {
             InitializeComponent();
-            autoSync = new WorkspaceAutoSync(DisplayWorkspace, text => SyncStatusText.Text = text, ShowError,
+            var clear = HomeControls.AddClearButton(SearchBox, 30);
+            ToolTip.SetTip(clear, HomeText.Get("clearSearch"));
+            ToolTip.SetTip(WorkspaceButton, HomeText.Get("switchWorkspace"));
+            ToolTip.SetTip(SyncButton, HomeText.Get("syncNow"));
+            autoSync = new WorkspaceAutoSync(DisplayWorkspace, ShowSyncStatus, ShowError,
                 (workspace, conflict) => WorkspaceViews.ConflictAsync(this, workspace, conflict));
             TimerList.AddHandler(PointerPressedEvent, TimerList_PointerPressed, RoutingStrategies.Tunnel);
         }
@@ -81,9 +138,46 @@ namespace DaysCounter2
             App.fileName = current.IsFile ? Path.GetFileNameWithoutExtension(current.FilePath) : "";
             Title = current.IsFile ? $"{App.appName} - {App.fileName} ({current.FilePath})" : current.Name;
             TitleText.Text = current.IsFile ? App.fileName : current.Name;
+            AutomationProperties.SetName(WorkspaceButton, $"{HomeText.Get("switchWorkspace")} · {current.Name}");
             TimerList.SelectedIndex = -1;
             pressedEventUuid = null;
             RefreshWindow();
+        }
+
+        private void ShowSyncStatus(string status)
+        {
+            SyncStatusText.Text = status;
+            SyncButton.IsVisible = status.Length > 0;
+            SyncButton.IsEnabled = workspaces.Current.Activity != SyncActivity.Syncing && TimerList.SelectedItems?.Count is not > 1;
+            AutomationProperties.SetName(SyncButton, $"{HomeText.Get("syncNow")} · {status}");
+        }
+
+        private void SyncButton_Click(object? sender, RoutedEventArgs e) => autoSync.SyncNow();
+
+        private void WorkspaceButton_Click(object? sender, RoutedEventArgs e)
+        {
+            if (workspacePicker.IsOpen) return;
+            workspacePicker.Content = new ScrollViewer
+            {
+                MaxHeight = 360, Width = 360, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+                Content = HomeControls.WorkspaceOptions(workspaces, SwitchWorkspace, 40)
+            };
+            workspacePicker.ShowAt(WorkspaceButton);
+        }
+
+        private void SwitchWorkspace(Workspace next)
+        {
+            workspacePicker.Hide();
+            if (workspaces.Current == next) return;
+            try { workspaces.Select(next); }
+            catch (Exception ex) when (EventFile.IsFileError(ex))
+            {
+                ShowError(WorkspaceText.Get("FileError"));
+                return;
+            }
+            SearchBox.Clear();
+            DisplayWorkspace();
+            autoSync.Activate(next);
         }
 
         private async void ShowError(string message) =>
@@ -104,7 +198,7 @@ namespace DaysCounter2
             var now = DateTimeOffset.Now;
             refreshTimer.Interval = TimeSpan.FromMilliseconds(1000 - now.Millisecond);
             RefreshWindow(now);
-            if (!OwnedWindows.Any() && TimerList.SelectedItems?.Count is not > 1)
+            if (!workspacePicker.IsOpen && !OwnedWindows.Any() && TimerList.SelectedItems?.Count is not > 1)
             {
                 TryPromptUpdate();
                 if (!promptingUpdate) autoSync.PollIfDue();
@@ -128,107 +222,37 @@ namespace DaysCounter2
 
             MyDateTime myNow = new(now);
             long myNowJulian = myNow.GetJulianSecond();
-            displayedEvents = [];
-            string searchText = SearchBox.Text ?? "";
-            Color listSurface = EventPresentation.GetSurfaceColor(this, TimerList.Background);
-            bool darkTheme = ActualThemeVariant == ThemeVariant.Dark;
-            foreach (Event ev in events)
+            var results = eventSearch.Filter(events, SearchBox.Text);
+            bool rebuild = !ReferenceEquals(matches, results);
+            if (rebuild)
             {
-                // Try match search text
-                int matchPos, matchLength;
-                matchPos = ev.name.ToLower().IndexOf(searchText.ToLower());
-                matchLength = searchText.Length;
-                if (matchPos == -1)
-                {
-                    try
-                    {
-                        Match match = Regex.Match(ev.name, searchText, RegexOptions.IgnoreCase);
-                        if (match.Success)
-                        {
-                            matchPos = match.Index;
-                            matchLength = match.Length;
-                        }
-                    }
-                    catch { }
-                }
-                if (matchPos == -1)
-                {
-                    continue;
-                }
-                // Construct name display runs
-                InlineCollection runs = [];
-                if (searchText != "")
-                {
-                    runs.Add(new Run(ev.name.Substring(0, matchPos)));
-                    runs.Add(new Run { Text = ev.name.Substring(matchPos, matchLength), TextDecorations = TextDecorations.Underline });
-                    runs.Add(new Run(ev.name.Substring(matchPos + matchLength)));
-                }
-                else
-                {
-                    runs.Add(new Run(ev.name));
-                }
-                // Construct timer string
-                long destinationJulian = ev.GetDestinationJulian(myNow, myNowJulian);
-                long delta = destinationJulian - myNowJulian;
-                string timerText = EventPresentation.FormatTimer(delta, culture);
-                // Construct destination text
-                string destinationText = "";
-                if (App.settings.destinationShowingMode != (byte)DestinationShowingModes.None
-                    && (App.settings.destinationShowingMode != (byte)DestinationShowingModes.FutureOnly || delta >= 0))
-                {
-                    destinationText = EventPresentation.GetDestinationText(destinationJulian, culture, Lang.Resources.ui_outOfRange, App.settings);
-                }
-                Color eventColor = EventPresentation.GetBackground(ev, delta, App.settings);
-                Color surface = ColorSelector.Overlay(eventColor, listSurface);
-                var (foreground, muted) = EventPresentation.GetEventTextColors(surface, darkTheme);
+                matches = results;
+                displayedEvents.Clear();
+                foreach (var (ev, index, length) in results)
+                    displayedEvents.Add(new DisplayedEvent(ev, index, length));
+                EmptyListText.IsVisible = results.Count == 0;
+                if (results.Count == 0)
+                    EmptyListText.Text = HomeText.Get(events.Count == 0 ? "noEvents" : "noMatches");
+            }
 
-                // Add displayed event
-                displayedEvents.Add(new DisplayedEvent
-                {
-                    uuid = ev.uuid,
-                    name = ev.name,
-                    delta = delta,
-                    timerText = timerText,
-                    destinationText = destinationText,
-                    brush = new SolidColorBrush(eventColor),
-                    foreground = foreground,
-                    destinationForeground = new SolidColorBrush(muted),
-                    nameInlines = runs,
-                    correspondEvent = ev,
-                });
-            }
-            displayedEvents.Sort((a, b) =>
+            Color listSurface = EventPresentation.GetSurfaceColor(this, TimerList.Background);
+            bool dark = ActualThemeVariant == ThemeVariant.Dark;
+            // Most ticks only change the timer text. Rebind the list only when the
+            // matching events or their order change (e.g. a recurrence rolls over).
+            bool reorder = false;
+            for (int i = 0; i < displayedEvents.Count; i++)
             {
-                if (a.delta != b.delta)
-                {
-                    if ((a.delta < 0) != (b.delta < 0))
-                    {
-                        return a.delta < 0 ? 1 : -1;
-                    }
-                    if (a.delta < 0)
-                    {
-                        return a.delta < b.delta ? 1 : -1;
-                    }
-                    else
-                    {
-                        return a.delta > b.delta ? 1 : -1;
-                    }
-                }
-                return a.name.CompareTo(b.name);
-            });
-            int selectedIndex = -1;
-            if (TimerList.SelectedItem != null)
-            {
-                string selectedUuid = "";
-                selectedUuid = ((DisplayedEvent)TimerList.SelectedItem).uuid;
-                selectedIndex = displayedEvents.FindIndex(x => x.uuid == selectedUuid);
+                var row = displayedEvents[i];
+                row.Refresh(myNow, myNowJulian, culture, listSurface, dark);
+                if (i > 0 && DisplayedEvent.Compare(displayedEvents[i - 1], row) > 0)
+                    reorder = true;
             }
-            TimerList.ItemsSource = new ObservableCollection<DisplayedEvent>(displayedEvents);
-            TimerList.SelectedIndex = selectedIndex;
-            if (TimerList.SelectedItems == null || TimerList.SelectedIndex == -1)
-            {
-                UpdateExportButtonContent(displayedEvents.Count);
-            }
+            if (!rebuild && !reorder) return;
+            if (reorder) displayedEvents.Sort(DisplayedEvent.Compare);
+            var selected = (TimerList.SelectedItem as DisplayedEvent)?.uuid;
+            TimerList.ItemsSource = displayedEvents.ToArray();
+            TimerList.SelectedIndex = selected == null ? -1 : displayedEvents.FindIndex(row => row.uuid == selected);
+            if (TimerList.SelectedIndex == -1) UpdateExportButtonContent(displayedEvents.Count);
         }
 
         private async void NewEventButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -287,6 +311,7 @@ namespace DaysCounter2
 
         private void TimerList_SelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
+            SyncButton.IsEnabled = workspaces?.Current.Activity != SyncActivity.Syncing && TimerList.SelectedItems?.Count is not > 1;
             if (TimerList.SelectedItems == null || TimerList.SelectedIndex == -1)
             {
                 DeleteButton.IsEnabled = false;
@@ -384,6 +409,7 @@ namespace DaysCounter2
         private void SearchBox_TextChanged(object? sender, TextChangedEventArgs e)
         {
             TimerList.SelectedIndex = -1;
+            pressedEventUuid = null;
             RefreshWindow();
         }
 

@@ -817,4 +817,22 @@
   <data name="update_Download" xml:space="preserve">
     <value>Скачать обновление</value>
   </data>
+  <data name="ui_clearSearch" xml:space="preserve">
+    <value>Очистить поиск</value>
+  </data>
+  <data name="ui_noMatches" xml:space="preserve">
+    <value>Нет подходящих событий</value>
+  </data>
+  <data name="ui_syncNow" xml:space="preserve">
+    <value>Синхронизировать сейчас</value>
+  </data>
+  <data name="ui_switchWorkspace" xml:space="preserve">
+    <value>Сменить рабочее пространство</value>
+  </data>
+  <data name="ui_invalidFormat" xml:space="preserve">
+    <value>Неверный формат даты и времени</value>
+  </data>
+  <data name="ui_datePreview" xml:space="preserve">
+    <value>Предпросмотр</value>
+  </data>
 </root>

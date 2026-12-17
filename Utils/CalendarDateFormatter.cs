@@ -153,12 +153,13 @@ internal sealed class CalendarDateFormatter
                     number = calendar.GetDayOfMonth(value);
                     break;
                 case 'g' when missingCalendarData:
-                    string name = calendar switch
+                    string key = calendar switch
                     {
-                        UmAlQuraCalendar => Lang.Resources.editor_calendar_alhijri,
-                        PersianCalendar => Lang.Resources.editor_calendar_persian,
-                        _ => Lang.Resources.editor_calendar_hebrew
+                        UmAlQuraCalendar => nameof(Lang.Resources.editor_calendar_alhijri),
+                        PersianCalendar => nameof(Lang.Resources.editor_calendar_persian),
+                        _ => nameof(Lang.Resources.editor_calendar_hebrew)
                     };
+                    string name = Lang.Resources.ResourceManager.GetString(key, language)!;
                     return "'" + name.Replace("'", "\\'") + "'";
                 default:
                     return token;

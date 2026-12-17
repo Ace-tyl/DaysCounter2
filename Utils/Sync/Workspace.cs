@@ -11,8 +11,9 @@ using DaysCounter2.Utils.Sync;
 namespace DaysCounter2.Utils;
 
 internal sealed partial class Workspace(string name, string filePath, bool isDefault = false, bool isFile = false,
-    Func<string, HttpClient, ISyncSite>? createSite = null)
+    Func<string, HttpClient, ISyncSite>? createSite = null, TimeProvider? timeProvider = null)
 {
+    private readonly TimeProvider clock = timeProvider ?? TimeProvider.System;
     private WorkspaceFile data = new();
     private bool loaded, deleted;
     private byte[]? fileHash;

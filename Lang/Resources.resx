@@ -818,4 +818,22 @@ The operation is irrevocable!</value>
   <data name="update_Download" xml:space="preserve">
     <value>Download update</value>
   </data>
+  <data name="ui_clearSearch" xml:space="preserve">
+    <value>Clear search</value>
+  </data>
+  <data name="ui_noMatches" xml:space="preserve">
+    <value>No matching events</value>
+  </data>
+  <data name="ui_syncNow" xml:space="preserve">
+    <value>Sync now</value>
+  </data>
+  <data name="ui_switchWorkspace" xml:space="preserve">
+    <value>Switch workspace</value>
+  </data>
+  <data name="ui_invalidFormat" xml:space="preserve">
+    <value>Invalid date and time format</value>
+  </data>
+  <data name="ui_datePreview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
 </root>

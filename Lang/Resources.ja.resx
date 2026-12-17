@@ -814,4 +814,22 @@
   <data name="update_Download" xml:space="preserve">
     <value>アップデートをダウンロード</value>
   </data>
+  <data name="ui_clearSearch" xml:space="preserve">
+    <value>検索をクリア</value>
+  </data>
+  <data name="ui_noMatches" xml:space="preserve">
+    <value>一致するイベントがありません</value>
+  </data>
+  <data name="ui_syncNow" xml:space="preserve">
+    <value>今すぐ同期</value>
+  </data>
+  <data name="ui_switchWorkspace" xml:space="preserve">
+    <value>ワークスペースの切り替え</value>
+  </data>
+  <data name="ui_invalidFormat" xml:space="preserve">
+    <value>日付と時刻の形式が無効です</value>
+  </data>
+  <data name="ui_datePreview" xml:space="preserve">
+    <value>プレビュー</value>
+  </data>
 </root>

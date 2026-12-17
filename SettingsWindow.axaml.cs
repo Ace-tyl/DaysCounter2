@@ -20,9 +20,6 @@ namespace DaysCounter2
         Color pastColor { get; set; }
         Color distantColor { get; set; }
 
-
-        IBrush? defaultBrush;
-
         private readonly WorkspaceManager workspaces;
         private readonly GradientRange gradientRange;
         private Workspace[] choices = [];
@@ -59,7 +56,8 @@ namespace DaysCounter2
             BackgroundGradientHigh.Value = (decimal)App.settings.backgroundGradientHigh;
             DateTimeFormatInput.Text = App.settings.dateTimeFormat;
             DateTimeCalendarSelector.SelectedIndex = App.settings.dateTimeCalendar;
-            defaultBrush = DateTimeFormatInput.Foreground;
+            DatePreviewLabel.Text = HomeText.Get("datePreview");
+            DateTimeFormatPreview.Attach(DateTimeFormatInput, DateTimeCalendarSelector, LanguageSelector, DatePreview, SaveButton);
             DestModeSelector.SelectedIndex = App.settings.destinationShowingMode;
             UpdateLabel.Text = UpdateText.Get("Title");
             AutomationProperties.SetName(UpdateModeSelector, UpdateLabel.Text);
@@ -115,6 +113,7 @@ namespace DaysCounter2
 
         private async void SaveButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
         {
+            if (!SaveButton.IsEnabled) return;
             try { Selected.Load(); }
             catch (Exception ex) when (EventFile.IsFileError(ex))
             {
@@ -199,33 +198,6 @@ namespace DaysCounter2
             {
                 pastColor = (Color)colorSelector.selectedColor;
                 PickPastColor.Background = new SolidColorBrush(pastColor);
-            }
-        }
-
-        private void DateTimeFormatInput_TextChanged(object? sender, TextChangedEventArgs e)
-        {
-            bool formatFailed = false;
-            if (DateTimeFormatInput.Text == "")
-            {
-                formatFailed = true;
-            }
-            try
-            {
-                string _ = DateTime.Now.ToString(DateTimeFormatInput.Text);
-            }
-            catch (FormatException)
-            {
-                formatFailed = true;
-            }
-            if (formatFailed)
-            {
-                DateTimeFormatInput.Foreground = new SolidColorBrush(Color.FromRgb(255, 0, 0));
-                SaveButton.IsEnabled = false;
-            }
-            else
-            {
-                DateTimeFormatInput.Foreground = defaultBrush;
-                SaveButton.IsEnabled = true;
             }
         }
 

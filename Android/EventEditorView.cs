@@ -5,7 +5,6 @@ using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
-using Avalonia.Controls.Templates;
 using Avalonia.Input.TextInput;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -434,11 +433,11 @@ internal sealed class EventEditorView : UserControl
         var field = MobileApp.WithFontSize(new ComboBox
         {
             ItemsSource = options,
-            ItemTemplate = new FuncDataTemplate<string>((text, _) => Label(text ?? string.Empty)),
             MinHeight = 44, MaxDropDownHeight = 300,
             HorizontalAlignment = HorizontalAlignment.Stretch,
             HorizontalContentAlignment = HorizontalAlignment.Stretch
         }, 16);
+        WrappedSelector.Configure<string>(field, text => Label(text));
         AutomationProperties.SetName(field, label);
         return field;
     }
