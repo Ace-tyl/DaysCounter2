@@ -83,7 +83,7 @@ internal sealed class EventEditorView : UserControl
             Field(Label(Lang.Resources.editor_time_minute, 13), minute),
             Field(Label(Lang.Resources.editor_time_second, 13), second))));
 
-        timeZones = new List<TimeZoneData>(TimeZoneManager.timeZoneData);
+        timeZones = TimeZoneManager.timeZoneData;
         if (!timeZones.Exists(zone => zone.delta == timeZone))
         {
             long magnitude = Math.Abs((long)timeZone);

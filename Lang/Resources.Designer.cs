@@ -557,8 +557,8 @@ namespace DaysCounter2.Lang {
         
         /// <summary>
         ///   Looks up a localized string similar to Cape Verde;
-        ///Portugal (Azores) without DST;
-        ///Greenland (most) with DST.
+        ///Standard time: Portugal (Azores);
+        ///Daylight saving time: Greenland (most).
         /// </summary>
         public static string timeZone_neg0100 {
             get {
@@ -567,9 +567,18 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Former time zone: Canada (Newfoundland), Uruguay.
+        /// </summary>
+        public static string timeZone_neg0130 {
+            get {
+                return ResourceManager.GetString("timeZone_neg0130", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Brazil (Fernando de Noronha), South Georgia and the South Sandwich Islands;
-        ///Greenland (most) without DST;
-        ///Saint Pierre and Miquelon with DST.
+        ///Standard time: Greenland (most);
+        ///Daylight saving time: Saint Pierre and Miquelon.
         /// </summary>
         public static string timeZone_neg0200 {
             get {
@@ -578,7 +587,7 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Canada (Newfoundland, Labrador (southeast)) with DST.
+        ///   Looks up a localized string similar to Daylight saving time: Canada (Newfoundland, Labrador (southeast)).
         /// </summary>
         public static string timeZone_neg0230 {
             get {
@@ -588,8 +597,8 @@ namespace DaysCounter2.Lang {
         
         /// <summary>
         ///   Looks up a localized string similar to Argentina, Brazil (most), Chile (Aysén, Magallanes), Falkland Islands, French Guiana, Paraguay, Suriname, Uruguay;
-        ///Saint Pierre and Miquelon without DST;
-        ///Bermuda, Canada (Labrador (most), New Brunswick, Nova Scotia, Prince Edward Island), Chile (most), Greenland (Pituffik Space Base) with DST.
+        ///Standard time: Saint Pierre and Miquelon;
+        ///Daylight saving time: Bermuda, Canada (Labrador (most), New Brunswick, Nova Scotia, Prince Edward Island), Chile (most), Greenland (Pituffik Space Base).
         /// </summary>
         public static string timeZone_neg0300 {
             get {
@@ -598,7 +607,7 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Canada (Newfoundland, Labrador (southeast)) without DST.
+        ///   Looks up a localized string similar to Standard time: Canada (Newfoundland, Labrador (southeast)).
         /// </summary>
         public static string timeZone_neg0330 {
             get {
@@ -607,8 +616,17 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Former time zone: Guyana.
+        /// </summary>
+        public static string timeZone_neg0345 {
+            get {
+                return ResourceManager.GetString("timeZone_neg0345", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Anguilla, Antigua and Barbuda, Aruba, Barbados, Bolivia, Brazil (Amazonas (most), Mato Grosso, Mato Grosso do Sul, Rondônia, Roraima), British Virgin Islands, Canada (Quebec (east)), Caribbean Netherlands, Curaçao, Dominica, Dominican Republic, Grenada, Guadeloupe, Guyana, Martinique, Montserrat, Puerto Rico, Saint Barthélemy, Saint Kitts and Nevis, Saint Lucia, Saint Martin, Saint Vincent and the Grenadines, Sint Maarten, Trinidad and Tobago, U.S. Virgin Islands, Venezuela;
-        ///Bermuda, Canada (Labrador (most [rest of string was truncated]&quot;;.
+        ///Standard time: Bermuda, Canada ( [rest of string was truncated]&quot;;.
         /// </summary>
         public static string timeZone_neg0400 {
             get {
@@ -617,8 +635,17 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Brazil (Acre, Amazonas (southwest)), Canada (Atikokan, Mishkeegogamang, Southampton Island), Cayman Islands, Colombia, Ecuador (most), Jamaica, Mexico (Quintana Roo), Navassa Island, Panama, Peru;
-        ///Bahamas, Canada (Nunavut (east), Ontario (most), Quebec (most)), Cuba, Haiti, Turks and Caicos Islands, United States (Connecticut, Delaware, District of Columbia, Florida (most), Georgia, Indiana (most), Kentucky (east), Maine, Maryland, Massachusetts, Michigan (most), New Hampshire, New Jersey, New York, North  [rest of string was truncated]&quot;;.
+        ///   Looks up a localized string similar to Former time zone: Dominican Republic, Venezuela.
+        /// </summary>
+        public static string timeZone_neg0430 {
+            get {
+                return ResourceManager.GetString("timeZone_neg0430", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Brazil (Acre, Amazonas (southwest)), Canada (Manitoba, Ontario (west of 90°W), Southampton Island), Cayman Islands, Colombia, Ecuador (most), Jamaica, Mexico (Quintana Roo), Navassa Island, Panama, Peru;
+        ///Standard time: Bahamas, Canada (Nunavut (east), Ontario (most), Quebec (most)), Cuba, Haiti, Turks and Caicos Islands, United States (Connecticut, Delaware, District of Columbia, Florida (most), Georgia, Indiana (most), Kentucky (east), Maine, Maryland, Massachusetts, Michigan (most), New Hampshire, New Jer [rest of string was truncated]&quot;;.
         /// </summary>
         public static string timeZone_neg0500 {
             get {
@@ -627,8 +654,8 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Belize, Canada (Saskatchewan (most)), Costa Rica, Ecuador (Galápagos), El Salvador, Guatemala, Honduras, Mexico (most), Nicaragua;
-        ///Canada (Manitoba, Nunavut (central), Ontario (west)), Chile (Easter Island), Mexico (northeast border), United States (Alabama, Arkansas, Florida (northwest), Illinois, Indiana (northwest, southwest), Iowa, Kansas (most), Kentucky (west), Louisiana, Michigan (northwest border), Minnesota, Mississippi, Missouri, Nebraska (most), North Dakota (most), Oklahoma, South Dakota (most) [rest of string was truncated]&quot;;.
+        ///   Looks up a localized string similar to Belize, Canada (Alberta, British Columbia (parts of the southeast), Northwest Territories, Saskatchewan), Costa Rica, Ecuador (Galápagos), El Salvador, Guatemala, Honduras, Mexico (most), Nicaragua;
+        ///Standard time: Canada (Nunavut (central)), Chile (Easter Island), Mexico (northeast border), United States (Alabama, Arkansas, Florida (northwest), Illinois, Indiana (northwest, southwest), Iowa, Kansas (most), Kentucky (west), Louisiana, Michigan (northwest border), Minnesota, Mississippi, Missouri, Nebraska (m [rest of string was truncated]&quot;;.
         /// </summary>
         public static string timeZone_neg0600 {
             get {
@@ -637,8 +664,9 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Canada (British Columbia (northeast), Yukon), Mexico (Baja California Sur, Nayarit (most), Sinaloa, Sonora), United States (Arizona (most));
-        ///Canada (Alberta, British Columbia (southeast), Northwest Territories, Nunavut (west), Saskatchewan (Lloydminster area)), Mexico (Chihuahua (northwest border)), United States (Arizona (Navajo Nation), Colorado, Idaho (most), Kansas (west), Montana, Nebraska (west), New Mexico, Nevada (northeast border), North Dakota (southwest), Oregon (east), South Dakota (west), Texa [rest of string was truncated]&quot;;.
+        ///   Looks up a localized string similar to Canada (British Columbia (most), Yukon), Mexico (Baja California Sur, Nayarit (most), Sinaloa, Sonora), United States (Arizona (most));
+        ///Standard time: Canada (Nunavut (west)), Mexico (Chihuahua (northwest border)), United States (Arizona (Navajo Nation), Colorado, Idaho (most), Kansas (west), Montana, Nebraska (west), New Mexico, Nevada (northeast border), North Dakota (southwest), Oregon (east), South Dakota (west), Texas (west), Utah, Wyoming);
+        ///Daylight saving time: Mexico (Baja California), United States [rest of string was truncated]&quot;;.
         /// </summary>
         public static string timeZone_neg0700 {
             get {
@@ -648,8 +676,8 @@ namespace DaysCounter2.Lang {
         
         /// <summary>
         ///   Looks up a localized string similar to Clipperton Island, Pitcairn Islands;
-        ///Canada (British Columbia (most)), Mexico (Baja California), United States (California, Idaho (north), Nevada (most), Oregon (most), Washington) without DST;
-        ///United States (Alaska (most)) with DST.
+        ///Standard time: Mexico (Baja California), United States (California, Idaho (north), Nevada (most), Oregon (most), Washington);
+        ///Daylight saving time: United States (Alaska (most)).
         /// </summary>
         public static string timeZone_neg0800 {
             get {
@@ -658,9 +686,18 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Former time zone: Pitcairn Islands.
+        /// </summary>
+        public static string timeZone_neg0830 {
+            get {
+                return ResourceManager.GetString("timeZone_neg0830", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to French Polynesia (Gambier Islands);
-        ///United States (Alaska (most)) without DST;
-        ///United States (Andreanof Islands, Islands of Four Mountains, Near Islands, Rat Islands) with DST.
+        ///Standard time: United States (Alaska (most));
+        ///Daylight saving time: United States (Andreanof Islands, Islands of Four Mountains, Near Islands, Rat Islands).
         /// </summary>
         public static string timeZone_neg0900 {
             get {
@@ -679,7 +716,7 @@ namespace DaysCounter2.Lang {
         
         /// <summary>
         ///   Looks up a localized string similar to Cook Islands, French Polynesia (most), Johnston Atoll, United States (Hawaii);
-        ///United States (Andreanof Islands, Islands of Four Mountains, Near Islands, Rat Islands) without DST.
+        ///Standard time: United States (Andreanof Islands, Islands of Four Mountains, Near Islands, Rat Islands).
         /// </summary>
         public static string timeZone_neg1000 {
             get {
@@ -687,6 +724,24 @@ namespace DaysCounter2.Lang {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Former time zone: Cook Islands.
+        /// </summary>
+        public static string timeZone_neg1030 {
+            get {
+                return ResourceManager.GetString("timeZone_neg1030", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Former time zone: Kiribati (Kiritimati).
+        /// </summary>
+        public static string timeZone_neg1040 {
+            get {
+                return ResourceManager.GetString("timeZone_neg1040", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to American Samoa, Jarvis Island, Kingman Reef, Midway Atoll, Niue, Palmyra Atoll.
         /// </summary>
@@ -707,9 +762,9 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Burkina Faso, Gambia, Ghana, Greenland (National Park (east coast)), Guinea, Guinea-Bissau, Iceland, Ivory Coast, Liberia, Mali, Mauritania, Saint Helena, Ascension and Tristan da Cunha, Senegal, Sierra Leone, São Tomé and Príncipe, Togo;
-        ///Faroe Islands, Guernsey, Ireland, Isle of Man, Jersey, Portugal (most), Spain (Canary Islands), United Kingdom without DST;
-        ///Portugal (Azores) with DST.
+        ///   Looks up a localized string similar to Burkina Faso, Gambia, Ghana, Greenland (east coast of the national park), Guinea, Guinea-Bissau, Iceland, Ivory Coast, Liberia, Mali, Mauritania, Morocco, Saint Helena, Ascension and Tristan da Cunha, Senegal, Sierra Leone, São Tomé and Príncipe, Togo, Western Sahara;
+        ///Standard time: Faroe Islands, Guernsey, Ireland, Isle of Man, Jersey, Portugal (most), Spain (Canary Islands), United Kingdom;
+        ///Daylight saving time: Portugal (Azores).
         /// </summary>
         public static string timeZone_pos0000 {
             get {
@@ -718,7 +773,7 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Kindom of Elleore without DST.
+        ///   Looks up a localized string similar to Standard time: Kingdom of Elleore.
         /// </summary>
         public static string timeZone_pos0048 {
             get {
@@ -727,8 +782,8 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Algeria, Angola, Benin, Cameroon, Central African Republic, Chad, Congo, DR Congo (Équateur, Kinshasa, Kongo Central, Kwango, Kwilu, Mai-Ndombe, Mongala, Nord-Ubangi, Sud-Ubangi, Tshuapa), Equatorial Guinea, Gabon, Morocco, Niger, Nigeria, Tunisia;
-        ///Albania, Andorra, Austria, Belgium, Bosnia and Herzegovina, Croatia, Czech Republic, Denmark, France (metropolitan), Germany, Gibraltar, Hungary, Italy, Liechtenstein, Luxembourg, Malta, Monaco, Montenegro, Netherlands (European), North Macedonia, Norway, Poland [rest of string was truncated]&quot;;.
+        ///   Looks up a localized string similar to Algeria, Angola, Benin, Cameroon, Central African Republic, Chad, Congo, DR Congo (Équateur, Kinshasa, Kongo Central, Kwango, Kwilu, Mai-Ndombe, Mongala, Nord-Ubangi, Sud-Ubangi, Tshuapa), Equatorial Guinea, Gabon, Niger, Nigeria, Tunisia;
+        ///Standard time: Albania, Andorra, Austria, Belgium, Bosnia and Herzegovina, Croatia, Czech Republic, Denmark, France (metropolitan), Germany, Gibraltar, Hungary, Italy, Liechtenstein, Luxembourg, Malta, Monaco, Montenegro, Netherlands (European part), North Macedonia, Norw [rest of string was truncated]&quot;;.
         /// </summary>
         public static string timeZone_pos0100 {
             get {
@@ -737,7 +792,7 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Kindom of Elleore with DST.
+        ///   Looks up a localized string similar to Daylight saving time: Kingdom of Elleore.
         /// </summary>
         public static string timeZone_pos0148 {
             get {
@@ -747,8 +802,8 @@ namespace DaysCounter2.Lang {
         
         /// <summary>
         ///   Looks up a localized string similar to Botswana, Burundi, DR Congo (most), Eswatini, Lesotho, Libya, Malawi, Mozambique, Namibia, Russia (Kaliningrad), Rwanda, South Africa (most), South Sudan, Sudan, Zambia, Zimbabwe;
-        ///Akrotiri and Dhekelia, Bulgaria, Cyprus, Egypt, Estonia, Finland, Greece, Israel, Latvia, Lebanon, Lithuania, Moldova, Palestine, Romania, Ukraine (most) without DST;
-        ///Albania, Andorra, Austria, Belgium, Bosnia and Herzegovina, Croatia, Czech Republic, Denmark, France (metropolitan), Germany, Gibraltar, Hungary, Italy, Liechtenst [rest of string was truncated]&quot;;.
+        ///Standard time: Akrotiri and Dhekelia, Bulgaria, Cyprus, Egypt, Estonia, Finland, Greece, Israel, Latvia, Lebanon, Lithuania, Moldova, Palestine, Romania, Ukraine (most);
+        ///Daylight saving time: Albania, Andorra, Austria, Belgium, Bosnia and Herzegovina, Croatia, Czech Republic, Denmark, France (metropolitan), Germany, Gibraltar, Hun [rest of string was truncated]&quot;;.
         /// </summary>
         public static string timeZone_pos0200 {
             get {
@@ -758,7 +813,7 @@ namespace DaysCounter2.Lang {
         
         /// <summary>
         ///   Looks up a localized string similar to Bahrain, Belarus, Comoros, Djibouti, Eritrea, Ethiopia, French Southern and Antarctic Lands (Scattered Islands), Iraq, Jordan, Kenya, Kuwait, Madagascar, Mayotte, Qatar, Russia (most of European part), Saudi Arabia, Somalia, South Africa (Prince Edward Islands), Syria, Tanzania, Türkiye, Uganda, Ukraine (occupied territories), Yemen;
-        ///Akrotiri and Dhekelia, Bulgaria, Cyprus, Egypt, Estonia, Finland, Greece, Israel, Latvia, Lebanon, Lithuania, Moldova, Palestine, Romania, Ukraine (most) with DST.
+        ///Daylight saving time: Akrotiri and Dhekelia, Bulgaria, Cyprus, Egypt, Estonia, Finland, Greece, Israel, Latvia, Lebanon, Lithuania, Moldova, Palestine, Romania, Ukraine (most).
         /// </summary>
         public static string timeZone_pos0300 {
             get {
@@ -848,6 +903,15 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Former time zone: Peninsular Malaysia, Singapore.
+        /// </summary>
+        public static string timeZone_pos0730 {
+            get {
+                return ResourceManager.GetString("timeZone_pos0730", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Australia (Western Australia), Brunei, China, Indonesia (South Kalimantan, East Kalimantan, North Kalimantan, Sulawesi, Lesser Sunda Islands), Malaysia, Mongolia (most), Philippines, Russia (Buryatia, Irkutsk), Singapore.
         /// </summary>
         public static string timeZone_pos0800 {
@@ -856,6 +920,15 @@ namespace DaysCounter2.Lang {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Former time zone: North Korea.
+        /// </summary>
+        public static string timeZone_pos0830 {
+            get {
+                return ResourceManager.GetString("timeZone_pos0830", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Australia (Eucla).
         /// </summary>
@@ -876,7 +949,7 @@ namespace DaysCounter2.Lang {
         
         /// <summary>
         ///   Looks up a localized string similar to Australia (Northern Territory);
-        ///Australia (South Australia, Yancowinna County) without DST.
+        ///Standard time: Australia (South Australia, Yancowinna County).
         /// </summary>
         public static string timeZone_pos0930 {
             get {
@@ -885,8 +958,17 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Australia (Queensland), Guam, Micronesia (Chuuk, Yap), Northern Mariana Islands, Papua New Guinea (most), Russia (Jewish, Khabarovsk, Primorsky, Sakha (central-east));
-        ///Australia (Australian Capital Territory, Jervis Bay Territory, New South Wales (most), Tasmania, Victoria) without DST.
+        ///   Looks up a localized string similar to Former time zone: Australia (Eucla).
+        /// </summary>
+        public static string timeZone_pos0945 {
+            get {
+                return ResourceManager.GetString("timeZone_pos0945", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Australia (Queensland), Guam, Micronesia (Chuuk, Yap), Northern Mariana Islands, Papua New Guinea (most), Russia (Jewish Autonomous Oblast, Khabarovsk, Primorsky, Sakha (central-east));
+        ///Standard time: Australia (Australian Capital Territory, Jervis Bay Territory, New South Wales (most), Tasmania, Victoria).
         /// </summary>
         public static string timeZone_pos1000 {
             get {
@@ -895,8 +977,8 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Australia (Lord Howe Island) without DST;
-        ///Australia (South Australia, Yancowinna County) with DST.
+        ///   Looks up a localized string similar to Standard time: Australia (Lord Howe Island);
+        ///Daylight saving time: Australia (South Australia, Yancowinna County).
         /// </summary>
         public static string timeZone_pos1030 {
             get {
@@ -906,8 +988,8 @@ namespace DaysCounter2.Lang {
         
         /// <summary>
         ///   Looks up a localized string similar to Micronesia (Kosrae, Pohnpei), New Caledonia, Papua New Guinea (Bougainville), Russia (Magadan, Sakha (east), Sakhalin), Solomon Islands, Vanuatu;
-        ///Norfolk Island without DST;
-        ///Australia (Australian Capital Territory, Jervis Bay Territory, Lord Howe Island, New South Wales (most), Tasmania, Victoria) with DST.
+        ///Standard time: Norfolk Island;
+        ///Daylight saving time: Australia (Australian Capital Territory, Jervis Bay Territory, Lord Howe Island, New South Wales (most), Tasmania, Victoria).
         /// </summary>
         public static string timeZone_pos1100 {
             get {
@@ -916,9 +998,18 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Former time zone: Australia (Lord Howe Island), Nauru, Norfolk Island.
+        /// </summary>
+        public static string timeZone_pos1130 {
+            get {
+                return ResourceManager.GetString("timeZone_pos1130", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Fiji, Kiribati (Gilbert Islands), Marshall Islands, Nauru, Russia (Chukotka, Kamchatka), Tuvalu, Wake Island, Wallis and Futuna;
-        ///New Zealand (most) without DST;
-        ///Norfolk Island with DST.
+        ///Standard time: New Zealand (most);
+        ///Daylight saving time: Norfolk Island.
         /// </summary>
         public static string timeZone_pos1200 {
             get {
@@ -927,7 +1018,16 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to New Zealand (Chatham Islands) without DST.
+        ///   Looks up a localized string similar to Former time zone: Norfolk Island.
+        /// </summary>
+        public static string timeZone_pos1230 {
+            get {
+                return ResourceManager.GetString("timeZone_pos1230", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Standard time: New Zealand (Chatham Islands).
         /// </summary>
         public static string timeZone_pos1245 {
             get {
@@ -937,7 +1037,7 @@ namespace DaysCounter2.Lang {
         
         /// <summary>
         ///   Looks up a localized string similar to Kiribati (Phoenix Islands), Samoa, Tokelau, Tonga;
-        ///New Zealand (most) with DST.
+        ///Daylight saving time: New Zealand (most).
         /// </summary>
         public static string timeZone_pos1300 {
             get {
@@ -946,7 +1046,7 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to New Zealand (Chatham Islands) with DST.
+        ///   Looks up a localized string similar to Daylight saving time: New Zealand (Chatham Islands).
         /// </summary>
         public static string timeZone_pos1345 {
             get {
@@ -1260,42 +1360,6 @@ namespace DaysCounter2.Lang {
         public static string ui_settings {
             get {
                 return ResourceManager.GetString("ui_settings", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The font modification will take effect after the program is restarted..
-        /// </summary>
-        public static string ui_settings_font {
-            get {
-                return ResourceManager.GetString("ui_settings_font", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Font Modified.
-        /// </summary>
-        public static string ui_settings_font_title {
-            get {
-                return ResourceManager.GetString("ui_settings_font_title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The language modification will take effect after the program is restarted..
-        /// </summary>
-        public static string ui_settings_language {
-            get {
-                return ResourceManager.GetString("ui_settings_language", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Language Modified.
-        /// </summary>
-        public static string ui_settings_language_title {
-            get {
-                return ResourceManager.GetString("ui_settings_language_title", resourceCulture);
             }
         }
         

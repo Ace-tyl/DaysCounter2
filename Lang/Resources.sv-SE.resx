@@ -215,88 +215,106 @@ Bakerön, Howlandön</value>
   <data name="timeZone_neg1100" xml:space="preserve">
     <value>Amerikanska Samoa, Jarvisön, Kingman Reef, Midwayatollen, Niue, Palmyraatollen</value>
   </data>
+  <data name="timeZone_neg1040" xml:space="preserve">
+    <value>Tidigare tidszon: Kiribati (Kiritimati)</value>
+  </data>
+  <data name="timeZone_neg1030" xml:space="preserve">
+    <value>Tidigare tidszon: Cooköarna</value>
+  </data>
   <data name="timeZone_neg1000" xml:space="preserve">
     <value>Cooköarna, Franska Polynesien (större delen), Johnstonatollen, USA (Hawaii);
-USA (Andreanoföarna, Islands of Four Mountains, Nearöarna, Råttöarna) utan sommartid</value>
+Normaltid: USA (Andreanoföarna, Islands of Four Mountains, Nearöarna, Råttöarna)</value>
   </data>
   <data name="timeZone_neg0930" xml:space="preserve">
     <value>Franska Polynesien (Marquesasöarna)</value>
   </data>
   <data name="timeZone_neg0900" xml:space="preserve">
     <value>Franska Polynesien (Gambieröarna);
-USA (Alaska (större delen)) utan sommartid;
-USA (Andreanoföarna, Islands of Four Mountains, Nearöarna, Råttöarna) med sommartid</value>
+Normaltid: USA (Alaska (större delen));
+Sommartid: USA (Andreanoföarna, Islands of Four Mountains, Nearöarna, Råttöarna)</value>
+  </data>
+  <data name="timeZone_neg0830" xml:space="preserve">
+    <value>Tidigare tidszon: Pitcairnöarna</value>
   </data>
   <data name="timeZone_neg0800" xml:space="preserve">
     <value>Clippertonön, Pitcairnöarna;
-Kanada (British Columbia (större delen)), Mexiko (Baja California), USA (Kalifornien, Idaho (norra), Nevada (större delen), Oregon (större delen), Washington) utan sommartid;
-USA (Alaska (större delen)) med sommartid</value>
+Normaltid: Mexiko (Baja California), USA (Kalifornien, Idaho (norra), Nevada (större delen), Oregon (större delen), Washington);
+Sommartid: USA (Alaska (större delen))</value>
   </data>
   <data name="timeZone_neg0700" xml:space="preserve">
-    <value>Kanada (British Columbia (nordost), Yukon), Mexiko (Baja California Sur, Nayarit (större delen), Sinaloa, Sonora), USA (Arizona (större delen));
-Kanada (Alberta, British Columbia (sydost), Northwest Territories, Nunavut (västra), Saskatchewan (Lloydminsterområdet)), Mexiko (Chihuahua (nordvästra gränsen)), USA (Arizona (Navajo Nation), Colorado, Idaho (större delen), Kansas (västra), Montana, Nebraska (västra), New Mexico, Nevada (nordöstra gränsen), North Dakota (sydväst), Oregon (östra), South Dakota (västra), Texas (västra), Utah, Wyoming) utan sommartid;
-Kanada (British Columbia (större delen)), Mexiko (Baja California), USA (Kalifornien, Idaho (norra), Nevada (större delen), Oregon (större delen), Washington) med sommartid</value>
+    <value>Kanada (British Columbia (större delen), Yukon), Mexiko (Baja California Sur, Nayarit (större delen), Sinaloa, Sonora), USA (Arizona (större delen));
+Normaltid: Kanada (Nunavut (västra)), Mexiko (Chihuahua (nordvästra gränsen)), USA (Arizona (Navajo Nation), Colorado, Idaho (större delen), Kansas (västra), Montana, Nebraska (västra), New Mexico, Nevada (nordöstra gränsen), North Dakota (sydväst), Oregon (östra), South Dakota (västra), Texas (västra), Utah, Wyoming);
+Sommartid: Mexiko (Baja California), USA (Kalifornien, Idaho (norra), Nevada (större delen), Oregon (större delen), Washington)</value>
   </data>
   <data name="timeZone_neg0600" xml:space="preserve">
-    <value>Belize, Kanada (Saskatchewan (större delen)), Costa Rica, Ecuador (Galápagos), El Salvador, Guatemala, Honduras, Mexiko (större delen), Nicaragua;
-Kanada (Manitoba, Nunavut (centrala), Ontario (västra)), Chile (Påskön), Mexiko (nordöstra gränsen), USA (Alabama, Arkansas, Florida (nordvästra), Illinois, Indiana (nordväst, sydväst), Iowa, Kansas (större delen), Kentucky (västra), Louisiana, Michigan (nordvästra gränsen), Minnesota, Mississippi, Missouri, Nebraska (större delen), North Dakota (större delen), Oklahoma, South Dakota (större delen), Tennessee (större delen), Texas (större delen), Wisconsin) utan sommartid;
-Kanada (Alberta, British Columbia (sydost), Northwest Territories, Nunavut (västra), Saskatchewan (Lloydminsterområdet)), Mexiko (Chihuahua (nordvästra gränsen)), USA (Arizona (Navajo Nation), Colorado, Idaho (större delen), Kansas (västra), Montana, Nebraska (västra), New Mexico, Nevada (nordöstra gränsen), North Dakota (sydväst), Oregon (östra), South Dakota (västra), Texas (västra), Utah, Wyoming) med sommartid</value>
+    <value>Belize, Kanada (Alberta, delar av sydöstra British Columbia, Northwest Territories, Saskatchewan), Costa Rica, Ecuador (Galápagos), El Salvador, Guatemala, Honduras, Mexiko (större delen), Nicaragua;
+Normaltid: Kanada (Nunavut (centrala)), Chile (Påskön), Mexiko (nordöstra gränsen), USA (Alabama, Arkansas, Florida (nordvästra), Illinois, Indiana (nordväst, sydväst), Iowa, Kansas (större delen), Kentucky (västra), Louisiana, Michigan (nordvästra gränsen), Minnesota, Mississippi, Missouri, Nebraska (större delen), North Dakota (större delen), Oklahoma, South Dakota (större delen), Tennessee (större delen), Texas (större delen), Wisconsin);
+Sommartid: Kanada (Nunavut (västra)), Mexiko (Chihuahua (nordvästra gränsen)), USA (Arizona (Navajo Nation), Colorado, Idaho (större delen), Kansas (västra), Montana, Nebraska (västra), New Mexico, Nevada (nordöstra gränsen), North Dakota (sydväst), Oregon (östra), South Dakota (västra), Texas (västra), Utah, Wyoming)</value>
   </data>
   <data name="timeZone_neg0500" xml:space="preserve">
-    <value>Brasilien (Acre, Amazonas (sydvästra)), Kanada (Atikokan, Mishkeegogamang, Southampton Island), Caymanöarna, Colombia, Ecuador (större delen), Jamaica, Mexiko (Quintana Roo), Navassaön, Panama, Peru;
-Bahamas, Kanada (Nunavut (östra), Ontario (större delen), Québec (större delen)), Kuba, Haiti, Turks- och Caicosöarna, USA (Connecticut, Delaware, District of Columbia, Florida (större delen), Georgia, Indiana (större delen), Kentucky (östra), Maine, Maryland, Massachusetts, Michigan (större delen), New Hampshire, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Rhode Island, South Carolina, Tennessee (östra), Vermont, Virginia, West Virginia) utan sommartid;
-Kanada (Manitoba, Nunavut (centrala), Ontario (västra)), Chile (Påskön), Mexiko (nordöstra gränsen), USA (Alabama, Arkansas, Florida (nordvästra), Illinois, Indiana (nordväst, sydväst), Iowa, Kansas (större delen), Kentucky (västra), Louisiana, Michigan (nordvästra gränsen), Minnesota, Mississippi, Missouri, Nebraska (större delen), North Dakota (större delen), Oklahoma, South Dakota (större delen), Tennessee (större delen), Texas (större delen), Wisconsin) med sommartid</value>
+    <value>Brasilien (Acre, Amazonas (sydvästra)), Kanada (Manitoba, Ontario väster om 90° västlig längd, Southampton Island), Caymanöarna, Colombia, Ecuador (större delen), Jamaica, Mexiko (Quintana Roo), Navassaön, Panama, Peru;
+Normaltid: Bahamas, Kanada (Nunavut (östra), Ontario (större delen), Québec (större delen)), Kuba, Haiti, Turks- och Caicosöarna, USA (Connecticut, Delaware, District of Columbia, Florida (större delen), Georgia, Indiana (större delen), Kentucky (östra), Maine, Maryland, Massachusetts, Michigan (större delen), New Hampshire, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Rhode Island, South Carolina, Tennessee (östra), Vermont, Virginia, West Virginia);
+Sommartid: Kanada (Nunavut (centrala)), Chile (Påskön), Mexiko (nordöstra gränsen), USA (Alabama, Arkansas, Florida (nordvästra), Illinois, Indiana (nordväst, sydväst), Iowa, Kansas (större delen), Kentucky (västra), Louisiana, Michigan (nordvästra gränsen), Minnesota, Mississippi, Missouri, Nebraska (större delen), North Dakota (större delen), Oklahoma, South Dakota (större delen), Tennessee (större delen), Texas (större delen), Wisconsin)</value>
+  </data>
+  <data name="timeZone_neg0430" xml:space="preserve">
+    <value>Tidigare tidszon: Dominikanska republiken, Venezuela</value>
   </data>
   <data name="timeZone_neg0400" xml:space="preserve">
     <value>Anguilla, Antigua och Barbuda, Aruba, Barbados, Bolivia, Brasilien (Amazonas (större delen), Mato Grosso, Mato Grosso do Sul, Rondônia, Roraima), Brittiska Jungfruöarna, Kanada (Québec (östra)), Karibiska Nederländerna, Curaçao, Dominica, Dominikanska republiken, Grenada, Guadeloupe, Guyana, Martinique, Montserrat, Puerto Rico, Saint-Barthélemy, Saint Kitts och Nevis, Saint Lucia, Saint Martin, Saint Vincent och Grenadinerna, Sint Maarten, Trinidad och Tobago, Amerikanska Jungfruöarna, Venezuela;
-Bermuda, Kanada (Labrador (större delen), New Brunswick, Nova Scotia, Prince Edward Island), Chile (större delen), Grönland (Pituffik Space Base) utan sommartid;
-Bahamas, Kanada (Nunavut (östra), Ontario (större delen), Québec (större delen)), Kuba, Haiti, Turks- och Caicosöarna, USA (Connecticut, Delaware, District of Columbia, Florida (större delen), Georgia, Indiana (större delen), Kentucky (östra), Maine, Maryland, Massachusetts, Michigan (större delen), New Hampshire, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Rhode Island, South Carolina, Tennessee (östra), Vermont, Virginia, West Virginia) med sommartid</value>
+Normaltid: Bermuda, Kanada (Labrador (större delen), New Brunswick, Nova Scotia, Prince Edward Island), Chile (större delen), Grönland (Pituffik Space Base);
+Sommartid: Bahamas, Kanada (Nunavut (östra), Ontario (större delen), Québec (större delen)), Kuba, Haiti, Turks- och Caicosöarna, USA (Connecticut, Delaware, District of Columbia, Florida (större delen), Georgia, Indiana (större delen), Kentucky (östra), Maine, Maryland, Massachusetts, Michigan (större delen), New Hampshire, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Rhode Island, South Carolina, Tennessee (östra), Vermont, Virginia, West Virginia)</value>
+  </data>
+  <data name="timeZone_neg0345" xml:space="preserve">
+    <value>Tidigare tidszon: Guyana</value>
   </data>
   <data name="timeZone_neg0330" xml:space="preserve">
-    <value>Kanada (Newfoundland, Labrador (sydost)) utan sommartid</value>
+    <value>Normaltid: Kanada (Newfoundland, Labrador (sydost))</value>
   </data>
   <data name="timeZone_neg0300" xml:space="preserve">
     <value>Argentina, Brasilien (större delen), Chile (Aysén, Magallanes), Falklandsöarna, Franska Guyana, Paraguay, Surinam, Uruguay;
-Saint-Pierre och Miquelon utan sommartid;
-Bermuda, Kanada (Labrador (större delen), New Brunswick, Nova Scotia, Prince Edward Island), Chile (större delen), Grönland (Pituffik Space Base) med sommartid</value>
+Normaltid: Saint-Pierre och Miquelon;
+Sommartid: Bermuda, Kanada (Labrador (större delen), New Brunswick, Nova Scotia, Prince Edward Island), Chile (större delen), Grönland (Pituffik Space Base)</value>
   </data>
   <data name="timeZone_neg0230" xml:space="preserve">
-    <value>Kanada (Newfoundland, Labrador (sydost)) med sommartid</value>
+    <value>Sommartid: Kanada (Newfoundland, Labrador (sydost))</value>
   </data>
   <data name="timeZone_neg0200" xml:space="preserve">
     <value>Brasilien (Fernando de Noronha), South Georgia och South Sandwichöarna;
-Grönland (större delen) utan sommartid;
-Saint-Pierre och Miquelon med sommartid</value>
+Normaltid: Grönland (större delen);
+Sommartid: Saint-Pierre och Miquelon</value>
+  </data>
+  <data name="timeZone_neg0130" xml:space="preserve">
+    <value>Tidigare tidszon: Kanada (Newfoundland), Uruguay</value>
   </data>
   <data name="timeZone_neg0100" xml:space="preserve">
     <value>Kap Verde;
-Portugal (Azorerna) utan sommartid;
-Grönland (större delen) med sommartid</value>
+Normaltid: Portugal (Azorerna);
+Sommartid: Grönland (större delen)</value>
   </data>
   <data name="timeZone_pos0000" xml:space="preserve">
-    <value>Burkina Faso, Gambia, Ghana, Grönland (Nationalparken (ostkusten)), Guinea, Guinea-Bissau, Island, Elfenbenskusten, Liberia, Mali, Mauretanien, Sankta Helena, Ascension och Tristan da Cunha, Senegal, Sierra Leone, São Tomé och Príncipe, Togo;
-Färöarna, Guernsey, Irland, Isle of Man, Jersey, Portugal (större delen), Spanien (Kanarieöarna), Storbritannien utan sommartid;
-Portugal (Azorerna) med sommartid</value>
+    <value>Burkina Faso, Gambia, Ghana, Grönland (Nationalparken (ostkusten)), Guinea, Guinea-Bissau, Island, Elfenbenskusten, Liberia, Mali, Mauretanien, Marocko, Sankta Helena, Ascension och Tristan da Cunha, Senegal, Sierra Leone, São Tomé och Príncipe, Togo, Västsahara;
+Normaltid: Färöarna, Guernsey, Irland, Isle of Man, Jersey, Portugal (större delen), Spanien (Kanarieöarna), Storbritannien;
+Sommartid: Portugal (Azorerna)</value>
   </data>
   <data name="timeZone_pos0048" xml:space="preserve">
-    <value>Kungariket Elleore utan sommartid</value>
+    <value>Normaltid: Kungariket Elleore</value>
   </data>
   <data name="timeZone_pos0100" xml:space="preserve">
-    <value>Algeriet, Angola, Benin, Kamerun, Centralafrikanska republiken, Tchad, Kongo, DR Kongo (Équateur, Kinshasa, Kongo Central, Kwango, Kwilu, Mai-Ndombe, Mongala, Nord-Ubangi, Sud-Ubangi, Tshuapa), Ekvatorialguinea, Gabon, Marocko, Niger, Nigeria, Tunisien;
-Albanien, Andorra, Österrike, Belgien, Bosnien och Hercegovina, Kroatien, Tjeckien, Danmark, Frankrike (metropolitan), Tyskland, Gibraltar, Ungern, Italien, Liechtenstein, Luxemburg, Malta, Monaco, Montenegro, Nederländerna (europeiska), Nordmakedonien, Norge, Polen, San Marino, Serbien, Slovakien, Slovenien, Spanien (större delen), Sverige, Schweiz, Vatikanstaten utan sommartid;
-Färöarna, Guernsey, Irland, Isle of Man, Jersey, Portugal (större delen), Spanien (Kanarieöarna), Storbritannien med sommartid</value>
+    <value>Algeriet, Angola, Benin, Kamerun, Centralafrikanska republiken, Tchad, Kongo, DR Kongo (Équateur, Kinshasa, Kongo Central, Kwango, Kwilu, Mai-Ndombe, Mongala, Nord-Ubangi, Sud-Ubangi, Tshuapa), Ekvatorialguinea, Gabon, Niger, Nigeria, Tunisien;
+Normaltid: Albanien, Andorra, Österrike, Belgien, Bosnien och Hercegovina, Kroatien, Tjeckien, Danmark, Frankrike (metropolitan), Tyskland, Gibraltar, Ungern, Italien, Liechtenstein, Luxemburg, Malta, Monaco, Montenegro, Nederländerna (europeiska), Nordmakedonien, Norge, Polen, San Marino, Serbien, Slovakien, Slovenien, Spanien (större delen), Sverige, Schweiz, Vatikanstaten;
+Sommartid: Färöarna, Guernsey, Irland, Isle of Man, Jersey, Portugal (större delen), Spanien (Kanarieöarna), Storbritannien</value>
   </data>
   <data name="timeZone_pos0148" xml:space="preserve">
-    <value>Kungariket Elleore med sommartid</value>
+    <value>Sommartid: Kungariket Elleore</value>
   </data>
   <data name="timeZone_pos0200" xml:space="preserve">
     <value>Botswana, Burundi, DR Kongo (större delen), Eswatini, Lesotho, Libyen, Malawi, Moçambique, Namibia, Ryssland (Kaliningrad), Rwanda, Sydafrika (större delen), Sydsudan, Sudan, Zambia, Zimbabwe;
-Akrotiri och Dhekelia, Bulgarien, Cypern, Egypten, Estland, Finland, Grekland, Israel, Lettland, Libanon, Litauen, Moldavien, Palestina, Rumänien, Ukraina (större delen) utan sommartid;
-Albanien, Andorra, Österrike, Belgien, Bosnien och Hercegovina, Kroatien, Tjeckien, Danmark, Frankrike (metropolitan), Tyskland, Gibraltar, Ungern, Italien, Liechtenstein, Luxemburg, Malta, Monaco, Montenegro, Nederländerna (europeiska), Nordmakedonien, Norge, Polen, San Marino, Serbien, Slovakien, Slovenien, Spanien (större delen), Sverige, Schweiz, Vatikanstaten med sommartid</value>
+Normaltid: Akrotiri och Dhekelia, Bulgarien, Cypern, Egypten, Estland, Finland, Grekland, Israel, Lettland, Libanon, Litauen, Moldavien, Palestina, Rumänien, Ukraina (större delen);
+Sommartid: Albanien, Andorra, Österrike, Belgien, Bosnien och Hercegovina, Kroatien, Tjeckien, Danmark, Frankrike (metropolitan), Tyskland, Gibraltar, Ungern, Italien, Liechtenstein, Luxemburg, Malta, Monaco, Montenegro, Nederländerna (europeiska), Nordmakedonien, Norge, Polen, San Marino, Serbien, Slovakien, Slovenien, Spanien (större delen), Sverige, Schweiz, Vatikanstaten</value>
   </data>
   <data name="timeZone_pos0300" xml:space="preserve">
     <value>Bahrain, Belarus, Komorerna, Djibouti, Eritrea, Etiopien, Franska södra territorierna (Spridda öarna), Irak, Jordanien, Kenya, Kuwait, Madagaskar, Mayotte, Qatar, Ryssland (större delen av den europeiska delen), Saudiarabien, Somalia, Sydafrika (Prince Edward Islands), Syrien, Tanzania, Turkiet, Uganda, Ukraina (ockuperade områden), Jemen;
-Akrotiri och Dhekelia, Bulgarien, Cypern, Egypten, Estland, Finland, Grekland, Israel, Lettland, Libanon, Litauen, Moldavien, Palestina, Rumänien, Ukraina (större delen) med sommartid</value>
+Sommartid: Akrotiri och Dhekelia, Bulgarien, Cypern, Egypten, Estland, Finland, Grekland, Israel, Lettland, Libanon, Litauen, Moldavien, Palestina, Rumänien, Ukraina (större delen)</value>
   </data>
   <data name="timeZone_pos0330" xml:space="preserve">
     <value>Iran</value>
@@ -325,8 +343,14 @@ Akrotiri och Dhekelia, Bulgarien, Cypern, Egypten, Estland, Finland, Grekland, I
   <data name="timeZone_pos0700" xml:space="preserve">
     <value>Kambodja, Julön, Indonesien (Sumatra, Java, Västra Kalimantan, Centrala Kalimantan), Laos, Mongoliet (Bayan-Ölgii, Khovd, Uvs), Ryssland (Altaj kraj, Altajrepubliken, Kemerovo, Chakassien, Krasnojarsk, Novosibirsk, Tomsk, Tuva), Thailand, Vietnam</value>
   </data>
+  <data name="timeZone_pos0730" xml:space="preserve">
+    <value>Tidigare tidszon: Västmalaysia, Singapore</value>
+  </data>
   <data name="timeZone_pos0800" xml:space="preserve">
     <value>Australien (Västaustralien), Brunei, Kina, Indonesien (Södra Kalimantan, Östra Kalimantan, Norra Kalimantan, Sulawesi, Små Sundaöarna), Malaysia, Mongoliet (större delen), Filippinerna, Ryssland (Burjatien, Irkutsk), Singapore</value>
+  </data>
+  <data name="timeZone_pos0830" xml:space="preserve">
+    <value>Tidigare tidszon: Nordkorea</value>
   </data>
   <data name="timeZone_pos0845" xml:space="preserve">
     <value>Australien (Eucla)</value>
@@ -336,35 +360,44 @@ Akrotiri och Dhekelia, Bulgarien, Cypern, Egypten, Estland, Finland, Grekland, I
   </data>
   <data name="timeZone_pos0930" xml:space="preserve">
     <value>Australien (Northern Territory);
-Australien (South Australia, Yancowinna County) utan sommartid</value>
+Normaltid: Australien (South Australia, Yancowinna County)</value>
+  </data>
+  <data name="timeZone_pos0945" xml:space="preserve">
+    <value>Tidigare tidszon: Australien (Eucla)</value>
   </data>
   <data name="timeZone_pos1000" xml:space="preserve">
     <value>Australien (Queensland), Guam, Mikronesien (Chuuk, Yap), Nordmarianerna, Papua Nya Guinea (större delen), Ryssland (Judiska autonoma oblastet, Chabarovsk, Primorje, Sacha (centrala–östra));
-Australien (Australian Capital Territory, Jervis Bay Territory, New South Wales (större delen), Tasmanien, Victoria) utan sommartid</value>
+Normaltid: Australien (Australian Capital Territory, Jervis Bay Territory, New South Wales (större delen), Tasmanien, Victoria)</value>
   </data>
   <data name="timeZone_pos1030" xml:space="preserve">
-    <value>Australien (Lord Howe Island) utan sommartid;
-Australien (South Australia, Yancowinna County) med sommartid</value>
+    <value>Normaltid: Australien (Lord Howe Island);
+Sommartid: Australien (South Australia, Yancowinna County)</value>
   </data>
   <data name="timeZone_pos1100" xml:space="preserve">
     <value>Mikronesien (Kosrae, Pohnpei), Nya Kaledonien, Papua Nya Guinea (Bougainville), Ryssland (Magadan, Sacha (östra), Sachalin), Salomonöarna, Vanuatu;
-Norfolkön utan sommartid;
-Australien (Australian Capital Territory, Jervis Bay Territory, Lord Howe Island, New South Wales (större delen), Tasmanien, Victoria) med sommartid</value>
+Normaltid: Norfolkön;
+Sommartid: Australien (Australian Capital Territory, Jervis Bay Territory, Lord Howe Island, New South Wales (större delen), Tasmanien, Victoria)</value>
+  </data>
+  <data name="timeZone_pos1130" xml:space="preserve">
+    <value>Tidigare tidszon: Australien (Lord Howe Island), Nauru, Norfolkön</value>
   </data>
   <data name="timeZone_pos1200" xml:space="preserve">
     <value>Fiji, Kiribati (Gilbertöarna), Marshallöarna, Nauru, Ryssland (Tjuktjien, Kamtjatka), Tuvalu, Wakeön, Wallis och Futuna;
-Nya Zeeland (större delen) utan sommartid;
-Norfolkön med sommartid</value>
+Normaltid: Nya Zeeland (större delen);
+Sommartid: Norfolkön</value>
+  </data>
+  <data name="timeZone_pos1230" xml:space="preserve">
+    <value>Tidigare tidszon: Norfolkön</value>
   </data>
   <data name="timeZone_pos1245" xml:space="preserve">
-    <value>Nya Zeeland (Chathamöarna) utan sommartid</value>
+    <value>Normaltid: Nya Zeeland (Chathamöarna)</value>
   </data>
   <data name="timeZone_pos1300" xml:space="preserve">
     <value>Kiribati (Phoenixöarna), Samoa, Tokelau, Tonga;
-Nya Zeeland (större delen) med sommartid</value>
+Sommartid: Nya Zeeland (större delen)</value>
   </data>
   <data name="timeZone_pos1345" xml:space="preserve">
-    <value>Nya Zeeland (Chathamöarna) med sommartid</value>
+    <value>Sommartid: Nya Zeeland (Chathamöarna)</value>
   </data>
   <data name="timeZone_pos1400" xml:space="preserve">
     <value>Kiribati (Lineöarna)</value>
@@ -374,12 +407,6 @@ Nya Zeeland (större delen) med sommartid</value>
   </data>
   <data name="settings_save" xml:space="preserve">
     <value>Spara inställningar</value>
-  </data>
-  <data name="ui_settings_language" xml:space="preserve">
-    <value>Språkändringen kommer att träda i kraft efter att programmet startats om.</value>
-  </data>
-  <data name="ui_settings_language_title" xml:space="preserve">
-    <value>Språk modifierat</value>
   </data>
   <data name="ui_search" xml:space="preserve">
     <value>Sök...</value>
@@ -431,12 +458,6 @@ Nya Zeeland (större delen) med sommartid</value>
   </data>
   <data name="settings_font_default" xml:space="preserve">
     <value>Standard typsnitt</value>
-  </data>
-  <data name="ui_settings_font" xml:space="preserve">
-    <value>Typsnittsändringen träder i kraft efter att programmet startats om.</value>
-  </data>
-  <data name="ui_settings_font_title" xml:space="preserve">
-    <value>Typsnitt ändrat</value>
   </data>
   <data name="ui_delete_warn_multi" xml:space="preserve">
     <value>Är du säker att stryka dessa {0} evenemangen?

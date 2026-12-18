@@ -60,7 +60,27 @@ internal static class LanguageChecks
         CheckDigits("ar", "٠١٢٣٤٥٦٧٨٩", "١٠٠٠٫٠");
         CheckDigits("ar-SA", "٠١٢٣٤٥٦٧٨٩", "١٠٠٠٫٠");
         CheckDigits("fa-IR", "۰۱۲۳۴۵۶۷۸۹", "۱۰۰۰٫۰");
+        CheckTimeZones();
         Console.WriteLine($"Checked {ids.Length} languages with {english.Count} strings each.");
+    }
+
+    private static void CheckTimeZones()
+    {
+        var previous = Resources.Culture;
+        try
+        {
+            Resources.Culture = CultureInfo.GetCultureInfo("zh-CN");
+            var zones = TimeZoneManager.timeZoneData;
+            var offsets = zones.Select(zone => zone.delta);
+            if (!offsets.SequenceEqual(offsets.Distinct().Order()))
+                throw new InvalidOperationException("Time zone offsets must be unique and sorted.");
+
+            int[] historical = [-640, -630, -510, -270, -225, -90, 450, 510, 585, 690, 750];
+            var marked = zones.Where(zone => zone.description.StartsWith("曾用时区：", StringComparison.Ordinal));
+            if (!marked.Select(zone => zone.delta).SequenceEqual(historical))
+                throw new InvalidOperationException("Only historical offsets should carry the former time zone label.");
+        }
+        finally { Resources.Culture = previous; }
     }
 
     private static void CheckCalendarDates(CultureInfo culture)
@@ -151,9 +171,10 @@ internal static class LanguageChecks
             Resources.Culture = culture;
             string export = DisplayNumbers.Counts(Resources.ui_export_number, 2);
             string warning = DisplayNumbers.Counts(Resources.ui_import_warn, 23, 45);
-            string zone = new TimeZoneData(480, "UTC+08:00", "").DisplayName;
+            var zone = TimeZoneManager.timeZoneData.Single(item => item.delta == 480);
             if (!export.Contains(digits[2]) || !warning.Contains(digits[2..4]) || !warning.Contains(digits[4..6]) ||
-                zone != $"UTC+{digits[0]}{digits[8]}:{digits[0]}{digits[0]}" ||
+                zone.DisplayName != $"UTC+{digits[0]}{digits[8]}:{digits[0]}{digits[0]}" ||
+                zone.description != Resources.timeZone_pos0800 ||
                 !WorkspaceText.Get("DeleteWorkspace", "Project 42").Contains("Project 42"))
                 throw new InvalidOperationException($"Incorrect counts, time zone or name for {id}.");
         }

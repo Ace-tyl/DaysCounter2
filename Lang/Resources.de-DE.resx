@@ -215,88 +215,106 @@ Bakerinsel, Howlandinsel</value>
   <data name="timeZone_neg1100" xml:space="preserve">
     <value>Amerikanisch-Samoa, Jarvisinsel, Kingmanriff, Midwayinseln, Niue, Palmyra-Atoll</value>
   </data>
+  <data name="timeZone_neg1040" xml:space="preserve">
+    <value>Frühere Zeitzone: Kiribati (Kiritimati)</value>
+  </data>
+  <data name="timeZone_neg1030" xml:space="preserve">
+    <value>Frühere Zeitzone: Cookinseln</value>
+  </data>
   <data name="timeZone_neg1000" xml:space="preserve">
     <value>Cookinseln, Französisch-Polynesien (größtenteils), Johnston-Atoll, USA (Hawaii);
-USA (Andreanof Islands, Islands of Four Mountains, Near Islands, Rat Islands) (ohne Sommerzeit)</value>
+Normalzeit: USA (Andreanof Islands, Islands of Four Mountains, Near Islands, Rat Islands)</value>
   </data>
   <data name="timeZone_neg0930" xml:space="preserve">
     <value>Französisch-Polynesien (Marquesas-Inseln)</value>
   </data>
   <data name="timeZone_neg0900" xml:space="preserve">
     <value>Französisch-Polynesien (Gambierinseln);
-USA (größter Teil Alaskas) (ohne Sommerzeit);
-USA (Andreanof Islands, Islands of Four Mountains, Near Islands, Rat Islands) (mit Sommerzeit)</value>
+Normalzeit: USA (größter Teil von Alaska);
+Sommerzeit: USA (Andreanof Islands, Islands of Four Mountains, Near Islands, Rat Islands)</value>
+  </data>
+  <data name="timeZone_neg0830" xml:space="preserve">
+    <value>Frühere Zeitzone: Pitcairninseln</value>
   </data>
   <data name="timeZone_neg0800" xml:space="preserve">
     <value>Clipperton-Insel, Pitcairninseln;
-Kanada (größter Teil von British Columbia), Mexiko (Baja California), USA (Kalifornien, Norden von Idaho, größter Teil von Nevada und Oregon, Washington) (ohne Sommerzeit);
-USA (größter Teil Alaskas) (mit Sommerzeit)</value>
+Normalzeit: Mexiko (Baja California), USA (Kalifornien, Norden von Idaho, größter Teil von Nevada, größter Teil von Oregon, Washington);
+Sommerzeit: USA (größter Teil von Alaska)</value>
   </data>
   <data name="timeZone_neg0700" xml:space="preserve">
-    <value>Kanada (Nordosten von British Columbia, Yukon), Mexiko (Baja California Sur, größter Teil von Nayarit, Sinaloa, Sonora), USA (größter Teil von Arizona);
-Kanada (Alberta, Südosten von British Columbia, Nordwest-Territorien, Westen von Nunavut, Gebiet um Lloydminster in Saskatchewan), Mexiko (Nordwestgrenze von Chihuahua), USA (Navajo Nation in Arizona, Colorado, größter Teil von Idaho, Westen von Kansas, Montana, Westen von Nebraska, New Mexico, Nordostgrenze von Nevada, Südwesten von North Dakota, Osten von Oregon, Westen von South Dakota, Westen von Texas, Utah, Wyoming) (ohne Sommerzeit);
-Kanada (größter Teil von British Columbia), Mexiko (Baja California), USA (Kalifornien, Norden von Idaho, größter Teil von Nevada und Oregon, Washington) (mit Sommerzeit)</value>
+    <value>Kanada (größter Teil von British Columbia, Yukon), Mexiko (Baja California Sur, größter Teil von Nayarit, Sinaloa, Sonora), USA (größter Teil von Arizona);
+Normalzeit: Kanada (Westen von Nunavut), Mexiko (Nordwestgrenze von Chihuahua), USA (Navajo Nation in Arizona, Colorado, größter Teil von Idaho, Westen von Kansas, Montana, Westen von Nebraska, New Mexico, Nordostgrenze von Nevada, Südwesten von North Dakota, Osten von Oregon, Westen von South Dakota, Westen von Texas, Utah, Wyoming);
+Sommerzeit: Mexiko (Baja California), USA (Kalifornien, Norden von Idaho, größter Teil von Nevada, größter Teil von Oregon, Washington)</value>
   </data>
   <data name="timeZone_neg0600" xml:space="preserve">
-    <value>Belize, Kanada (größter Teil von Saskatchewan), Costa Rica, Ecuador (Galapagosinseln), El Salvador, Guatemala, Honduras, Mexiko (größtenteils), Nicaragua;
-Kanada (Manitoba, mittleres Nunavut, Westen von Ontario), Chile (Osterinsel), Mexiko (Nordostgrenze), USA (Alabama, Arkansas, Nordwesten von Florida, Illinois, Nordwesten und Südwesten von Indiana, Iowa, größter Teil von Kansas, Westen von Kentucky, Louisiana, Nordwestgrenze von Michigan, Minnesota, Mississippi, Missouri, größter Teil von Nebraska, größter Teil von North Dakota, Oklahoma, größter Teil von South Dakota, größter Teil von Tennessee, größter Teil von Texas, Wisconsin) (ohne Sommerzeit);
-Kanada (Alberta, Südosten von British Columbia, Nordwest-Territorien, Westen von Nunavut, Gebiet um Lloydminster in Saskatchewan), Mexiko (Nordwestgrenze von Chihuahua), USA (Navajo Nation in Arizona, Colorado, größter Teil von Idaho, Westen von Kansas, Montana, Westen von Nebraska, New Mexico, Nordostgrenze von Nevada, Südwesten von North Dakota, Osten von Oregon, Westen von South Dakota, Westen von Texas, Utah, Wyoming) (mit Sommerzeit)</value>
+    <value>Belize, Kanada (Alberta, Teile des Südostens von British Columbia, Nordwest-Territorien, Saskatchewan), Costa Rica, Ecuador (Galapagosinseln), El Salvador, Guatemala, Honduras, Mexiko (größtenteils), Nicaragua;
+Normalzeit: Kanada (zentraler Teil von Nunavut), Chile (Osterinsel), Mexiko (Nordostgrenze), USA (Alabama, Arkansas, Nordwesten von Florida, Illinois, Nordwesten und Südwesten von Indiana, Iowa, größter Teil von Kansas, Westen von Kentucky, Louisiana, Nordwestgrenze von Michigan, Minnesota, Mississippi, Missouri, größter Teil von Nebraska, größter Teil von North Dakota, Oklahoma, größter Teil von South Dakota, größter Teil von Tennessee, größter Teil von Texas, Wisconsin);
+Sommerzeit: Kanada (Westen von Nunavut), Mexiko (Nordwestgrenze von Chihuahua), USA (Navajo Nation in Arizona, Colorado, größter Teil von Idaho, Westen von Kansas, Montana, Westen von Nebraska, New Mexico, Nordostgrenze von Nevada, Südwesten von North Dakota, Osten von Oregon, Westen von South Dakota, Westen von Texas, Utah, Wyoming)</value>
   </data>
   <data name="timeZone_neg0500" xml:space="preserve">
-    <value>Brasilien (Acre, Südwesten von Amazonas), Kanada (Atikokan, Mishkeegogamang, Southampton Island), Kaimaninseln, Kolumbien, Ecuador (größtenteils), Jamaika, Mexiko (Quintana Roo), Navassa-Insel, Panama, Peru;
-Bahamas, Kanada (Osten von Nunavut, größter Teil von Ontario, größter Teil von Québec), Kuba, Haiti, Turks- und Caicosinseln, USA (Connecticut, Delaware, District of Columbia, größter Teil von Florida, Georgia, größter Teil von Indiana, Osten von Kentucky, Maine, Maryland, Massachusetts, größter Teil von Michigan, New Hampshire, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Rhode Island, South Carolina, Osten von Tennessee, Vermont, Virginia, West Virginia) (ohne Sommerzeit);
-Kanada (Manitoba, mittleres Nunavut, Westen von Ontario), Chile (Osterinsel), Mexiko (Nordostgrenze), USA (Alabama, Arkansas, Nordwesten von Florida, Illinois, Nordwesten und Südwesten von Indiana, Iowa, größter Teil von Kansas, Westen von Kentucky, Louisiana, Nordwestgrenze von Michigan, Minnesota, Mississippi, Missouri, größter Teil von Nebraska, größter Teil von North Dakota, Oklahoma, größter Teil von South Dakota, größter Teil von Tennessee, größter Teil von Texas, Wisconsin) (mit Sommerzeit)</value>
+    <value>Brasilien (Acre, Südwesten von Amazonas), Kanada (Manitoba, Ontario westlich von 90° W, Southampton Island), Kaimaninseln, Kolumbien, Ecuador (größtenteils), Jamaika, Mexiko (Quintana Roo), Navassa-Insel, Panama, Peru;
+Normalzeit: Bahamas, Kanada (Osten von Nunavut, größter Teil von Ontario, größter Teil von Québec), Kuba, Haiti, Turks- und Caicosinseln, USA (Connecticut, Delaware, District of Columbia, größter Teil von Florida, Georgia, größter Teil von Indiana, Osten von Kentucky, Maine, Maryland, Massachusetts, größter Teil von Michigan, New Hampshire, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Rhode Island, South Carolina, Osten von Tennessee, Vermont, Virginia, West Virginia);
+Sommerzeit: Kanada (zentraler Teil von Nunavut), Chile (Osterinsel), Mexiko (Nordostgrenze), USA (Alabama, Arkansas, Nordwesten von Florida, Illinois, Nordwesten und Südwesten von Indiana, Iowa, größter Teil von Kansas, Westen von Kentucky, Louisiana, Nordwestgrenze von Michigan, Minnesota, Mississippi, Missouri, größter Teil von Nebraska, größter Teil von North Dakota, Oklahoma, größter Teil von South Dakota, größter Teil von Tennessee, größter Teil von Texas, Wisconsin)</value>
+  </data>
+  <data name="timeZone_neg0430" xml:space="preserve">
+    <value>Frühere Zeitzone: Dominikanische Republik, Venezuela</value>
   </data>
   <data name="timeZone_neg0400" xml:space="preserve">
     <value>Anguilla, Antigua und Barbuda, Aruba, Barbados, Bolivien, Brasilien (größter Teil von Amazonas, Mato Grosso, Mato Grosso do Sul, Rondônia, Roraima), Britische Jungferninseln, Kanada (Osten von Québec), Karibische Niederlande, Curaçao, Dominica, Dominikanische Republik, Grenada, Guadeloupe, Guyana, Martinique, Montserrat, Puerto Rico, Saint-Barthélemy, St. Kitts und Nevis, St. Lucia, Saint-Martin, St. Vincent und die Grenadinen, Sint Maarten, Trinidad und Tobago, Amerikanische Jungferninseln, Venezuela;
-Bermuda, Kanada (größter Teil von Labrador, New Brunswick, Nova Scotia, Prince Edward Island), Chile (größtenteils), Grönland (Pituffik Space Base) (ohne Sommerzeit);
-Bahamas, Kanada (Osten von Nunavut, größter Teil von Ontario, größter Teil von Québec), Kuba, Haiti, Turks- und Caicosinseln, USA (Connecticut, Delaware, District of Columbia, größter Teil von Florida, Georgia, größter Teil von Indiana, Osten von Kentucky, Maine, Maryland, Massachusetts, größter Teil von Michigan, New Hampshire, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Rhode Island, South Carolina, Osten von Tennessee, Vermont, Virginia, West Virginia) (mit Sommerzeit)</value>
+Normalzeit: Bermuda, Kanada (größter Teil von Labrador, New Brunswick, Nova Scotia, Prince Edward Island), Chile (größtenteils), Grönland (Pituffik Space Base);
+Sommerzeit: Bahamas, Kanada (Osten von Nunavut, größter Teil von Ontario, größter Teil von Québec), Kuba, Haiti, Turks- und Caicosinseln, USA (Connecticut, Delaware, District of Columbia, größter Teil von Florida, Georgia, größter Teil von Indiana, Osten von Kentucky, Maine, Maryland, Massachusetts, größter Teil von Michigan, New Hampshire, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Rhode Island, South Carolina, Osten von Tennessee, Vermont, Virginia, West Virginia)</value>
+  </data>
+  <data name="timeZone_neg0345" xml:space="preserve">
+    <value>Frühere Zeitzone: Guyana</value>
   </data>
   <data name="timeZone_neg0330" xml:space="preserve">
-    <value>Kanada (Neufundland, Südosten von Labrador) (ohne Sommerzeit)</value>
+    <value>Normalzeit: Kanada (Neufundland, Südosten von Labrador)</value>
   </data>
   <data name="timeZone_neg0300" xml:space="preserve">
     <value>Argentinien, Brasilien (größtenteils), Chile (Aysén, Magallanes), Falklandinseln, Französisch-Guayana, Paraguay, Suriname, Uruguay;
-Saint-Pierre und Miquelon (ohne Sommerzeit);
-Bermuda, Kanada (größter Teil von Labrador, New Brunswick, Nova Scotia, Prince Edward Island), Chile (größtenteils), Grönland (Pituffik Space Base) (mit Sommerzeit)</value>
+Normalzeit: Saint-Pierre und Miquelon;
+Sommerzeit: Bermuda, Kanada (größter Teil von Labrador, New Brunswick, Nova Scotia, Prince Edward Island), Chile (größtenteils), Grönland (Pituffik Space Base)</value>
   </data>
   <data name="timeZone_neg0230" xml:space="preserve">
-    <value>Kanada (Neufundland, Südosten von Labrador) (mit Sommerzeit)</value>
+    <value>Sommerzeit: Kanada (Neufundland, Südosten von Labrador)</value>
   </data>
   <data name="timeZone_neg0200" xml:space="preserve">
     <value>Brasilien (Fernando de Noronha), Südgeorgien und die Südlichen Sandwichinseln;
-Grönland (größtenteils) (ohne Sommerzeit);
-Saint-Pierre und Miquelon (mit Sommerzeit)</value>
+Normalzeit: Grönland (größtenteils);
+Sommerzeit: Saint-Pierre und Miquelon</value>
+  </data>
+  <data name="timeZone_neg0130" xml:space="preserve">
+    <value>Frühere Zeitzone: Kanada (Neufundland), Uruguay</value>
   </data>
   <data name="timeZone_neg0100" xml:space="preserve">
     <value>Kap Verde;
-Portugal (Azoren) (ohne Sommerzeit);
-Grönland (größtenteils) (mit Sommerzeit)</value>
+Normalzeit: Portugal (Azoren);
+Sommerzeit: Grönland (größtenteils)</value>
   </data>
   <data name="timeZone_pos0000" xml:space="preserve">
-    <value>Burkina Faso, Gambia, Ghana, Grönland (Ostküste des Nationalparks), Guinea, Guinea-Bissau, Island, Elfenbeinküste, Liberia, Mali, Mauretanien, St. Helena, Ascension und Tristan da Cunha, Senegal, Sierra Leone, São Tomé und Príncipe, Togo;
-Färöer, Guernsey, Irland, Isle of Man, Jersey, Portugal (größtenteils), Spanien (Kanarische Inseln), Vereinigtes Königreich (ohne Sommerzeit);
-Portugal (Azoren) (mit Sommerzeit)</value>
+    <value>Burkina Faso, Gambia, Ghana, Grönland (Ostküste des Nationalparks), Guinea, Guinea-Bissau, Island, Elfenbeinküste, Liberia, Mali, Mauretanien, Marokko, St. Helena, Ascension und Tristan da Cunha, Senegal, Sierra Leone, São Tomé und Príncipe, Togo, Westsahara;
+Normalzeit: Färöer, Guernsey, Irland, Isle of Man, Jersey, Portugal (größtenteils), Spanien (Kanarische Inseln), Vereinigtes Königreich;
+Sommerzeit: Portugal (Azoren)</value>
   </data>
   <data name="timeZone_pos0048" xml:space="preserve">
-    <value>Königreich Elleore (ohne Sommerzeit)</value>
+    <value>Normalzeit: Königreich Elleore</value>
   </data>
   <data name="timeZone_pos0100" xml:space="preserve">
-    <value>Algerien, Angola, Benin, Kamerun, Zentralafrikanische Republik, Tschad, Republik Kongo, Demokratische Republik Kongo (Équateur, Kinshasa, Kongo Central, Kwango, Kwilu, Mai-Ndombe, Mongala, Nord-Ubangi, Sud-Ubangi, Tshuapa), Äquatorialguinea, Gabun, Marokko, Niger, Nigeria, Tunesien;
-Albanien, Andorra, Österreich, Belgien, Bosnien und Herzegowina, Kroatien, Tschechien, Dänemark, Frankreich (europäischer Teil), Deutschland, Gibraltar, Ungarn, Italien, Liechtenstein, Luxemburg, Malta, Monaco, Montenegro, Niederlande (europäischer Teil), Nordmazedonien, Norwegen, Polen, San Marino, Serbien, Slowakei, Slowenien, Spanien (größtenteils), Schweden, Schweiz, Vatikanstadt (ohne Sommerzeit);
-Färöer, Guernsey, Irland, Isle of Man, Jersey, Portugal (größtenteils), Spanien (Kanarische Inseln), Vereinigtes Königreich (mit Sommerzeit)</value>
+    <value>Algerien, Angola, Benin, Kamerun, Zentralafrikanische Republik, Tschad, Republik Kongo, Demokratische Republik Kongo (Équateur, Kinshasa, Kongo Central, Kwango, Kwilu, Mai-Ndombe, Mongala, Nord-Ubangi, Sud-Ubangi, Tshuapa), Äquatorialguinea, Gabun, Niger, Nigeria, Tunesien;
+Normalzeit: Albanien, Andorra, Österreich, Belgien, Bosnien und Herzegowina, Kroatien, Tschechien, Dänemark, Frankreich (europäischer Teil), Deutschland, Gibraltar, Ungarn, Italien, Liechtenstein, Luxemburg, Malta, Monaco, Montenegro, Niederlande (europäischer Teil), Nordmazedonien, Norwegen, Polen, San Marino, Serbien, Slowakei, Slowenien, Spanien (größtenteils), Schweden, Schweiz, Vatikanstadt;
+Sommerzeit: Färöer, Guernsey, Irland, Isle of Man, Jersey, Portugal (größtenteils), Spanien (Kanarische Inseln), Vereinigtes Königreich</value>
   </data>
   <data name="timeZone_pos0148" xml:space="preserve">
-    <value>Königreich Elleore (mit Sommerzeit)</value>
+    <value>Sommerzeit: Königreich Elleore</value>
   </data>
   <data name="timeZone_pos0200" xml:space="preserve">
     <value>Botswana, Burundi, Demokratische Republik Kongo (größtenteils), Eswatini, Lesotho, Libyen, Malawi, Mosambik, Namibia, Russland (Kaliningrad), Ruanda, Südafrika (größtenteils), Südsudan, Sudan, Sambia, Simbabwe;
-Akrotiri und Dekelia, Bulgarien, Zypern, Ägypten, Estland, Finnland, Griechenland, Israel, Lettland, Libanon, Litauen, Republik Moldau, Palästina, Rumänien, Ukraine (größtenteils) (ohne Sommerzeit);
-Albanien, Andorra, Österreich, Belgien, Bosnien und Herzegowina, Kroatien, Tschechien, Dänemark, Frankreich (europäischer Teil), Deutschland, Gibraltar, Ungarn, Italien, Liechtenstein, Luxemburg, Malta, Monaco, Montenegro, Niederlande (europäischer Teil), Nordmazedonien, Norwegen, Polen, San Marino, Serbien, Slowakei, Slowenien, Spanien (größtenteils), Schweden, Schweiz, Vatikanstadt (mit Sommerzeit)</value>
+Normalzeit: Akrotiri und Dekelia, Bulgarien, Zypern, Ägypten, Estland, Finnland, Griechenland, Israel, Lettland, Libanon, Litauen, Republik Moldau, Palästina, Rumänien, Ukraine (größtenteils);
+Sommerzeit: Albanien, Andorra, Österreich, Belgien, Bosnien und Herzegowina, Kroatien, Tschechien, Dänemark, Frankreich (europäischer Teil), Deutschland, Gibraltar, Ungarn, Italien, Liechtenstein, Luxemburg, Malta, Monaco, Montenegro, Niederlande (europäischer Teil), Nordmazedonien, Norwegen, Polen, San Marino, Serbien, Slowakei, Slowenien, Spanien (größtenteils), Schweden, Schweiz, Vatikanstadt</value>
   </data>
   <data name="timeZone_pos0300" xml:space="preserve">
     <value>Bahrain, Belarus, Komoren, Dschibuti, Eritrea, Äthiopien, Französische Süd- und Antarktisgebiete (Îles Éparses), Irak, Jordanien, Kenia, Kuwait, Madagaskar, Mayotte, Katar, Russland (größter Teil des europäischen Gebiets), Saudi-Arabien, Somalia, Südafrika (Prinz-Edward-Inseln), Syrien, Tansania, Türkei, Uganda, Ukraine (besetzte Gebiete), Jemen;
-Akrotiri und Dekelia, Bulgarien, Zypern, Ägypten, Estland, Finnland, Griechenland, Israel, Lettland, Libanon, Litauen, Republik Moldau, Palästina, Rumänien, Ukraine (größtenteils) (mit Sommerzeit)</value>
+Sommerzeit: Akrotiri und Dekelia, Bulgarien, Zypern, Ägypten, Estland, Finnland, Griechenland, Israel, Lettland, Libanon, Litauen, Republik Moldau, Palästina, Rumänien, Ukraine (größtenteils)</value>
   </data>
   <data name="timeZone_pos0330" xml:space="preserve">
     <value>Iran</value>
@@ -325,8 +343,14 @@ Akrotiri und Dekelia, Bulgarien, Zypern, Ägypten, Estland, Finnland, Griechenla
   <data name="timeZone_pos0700" xml:space="preserve">
     <value>Kambodscha, Weihnachtsinsel, Indonesien (Sumatra, Java, West- und Zentralkalimantan), Laos, Mongolei (Bajan-Ölgii, Chowd, Uws), Russland (Region Altai, Republik Altai, Kemerowo, Chakassien, Krasnojarsk, Nowosibirsk, Tomsk, Tuwa), Thailand, Vietnam</value>
   </data>
+  <data name="timeZone_pos0730" xml:space="preserve">
+    <value>Frühere Zeitzone: Westmalaysia, Singapur</value>
+  </data>
   <data name="timeZone_pos0800" xml:space="preserve">
     <value>Australien (Westaustralien), Brunei, China, Indonesien (Süd-, Ost- und Nordkalimantan, Sulawesi, Kleine Sundainseln), Malaysia, Mongolei (größtenteils), Philippinen, Russland (Burjatien, Irkutsk), Singapur</value>
+  </data>
+  <data name="timeZone_pos0830" xml:space="preserve">
+    <value>Frühere Zeitzone: Nordkorea</value>
   </data>
   <data name="timeZone_pos0845" xml:space="preserve">
     <value>Australien (Eucla)</value>
@@ -336,35 +360,44 @@ Akrotiri und Dekelia, Bulgarien, Zypern, Ägypten, Estland, Finnland, Griechenla
   </data>
   <data name="timeZone_pos0930" xml:space="preserve">
     <value>Australien (Northern Territory);
-Australien (Südaustralien, Yancowinna County) (ohne Sommerzeit)</value>
+Normalzeit: Australien (Südaustralien, Yancowinna County)</value>
+  </data>
+  <data name="timeZone_pos0945" xml:space="preserve">
+    <value>Frühere Zeitzone: Australien (Eucla)</value>
   </data>
   <data name="timeZone_pos1000" xml:space="preserve">
     <value>Australien (Queensland), Guam, Mikronesien (Chuuk, Yap), Nördliche Marianen, Papua-Neuguinea (größtenteils), Russland (Jüdische Autonome Oblast, Chabarowsk, Region Primorje, mittlerer Osten von Sacha);
-Australien (Australisches Hauptstadtterritorium, Jervis Bay Territory, größter Teil von New South Wales, Tasmanien, Victoria) (ohne Sommerzeit)</value>
+Normalzeit: Australien (Australisches Hauptstadtterritorium, Jervis Bay Territory, größter Teil von New South Wales, Tasmanien, Victoria)</value>
   </data>
   <data name="timeZone_pos1030" xml:space="preserve">
-    <value>Australien (Lord-Howe-Insel) (ohne Sommerzeit);
-Australien (Südaustralien, Yancowinna County) (mit Sommerzeit)</value>
+    <value>Normalzeit: Australien (Lord-Howe-Insel);
+Sommerzeit: Australien (Südaustralien, Yancowinna County)</value>
   </data>
   <data name="timeZone_pos1100" xml:space="preserve">
     <value>Mikronesien (Kosrae, Pohnpei), Neukaledonien, Papua-Neuguinea (Bougainville), Russland (Magadan, Osten von Sacha, Sachalin), Salomonen, Vanuatu;
-Norfolkinsel (ohne Sommerzeit);
-Australien (Australisches Hauptstadtterritorium, Jervis Bay Territory, Lord-Howe-Insel, größter Teil von New South Wales, Tasmanien, Victoria) (mit Sommerzeit)</value>
+Normalzeit: Norfolkinsel;
+Sommerzeit: Australien (Australisches Hauptstadtterritorium, Jervis Bay Territory, Lord-Howe-Insel, größter Teil von New South Wales, Tasmanien, Victoria)</value>
+  </data>
+  <data name="timeZone_pos1130" xml:space="preserve">
+    <value>Frühere Zeitzone: Australien (Lord-Howe-Insel), Nauru, Norfolkinsel</value>
   </data>
   <data name="timeZone_pos1200" xml:space="preserve">
     <value>Fidschi, Kiribati (Gilbertinseln), Marshallinseln, Nauru, Russland (Tschukotka, Kamtschatka), Tuvalu, Wake-Atoll, Wallis und Futuna;
-Neuseeland (größtenteils) (ohne Sommerzeit);
-Norfolkinsel (mit Sommerzeit)</value>
+Normalzeit: Neuseeland (größtenteils);
+Sommerzeit: Norfolkinsel</value>
+  </data>
+  <data name="timeZone_pos1230" xml:space="preserve">
+    <value>Frühere Zeitzone: Norfolkinsel</value>
   </data>
   <data name="timeZone_pos1245" xml:space="preserve">
-    <value>Neuseeland (Chathaminseln) (ohne Sommerzeit)</value>
+    <value>Normalzeit: Neuseeland (Chathaminseln)</value>
   </data>
   <data name="timeZone_pos1300" xml:space="preserve">
     <value>Kiribati (Phoenixinseln), Samoa, Tokelau, Tonga;
-Neuseeland (größtenteils) (mit Sommerzeit)</value>
+Sommerzeit: Neuseeland (größtenteils)</value>
   </data>
   <data name="timeZone_pos1345" xml:space="preserve">
-    <value>Neuseeland (Chathaminseln) (mit Sommerzeit)</value>
+    <value>Sommerzeit: Neuseeland (Chathaminseln)</value>
   </data>
   <data name="timeZone_pos1400" xml:space="preserve">
     <value>Kiribati (Linieninseln)</value>
@@ -374,12 +407,6 @@ Neuseeland (größtenteils) (mit Sommerzeit)</value>
   </data>
   <data name="settings_save" xml:space="preserve">
     <value>Einstellungen speichern</value>
-  </data>
-  <data name="ui_settings_language" xml:space="preserve">
-    <value>Die neue Sprache wird nach dem Neustart der App verwendet.</value>
-  </data>
-  <data name="ui_settings_language_title" xml:space="preserve">
-    <value>Sprache geändert</value>
   </data>
   <data name="ui_search" xml:space="preserve">
     <value>Suchen…</value>
@@ -431,12 +458,6 @@ Neuseeland (größtenteils) (mit Sommerzeit)</value>
   </data>
   <data name="settings_font_default" xml:space="preserve">
     <value>Standardschriftart</value>
-  </data>
-  <data name="ui_settings_font" xml:space="preserve">
-    <value>Die neue Schriftart wird nach dem Neustart der App verwendet.</value>
-  </data>
-  <data name="ui_settings_font_title" xml:space="preserve">
-    <value>Schriftart geändert</value>
   </data>
   <data name="ui_delete_warn_multi" xml:space="preserve">
     <value>Diese {0} Ereignisse wirklich löschen?

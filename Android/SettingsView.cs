@@ -211,10 +211,9 @@ internal sealed class SettingsView : UserControl
             settings.backgroundGradientLow = (double)(gradientLow.Value ?? (decimal)defaults.backgroundGradientLow);
             settings.backgroundGradientHigh = Math.Max(settings.backgroundGradientLow,
                 (double)(gradientHigh.Value ?? (decimal)defaults.backgroundGradientHigh));
-            settings.languageId = selectedLanguage.id;
-            settings.windowFont = font.SelectedIndex > 0 ? fonts[font.SelectedIndex - 1] : defaults.windowFont;
+            var selectedFont = font.SelectedIndex > 0 ? fonts[font.SelectedIndex - 1] : defaults.windowFont;
             settings.updateMode = (byte)updates.SelectedIndex;
-            try { workspaces.Select(Selected()); }
+            try { workspaces.Select(Selected(), selectedLanguage.id, selectedFont); }
             catch (Exception e) when (EventFile.IsFileError(e))
             {
                 error.IsVisible = true;

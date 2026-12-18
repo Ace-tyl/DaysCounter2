@@ -15,6 +15,7 @@ try
     await UpdateChecks.RunAsync(scratch.FullName);
     CheckFiles(scratch.FullName);
     CheckWorkspaces(scratch.FullName);
+    CheckAppearanceSettings(scratch.FullName);
     CheckVersions();
     CheckCredentials();
     await ProviderChecks.RunAsync();
@@ -260,6 +261,17 @@ static void CheckWorkspaces(string folder)
     fileSession.Initialize();
     Check(fileSession.Choices.First() == fileSession.Current && fileSession.Current.IsFile);
     Check(fileSession.Current.Name.Contains(external));
+    var originalCulture = DaysCounter2.Lang.Resources.Culture;
+    try
+    {
+        foreach (string id in new[] { "zh-CN", "ar", "" })
+        {
+            DaysCounter2.Lang.Resources.Culture = System.Globalization.CultureInfo.GetCultureInfo(id);
+            Check(fileSession.Current.Name == WorkspaceText.Get("FileWorkspace", external));
+            Check(fileSession.LocalWorkspaces.Last().Name == "Work");
+        }
+    }
+    finally { DaysCounter2.Lang.Resources.Culture = originalCulture; }
     fileSession.Current.SaveEvents([]);
     Check(OnDisk(fileSession.Current).DeletedUuids.SetEquals([edit.uuid]));
     fileSession.Select(fileSession.Default);
@@ -272,6 +284,26 @@ static void CheckWorkspaces(string folder)
     manager.Delete(second);
     Check(manager.Current == primary && !File.Exists(second.FilePath));
     Console.WriteLine("PASS migration, tombstones, settings, workspace isolation and stale-window protection");
+}
+
+static void CheckAppearanceSettings(string folder)
+{
+    var profile = Directory.CreateDirectory(Path.Combine(folder, "appearance")).FullName;
+    var preferences = new SettingsManager();
+    var owner = new WorkspaceManager(profile, preferences);
+    owner.Select(owner.Default, "ar", "Arial");
+    string config = Path.Combine(profile, "settings.json");
+    using (var file = File.OpenRead(config))
+    {
+        var saved = (SettingsManager)new DataContractJsonSerializer(typeof(SettingsManager)).ReadObject(file)!;
+        Check(saved.languageId == "ar" && saved.windowFont == "Arial");
+    }
+    File.Move(config, config + ".bak");
+    Directory.CreateDirectory(config); // Make the next atomic replacement fail.
+    var error = Throws<Exception>(() => owner.Select(owner.Default, "zh-CN", ""));
+    Check(error is IOException or UnauthorizedAccessException);
+    Check(preferences.languageId == "ar" && preferences.windowFont == "Arial");
+    Console.WriteLine("PASS language and font persistence and rollback on failure");
 }
 
 static async Task CheckAddingAsync(string folder)

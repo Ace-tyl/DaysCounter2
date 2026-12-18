@@ -215,88 +215,106 @@ Cette action est irréversible.</value>
   <data name="timeZone_neg1100" xml:space="preserve">
     <value>Samoa américaines, île Jarvis, récif Kingman, atoll de Midway, Niue, atoll Palmyra</value>
   </data>
+  <data name="timeZone_neg1040" xml:space="preserve">
+    <value>Ancien fuseau horaire : Kiribati (Kiritimati)</value>
+  </data>
+  <data name="timeZone_neg1030" xml:space="preserve">
+    <value>Ancien fuseau horaire : Îles Cook</value>
+  </data>
   <data name="timeZone_neg1000" xml:space="preserve">
     <value>Îles Cook, Polynésie française (en grande partie), atoll Johnston, États-Unis (Hawaï);
-États-Unis (îles Andreanof, îles des Quatre-Montagnes, îles Proches, îles Rat) (sans heure d’été)</value>
+Heure normale : États-Unis (îles Andreanof, îles des Quatre-Montagnes, îles Proches, îles Rat)</value>
   </data>
   <data name="timeZone_neg0930" xml:space="preserve">
     <value>Polynésie française (îles Marquises)</value>
   </data>
   <data name="timeZone_neg0900" xml:space="preserve">
     <value>Polynésie française (îles Gambier);
-États-Unis (majeure partie de l’Alaska) (sans heure d’été);
-États-Unis (îles Andreanof, îles des Quatre-Montagnes, îles Proches, îles Rat) (avec heure d’été)</value>
+Heure normale : États-Unis (majeure partie de l’Alaska);
+Heure d’été : États-Unis (îles Andreanof, îles des Quatre-Montagnes, îles Proches, îles Rat)</value>
+  </data>
+  <data name="timeZone_neg0830" xml:space="preserve">
+    <value>Ancien fuseau horaire : Îles Pitcairn</value>
   </data>
   <data name="timeZone_neg0800" xml:space="preserve">
     <value>Île Clipperton, îles Pitcairn;
-Canada (majeure partie de la Colombie-Britannique), Mexique (Basse-Californie), États-Unis (Californie, nord de l’Idaho, majeure partie du Nevada, majeure partie de l’Oregon, Washington) (sans heure d’été);
-États-Unis (majeure partie de l’Alaska) (avec heure d’été)</value>
+Heure normale : Mexique (Basse-Californie), États-Unis (Californie, nord de l’Idaho, majeure partie du Nevada, majeure partie de l’Oregon, Washington);
+Heure d’été : États-Unis (majeure partie de l’Alaska)</value>
   </data>
   <data name="timeZone_neg0700" xml:space="preserve">
-    <value>Canada (nord-est de la Colombie-Britannique, Yukon), Mexique (Basse-Californie du Sud, majeure partie du Nayarit, Sinaloa, Sonora), États-Unis (majeure partie de l’Arizona);
-Canada (Alberta, sud-est de la Colombie-Britannique, Territoires du Nord-Ouest, ouest du Nunavut, région de Lloydminster en Saskatchewan), Mexique (frontière nord-ouest du Chihuahua), États-Unis (Nation navajo en Arizona, Colorado, majeure partie de l’Idaho, ouest du Kansas, Montana, ouest du Nebraska, Nouveau-Mexique, frontière nord-est du Nevada, sud-ouest du Dakota du Nord, est de l’Oregon, ouest du Dakota du Sud, ouest du Texas, Utah, Wyoming) (sans heure d’été);
-Canada (majeure partie de la Colombie-Britannique), Mexique (Basse-Californie), États-Unis (Californie, nord de l’Idaho, majeure partie du Nevada, majeure partie de l’Oregon, Washington) (avec heure d’été)</value>
+    <value>Canada (majeure partie de la Colombie-Britannique, Yukon), Mexique (Basse-Californie du Sud, majeure partie du Nayarit, Sinaloa, Sonora), États-Unis (majeure partie de l’Arizona);
+Heure normale : Canada (ouest du Nunavut), Mexique (frontière nord-ouest du Chihuahua), États-Unis (Nation navajo en Arizona, Colorado, majeure partie de l’Idaho, ouest du Kansas, Montana, ouest du Nebraska, Nouveau-Mexique, frontière nord-est du Nevada, sud-ouest du Dakota du Nord, est de l’Oregon, ouest du Dakota du Sud, ouest du Texas, Utah, Wyoming);
+Heure d’été : Mexique (Basse-Californie), États-Unis (Californie, nord de l’Idaho, majeure partie du Nevada, majeure partie de l’Oregon, Washington)</value>
   </data>
   <data name="timeZone_neg0600" xml:space="preserve">
-    <value>Belize, Canada (majeure partie de la Saskatchewan), Costa Rica, Équateur (Galápagos), Salvador, Guatemala, Honduras, Mexique (en grande partie), Nicaragua;
-Canada (Manitoba, centre du Nunavut, ouest de l’Ontario), Chili (île de Pâques), Mexique (frontière nord-est), États-Unis (Alabama, Arkansas, nord-ouest de la Floride, Illinois, nord-ouest et sud-ouest de l’Indiana, Iowa, majeure partie du Kansas, ouest du Kentucky, Louisiane, frontière nord-ouest du Michigan, Minnesota, Mississippi, Missouri, majeure partie du Nebraska, majeure partie du Dakota du Nord, Oklahoma, majeure partie du Dakota du Sud, majeure partie du Tennessee, majeure partie du Texas, Wisconsin) (sans heure d’été);
-Canada (Alberta, sud-est de la Colombie-Britannique, Territoires du Nord-Ouest, ouest du Nunavut, région de Lloydminster en Saskatchewan), Mexique (frontière nord-ouest du Chihuahua), États-Unis (Nation navajo en Arizona, Colorado, majeure partie de l’Idaho, ouest du Kansas, Montana, ouest du Nebraska, Nouveau-Mexique, frontière nord-est du Nevada, sud-ouest du Dakota du Nord, est de l’Oregon, ouest du Dakota du Sud, ouest du Texas, Utah, Wyoming) (avec heure d’été)</value>
+    <value>Belize, Canada (Alberta, certaines parties du sud-est de la Colombie-Britannique, Territoires du Nord-Ouest, Saskatchewan), Costa Rica, Équateur (Galápagos), Salvador, Guatemala, Honduras, Mexique (en grande partie), Nicaragua;
+Heure normale : Canada (centre du Nunavut), Chili (île de Pâques), Mexique (frontière nord-est), États-Unis (Alabama, Arkansas, nord-ouest de la Floride, Illinois, nord-ouest et sud-ouest de l’Indiana, Iowa, majeure partie du Kansas, ouest du Kentucky, Louisiane, frontière nord-ouest du Michigan, Minnesota, Mississippi, Missouri, majeure partie du Nebraska, majeure partie du Dakota du Nord, Oklahoma, majeure partie du Dakota du Sud, majeure partie du Tennessee, majeure partie du Texas, Wisconsin);
+Heure d’été : Canada (ouest du Nunavut), Mexique (frontière nord-ouest du Chihuahua), États-Unis (Nation navajo en Arizona, Colorado, majeure partie de l’Idaho, ouest du Kansas, Montana, ouest du Nebraska, Nouveau-Mexique, frontière nord-est du Nevada, sud-ouest du Dakota du Nord, est de l’Oregon, ouest du Dakota du Sud, ouest du Texas, Utah, Wyoming)</value>
   </data>
   <data name="timeZone_neg0500" xml:space="preserve">
-    <value>Brésil (Acre, sud-ouest de l’Amazonas), Canada (Atikokan, Mishkeegogamang, île Southampton), îles Caïmans, Colombie, Équateur (en grande partie), Jamaïque, Mexique (Quintana Roo), île de la Navasse, Panama, Pérou;
-Bahamas, Canada (est du Nunavut, majeure partie de l’Ontario, majeure partie du Québec), Cuba, Haïti, îles Turques-et-Caïques, États-Unis (Connecticut, Delaware, district de Columbia, majeure partie de la Floride, Géorgie, majeure partie de l’Indiana, est du Kentucky, Maine, Maryland, Massachusetts, majeure partie du Michigan, New Hampshire, New Jersey, New York, Caroline du Nord, Ohio, Pennsylvanie, Rhode Island, Caroline du Sud, est du Tennessee, Vermont, Virginie, Virginie-Occidentale) (sans heure d’été);
-Canada (Manitoba, centre du Nunavut, ouest de l’Ontario), Chili (île de Pâques), Mexique (frontière nord-est), États-Unis (Alabama, Arkansas, nord-ouest de la Floride, Illinois, nord-ouest et sud-ouest de l’Indiana, Iowa, majeure partie du Kansas, ouest du Kentucky, Louisiane, frontière nord-ouest du Michigan, Minnesota, Mississippi, Missouri, majeure partie du Nebraska, majeure partie du Dakota du Nord, Oklahoma, majeure partie du Dakota du Sud, majeure partie du Tennessee, majeure partie du Texas, Wisconsin) (avec heure d’été)</value>
+    <value>Brésil (Acre, sud-ouest de l’Amazonas), Canada (Manitoba, Ontario à l’ouest du 90ᵉ méridien ouest, île Southampton), îles Caïmans, Colombie, Équateur (en grande partie), Jamaïque, Mexique (Quintana Roo), île de la Navasse, Panama, Pérou;
+Heure normale : Bahamas, Canada (est du Nunavut, majeure partie de l’Ontario, majeure partie du Québec), Cuba, Haïti, îles Turques-et-Caïques, États-Unis (Connecticut, Delaware, district de Columbia, majeure partie de la Floride, Géorgie, majeure partie de l’Indiana, est du Kentucky, Maine, Maryland, Massachusetts, majeure partie du Michigan, New Hampshire, New Jersey, New York, Caroline du Nord, Ohio, Pennsylvanie, Rhode Island, Caroline du Sud, est du Tennessee, Vermont, Virginie, Virginie-Occidentale);
+Heure d’été : Canada (centre du Nunavut), Chili (île de Pâques), Mexique (frontière nord-est), États-Unis (Alabama, Arkansas, nord-ouest de la Floride, Illinois, nord-ouest et sud-ouest de l’Indiana, Iowa, majeure partie du Kansas, ouest du Kentucky, Louisiane, frontière nord-ouest du Michigan, Minnesota, Mississippi, Missouri, majeure partie du Nebraska, majeure partie du Dakota du Nord, Oklahoma, majeure partie du Dakota du Sud, majeure partie du Tennessee, majeure partie du Texas, Wisconsin)</value>
+  </data>
+  <data name="timeZone_neg0430" xml:space="preserve">
+    <value>Ancien fuseau horaire : République dominicaine, Venezuela</value>
   </data>
   <data name="timeZone_neg0400" xml:space="preserve">
     <value>Anguilla, Antigua-et-Barbuda, Aruba, Barbade, Bolivie, Brésil (majeure partie de l’Amazonas, Mato Grosso, Mato Grosso do Sul, Rondônia, Roraima), îles Vierges britanniques, Canada (est du Québec), Pays-Bas caribéens, Curaçao, Dominique, République dominicaine, Grenade, Guadeloupe, Guyana, Martinique, Montserrat, Porto Rico, Saint-Barthélemy, Saint-Christophe-et-Niévès, Sainte-Lucie, Saint-Martin (partie française), Saint-Vincent-et-les-Grenadines, Saint-Martin (partie néerlandaise), Trinité-et-Tobago, îles Vierges américaines, Venezuela;
-Bermudes, Canada (majeure partie du Labrador, Nouveau-Brunswick, Nouvelle-Écosse, Île-du-Prince-Édouard), Chili (en grande partie), Groenland (base spatiale de Pituffik) (sans heure d’été);
-Bahamas, Canada (est du Nunavut, majeure partie de l’Ontario, majeure partie du Québec), Cuba, Haïti, îles Turques-et-Caïques, États-Unis (Connecticut, Delaware, district de Columbia, majeure partie de la Floride, Géorgie, majeure partie de l’Indiana, est du Kentucky, Maine, Maryland, Massachusetts, majeure partie du Michigan, New Hampshire, New Jersey, New York, Caroline du Nord, Ohio, Pennsylvanie, Rhode Island, Caroline du Sud, est du Tennessee, Vermont, Virginie, Virginie-Occidentale) (avec heure d’été)</value>
+Heure normale : Bermudes, Canada (majeure partie du Labrador, Nouveau-Brunswick, Nouvelle-Écosse, Île-du-Prince-Édouard), Chili (en grande partie), Groenland (base spatiale de Pituffik);
+Heure d’été : Bahamas, Canada (est du Nunavut, majeure partie de l’Ontario, majeure partie du Québec), Cuba, Haïti, îles Turques-et-Caïques, États-Unis (Connecticut, Delaware, district de Columbia, majeure partie de la Floride, Géorgie, majeure partie de l’Indiana, est du Kentucky, Maine, Maryland, Massachusetts, majeure partie du Michigan, New Hampshire, New Jersey, New York, Caroline du Nord, Ohio, Pennsylvanie, Rhode Island, Caroline du Sud, est du Tennessee, Vermont, Virginie, Virginie-Occidentale)</value>
+  </data>
+  <data name="timeZone_neg0345" xml:space="preserve">
+    <value>Ancien fuseau horaire : Guyana</value>
   </data>
   <data name="timeZone_neg0330" xml:space="preserve">
-    <value>Canada (Terre-Neuve, sud-est du Labrador) (sans heure d’été)</value>
+    <value>Heure normale : Canada (Terre-Neuve, sud-est du Labrador)</value>
   </data>
   <data name="timeZone_neg0300" xml:space="preserve">
     <value>Argentine, Brésil (en grande partie), Chili (Aysén, Magallanes), îles Malouines, Guyane française, Paraguay, Suriname, Uruguay;
-Saint-Pierre-et-Miquelon (sans heure d’été);
-Bermudes, Canada (majeure partie du Labrador, Nouveau-Brunswick, Nouvelle-Écosse, Île-du-Prince-Édouard), Chili (en grande partie), Groenland (base spatiale de Pituffik) (avec heure d’été)</value>
+Heure normale : Saint-Pierre-et-Miquelon;
+Heure d’été : Bermudes, Canada (majeure partie du Labrador, Nouveau-Brunswick, Nouvelle-Écosse, Île-du-Prince-Édouard), Chili (en grande partie), Groenland (base spatiale de Pituffik)</value>
   </data>
   <data name="timeZone_neg0230" xml:space="preserve">
-    <value>Canada (Terre-Neuve, sud-est du Labrador) (avec heure d’été)</value>
+    <value>Heure d’été : Canada (Terre-Neuve, sud-est du Labrador)</value>
   </data>
   <data name="timeZone_neg0200" xml:space="preserve">
     <value>Brésil (Fernando de Noronha), Géorgie du Sud-et-les Îles Sandwich du Sud;
-Groenland (en grande partie) (sans heure d’été);
-Saint-Pierre-et-Miquelon (avec heure d’été)</value>
+Heure normale : Groenland (en grande partie);
+Heure d’été : Saint-Pierre-et-Miquelon</value>
+  </data>
+  <data name="timeZone_neg0130" xml:space="preserve">
+    <value>Ancien fuseau horaire : Canada (Terre-Neuve), Uruguay</value>
   </data>
   <data name="timeZone_neg0100" xml:space="preserve">
     <value>Cap-Vert;
-Portugal (Açores) (sans heure d’été);
-Groenland (en grande partie) (avec heure d’été)</value>
+Heure normale : Portugal (Açores);
+Heure d’été : Groenland (en grande partie)</value>
   </data>
   <data name="timeZone_pos0000" xml:space="preserve">
-    <value>Burkina Faso, Gambie, Ghana, Groenland (côte est du parc national), Guinée, Guinée-Bissau, Islande, Côte d’Ivoire, Liberia, Mali, Mauritanie, Sainte-Hélène, Ascension et Tristan da Cunha, Sénégal, Sierra Leone, Sao Tomé-et-Principe, Togo;
-Îles Féroé, Guernesey, Irlande, île de Man, Jersey, Portugal (en grande partie), Espagne (îles Canaries), Royaume-Uni (sans heure d’été);
-Portugal (Açores) (avec heure d’été)</value>
+    <value>Burkina Faso, Gambie, Ghana, Groenland (côte est du parc national), Guinée, Guinée-Bissau, Islande, Côte d’Ivoire, Liberia, Mali, Mauritanie, Maroc, Sainte-Hélène, Ascension et Tristan da Cunha, Sénégal, Sierra Leone, Sao Tomé-et-Principe, Togo, Sahara occidental;
+Heure normale : Îles Féroé, Guernesey, Irlande, île de Man, Jersey, Portugal (en grande partie), Espagne (îles Canaries), Royaume-Uni;
+Heure d’été : Portugal (Açores)</value>
   </data>
   <data name="timeZone_pos0048" xml:space="preserve">
-    <value>Royaume d’Elleore (sans heure d’été)</value>
+    <value>Heure normale : Royaume d’Elleore</value>
   </data>
   <data name="timeZone_pos0100" xml:space="preserve">
-    <value>Algérie, Angola, Bénin, Cameroun, République centrafricaine, Tchad, République du Congo, République démocratique du Congo (Équateur, Kinshasa, Kongo central, Kwango, Kwilu, Mai-Ndombe, Mongala, Nord-Ubangi, Sud-Ubangi, Tshuapa), Guinée équatoriale, Gabon, Maroc, Niger, Nigeria, Tunisie;
-Albanie, Andorre, Autriche, Belgique, Bosnie-Herzégovine, Croatie, Tchéquie, Danemark, France métropolitaine, Allemagne, Gibraltar, Hongrie, Italie, Liechtenstein, Luxembourg, Malte, Monaco, Monténégro, Pays-Bas (partie européenne), Macédoine du Nord, Norvège, Pologne, Saint-Marin, Serbie, Slovaquie, Slovénie, Espagne (en grande partie), Suède, Suisse, Vatican (sans heure d’été);
-Îles Féroé, Guernesey, Irlande, île de Man, Jersey, Portugal (en grande partie), Espagne (îles Canaries), Royaume-Uni (avec heure d’été)</value>
+    <value>Algérie, Angola, Bénin, Cameroun, République centrafricaine, Tchad, République du Congo, République démocratique du Congo (Équateur, Kinshasa, Kongo central, Kwango, Kwilu, Mai-Ndombe, Mongala, Nord-Ubangi, Sud-Ubangi, Tshuapa), Guinée équatoriale, Gabon, Niger, Nigeria, Tunisie;
+Heure normale : Albanie, Andorre, Autriche, Belgique, Bosnie-Herzégovine, Croatie, Tchéquie, Danemark, France métropolitaine, Allemagne, Gibraltar, Hongrie, Italie, Liechtenstein, Luxembourg, Malte, Monaco, Monténégro, Pays-Bas (partie européenne), Macédoine du Nord, Norvège, Pologne, Saint-Marin, Serbie, Slovaquie, Slovénie, Espagne (en grande partie), Suède, Suisse, Vatican;
+Heure d’été : Îles Féroé, Guernesey, Irlande, île de Man, Jersey, Portugal (en grande partie), Espagne (îles Canaries), Royaume-Uni</value>
   </data>
   <data name="timeZone_pos0148" xml:space="preserve">
-    <value>Royaume d’Elleore (avec heure d’été)</value>
+    <value>Heure d’été : Royaume d’Elleore</value>
   </data>
   <data name="timeZone_pos0200" xml:space="preserve">
     <value>Botswana, Burundi, République démocratique du Congo (en grande partie), Eswatini, Lesotho, Libye, Malawi, Mozambique, Namibie, Russie (Kaliningrad), Rwanda, Afrique du Sud (en grande partie), Soudan du Sud, Soudan, Zambie, Zimbabwe;
-Akrotiri et Dhekelia, Bulgarie, Chypre, Égypte, Estonie, Finlande, Grèce, Israël, Lettonie, Liban, Lituanie, Moldavie, Palestine, Roumanie, Ukraine (en grande partie) (sans heure d’été);
-Albanie, Andorre, Autriche, Belgique, Bosnie-Herzégovine, Croatie, Tchéquie, Danemark, France métropolitaine, Allemagne, Gibraltar, Hongrie, Italie, Liechtenstein, Luxembourg, Malte, Monaco, Monténégro, Pays-Bas (partie européenne), Macédoine du Nord, Norvège, Pologne, Saint-Marin, Serbie, Slovaquie, Slovénie, Espagne (en grande partie), Suède, Suisse, Vatican (avec heure d’été)</value>
+Heure normale : Akrotiri et Dhekelia, Bulgarie, Chypre, Égypte, Estonie, Finlande, Grèce, Israël, Lettonie, Liban, Lituanie, Moldavie, Palestine, Roumanie, Ukraine (en grande partie);
+Heure d’été : Albanie, Andorre, Autriche, Belgique, Bosnie-Herzégovine, Croatie, Tchéquie, Danemark, France métropolitaine, Allemagne, Gibraltar, Hongrie, Italie, Liechtenstein, Luxembourg, Malte, Monaco, Monténégro, Pays-Bas (partie européenne), Macédoine du Nord, Norvège, Pologne, Saint-Marin, Serbie, Slovaquie, Slovénie, Espagne (en grande partie), Suède, Suisse, Vatican</value>
   </data>
   <data name="timeZone_pos0300" xml:space="preserve">
     <value>Bahreïn, Biélorussie, Comores, Djibouti, Érythrée, Éthiopie, Terres australes et antarctiques françaises (îles Éparses), Irak, Jordanie, Kenya, Koweït, Madagascar, Mayotte, Qatar, Russie (majeure partie de la Russie européenne), Arabie saoudite, Somalie, Afrique du Sud (îles du Prince-Édouard), Syrie, Tanzanie, Turquie, Ouganda, Ukraine (territoires occupés), Yémen;
-Akrotiri et Dhekelia, Bulgarie, Chypre, Égypte, Estonie, Finlande, Grèce, Israël, Lettonie, Liban, Lituanie, Moldavie, Palestine, Roumanie, Ukraine (en grande partie) (avec heure d’été)</value>
+Heure d’été : Akrotiri et Dhekelia, Bulgarie, Chypre, Égypte, Estonie, Finlande, Grèce, Israël, Lettonie, Liban, Lituanie, Moldavie, Palestine, Roumanie, Ukraine (en grande partie)</value>
   </data>
   <data name="timeZone_pos0330" xml:space="preserve">
     <value>Iran</value>
@@ -325,8 +343,14 @@ Akrotiri et Dhekelia, Bulgarie, Chypre, Égypte, Estonie, Finlande, Grèce, Isra
   <data name="timeZone_pos0700" xml:space="preserve">
     <value>Cambodge, île Christmas, Indonésie (Sumatra, Java, Kalimantan occidental, Kalimantan central), Laos, Mongolie (Bayan-Ölgii, Khovd, Uvs), Russie (kraï de l’Altaï, république de l’Altaï, Kemerovo, Khakassie, Krasnoïarsk, Novossibirsk, Tomsk, Touva), Thaïlande, Viêt Nam</value>
   </data>
+  <data name="timeZone_pos0730" xml:space="preserve">
+    <value>Ancien fuseau horaire : Malaisie péninsulaire, Singapour</value>
+  </data>
   <data name="timeZone_pos0800" xml:space="preserve">
     <value>Australie (Australie-Occidentale), Brunei, Chine, Indonésie (Kalimantan du Sud, Kalimantan oriental, Kalimantan du Nord, Sulawesi, petites îles de la Sonde), Malaisie, Mongolie (en grande partie), Philippines, Russie (Bouriatie, Irkoutsk), Singapour</value>
+  </data>
+  <data name="timeZone_pos0830" xml:space="preserve">
+    <value>Ancien fuseau horaire : Corée du Nord</value>
   </data>
   <data name="timeZone_pos0845" xml:space="preserve">
     <value>Australie (Eucla)</value>
@@ -336,35 +360,44 @@ Akrotiri et Dhekelia, Bulgarie, Chypre, Égypte, Estonie, Finlande, Grèce, Isra
   </data>
   <data name="timeZone_pos0930" xml:space="preserve">
     <value>Australie (Territoire du Nord);
-Australie (Australie-Méridionale, comté de Yancowinna) (sans heure d’été)</value>
+Heure normale : Australie (Australie-Méridionale, comté de Yancowinna)</value>
+  </data>
+  <data name="timeZone_pos0945" xml:space="preserve">
+    <value>Ancien fuseau horaire : Australie (Eucla)</value>
   </data>
   <data name="timeZone_pos1000" xml:space="preserve">
     <value>Australie (Queensland), Guam, Micronésie (Chuuk, Yap), îles Mariannes du Nord, Papouasie-Nouvelle-Guinée (en grande partie), Russie (oblast autonome juif, Khabarovsk, Primorié, centre-est de la république de Sakha);
-Australie (Territoire de la capitale australienne, Territoire de la baie de Jervis, majeure partie de la Nouvelle-Galles du Sud, Tasmanie, Victoria) (sans heure d’été)</value>
+Heure normale : Australie (Territoire de la capitale australienne, Territoire de la baie de Jervis, majeure partie de la Nouvelle-Galles du Sud, Tasmanie, Victoria)</value>
   </data>
   <data name="timeZone_pos1030" xml:space="preserve">
-    <value>Australie (île Lord Howe) (sans heure d’été);
-Australie (Australie-Méridionale, comté de Yancowinna) (avec heure d’été)</value>
+    <value>Heure normale : Australie (île Lord Howe);
+Heure d’été : Australie (Australie-Méridionale, comté de Yancowinna)</value>
   </data>
   <data name="timeZone_pos1100" xml:space="preserve">
     <value>Micronésie (Kosrae, Pohnpei), Nouvelle-Calédonie, Papouasie-Nouvelle-Guinée (Bougainville), Russie (Magadan, est de la république de Sakha, Sakhaline), îles Salomon, Vanuatu;
-Île Norfolk (sans heure d’été);
-Australie (Territoire de la capitale australienne, Territoire de la baie de Jervis, île Lord Howe, majeure partie de la Nouvelle-Galles du Sud, Tasmanie, Victoria) (avec heure d’été)</value>
+Heure normale : Île Norfolk;
+Heure d’été : Australie (Territoire de la capitale australienne, Territoire de la baie de Jervis, île Lord Howe, majeure partie de la Nouvelle-Galles du Sud, Tasmanie, Victoria)</value>
+  </data>
+  <data name="timeZone_pos1130" xml:space="preserve">
+    <value>Ancien fuseau horaire : Australie (île Lord Howe), Nauru, île Norfolk</value>
   </data>
   <data name="timeZone_pos1200" xml:space="preserve">
     <value>Fidji, Kiribati (îles Gilbert), îles Marshall, Nauru, Russie (Tchoukotka, Kamtchatka), Tuvalu, île Wake, Wallis-et-Futuna;
-Nouvelle-Zélande (en grande partie) (sans heure d’été);
-Île Norfolk (avec heure d’été)</value>
+Heure normale : Nouvelle-Zélande (en grande partie);
+Heure d’été : Île Norfolk</value>
+  </data>
+  <data name="timeZone_pos1230" xml:space="preserve">
+    <value>Ancien fuseau horaire : île Norfolk</value>
   </data>
   <data name="timeZone_pos1245" xml:space="preserve">
-    <value>Nouvelle-Zélande (îles Chatham) (sans heure d’été)</value>
+    <value>Heure normale : Nouvelle-Zélande (îles Chatham)</value>
   </data>
   <data name="timeZone_pos1300" xml:space="preserve">
     <value>Kiribati (îles Phœnix), Samoa, Tokelau, Tonga;
-Nouvelle-Zélande (en grande partie) (avec heure d’été)</value>
+Heure d’été : Nouvelle-Zélande (en grande partie)</value>
   </data>
   <data name="timeZone_pos1345" xml:space="preserve">
-    <value>Nouvelle-Zélande (îles Chatham) (avec heure d’été)</value>
+    <value>Heure d’été : Nouvelle-Zélande (îles Chatham)</value>
   </data>
   <data name="timeZone_pos1400" xml:space="preserve">
     <value>Kiribati (îles de la Ligne)</value>
@@ -374,12 +407,6 @@ Nouvelle-Zélande (en grande partie) (avec heure d’été)</value>
   </data>
   <data name="settings_save" xml:space="preserve">
     <value>Enregistrer les paramètres</value>
-  </data>
-  <data name="ui_settings_language" xml:space="preserve">
-    <value>La nouvelle langue sera appliquée au redémarrage de l’application.</value>
-  </data>
-  <data name="ui_settings_language_title" xml:space="preserve">
-    <value>Langue modifiée</value>
   </data>
   <data name="ui_search" xml:space="preserve">
     <value>Rechercher…</value>
@@ -431,12 +458,6 @@ Nouvelle-Zélande (en grande partie) (avec heure d’été)</value>
   </data>
   <data name="settings_font_default" xml:space="preserve">
     <value>Police par défaut</value>
-  </data>
-  <data name="ui_settings_font" xml:space="preserve">
-    <value>La nouvelle police sera appliquée au redémarrage de l’application.</value>
-  </data>
-  <data name="ui_settings_font_title" xml:space="preserve">
-    <value>Police modifiée</value>
   </data>
   <data name="ui_delete_warn_multi" xml:space="preserve">
     <value>Supprimer ces {0} événements ?

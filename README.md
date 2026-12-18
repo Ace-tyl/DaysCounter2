@@ -150,7 +150,7 @@ Days Counter 2 derives a key from your page password with Argon2id and encrypts 
 
 ### Customization
 
-Open **Settings** to change these options. Choose **Default** beside a setting to reset it, then **Save Settings** to apply your changes. On desktop, restart the app after changing the language or font.
+Open **Settings** to change these options. Choose **Default** beside a setting to reset it, then **Save Settings** to apply your changes. The interface language, text direction, and font change immediately when you save on desktop and Android.
 
 * **Language** sets the interface language. English (United States) is the default.
 

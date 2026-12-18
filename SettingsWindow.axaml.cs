@@ -12,10 +12,6 @@ namespace DaysCounter2
 {
     public partial class SettingsWindow : Window
     {
-        public bool savedSettings = false;
-        public bool languageModified = false;
-        public bool fontModified = false;
-
         Color futureColor { get; set; }
         Color pastColor { get; set; }
         Color distantColor { get; set; }
@@ -120,15 +116,6 @@ namespace DaysCounter2
                 await MessageBoxManager.GetMessageBoxStandard(App.appName, WorkspaceText.Get("FileError")).ShowWindowDialogAsync(this);
                 return;
             }
-            if (LanguageSelector.SelectedItem != null)
-            {
-                string selectedLanguageId = ((LanguageData)LanguageSelector.SelectedItem).id;
-                if (App.settings.languageId != selectedLanguageId)
-                {
-                    languageModified = true;
-                }
-                App.settings.languageId = selectedLanguageId;
-            }
             App.settings.futureColor = futureColor;
             App.settings.pastColor = pastColor;
             App.settings.distantColor = distantColor;
@@ -140,27 +127,13 @@ namespace DaysCounter2
             App.settings.dateTimeCalendar = (byte)DateTimeCalendarSelector.SelectedIndex;
             App.settings.destinationShowingMode = (byte)DestModeSelector.SelectedIndex;
             App.settings.updateMode = (byte)UpdateModeSelector.SelectedIndex;
-            string oldFamilyName = App.settings.windowFont;
-            if (FontSelector.SelectedItem != null)
-            {
-                if (FontSelector.SelectedIndex > 0)
-                {
-                    App.settings.windowFont = ((ComboBoxItem)FontSelector.SelectedItem).FontFamily.Name;
-                }
-                else
-                {
-                    App.settings.windowFont = "";
-                }
-                if (oldFamilyName != App.settings.windowFont)
-                {
-                    fontModified = true;
-                }
-            }
+            var languageId = (LanguageSelector.SelectedItem as LanguageData)?.id ?? App.settings.languageId;
+            var font = FontSelector.SelectedIndex > 0 && FontSelector.SelectedItem is ComboBoxItem item
+                ? item.FontFamily.Name : "";
             try
             {
-                workspaces.Select(Selected);
-                savedSettings = true;
-                Close();
+                workspaces.Select(Selected, languageId, font);
+                Close(true);
             }
             catch (Exception ex) when (EventFile.IsFileError(ex))
             {

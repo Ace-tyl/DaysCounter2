@@ -21,14 +21,25 @@ public partial class MainWindow
     private UpdateRelease? availableUpdate;
     private bool promptPending, promptingUpdate, installOnExit, updateReady;
 
-    private void UpdateStatus(string? message = null, bool manual = false)
+    // Keep the translation lookup so changing language never restarts an update.
+    private Func<string>? updateMessage;
+    private bool showManualUpdateHint;
+
+    private void UpdateStatus(Func<string>? message = null, bool manual = false)
+    {
+        updateMessage = message;
+        showManualUpdateHint = manual;
+        RefreshUpdateStatusLanguage();
+    }
+
+    private void RefreshUpdateStatusLanguage()
     {
         string status = Lang.Resources.ui_version + "\n" + UpdateClient.CurrentVersion;
-        if (message != null) status += "\n" + message;
+        if (updateMessage != null) status += "\n" + updateMessage();
         if (availableUpdate != null) status += "\n" + availableUpdate.Version;
         VersionText.Text = status;
         VersionText.Foreground = availableUpdate != null ? Brushes.Red : Brushes.Gray;
-        ToolTip.SetTip(VersionText, manual ? status + "\n" + Get("Manual") : status);
+        ToolTip.SetTip(VersionText, showManualUpdateHint ? status + "\n" + Get("Manual") : status);
     }
 
     private async void StartUpdateCheck()
@@ -43,27 +54,27 @@ public partial class MainWindow
         if (App.settings.updateMode > 1) return;
         if (DesktopInstaller.PreviousAttemptFailed())
         {
-            UpdateStatus(Get("InstallFailed"), manual: true);
+            UpdateStatus(() => Get("InstallFailed"), manual: true);
             return;
         }
         try
         {
-            UpdateStatus(Get("Checking"));
+            UpdateStatus(() => Get("Checking"));
             var client = new UpdateClient(DesktopInstaller.Cache, DesktopInstaller.Platform());
             var release = await client.CheckAsync(token);
             if (token.IsCancellationRequested) return;
             availableUpdate = release;
             if (release == null)
             {
-                UpdateStatus(Lang.Resources.ui_newestVersion);
+                UpdateStatus(() => Lang.Resources.ui_newestVersion);
                 return;
             }
             if (App.settings.updateMode == 1 || release.DownloadUrl == null)
             {
-                UpdateStatus(Lang.Resources.ui_newVersion, manual: true);
+                UpdateStatus(() => Lang.Resources.ui_newVersion, manual: true);
                 return;
             }
-            UpdateStatus(Get("Downloading"));
+            UpdateStatus(() => Get("Downloading"));
             var archive = await client.DownloadAsync(release, token);
             // Preflight the entire package and destination while we can still
             // report problems to the user. The helper rechecks after shutdown.
@@ -71,14 +82,14 @@ public partial class MainWindow
                 release.Version, release.Sha256), token);
             if (token.IsCancellationRequested) return;
             updateReady = promptPending = true;
-            UpdateStatus(Get("InstallNow"));
+            UpdateStatus(() => Get("InstallNow"));
             TryPromptUpdate();
         }
         catch (Exception ex)
         {
             if (token.IsCancellationRequested) return;
             Debug.WriteLine(ex);
-            UpdateStatus(Get(availableUpdate == null ? "CheckFailed" : "DownloadFailed"), manual: true);
+            UpdateStatus(availableUpdate == null ? () => Get("CheckFailed") : () => Get("DownloadFailed"), manual: true);
         }
     }
 
@@ -104,7 +115,7 @@ public partial class MainWindow
             if (answer == yes || answer == no)
             {
                 installOnExit = true;
-                UpdateStatus(Get("Deferred"));
+                UpdateStatus(() => Get("Deferred"));
                 if (answer == yes) Close();
             }
         }

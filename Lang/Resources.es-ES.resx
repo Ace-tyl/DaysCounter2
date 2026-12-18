@@ -215,88 +215,106 @@ Isla Baker, isla Howland</value>
   <data name="timeZone_neg1100" xml:space="preserve">
     <value>Samoa Americana, isla Jarvis, arrecife Kingman, atolón de Midway, Niue, atolón de Palmyra</value>
   </data>
+  <data name="timeZone_neg1040" xml:space="preserve">
+    <value>Antigua zona horaria: Kiribati (Kiritimati)</value>
+  </data>
+  <data name="timeZone_neg1030" xml:space="preserve">
+    <value>Antigua zona horaria: Islas Cook</value>
+  </data>
   <data name="timeZone_neg1000" xml:space="preserve">
     <value>Islas Cook, mayor parte de la Polinesia Francesa, atolón Johnston, Estados Unidos (Hawái);
-Estados Unidos (islas Andreanof, islas de las Cuatro Montañas, islas Near, islas Rat) sin horario de verano</value>
+Horario estándar: Estados Unidos (islas Andreanof, islas de las Cuatro Montañas, islas Near, islas Rat)</value>
   </data>
   <data name="timeZone_neg0930" xml:space="preserve">
     <value>Polinesia Francesa (islas Marquesas)</value>
   </data>
   <data name="timeZone_neg0900" xml:space="preserve">
     <value>Polinesia Francesa (islas Gambier);
-Estados Unidos (mayor parte de Alaska) sin horario de verano;
-Estados Unidos (islas Andreanof, islas de las Cuatro Montañas, islas Near, islas Rat) con horario de verano</value>
+Horario estándar: Estados Unidos (mayor parte de Alaska);
+Horario de verano: Estados Unidos (islas Andreanof, islas de las Cuatro Montañas, islas Near, islas Rat)</value>
+  </data>
+  <data name="timeZone_neg0830" xml:space="preserve">
+    <value>Antigua zona horaria: Islas Pitcairn</value>
   </data>
   <data name="timeZone_neg0800" xml:space="preserve">
     <value>Isla Clipperton, islas Pitcairn;
-Canadá (mayor parte de Columbia Británica), México (Baja California), Estados Unidos (California, norte de Idaho, mayor parte de Nevada, mayor parte de Oregón, Washington) sin horario de verano;
-Estados Unidos (mayor parte de Alaska) con horario de verano</value>
+Horario estándar: México (Baja California), Estados Unidos (California, norte de Idaho, mayor parte de Nevada, mayor parte de Oregón, Washington);
+Horario de verano: Estados Unidos (mayor parte de Alaska)</value>
   </data>
   <data name="timeZone_neg0700" xml:space="preserve">
-    <value>Canadá (noreste de Columbia Británica, Yukón), México (Baja California Sur, mayor parte de Nayarit, Sinaloa, Sonora), Estados Unidos (mayor parte de Arizona);
-Canadá (Alberta, sureste de Columbia Británica, Territorios del Noroeste, oeste de Nunavut, zona de Lloydminster en Saskatchewan), México (frontera noroeste de Chihuahua), Estados Unidos (Nación Navajo en Arizona, Colorado, mayor parte de Idaho, oeste de Kansas, Montana, oeste de Nebraska, Nuevo México, frontera noreste de Nevada, suroeste de Dakota del Norte, este de Oregón, oeste de Dakota del Sur, oeste de Texas, Utah, Wyoming) sin horario de verano;
-Canadá (mayor parte de Columbia Británica), México (Baja California), Estados Unidos (California, norte de Idaho, mayor parte de Nevada, mayor parte de Oregón, Washington) con horario de verano</value>
+    <value>Canadá (mayor parte de Columbia Británica, Yukón), México (Baja California Sur, mayor parte de Nayarit, Sinaloa, Sonora), Estados Unidos (mayor parte de Arizona);
+Horario estándar: Canadá (oeste de Nunavut), México (frontera noroeste de Chihuahua), Estados Unidos (Nación Navajo en Arizona, Colorado, mayor parte de Idaho, oeste de Kansas, Montana, oeste de Nebraska, Nuevo México, frontera noreste de Nevada, suroeste de Dakota del Norte, este de Oregón, oeste de Dakota del Sur, oeste de Texas, Utah, Wyoming);
+Horario de verano: México (Baja California), Estados Unidos (California, norte de Idaho, mayor parte de Nevada, mayor parte de Oregón, Washington)</value>
   </data>
   <data name="timeZone_neg0600" xml:space="preserve">
-    <value>Belice, Canadá (mayor parte de Saskatchewan), Costa Rica, Ecuador (Galápagos), El Salvador, Guatemala, Honduras, mayor parte de México, Nicaragua;
-Canadá (Manitoba, centro de Nunavut, oeste de Ontario), Chile (isla de Pascua), México (frontera noreste), Estados Unidos (Alabama, Arkansas, noroeste de Florida, Illinois, noroeste y suroeste de Indiana, Iowa, mayor parte de Kansas, oeste de Kentucky, Luisiana, frontera noroeste de Míchigan, Minnesota, Misisipi, Misuri, mayor parte de Nebraska, mayor parte de Dakota del Norte, Oklahoma, mayor parte de Dakota del Sur, mayor parte de Tennessee, mayor parte de Texas, Wisconsin) sin horario de verano;
-Canadá (Alberta, sureste de Columbia Británica, Territorios del Noroeste, oeste de Nunavut, zona de Lloydminster en Saskatchewan), México (frontera noroeste de Chihuahua), Estados Unidos (Nación Navajo en Arizona, Colorado, mayor parte de Idaho, oeste de Kansas, Montana, oeste de Nebraska, Nuevo México, frontera noreste de Nevada, suroeste de Dakota del Norte, este de Oregón, oeste de Dakota del Sur, oeste de Texas, Utah, Wyoming) con horario de verano</value>
+    <value>Belice, Canadá (Alberta, partes del sureste de Columbia Británica, Territorios del Noroeste, Saskatchewan), Costa Rica, Ecuador (Galápagos), El Salvador, Guatemala, Honduras, mayor parte de México, Nicaragua;
+Horario estándar: Canadá (centro de Nunavut), Chile (isla de Pascua), México (frontera noreste), Estados Unidos (Alabama, Arkansas, noroeste de Florida, Illinois, noroeste y suroeste de Indiana, Iowa, mayor parte de Kansas, oeste de Kentucky, Luisiana, frontera noroeste de Míchigan, Minnesota, Misisipi, Misuri, mayor parte de Nebraska, mayor parte de Dakota del Norte, Oklahoma, mayor parte de Dakota del Sur, mayor parte de Tennessee, mayor parte de Texas, Wisconsin);
+Horario de verano: Canadá (oeste de Nunavut), México (frontera noroeste de Chihuahua), Estados Unidos (Nación Navajo en Arizona, Colorado, mayor parte de Idaho, oeste de Kansas, Montana, oeste de Nebraska, Nuevo México, frontera noreste de Nevada, suroeste de Dakota del Norte, este de Oregón, oeste de Dakota del Sur, oeste de Texas, Utah, Wyoming)</value>
   </data>
   <data name="timeZone_neg0500" xml:space="preserve">
-    <value>Brasil (Acre, suroeste de Amazonas), Canadá (Atikokan, Mishkeegogamang, isla de Southampton), islas Caimán, Colombia, mayor parte de Ecuador, Jamaica, México (Quintana Roo), isla de Navaza, Panamá, Perú;
-Bahamas, Canadá (este de Nunavut, mayor parte de Ontario, mayor parte de Quebec), Cuba, Haití, islas Turcas y Caicos, Estados Unidos (Connecticut, Delaware, distrito de Columbia, mayor parte de Florida, Georgia, mayor parte de Indiana, este de Kentucky, Maine, Maryland, Massachusetts, mayor parte de Míchigan, Nuevo Hampshire, Nueva Jersey, Nueva York, Carolina del Norte, Ohio, Pensilvania, Rhode Island, Carolina del Sur, este de Tennessee, Vermont, Virginia, Virginia Occidental) sin horario de verano;
-Canadá (Manitoba, centro de Nunavut, oeste de Ontario), Chile (isla de Pascua), México (frontera noreste), Estados Unidos (Alabama, Arkansas, noroeste de Florida, Illinois, noroeste y suroeste de Indiana, Iowa, mayor parte de Kansas, oeste de Kentucky, Luisiana, frontera noroeste de Míchigan, Minnesota, Misisipi, Misuri, mayor parte de Nebraska, mayor parte de Dakota del Norte, Oklahoma, mayor parte de Dakota del Sur, mayor parte de Tennessee, mayor parte de Texas, Wisconsin) con horario de verano</value>
+    <value>Brasil (Acre, suroeste de Amazonas), Canadá (Manitoba, Ontario al oeste del meridiano 90° O, isla de Southampton), islas Caimán, Colombia, mayor parte de Ecuador, Jamaica, México (Quintana Roo), isla de Navaza, Panamá, Perú;
+Horario estándar: Bahamas, Canadá (este de Nunavut, mayor parte de Ontario, mayor parte de Quebec), Cuba, Haití, islas Turcas y Caicos, Estados Unidos (Connecticut, Delaware, distrito de Columbia, mayor parte de Florida, Georgia, mayor parte de Indiana, este de Kentucky, Maine, Maryland, Massachusetts, mayor parte de Míchigan, Nuevo Hampshire, Nueva Jersey, Nueva York, Carolina del Norte, Ohio, Pensilvania, Rhode Island, Carolina del Sur, este de Tennessee, Vermont, Virginia, Virginia Occidental);
+Horario de verano: Canadá (centro de Nunavut), Chile (isla de Pascua), México (frontera noreste), Estados Unidos (Alabama, Arkansas, noroeste de Florida, Illinois, noroeste y suroeste de Indiana, Iowa, mayor parte de Kansas, oeste de Kentucky, Luisiana, frontera noroeste de Míchigan, Minnesota, Misisipi, Misuri, mayor parte de Nebraska, mayor parte de Dakota del Norte, Oklahoma, mayor parte de Dakota del Sur, mayor parte de Tennessee, mayor parte de Texas, Wisconsin)</value>
+  </data>
+  <data name="timeZone_neg0430" xml:space="preserve">
+    <value>Antigua zona horaria: República Dominicana, Venezuela</value>
   </data>
   <data name="timeZone_neg0400" xml:space="preserve">
     <value>Anguila, Antigua y Barbuda, Aruba, Barbados, Bolivia, Brasil (mayor parte de Amazonas, Mato Grosso, Mato Grosso del Sur, Rondonia, Roraima), islas Vírgenes Británicas, Canadá (este de Quebec), Caribe neerlandés, Curazao, Dominica, República Dominicana, Granada, Guadalupe, Guyana, Martinica, Montserrat, Puerto Rico, San Bartolomé, San Cristóbal y Nieves, Santa Lucía, San Martín (parte francesa), San Vicente y las Granadinas, San Martín (parte neerlandesa), Trinidad y Tobago, islas Vírgenes de los Estados Unidos, Venezuela;
-Bermudas, Canadá (mayor parte de Labrador, Nuevo Brunswick, Nueva Escocia, isla del Príncipe Eduardo), mayor parte de Chile, Groenlandia (base espacial de Pituffik) sin horario de verano;
-Bahamas, Canadá (este de Nunavut, mayor parte de Ontario, mayor parte de Quebec), Cuba, Haití, islas Turcas y Caicos, Estados Unidos (Connecticut, Delaware, distrito de Columbia, mayor parte de Florida, Georgia, mayor parte de Indiana, este de Kentucky, Maine, Maryland, Massachusetts, mayor parte de Míchigan, Nuevo Hampshire, Nueva Jersey, Nueva York, Carolina del Norte, Ohio, Pensilvania, Rhode Island, Carolina del Sur, este de Tennessee, Vermont, Virginia, Virginia Occidental) con horario de verano</value>
+Horario estándar: Bermudas, Canadá (mayor parte de Labrador, Nuevo Brunswick, Nueva Escocia, isla del Príncipe Eduardo), mayor parte de Chile, Groenlandia (base espacial de Pituffik);
+Horario de verano: Bahamas, Canadá (este de Nunavut, mayor parte de Ontario, mayor parte de Quebec), Cuba, Haití, islas Turcas y Caicos, Estados Unidos (Connecticut, Delaware, distrito de Columbia, mayor parte de Florida, Georgia, mayor parte de Indiana, este de Kentucky, Maine, Maryland, Massachusetts, mayor parte de Míchigan, Nuevo Hampshire, Nueva Jersey, Nueva York, Carolina del Norte, Ohio, Pensilvania, Rhode Island, Carolina del Sur, este de Tennessee, Vermont, Virginia, Virginia Occidental)</value>
+  </data>
+  <data name="timeZone_neg0345" xml:space="preserve">
+    <value>Antigua zona horaria: Guyana</value>
   </data>
   <data name="timeZone_neg0330" xml:space="preserve">
-    <value>Canadá (Terranova, sureste de Labrador) sin horario de verano</value>
+    <value>Horario estándar: Canadá (Terranova, sureste de Labrador)</value>
   </data>
   <data name="timeZone_neg0300" xml:space="preserve">
     <value>Argentina, mayor parte de Brasil, Chile (Aysén, Magallanes), islas Malvinas, Guayana Francesa, Paraguay, Surinam, Uruguay;
-San Pedro y Miquelón sin horario de verano;
-Bermudas, Canadá (mayor parte de Labrador, Nuevo Brunswick, Nueva Escocia, isla del Príncipe Eduardo), mayor parte de Chile, Groenlandia (base espacial de Pituffik) con horario de verano</value>
+Horario estándar: San Pedro y Miquelón;
+Horario de verano: Bermudas, Canadá (mayor parte de Labrador, Nuevo Brunswick, Nueva Escocia, isla del Príncipe Eduardo), mayor parte de Chile, Groenlandia (base espacial de Pituffik)</value>
   </data>
   <data name="timeZone_neg0230" xml:space="preserve">
-    <value>Canadá (Terranova, sureste de Labrador) con horario de verano</value>
+    <value>Horario de verano: Canadá (Terranova, sureste de Labrador)</value>
   </data>
   <data name="timeZone_neg0200" xml:space="preserve">
     <value>Brasil (Fernando de Noronha), islas Georgias del Sur y Sandwich del Sur;
-Mayor parte de Groenlandia sin horario de verano;
-San Pedro y Miquelón con horario de verano</value>
+Horario estándar: Mayor parte de Groenlandia;
+Horario de verano: San Pedro y Miquelón</value>
+  </data>
+  <data name="timeZone_neg0130" xml:space="preserve">
+    <value>Antigua zona horaria: Canadá (Terranova), Uruguay</value>
   </data>
   <data name="timeZone_neg0100" xml:space="preserve">
     <value>Cabo Verde;
-Portugal (Azores) sin horario de verano;
-Mayor parte de Groenlandia con horario de verano</value>
+Horario estándar: Portugal (Azores);
+Horario de verano: Mayor parte de Groenlandia</value>
   </data>
   <data name="timeZone_pos0000" xml:space="preserve">
-    <value>Burkina Faso, Gambia, Ghana, Groenlandia (costa este del parque nacional), Guinea, Guinea-Bisáu, Islandia, Costa de Marfil, Liberia, Malí, Mauritania, Santa Elena, Ascensión y Tristán de Acuña, Senegal, Sierra Leona, Santo Tomé y Príncipe, Togo;
-Islas Feroe, Guernsey, Irlanda, isla de Man, Jersey, mayor parte de Portugal, España (islas Canarias), Reino Unido sin horario de verano;
-Portugal (Azores) con horario de verano</value>
+    <value>Burkina Faso, Gambia, Ghana, Groenlandia (costa este del parque nacional), Guinea, Guinea-Bisáu, Islandia, Costa de Marfil, Liberia, Malí, Mauritania, Marruecos, Santa Elena, Ascensión y Tristán de Acuña, Senegal, Sierra Leona, Santo Tomé y Príncipe, Togo, Sáhara Occidental;
+Horario estándar: Islas Feroe, Guernsey, Irlanda, isla de Man, Jersey, mayor parte de Portugal, España (islas Canarias), Reino Unido;
+Horario de verano: Portugal (Azores)</value>
   </data>
   <data name="timeZone_pos0048" xml:space="preserve">
-    <value>Reino de Elleore sin horario de verano</value>
+    <value>Horario estándar: Reino de Elleore</value>
   </data>
   <data name="timeZone_pos0100" xml:space="preserve">
-    <value>Argelia, Angola, Benín, Camerún, República Centroafricana, Chad, República del Congo, República Democrática del Congo (Équateur, Kinshasa, Kongo Central, Kwango, Kwilu, Mai-Ndombe, Mongala, Nord-Ubangi, Sud-Ubangi, Tshuapa), Guinea Ecuatorial, Gabón, Marruecos, Níger, Nigeria, Túnez;
-Albania, Andorra, Austria, Bélgica, Bosnia y Herzegovina, Croacia, República Checa, Dinamarca, Francia metropolitana, Alemania, Gibraltar, Hungría, Italia, Liechtenstein, Luxemburgo, Malta, Mónaco, Montenegro, Países Bajos (parte europea), Macedonia del Norte, Noruega, Polonia, San Marino, Serbia, Eslovaquia, Eslovenia, mayor parte de España, Suecia, Suiza, Ciudad del Vaticano sin horario de verano;
-Islas Feroe, Guernsey, Irlanda, isla de Man, Jersey, mayor parte de Portugal, España (islas Canarias), Reino Unido con horario de verano</value>
+    <value>Argelia, Angola, Benín, Camerún, República Centroafricana, Chad, República del Congo, República Democrática del Congo (Équateur, Kinshasa, Kongo Central, Kwango, Kwilu, Mai-Ndombe, Mongala, Nord-Ubangi, Sud-Ubangi, Tshuapa), Guinea Ecuatorial, Gabón, Níger, Nigeria, Túnez;
+Horario estándar: Albania, Andorra, Austria, Bélgica, Bosnia y Herzegovina, Croacia, República Checa, Dinamarca, Francia metropolitana, Alemania, Gibraltar, Hungría, Italia, Liechtenstein, Luxemburgo, Malta, Mónaco, Montenegro, Países Bajos (parte europea), Macedonia del Norte, Noruega, Polonia, San Marino, Serbia, Eslovaquia, Eslovenia, mayor parte de España, Suecia, Suiza, Ciudad del Vaticano;
+Horario de verano: Islas Feroe, Guernsey, Irlanda, isla de Man, Jersey, mayor parte de Portugal, España (islas Canarias), Reino Unido</value>
   </data>
   <data name="timeZone_pos0148" xml:space="preserve">
-    <value>Reino de Elleore con horario de verano</value>
+    <value>Horario de verano: Reino de Elleore</value>
   </data>
   <data name="timeZone_pos0200" xml:space="preserve">
     <value>Botsuana, Burundi, mayor parte de la República Democrática del Congo, Esuatini, Lesoto, Libia, Malaui, Mozambique, Namibia, Rusia (Kaliningrado), Ruanda, mayor parte de Sudáfrica, Sudán del Sur, Sudán, Zambia, Zimbabue;
-Acrotiri y Dhekelia, Bulgaria, Chipre, Egipto, Estonia, Finlandia, Grecia, Israel, Letonia, Líbano, Lituania, Moldavia, Palestina, Rumanía, mayor parte de Ucrania sin horario de verano;
-Albania, Andorra, Austria, Bélgica, Bosnia y Herzegovina, Croacia, República Checa, Dinamarca, Francia metropolitana, Alemania, Gibraltar, Hungría, Italia, Liechtenstein, Luxemburgo, Malta, Mónaco, Montenegro, Países Bajos (parte europea), Macedonia del Norte, Noruega, Polonia, San Marino, Serbia, Eslovaquia, Eslovenia, mayor parte de España, Suecia, Suiza, Ciudad del Vaticano con horario de verano</value>
+Horario estándar: Acrotiri y Dhekelia, Bulgaria, Chipre, Egipto, Estonia, Finlandia, Grecia, Israel, Letonia, Líbano, Lituania, Moldavia, Palestina, Rumanía, mayor parte de Ucrania;
+Horario de verano: Albania, Andorra, Austria, Bélgica, Bosnia y Herzegovina, Croacia, República Checa, Dinamarca, Francia metropolitana, Alemania, Gibraltar, Hungría, Italia, Liechtenstein, Luxemburgo, Malta, Mónaco, Montenegro, Países Bajos (parte europea), Macedonia del Norte, Noruega, Polonia, San Marino, Serbia, Eslovaquia, Eslovenia, mayor parte de España, Suecia, Suiza, Ciudad del Vaticano</value>
   </data>
   <data name="timeZone_pos0300" xml:space="preserve">
     <value>Baréin, Bielorrusia, Comoras, Yibuti, Eritrea, Etiopía, Tierras Australes y Antárticas Francesas (islas Dispersas), Irak, Jordania, Kenia, Kuwait, Madagascar, Mayotte, Catar, Rusia (mayor parte de la zona europea), Arabia Saudí, Somalia, Sudáfrica (islas del Príncipe Eduardo), Siria, Tanzania, Turquía, Uganda, Ucrania (territorios ocupados), Yemen;
-Acrotiri y Dhekelia, Bulgaria, Chipre, Egipto, Estonia, Finlandia, Grecia, Israel, Letonia, Líbano, Lituania, Moldavia, Palestina, Rumanía, mayor parte de Ucrania con horario de verano</value>
+Horario de verano: Acrotiri y Dhekelia, Bulgaria, Chipre, Egipto, Estonia, Finlandia, Grecia, Israel, Letonia, Líbano, Lituania, Moldavia, Palestina, Rumanía, mayor parte de Ucrania</value>
   </data>
   <data name="timeZone_pos0330" xml:space="preserve">
     <value>Irán</value>
@@ -325,8 +343,14 @@ Acrotiri y Dhekelia, Bulgaria, Chipre, Egipto, Estonia, Finlandia, Grecia, Israe
   <data name="timeZone_pos0700" xml:space="preserve">
     <value>Camboya, isla de Navidad, Indonesia (Sumatra, Java, Kalimantan Occidental, Kalimantan Central), Laos, Mongolia (Bayan-Ölgii, Khovd, Uvs), Rusia (territorio de Altái, república de Altái, Kémerovo, Jakasia, Krasnoyarsk, Novosibirsk, Tomsk, Tuvá), Tailandia, Vietnam</value>
   </data>
+  <data name="timeZone_pos0730" xml:space="preserve">
+    <value>Antigua zona horaria: Malasia peninsular, Singapur</value>
+  </data>
   <data name="timeZone_pos0800" xml:space="preserve">
     <value>Australia (Australia Occidental), Brunéi, China, Indonesia (Kalimantan Meridional, Kalimantan Oriental, Kalimantan Septentrional, Célebes, islas menores de la Sonda), Malasia, mayor parte de Mongolia, Filipinas, Rusia (Buriatia, Irkutsk), Singapur</value>
+  </data>
+  <data name="timeZone_pos0830" xml:space="preserve">
+    <value>Antigua zona horaria: Corea del Norte</value>
   </data>
   <data name="timeZone_pos0845" xml:space="preserve">
     <value>Australia (Eucla)</value>
@@ -336,35 +360,44 @@ Acrotiri y Dhekelia, Bulgaria, Chipre, Egipto, Estonia, Finlandia, Grecia, Israe
   </data>
   <data name="timeZone_pos0930" xml:space="preserve">
     <value>Australia (Territorio del Norte);
-Australia (Australia Meridional, condado de Yancowinna) sin horario de verano</value>
+Horario estándar: Australia (Australia Meridional, condado de Yancowinna)</value>
+  </data>
+  <data name="timeZone_pos0945" xml:space="preserve">
+    <value>Antigua zona horaria: Australia (Eucla)</value>
   </data>
   <data name="timeZone_pos1000" xml:space="preserve">
     <value>Australia (Queensland), Guam, Micronesia (Chuuk, Yap), islas Marianas del Norte, mayor parte de Papúa Nueva Guinea, Rusia (Óblast Autónomo Judío, Jabárovsk, Primorie, centro-este de Sajá);
-Australia (Territorio de la Capital Australiana, territorio de la Bahía de Jervis, mayor parte de Nueva Gales del Sur, Tasmania, Victoria) sin horario de verano</value>
+Horario estándar: Australia (Territorio de la Capital Australiana, Territorio de la Bahía de Jervis, mayor parte de Nueva Gales del Sur, Tasmania, Victoria)</value>
   </data>
   <data name="timeZone_pos1030" xml:space="preserve">
-    <value>Australia (isla de Lord Howe) sin horario de verano;
-Australia (Australia Meridional, condado de Yancowinna) con horario de verano</value>
+    <value>Horario estándar: Australia (isla de Lord Howe);
+Horario de verano: Australia (Australia Meridional, condado de Yancowinna)</value>
   </data>
   <data name="timeZone_pos1100" xml:space="preserve">
     <value>Micronesia (Kosrae, Pohnpei), Nueva Caledonia, Papúa Nueva Guinea (Bougainville), Rusia (Magadán, este de Sajá, Sajalín), islas Salomón, Vanuatu;
-Isla Norfolk sin horario de verano;
-Australia (Territorio de la Capital Australiana, territorio de la Bahía de Jervis, isla de Lord Howe, mayor parte de Nueva Gales del Sur, Tasmania, Victoria) con horario de verano</value>
+Horario estándar: Isla Norfolk;
+Horario de verano: Australia (Territorio de la Capital Australiana, Territorio de la Bahía de Jervis, isla de Lord Howe, mayor parte de Nueva Gales del Sur, Tasmania, Victoria)</value>
+  </data>
+  <data name="timeZone_pos1130" xml:space="preserve">
+    <value>Antigua zona horaria: Australia (isla de Lord Howe), Nauru, isla Norfolk</value>
   </data>
   <data name="timeZone_pos1200" xml:space="preserve">
     <value>Fiyi, Kiribati (islas Gilbert), islas Marshall, Nauru, Rusia (Chukotka, Kamchatka), Tuvalu, isla Wake, Wallis y Futuna;
-Mayor parte de Nueva Zelanda sin horario de verano;
-Isla Norfolk con horario de verano</value>
+Horario estándar: Mayor parte de Nueva Zelanda;
+Horario de verano: Isla Norfolk</value>
+  </data>
+  <data name="timeZone_pos1230" xml:space="preserve">
+    <value>Antigua zona horaria: isla Norfolk</value>
   </data>
   <data name="timeZone_pos1245" xml:space="preserve">
-    <value>Nueva Zelanda (islas Chatham) sin horario de verano</value>
+    <value>Horario estándar: Nueva Zelanda (islas Chatham)</value>
   </data>
   <data name="timeZone_pos1300" xml:space="preserve">
     <value>Kiribati (islas Fénix), Samoa, Tokelau, Tonga;
-Mayor parte de Nueva Zelanda con horario de verano</value>
+Horario de verano: Mayor parte de Nueva Zelanda</value>
   </data>
   <data name="timeZone_pos1345" xml:space="preserve">
-    <value>Nueva Zelanda (islas Chatham) con horario de verano</value>
+    <value>Horario de verano: Nueva Zelanda (islas Chatham)</value>
   </data>
   <data name="timeZone_pos1400" xml:space="preserve">
     <value>Kiribati (islas de la Línea)</value>
@@ -374,12 +407,6 @@ Mayor parte de Nueva Zelanda con horario de verano</value>
   </data>
   <data name="settings_save" xml:space="preserve">
     <value>Guardar ajustes</value>
-  </data>
-  <data name="ui_settings_language" xml:space="preserve">
-    <value>El idioma cambiará cuando reinicies la aplicación.</value>
-  </data>
-  <data name="ui_settings_language_title" xml:space="preserve">
-    <value>Cambio de idioma</value>
   </data>
   <data name="ui_search" xml:space="preserve">
     <value>Buscar…</value>
@@ -431,12 +458,6 @@ Mayor parte de Nueva Zelanda con horario de verano</value>
   </data>
   <data name="settings_font_default" xml:space="preserve">
     <value>Tipo de letra predeterminado</value>
-  </data>
-  <data name="ui_settings_font" xml:space="preserve">
-    <value>El tipo de letra cambiará cuando reinicies la aplicación.</value>
-  </data>
-  <data name="ui_settings_font_title" xml:space="preserve">
-    <value>Cambio de tipo de letra</value>
   </data>
   <data name="ui_delete_warn_multi" xml:space="preserve">
     <value>¿Quieres eliminar estos {0} eventos?

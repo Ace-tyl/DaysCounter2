@@ -215,88 +215,106 @@ Baker Island, Howland Island</value>
   <data name="timeZone_neg1100" xml:space="preserve">
     <value>American Samoa, Jarvis Island, Kingman Reef, Midway Atoll, Niue, Palmyra Atoll</value>
   </data>
+  <data name="timeZone_neg1040" xml:space="preserve">
+    <value>Former time zone: Kiribati (Kiritimati)</value>
+  </data>
+  <data name="timeZone_neg1030" xml:space="preserve">
+    <value>Former time zone: Cook Islands</value>
+  </data>
   <data name="timeZone_neg1000" xml:space="preserve">
     <value>Cook Islands, French Polynesia (most), Johnston Atoll, United States (Hawaii);
-United States (Andreanof Islands, Islands of Four Mountains, Near Islands, Rat Islands) without DST</value>
+Standard time: United States (Andreanof Islands, Islands of Four Mountains, Near Islands, Rat Islands)</value>
   </data>
   <data name="timeZone_neg0930" xml:space="preserve">
     <value>French Polynesia (Marquesas Islands)</value>
   </data>
   <data name="timeZone_neg0900" xml:space="preserve">
     <value>French Polynesia (Gambier Islands);
-United States (Alaska (most)) without DST;
-United States (Andreanof Islands, Islands of Four Mountains, Near Islands, Rat Islands) with DST</value>
+Standard time: United States (Alaska (most));
+Daylight saving time: United States (Andreanof Islands, Islands of Four Mountains, Near Islands, Rat Islands)</value>
+  </data>
+  <data name="timeZone_neg0830" xml:space="preserve">
+    <value>Former time zone: Pitcairn Islands</value>
   </data>
   <data name="timeZone_neg0800" xml:space="preserve">
     <value>Clipperton Island, Pitcairn Islands;
-Canada (British Columbia (most)), Mexico (Baja California), United States (California, Idaho (north), Nevada (most), Oregon (most), Washington) without DST;
-United States (Alaska (most)) with DST</value>
+Standard time: Mexico (Baja California), United States (California, Idaho (north), Nevada (most), Oregon (most), Washington);
+Daylight saving time: United States (Alaska (most))</value>
   </data>
   <data name="timeZone_neg0700" xml:space="preserve">
-    <value>Canada (British Columbia (northeast), Yukon), Mexico (Baja California Sur, Nayarit (most), Sinaloa, Sonora), United States (Arizona (most));
-Canada (Alberta, British Columbia (southeast), Northwest Territories, Nunavut (west), Saskatchewan (Lloydminster area)), Mexico (Chihuahua (northwest border)), United States (Arizona (Navajo Nation), Colorado, Idaho (most), Kansas (west), Montana, Nebraska (west), New Mexico, Nevada (northeast border), North Dakota (southwest), Oregon (east), South Dakota (west), Texas (west), Utah, Wyoming) without DST;
-Canada (British Columbia (most)), Mexico (Baja California), United States (California, Idaho (north), Nevada (most), Oregon (most), Washington) with DST</value>
+    <value>Canada (British Columbia (most), Yukon), Mexico (Baja California Sur, Nayarit (most), Sinaloa, Sonora), United States (Arizona (most));
+Standard time: Canada (Nunavut (west)), Mexico (Chihuahua (northwest border)), United States (Arizona (Navajo Nation), Colorado, Idaho (most), Kansas (west), Montana, Nebraska (west), New Mexico, Nevada (northeast border), North Dakota (southwest), Oregon (east), South Dakota (west), Texas (west), Utah, Wyoming);
+Daylight saving time: Mexico (Baja California), United States (California, Idaho (north), Nevada (most), Oregon (most), Washington)</value>
   </data>
   <data name="timeZone_neg0600" xml:space="preserve">
-    <value>Belize, Canada (Saskatchewan (most)), Costa Rica, Ecuador (Galápagos), El Salvador, Guatemala, Honduras, Mexico (most), Nicaragua;
-Canada (Manitoba, Nunavut (central), Ontario (west)), Chile (Easter Island), Mexico (northeast border), United States (Alabama, Arkansas, Florida (northwest), Illinois, Indiana (northwest, southwest), Iowa, Kansas (most), Kentucky (west), Louisiana, Michigan (northwest border), Minnesota, Mississippi, Missouri, Nebraska (most), North Dakota (most), Oklahoma, South Dakota (most), Tennessee (most), Texas (most), Wisconsin) without DST;
-Canada (Alberta, British Columbia (southeast), Northwest Territories, Nunavut (west), Saskatchewan (Lloydminster area)), Mexico (Chihuahua (northwest border)), United States (Arizona (Navajo Nation), Colorado, Idaho (most), Kansas (west), Montana, Nebraska (west), New Mexico, Nevada (northeast border), North Dakota (southwest), Oregon (east), South Dakota (west), Texas (west), Utah, Wyoming) with DST</value>
+    <value>Belize, Canada (Alberta, British Columbia (parts of the southeast), Northwest Territories, Saskatchewan), Costa Rica, Ecuador (Galápagos), El Salvador, Guatemala, Honduras, Mexico (most), Nicaragua;
+Standard time: Canada (Nunavut (central)), Chile (Easter Island), Mexico (northeast border), United States (Alabama, Arkansas, Florida (northwest), Illinois, Indiana (northwest, southwest), Iowa, Kansas (most), Kentucky (west), Louisiana, Michigan (northwest border), Minnesota, Mississippi, Missouri, Nebraska (most), North Dakota (most), Oklahoma, South Dakota (most), Tennessee (most), Texas (most), Wisconsin);
+Daylight saving time: Canada (Nunavut (west)), Mexico (Chihuahua (northwest border)), United States (Arizona (Navajo Nation), Colorado, Idaho (most), Kansas (west), Montana, Nebraska (west), New Mexico, Nevada (northeast border), North Dakota (southwest), Oregon (east), South Dakota (west), Texas (west), Utah, Wyoming)</value>
   </data>
   <data name="timeZone_neg0500" xml:space="preserve">
-    <value>Brazil (Acre, Amazonas (southwest)), Canada (Atikokan, Mishkeegogamang, Southampton Island), Cayman Islands, Colombia, Ecuador (most), Jamaica, Mexico (Quintana Roo), Navassa Island, Panama, Peru;
-Bahamas, Canada (Nunavut (east), Ontario (most), Quebec (most)), Cuba, Haiti, Turks and Caicos Islands, United States (Connecticut, Delaware, District of Columbia, Florida (most), Georgia, Indiana (most), Kentucky (east), Maine, Maryland, Massachusetts, Michigan (most), New Hampshire, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Rhode Island, South Carolina, Tennessee (east), Vermont, Virginia, West Virginia) without DST;
-Canada (Manitoba, Nunavut (central), Ontario (west)), Chile (Easter Island), Mexico (northeast border), United States (Alabama, Arkansas, Florida (northwest), Illinois, Indiana (northwest, southwest), Iowa, Kansas (most), Kentucky (west), Louisiana, Michigan (northwest border), Minnesota, Mississippi, Missouri, Nebraska (most), North Dakota (most), Oklahoma, South Dakota (most), Tennessee (most), Texas (most), Wisconsin) with DST</value>
+    <value>Brazil (Acre, Amazonas (southwest)), Canada (Manitoba, Ontario (west of 90°W), Southampton Island), Cayman Islands, Colombia, Ecuador (most), Jamaica, Mexico (Quintana Roo), Navassa Island, Panama, Peru;
+Standard time: Bahamas, Canada (Nunavut (east), Ontario (most), Quebec (most)), Cuba, Haiti, Turks and Caicos Islands, United States (Connecticut, Delaware, District of Columbia, Florida (most), Georgia, Indiana (most), Kentucky (east), Maine, Maryland, Massachusetts, Michigan (most), New Hampshire, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Rhode Island, South Carolina, Tennessee (east), Vermont, Virginia, West Virginia);
+Daylight saving time: Canada (Nunavut (central)), Chile (Easter Island), Mexico (northeast border), United States (Alabama, Arkansas, Florida (northwest), Illinois, Indiana (northwest, southwest), Iowa, Kansas (most), Kentucky (west), Louisiana, Michigan (northwest border), Minnesota, Mississippi, Missouri, Nebraska (most), North Dakota (most), Oklahoma, South Dakota (most), Tennessee (most), Texas (most), Wisconsin)</value>
+  </data>
+  <data name="timeZone_neg0430" xml:space="preserve">
+    <value>Former time zone: Dominican Republic, Venezuela</value>
   </data>
   <data name="timeZone_neg0400" xml:space="preserve">
     <value>Anguilla, Antigua and Barbuda, Aruba, Barbados, Bolivia, Brazil (Amazonas (most), Mato Grosso, Mato Grosso do Sul, Rondônia, Roraima), British Virgin Islands, Canada (Quebec (east)), Caribbean Netherlands, Curaçao, Dominica, Dominican Republic, Grenada, Guadeloupe, Guyana, Martinique, Montserrat, Puerto Rico, Saint Barthélemy, Saint Kitts and Nevis, Saint Lucia, Saint Martin, Saint Vincent and the Grenadines, Sint Maarten, Trinidad and Tobago, U.S. Virgin Islands, Venezuela;
-Bermuda, Canada (Labrador (most), New Brunswick, Nova Scotia, Prince Edward Island), Chile (most), Greenland (Pituffik Space Base) without DST;
-Bahamas, Canada (Nunavut (east), Ontario (most), Quebec (most)), Cuba, Haiti, Turks and Caicos Islands, United States (Connecticut, Delaware, District of Columbia, Florida (most), Georgia, Indiana (most), Kentucky (east), Maine, Maryland, Massachusetts, Michigan (most), New Hampshire, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Rhode Island, South Carolina, Tennessee (east), Vermont, Virginia, West Virginia) with DST</value>
+Standard time: Bermuda, Canada (Labrador (most), New Brunswick, Nova Scotia, Prince Edward Island), Chile (most), Greenland (Pituffik Space Base);
+Daylight saving time: Bahamas, Canada (Nunavut (east), Ontario (most), Quebec (most)), Cuba, Haiti, Turks and Caicos Islands, United States (Connecticut, Delaware, District of Columbia, Florida (most), Georgia, Indiana (most), Kentucky (east), Maine, Maryland, Massachusetts, Michigan (most), New Hampshire, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Rhode Island, South Carolina, Tennessee (east), Vermont, Virginia, West Virginia)</value>
+  </data>
+  <data name="timeZone_neg0345" xml:space="preserve">
+    <value>Former time zone: Guyana</value>
   </data>
   <data name="timeZone_neg0330" xml:space="preserve">
-    <value>Canada (Newfoundland, Labrador (southeast)) without DST</value>
+    <value>Standard time: Canada (Newfoundland, Labrador (southeast))</value>
   </data>
   <data name="timeZone_neg0300" xml:space="preserve">
     <value>Argentina, Brazil (most), Chile (Aysén, Magallanes), Falkland Islands, French Guiana, Paraguay, Suriname, Uruguay;
-Saint Pierre and Miquelon without DST;
-Bermuda, Canada (Labrador (most), New Brunswick, Nova Scotia, Prince Edward Island), Chile (most), Greenland (Pituffik Space Base) with DST</value>
+Standard time: Saint Pierre and Miquelon;
+Daylight saving time: Bermuda, Canada (Labrador (most), New Brunswick, Nova Scotia, Prince Edward Island), Chile (most), Greenland (Pituffik Space Base)</value>
   </data>
   <data name="timeZone_neg0230" xml:space="preserve">
-    <value>Canada (Newfoundland, Labrador (southeast)) with DST</value>
+    <value>Daylight saving time: Canada (Newfoundland, Labrador (southeast))</value>
   </data>
   <data name="timeZone_neg0200" xml:space="preserve">
     <value>Brazil (Fernando de Noronha), South Georgia and the South Sandwich Islands;
-Greenland (most) without DST;
-Saint Pierre and Miquelon with DST</value>
+Standard time: Greenland (most);
+Daylight saving time: Saint Pierre and Miquelon</value>
+  </data>
+  <data name="timeZone_neg0130" xml:space="preserve">
+    <value>Former time zone: Canada (Newfoundland), Uruguay</value>
   </data>
   <data name="timeZone_neg0100" xml:space="preserve">
     <value>Cape Verde;
-Portugal (Azores) without DST;
-Greenland (most) with DST</value>
+Standard time: Portugal (Azores);
+Daylight saving time: Greenland (most)</value>
   </data>
   <data name="timeZone_pos0000" xml:space="preserve">
-    <value>Burkina Faso, Gambia, Ghana, Greenland (National Park (east coast)), Guinea, Guinea-Bissau, Iceland, Ivory Coast, Liberia, Mali, Mauritania, Saint Helena, Ascension and Tristan da Cunha, Senegal, Sierra Leone, São Tomé and Príncipe, Togo;
-Faroe Islands, Guernsey, Ireland, Isle of Man, Jersey, Portugal (most), Spain (Canary Islands), United Kingdom without DST;
-Portugal (Azores) with DST</value>
+    <value>Burkina Faso, Gambia, Ghana, Greenland (east coast of the national park), Guinea, Guinea-Bissau, Iceland, Ivory Coast, Liberia, Mali, Mauritania, Morocco, Saint Helena, Ascension and Tristan da Cunha, Senegal, Sierra Leone, São Tomé and Príncipe, Togo, Western Sahara;
+Standard time: Faroe Islands, Guernsey, Ireland, Isle of Man, Jersey, Portugal (most), Spain (Canary Islands), United Kingdom;
+Daylight saving time: Portugal (Azores)</value>
   </data>
   <data name="timeZone_pos0048" xml:space="preserve">
-    <value>Kindom of Elleore without DST</value>
+    <value>Standard time: Kingdom of Elleore</value>
   </data>
   <data name="timeZone_pos0100" xml:space="preserve">
-    <value>Algeria, Angola, Benin, Cameroon, Central African Republic, Chad, Congo, DR Congo (Équateur, Kinshasa, Kongo Central, Kwango, Kwilu, Mai-Ndombe, Mongala, Nord-Ubangi, Sud-Ubangi, Tshuapa), Equatorial Guinea, Gabon, Morocco, Niger, Nigeria, Tunisia;
-Albania, Andorra, Austria, Belgium, Bosnia and Herzegovina, Croatia, Czech Republic, Denmark, France (metropolitan), Germany, Gibraltar, Hungary, Italy, Liechtenstein, Luxembourg, Malta, Monaco, Montenegro, Netherlands (European), North Macedonia, Norway, Poland, San Marino, Serbia, Slovakia, Slovenia, Spain (most), Sweden, Switzerland, Vatican City without DST;
-Faroe Islands, Guernsey, Ireland, Isle of Man, Jersey, Portugal (most), Spain (Canary Islands), United Kingdom with DST</value>
+    <value>Algeria, Angola, Benin, Cameroon, Central African Republic, Chad, Congo, DR Congo (Équateur, Kinshasa, Kongo Central, Kwango, Kwilu, Mai-Ndombe, Mongala, Nord-Ubangi, Sud-Ubangi, Tshuapa), Equatorial Guinea, Gabon, Niger, Nigeria, Tunisia;
+Standard time: Albania, Andorra, Austria, Belgium, Bosnia and Herzegovina, Croatia, Czech Republic, Denmark, France (metropolitan), Germany, Gibraltar, Hungary, Italy, Liechtenstein, Luxembourg, Malta, Monaco, Montenegro, Netherlands (European part), North Macedonia, Norway, Poland, San Marino, Serbia, Slovakia, Slovenia, Spain (most), Sweden, Switzerland, Vatican City;
+Daylight saving time: Faroe Islands, Guernsey, Ireland, Isle of Man, Jersey, Portugal (most), Spain (Canary Islands), United Kingdom</value>
   </data>
   <data name="timeZone_pos0148" xml:space="preserve">
-    <value>Kindom of Elleore with DST</value>
+    <value>Daylight saving time: Kingdom of Elleore</value>
   </data>
   <data name="timeZone_pos0200" xml:space="preserve">
     <value>Botswana, Burundi, DR Congo (most), Eswatini, Lesotho, Libya, Malawi, Mozambique, Namibia, Russia (Kaliningrad), Rwanda, South Africa (most), South Sudan, Sudan, Zambia, Zimbabwe;
-Akrotiri and Dhekelia, Bulgaria, Cyprus, Egypt, Estonia, Finland, Greece, Israel, Latvia, Lebanon, Lithuania, Moldova, Palestine, Romania, Ukraine (most) without DST;
-Albania, Andorra, Austria, Belgium, Bosnia and Herzegovina, Croatia, Czech Republic, Denmark, France (metropolitan), Germany, Gibraltar, Hungary, Italy, Liechtenstein, Luxembourg, Malta, Monaco, Montenegro, Netherlands (European), North Macedonia, Norway, Poland, San Marino, Serbia, Slovakia, Slovenia, Spain (most), Sweden, Switzerland, Vatican City with DST</value>
+Standard time: Akrotiri and Dhekelia, Bulgaria, Cyprus, Egypt, Estonia, Finland, Greece, Israel, Latvia, Lebanon, Lithuania, Moldova, Palestine, Romania, Ukraine (most);
+Daylight saving time: Albania, Andorra, Austria, Belgium, Bosnia and Herzegovina, Croatia, Czech Republic, Denmark, France (metropolitan), Germany, Gibraltar, Hungary, Italy, Liechtenstein, Luxembourg, Malta, Monaco, Montenegro, Netherlands (European part), North Macedonia, Norway, Poland, San Marino, Serbia, Slovakia, Slovenia, Spain (most), Sweden, Switzerland, Vatican City</value>
   </data>
   <data name="timeZone_pos0300" xml:space="preserve">
     <value>Bahrain, Belarus, Comoros, Djibouti, Eritrea, Ethiopia, French Southern and Antarctic Lands (Scattered Islands), Iraq, Jordan, Kenya, Kuwait, Madagascar, Mayotte, Qatar, Russia (most of European part), Saudi Arabia, Somalia, South Africa (Prince Edward Islands), Syria, Tanzania, Türkiye, Uganda, Ukraine (occupied territories), Yemen;
-Akrotiri and Dhekelia, Bulgaria, Cyprus, Egypt, Estonia, Finland, Greece, Israel, Latvia, Lebanon, Lithuania, Moldova, Palestine, Romania, Ukraine (most) with DST</value>
+Daylight saving time: Akrotiri and Dhekelia, Bulgaria, Cyprus, Egypt, Estonia, Finland, Greece, Israel, Latvia, Lebanon, Lithuania, Moldova, Palestine, Romania, Ukraine (most)</value>
   </data>
   <data name="timeZone_pos0330" xml:space="preserve">
     <value>Iran</value>
@@ -325,8 +343,14 @@ Akrotiri and Dhekelia, Bulgaria, Cyprus, Egypt, Estonia, Finland, Greece, Israel
   <data name="timeZone_pos0700" xml:space="preserve">
     <value>Cambodia, Christmas Island, Indonesia (Sumatra, Java, West Kalimantan, Central Kalimantan), Laos, Mongolia (Bayan-Ölgii, Khovd, Uvs), Russia (Altai Krai, Altai Republic, Kemerovo, Khakassia, Krasnoyarsk, Novosibirsk, Tomsk, Tuva), Thailand, Vietnam</value>
   </data>
+  <data name="timeZone_pos0730" xml:space="preserve">
+    <value>Former time zone: Peninsular Malaysia, Singapore</value>
+  </data>
   <data name="timeZone_pos0800" xml:space="preserve">
     <value>Australia (Western Australia), Brunei, China, Indonesia (South Kalimantan, East Kalimantan, North Kalimantan, Sulawesi, Lesser Sunda Islands), Malaysia, Mongolia (most), Philippines, Russia (Buryatia, Irkutsk), Singapore</value>
+  </data>
+  <data name="timeZone_pos0830" xml:space="preserve">
+    <value>Former time zone: North Korea</value>
   </data>
   <data name="timeZone_pos0845" xml:space="preserve">
     <value>Australia (Eucla)</value>
@@ -336,35 +360,44 @@ Akrotiri and Dhekelia, Bulgaria, Cyprus, Egypt, Estonia, Finland, Greece, Israel
   </data>
   <data name="timeZone_pos0930" xml:space="preserve">
     <value>Australia (Northern Territory);
-Australia (South Australia, Yancowinna County) without DST</value>
+Standard time: Australia (South Australia, Yancowinna County)</value>
+  </data>
+  <data name="timeZone_pos0945" xml:space="preserve">
+    <value>Former time zone: Australia (Eucla)</value>
   </data>
   <data name="timeZone_pos1000" xml:space="preserve">
-    <value>Australia (Queensland), Guam, Micronesia (Chuuk, Yap), Northern Mariana Islands, Papua New Guinea (most), Russia (Jewish, Khabarovsk, Primorsky, Sakha (central-east));
-Australia (Australian Capital Territory, Jervis Bay Territory, New South Wales (most), Tasmania, Victoria) without DST</value>
+    <value>Australia (Queensland), Guam, Micronesia (Chuuk, Yap), Northern Mariana Islands, Papua New Guinea (most), Russia (Jewish Autonomous Oblast, Khabarovsk, Primorsky, Sakha (central-east));
+Standard time: Australia (Australian Capital Territory, Jervis Bay Territory, New South Wales (most), Tasmania, Victoria)</value>
   </data>
   <data name="timeZone_pos1030" xml:space="preserve">
-    <value>Australia (Lord Howe Island) without DST;
-Australia (South Australia, Yancowinna County) with DST</value>
+    <value>Standard time: Australia (Lord Howe Island);
+Daylight saving time: Australia (South Australia, Yancowinna County)</value>
   </data>
   <data name="timeZone_pos1100" xml:space="preserve">
     <value>Micronesia (Kosrae, Pohnpei), New Caledonia, Papua New Guinea (Bougainville), Russia (Magadan, Sakha (east), Sakhalin), Solomon Islands, Vanuatu;
-Norfolk Island without DST;
-Australia (Australian Capital Territory, Jervis Bay Territory, Lord Howe Island, New South Wales (most), Tasmania, Victoria) with DST</value>
+Standard time: Norfolk Island;
+Daylight saving time: Australia (Australian Capital Territory, Jervis Bay Territory, Lord Howe Island, New South Wales (most), Tasmania, Victoria)</value>
+  </data>
+  <data name="timeZone_pos1130" xml:space="preserve">
+    <value>Former time zone: Australia (Lord Howe Island), Nauru, Norfolk Island</value>
   </data>
   <data name="timeZone_pos1200" xml:space="preserve">
     <value>Fiji, Kiribati (Gilbert Islands), Marshall Islands, Nauru, Russia (Chukotka, Kamchatka), Tuvalu, Wake Island, Wallis and Futuna;
-New Zealand (most) without DST;
-Norfolk Island with DST</value>
+Standard time: New Zealand (most);
+Daylight saving time: Norfolk Island</value>
+  </data>
+  <data name="timeZone_pos1230" xml:space="preserve">
+    <value>Former time zone: Norfolk Island</value>
   </data>
   <data name="timeZone_pos1245" xml:space="preserve">
-    <value>New Zealand (Chatham Islands) without DST</value>
+    <value>Standard time: New Zealand (Chatham Islands)</value>
   </data>
   <data name="timeZone_pos1300" xml:space="preserve">
     <value>Kiribati (Phoenix Islands), Samoa, Tokelau, Tonga;
-New Zealand (most) with DST</value>
+Daylight saving time: New Zealand (most)</value>
   </data>
   <data name="timeZone_pos1345" xml:space="preserve">
-    <value>New Zealand (Chatham Islands) with DST</value>
+    <value>Daylight saving time: New Zealand (Chatham Islands)</value>
   </data>
   <data name="timeZone_pos1400" xml:space="preserve">
     <value>Kiribati (Line Islands)</value>
@@ -374,12 +407,6 @@ New Zealand (most) with DST</value>
   </data>
   <data name="settings_save" xml:space="preserve">
     <value>Save Settings</value>
-  </data>
-  <data name="ui_settings_language" xml:space="preserve">
-    <value>The language modification will take effect after the program is restarted.</value>
-  </data>
-  <data name="ui_settings_language_title" xml:space="preserve">
-    <value>Language Modified</value>
   </data>
   <data name="ui_search" xml:space="preserve">
     <value>Search...</value>
@@ -431,12 +458,6 @@ New Zealand (most) with DST</value>
   </data>
   <data name="settings_font_default" xml:space="preserve">
     <value>Default Font</value>
-  </data>
-  <data name="ui_settings_font" xml:space="preserve">
-    <value>The font modification will take effect after the program is restarted.</value>
-  </data>
-  <data name="ui_settings_font_title" xml:space="preserve">
-    <value>Font Modified</value>
   </data>
   <data name="ui_delete_warn_multi" xml:space="preserve">
     <value>Do you really want to delete these {0} events?

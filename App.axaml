@@ -6,5 +6,9 @@
 
     <Application.Styles>
         <FluentTheme />
+        <Style Selector="Window">
+            <Setter Property="FontFamily" Value="{DynamicResource WindowFont}" />
+            <Setter Property="FlowDirection" Value="{DynamicResource WindowDirection}" />
+        </Style>
     </Application.Styles>
 </Application>

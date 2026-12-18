@@ -37,7 +37,7 @@ internal sealed class WorkspaceManager
         if (openedFile != null)
         {
             string fullPath = Path.GetFullPath(openedFile);
-            OpenFile = new Workspace(WorkspaceText.Get("FileWorkspace", fullPath), fullPath, isFile: true);
+            OpenFile = new Workspace(Path.GetFileName(fullPath), fullPath, isFile: true);
         }
         Current = OpenFile ?? locals.Find(w => w.Name == settings.currentWorkspace) ?? Default;
     }
@@ -106,14 +106,22 @@ internal sealed class WorkspaceManager
         if (removed != null) File.Delete(removed);
     }
 
-    public void Select(Workspace workspace)
+    public void Select(Workspace workspace) => Select(workspace, settings.languageId, settings.windowFont);
+
+    public void Select(Workspace workspace, string languageId, string windowFont)
     {
         if (!Choices.Contains(workspace)) throw new ArgumentException(nameof(workspace));
         workspace.Load();
-        string prior = settings.currentWorkspace;
+        var prior = (settings.currentWorkspace, settings.languageId, settings.windowFont);
         if (!workspace.IsFile) settings.currentWorkspace = workspace.IsDefault ? "" : workspace.Name;
+        settings.languageId = languageId;
+        settings.windowFont = windowFont;
         try { SaveSettings(); }
-        catch { settings.currentWorkspace = prior; throw; }
+        catch
+        {
+            (settings.currentWorkspace, settings.languageId, settings.windowFont) = prior;
+            throw;
+        }
         Current = workspace;
     }
 }

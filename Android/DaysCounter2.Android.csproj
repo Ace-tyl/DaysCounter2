@@ -8,9 +8,9 @@
     <Nullable>enable</Nullable>
     <ApplicationId>io.github.acetyl.dayscounter2</ApplicationId>
     <ApplicationTitle>Days Counter 2</ApplicationTitle>
-    <Version>2.4.0</Version>
-    <ApplicationDisplayVersion>2.4.0.20261217</ApplicationDisplayVersion>
-    <ApplicationVersion>20261217</ApplicationVersion>
+    <Version>2.4.1</Version>
+    <ApplicationDisplayVersion>2.4.1.20261218</ApplicationDisplayVersion>
+    <ApplicationVersion>20261218</ApplicationVersion>
     <AssemblyVersion>$(Version).0</AssemblyVersion>
     <InformationalVersion>$(ApplicationDisplayVersion)</InformationalVersion>
     <FileVersion>$(AssemblyVersion)</FileVersion>

@@ -18,7 +18,7 @@ internal sealed partial class Workspace(string name, string filePath, bool isDef
     private bool loaded, deleted;
     private byte[]? fileHash;
     private readonly SemaphoreSlim syncGate = new(1, 1);
-    public string Name { get; } = name;
+    public string Name => IsFile ? WorkspaceText.Get("FileWorkspace", FilePath) : name;
     public string FilePath { get; } = filePath;
     public bool IsDefault { get; } = isDefault;
     public bool IsFile { get; } = isFile;

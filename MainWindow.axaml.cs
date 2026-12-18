@@ -94,17 +94,15 @@ namespace DaysCounter2
         private IReadOnlyList<(Event Event, int Index, int Length)>? matches;
         private readonly List<DisplayedEvent> displayedEvents = [];
         private readonly Flyout workspacePicker = new();
-        string languageId = "";
-        CultureInfo culture = CultureInfo.InvariantCulture;
+        private readonly Button clearSearch;
+        private CultureInfo culture = CultureInfo.InvariantCulture;
+        private DateTimeOffset lastListTime;
         string? pressedEventUuid;
 
         public MainWindow()
         {
             InitializeComponent();
-            var clear = HomeControls.AddClearButton(SearchBox, 30);
-            ToolTip.SetTip(clear, HomeText.Get("clearSearch"));
-            ToolTip.SetTip(WorkspaceButton, HomeText.Get("switchWorkspace"));
-            ToolTip.SetTip(SyncButton, HomeText.Get("syncNow"));
+            clearSearch = HomeControls.AddClearButton(SearchBox, 30);
             autoSync = new WorkspaceAutoSync(DisplayWorkspace, ShowSyncStatus, ShowError,
                 (workspace, conflict) => WorkspaceViews.ConflictAsync(this, workspace, conflict));
             TimerList.AddHandler(PointerPressedEvent, TimerList_PointerPressed, RoutingStrategies.Tunnel);
@@ -123,13 +121,36 @@ namespace DaysCounter2
             refreshTimer.Tick += RefreshTimer;
             refreshTimer.Interval = TimeSpan.FromMilliseconds(1000 - DateTimeOffset.Now.Millisecond);
             refreshTimer.Start();
-            languageId = App.settings.languageId;
-            culture = CultureInfo.CreateSpecificCulture(languageId);
-            UpdateExportButtonContent(events.Count);
+            ApplyLanguage();
             DisplayWorkspace();
             if (ready) autoSync.Activate(workspaces.Current);
             StartUpdateCheck();
         }
+
+        private void ApplyLanguage()
+        {
+            culture = CultureInfo.CreateSpecificCulture(Lang.Resources.Culture.Name);
+            SearchBox.Watermark = Lang.Resources.ui_search;
+            NewEventButton.Content = Lang.Resources.ui_new;
+            EditButton.Content = Lang.Resources.ui_edit;
+            ImportButton.Content = Lang.Resources.ui_import;
+            SettingsButton.Content = Lang.Resources.ui_settings;
+            UpdateSelectionButtons();
+            var clear = HomeText.Get("clearSearch");
+            AutomationProperties.SetName(clearSearch, clear);
+            ToolTip.SetTip(clearSearch, clear);
+            ToolTip.SetTip(WorkspaceButton, HomeText.Get("switchWorkspace"));
+            ToolTip.SetTip(SyncButton, HomeText.Get("syncNow"));
+            UpdateWorkspaceLabel();
+            UpdateEmptyListText();
+            RefreshUpdateStatusLanguage();
+        }
+
+        private void UpdateEmptyListText() =>
+            EmptyListText.Text = HomeText.Get(events.Count == 0 ? "noEvents" : "noMatches");
+
+        private void UpdateWorkspaceLabel() =>
+            AutomationProperties.SetName(WorkspaceButton, $"{HomeText.Get("switchWorkspace")} · {workspaces.Current.Name}");
 
         private void DisplayWorkspace()
         {
@@ -138,7 +159,7 @@ namespace DaysCounter2
             App.fileName = current.IsFile ? Path.GetFileNameWithoutExtension(current.FilePath) : "";
             Title = current.IsFile ? $"{App.appName} - {App.fileName} ({current.FilePath})" : current.Name;
             TitleText.Text = current.IsFile ? App.fileName : current.Name;
-            AutomationProperties.SetName(WorkspaceButton, $"{HomeText.Get("switchWorkspace")} · {current.Name}");
+            UpdateWorkspaceLabel();
             TimerList.SelectedIndex = -1;
             pressedEventUuid = null;
             RefreshWindow();
@@ -210,15 +231,20 @@ namespace DaysCounter2
             RefreshWindow(DateTimeOffset.Now);
         }
 
-        public void RefreshWindow(DateTimeOffset now)
+        public void RefreshWindow(DateTimeOffset now) => RefreshWindow(now, refreshPaused: false);
+
+        private void RefreshWindow(DateTimeOffset now, bool refreshPaused)
         {
             CurrentTimeText.Text = Lang.Resources.ui_currentTime
                 + EventPresentation.FormatDateTime(now.LocalDateTime, culture, Lang.Resources.ui_outOfRange, App.settings);
 
-            if (TimerList.SelectedItems != null && TimerList.SelectedItems.Count > 1)
+            if (TimerList.SelectedItems?.Count > 1)
             {
-                return;
+                // Translate the frozen countdown without advancing it during multi-selection.
+                if (!refreshPaused) return;
+                now = lastListTime;
             }
+            else lastListTime = now;
 
             MyDateTime myNow = new(now);
             long myNowJulian = myNow.GetJulianSecond();
@@ -231,8 +257,7 @@ namespace DaysCounter2
                 foreach (var (ev, index, length) in results)
                     displayedEvents.Add(new DisplayedEvent(ev, index, length));
                 EmptyListText.IsVisible = results.Count == 0;
-                if (results.Count == 0)
-                    EmptyListText.Text = HomeText.Get(events.Count == 0 ? "noEvents" : "noMatches");
+                if (results.Count == 0) UpdateEmptyListText();
             }
 
             Color listSurface = EventPresentation.GetSurfaceColor(this, TimerList.Background);
@@ -309,7 +334,9 @@ namespace DaysCounter2
             await details.ShowDialog(this);
         }
 
-        private void TimerList_SelectionChanged(object? sender, SelectionChangedEventArgs e)
+        private void TimerList_SelectionChanged(object? sender, SelectionChangedEventArgs e) => UpdateSelectionButtons();
+
+        private void UpdateSelectionButtons()
         {
             SyncButton.IsEnabled = workspaces?.Current.Activity != SyncActivity.Syncing && TimerList.SelectedItems?.Count is not > 1;
             if (TimerList.SelectedItems == null || TimerList.SelectedIndex == -1)
@@ -326,7 +353,6 @@ namespace DaysCounter2
                 {
                     EditButton.IsEnabled = true;
                     DeleteButton.Content = Lang.Resources.ui_delete;
-                    ExportButton.Content = Lang.Resources.ui_export;
                     UpdateExportButtonContent(1);
                 }
                 else
@@ -374,27 +400,23 @@ namespace DaysCounter2
         private async void SettingsButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
         {
             var previousMode = App.settings.updateMode;
+            var appearance = (App.settings.languageId, App.settings.windowFont);
             autoSync.EnterSettings();
             var old = workspaces.Current;
+            var previousEvents = events;
             SettingsWindow settingsWindow = new(workspaces);
-            await settingsWindow.ShowDialog(this);
-            if (old != workspaces.Current) SearchBox.Text = "";
-            DisplayWorkspace();
-            if (settingsWindow.savedSettings)
+            bool saved = await settingsWindow.ShowDialog<bool>(this);
+            if (saved && appearance != (App.settings.languageId, App.settings.windowFont) && App.Current is App app)
             {
-                if (settingsWindow.languageModified)
-                {
-                    var msgbox = MessageBoxManager.GetMessageBoxStandard(Lang.Resources.ui_settings_language_title, Lang.Resources.ui_settings_language,
-                        MsBox.Avalonia.Enums.ButtonEnum.Ok);
-                    await msgbox.ShowWindowDialogAsync(this);
-                }
-                if (settingsWindow.fontModified)
-                {
-                    var msgbox = MessageBoxManager.GetMessageBoxStandard(Lang.Resources.ui_settings_font_title, Lang.Resources.ui_settings_font,
-                        MsBox.Avalonia.Enums.ButtonEnum.Ok);
-                    await msgbox.ShowWindowDialogAsync(this);
-                }
+                app.ApplyAppearance();
+                ApplyLanguage();
             }
+            if (old != workspaces.Current || previousEvents != events)
+            {
+                if (old != workspaces.Current) SearchBox.Clear();
+                DisplayWorkspace();
+            }
+            else if (saved) RefreshWindow(DateTimeOffset.Now, refreshPaused: true);
             autoSync.Activate(workspaces.Current);
             if (previousMode != App.settings.updateMode) StartUpdateCheck();
         }

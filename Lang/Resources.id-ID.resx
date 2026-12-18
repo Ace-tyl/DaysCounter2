@@ -215,88 +215,106 @@ Pulau Baker, Pulau Howland</value>
   <data name="timeZone_neg1100" xml:space="preserve">
     <value>Samoa Amerika, Pulau Jarvis, Karang Kingman, Atol Midway, Niue, Atol Palmyra</value>
   </data>
+  <data name="timeZone_neg1040" xml:space="preserve">
+    <value>Dahulu digunakan di: Kiribati (Pulau Kiritimati)</value>
+  </data>
+  <data name="timeZone_neg1030" xml:space="preserve">
+    <value>Dahulu digunakan di: Kepulauan Cook</value>
+  </data>
   <data name="timeZone_neg1000" xml:space="preserve">
-    <value>Kepulauan Cook, Polinesia Prancis (sebagian besar), Atol Johnston, Amerika Serikat (Hawaii);
-Amerika Serikat (Kepulauan Andreanof, Kepulauan Empat Gunung, Kepulauan Near, Kepulauan Rat) (waktu standar)</value>
+    <value>Kepulauan Cook, sebagian besar Polinesia Prancis, Atol Johnston, Amerika Serikat (Hawaii);
+Waktu standar: Amerika Serikat (Kepulauan Andreanof, Kepulauan Empat Gunung, Kepulauan Near, Kepulauan Rat)</value>
   </data>
   <data name="timeZone_neg0930" xml:space="preserve">
     <value>Polinesia Prancis (Kepulauan Marquesas)</value>
   </data>
   <data name="timeZone_neg0900" xml:space="preserve">
     <value>Polinesia Prancis (Kepulauan Gambier);
-Amerika Serikat (sebagian besar Alaska) (waktu standar);
-Amerika Serikat (Kepulauan Andreanof, Kepulauan Empat Gunung, Kepulauan Near, Kepulauan Rat) (waktu musim panas)</value>
+Waktu standar: Amerika Serikat (sebagian besar Alaska);
+Waktu musim panas: Amerika Serikat (Kepulauan Andreanof, Kepulauan Empat Gunung, Kepulauan Near, Kepulauan Rat)</value>
+  </data>
+  <data name="timeZone_neg0830" xml:space="preserve">
+    <value>Dahulu digunakan di: Kepulauan Pitcairn</value>
   </data>
   <data name="timeZone_neg0800" xml:space="preserve">
     <value>Pulau Clipperton, Kepulauan Pitcairn;
-Kanada (sebagian besar British Columbia), Meksiko (Baja California), Amerika Serikat (California, Idaho utara, sebagian besar Nevada, sebagian besar Oregon, Washington) (waktu standar);
-Amerika Serikat (sebagian besar Alaska) (waktu musim panas)</value>
+Waktu standar: Meksiko (Baja California), Amerika Serikat (California, Idaho utara, sebagian besar Nevada, sebagian besar Oregon, Washington);
+Waktu musim panas: Amerika Serikat (sebagian besar Alaska)</value>
   </data>
   <data name="timeZone_neg0700" xml:space="preserve">
-    <value>Kanada (British Columbia timur laut, Yukon), Meksiko (Baja California Sur, sebagian besar Nayarit, Sinaloa, Sonora), Amerika Serikat (sebagian besar Arizona);
-Kanada (Alberta, British Columbia tenggara, Wilayah Barat Laut, Nunavut barat, wilayah Lloydminster di Saskatchewan), Meksiko (perbatasan barat laut Chihuahua), Amerika Serikat (wilayah Navajo di Arizona, Colorado, sebagian besar Idaho, Kansas barat, Montana, Nebraska barat, New Mexico, perbatasan timur laut Nevada, Dakota Utara barat daya, Oregon timur, Dakota Selatan barat, Texas barat, Utah, Wyoming) (waktu standar);
-Kanada (sebagian besar British Columbia), Meksiko (Baja California), Amerika Serikat (California, Idaho utara, sebagian besar Nevada, sebagian besar Oregon, Washington) (waktu musim panas)</value>
+    <value>Kanada (sebagian besar British Columbia, Yukon), Meksiko (Baja California Sur, sebagian besar Nayarit, Sinaloa, Sonora), Amerika Serikat (sebagian besar Arizona);
+Waktu standar: Kanada (Nunavut barat), Meksiko (perbatasan barat laut Chihuahua), Amerika Serikat (wilayah Navajo di Arizona, Colorado, sebagian besar Idaho, Kansas barat, Montana, Nebraska barat, New Mexico, perbatasan timur laut Nevada, Dakota Utara barat daya, Oregon timur, Dakota Selatan barat, Texas barat, Utah, Wyoming);
+Waktu musim panas: Meksiko (Baja California), Amerika Serikat (California, Idaho utara, sebagian besar Nevada, sebagian besar Oregon, Washington)</value>
   </data>
   <data name="timeZone_neg0600" xml:space="preserve">
-    <value>Belize, Kanada (sebagian besar Saskatchewan), Kosta Rika, Ekuador (Galápagos), El Salvador, Guatemala, Honduras, sebagian besar Meksiko, Nikaragua;
-Kanada (Manitoba, Nunavut tengah, Ontario barat), Cile (Pulau Paskah), perbatasan timur laut Meksiko, Amerika Serikat (Alabama, Arkansas, Florida barat laut, Illinois, Indiana barat laut dan barat daya, Iowa, sebagian besar Kansas, Kentucky barat, Louisiana, perbatasan barat laut Michigan, Minnesota, Mississippi, Missouri, sebagian besar Nebraska, sebagian besar Dakota Utara, Oklahoma, sebagian besar Dakota Selatan, sebagian besar Tennessee, sebagian besar Texas, Wisconsin) (waktu standar);
-Kanada (Alberta, British Columbia tenggara, Wilayah Barat Laut, Nunavut barat, wilayah Lloydminster di Saskatchewan), Meksiko (perbatasan barat laut Chihuahua), Amerika Serikat (wilayah Navajo di Arizona, Colorado, sebagian besar Idaho, Kansas barat, Montana, Nebraska barat, New Mexico, perbatasan timur laut Nevada, Dakota Utara barat daya, Oregon timur, Dakota Selatan barat, Texas barat, Utah, Wyoming) (waktu musim panas)</value>
+    <value>Belize, Kanada (Alberta, sebagian wilayah tenggara British Columbia, Wilayah Barat Laut, Saskatchewan), Kosta Rika, Ekuador (Galápagos), El Salvador, Guatemala, Honduras, sebagian besar Meksiko, Nikaragua;
+Waktu standar: Kanada (Nunavut tengah), Cile (Pulau Paskah), Meksiko (perbatasan timur laut), Amerika Serikat (Alabama, Arkansas, Florida barat laut, Illinois, Indiana barat laut dan barat daya, Iowa, sebagian besar Kansas, Kentucky barat, Louisiana, perbatasan barat laut Michigan, Minnesota, Mississippi, Missouri, sebagian besar Nebraska, sebagian besar Dakota Utara, Oklahoma, sebagian besar Dakota Selatan, sebagian besar Tennessee, sebagian besar Texas, Wisconsin);
+Waktu musim panas: Kanada (Nunavut barat), Meksiko (perbatasan barat laut Chihuahua), Amerika Serikat (wilayah Navajo di Arizona, Colorado, sebagian besar Idaho, Kansas barat, Montana, Nebraska barat, New Mexico, perbatasan timur laut Nevada, Dakota Utara barat daya, Oregon timur, Dakota Selatan barat, Texas barat, Utah, Wyoming)</value>
   </data>
   <data name="timeZone_neg0500" xml:space="preserve">
-    <value>Brasil (Acre, Amazonas barat daya), Kanada (Atikokan, Mishkeegogamang, Pulau Southampton), Kepulauan Cayman, Kolombia, sebagian besar Ekuador, Jamaika, Meksiko (Quintana Roo), Pulau Navassa, Panama, Peru;
-Bahama, Kanada (Nunavut timur, sebagian besar Ontario, sebagian besar Quebec), Kuba, Haiti, Kepulauan Turks dan Caicos, Amerika Serikat (Connecticut, Delaware, Distrik Columbia, sebagian besar Florida, Georgia, sebagian besar Indiana, Kentucky timur, Maine, Maryland, Massachusetts, sebagian besar Michigan, New Hampshire, New Jersey, New York, Carolina Utara, Ohio, Pennsylvania, Rhode Island, Carolina Selatan, Tennessee timur, Vermont, Virginia, Virginia Barat) (waktu standar);
-Kanada (Manitoba, Nunavut tengah, Ontario barat), Cile (Pulau Paskah), perbatasan timur laut Meksiko, Amerika Serikat (Alabama, Arkansas, Florida barat laut, Illinois, Indiana barat laut dan barat daya, Iowa, sebagian besar Kansas, Kentucky barat, Louisiana, perbatasan barat laut Michigan, Minnesota, Mississippi, Missouri, sebagian besar Nebraska, sebagian besar Dakota Utara, Oklahoma, sebagian besar Dakota Selatan, sebagian besar Tennessee, sebagian besar Texas, Wisconsin) (waktu musim panas)</value>
+    <value>Brasil (Acre, Amazonas barat daya), Kanada (Manitoba, Ontario di sebelah barat 90° BB, Pulau Southampton), Kepulauan Cayman, Kolombia, sebagian besar Ekuador, Jamaika, Meksiko (Quintana Roo), Pulau Navassa, Panama, Peru;
+Waktu standar: Bahama, Kanada (Nunavut timur, sebagian besar Ontario, sebagian besar Quebec), Kuba, Haiti, Kepulauan Turks dan Caicos, Amerika Serikat (Connecticut, Delaware, Distrik Columbia, sebagian besar Florida, Georgia, sebagian besar Indiana, Kentucky timur, Maine, Maryland, Massachusetts, sebagian besar Michigan, New Hampshire, New Jersey, New York, Carolina Utara, Ohio, Pennsylvania, Rhode Island, Carolina Selatan, Tennessee timur, Vermont, Virginia, Virginia Barat);
+Waktu musim panas: Kanada (Nunavut tengah), Cile (Pulau Paskah), Meksiko (perbatasan timur laut), Amerika Serikat (Alabama, Arkansas, Florida barat laut, Illinois, Indiana barat laut dan barat daya, Iowa, sebagian besar Kansas, Kentucky barat, Louisiana, perbatasan barat laut Michigan, Minnesota, Mississippi, Missouri, sebagian besar Nebraska, sebagian besar Dakota Utara, Oklahoma, sebagian besar Dakota Selatan, sebagian besar Tennessee, sebagian besar Texas, Wisconsin)</value>
+  </data>
+  <data name="timeZone_neg0430" xml:space="preserve">
+    <value>Dahulu digunakan di: Republik Dominika, Venezuela</value>
   </data>
   <data name="timeZone_neg0400" xml:space="preserve">
     <value>Anguilla, Antigua dan Barbuda, Aruba, Barbados, Bolivia, Brasil (sebagian besar Amazonas, Mato Grosso, Mato Grosso do Sul, Rondônia, Roraima), Kepulauan Virgin Britania Raya, Kanada (Quebec timur), Belanda Karibia, Curaçao, Dominika, Republik Dominika, Grenada, Guadeloupe, Guyana, Martinik, Montserrat, Puerto Riko, Saint Barthélemy, Saint Kitts dan Nevis, Saint Lucia, Saint Martin, Saint Vincent dan Grenadine, Sint Maarten, Trinidad dan Tobago, Kepulauan Virgin Amerika Serikat, Venezuela;
-Bermuda, Kanada (sebagian besar Labrador, New Brunswick, Nova Scotia, Pulau Prince Edward), sebagian besar Cile, Greenland (Pangkalan Antariksa Pituffik) (waktu standar);
-Bahama, Kanada (Nunavut timur, sebagian besar Ontario, sebagian besar Quebec), Kuba, Haiti, Kepulauan Turks dan Caicos, Amerika Serikat (Connecticut, Delaware, Distrik Columbia, sebagian besar Florida, Georgia, sebagian besar Indiana, Kentucky timur, Maine, Maryland, Massachusetts, sebagian besar Michigan, New Hampshire, New Jersey, New York, Carolina Utara, Ohio, Pennsylvania, Rhode Island, Carolina Selatan, Tennessee timur, Vermont, Virginia, Virginia Barat) (waktu musim panas)</value>
+Waktu standar: Bermuda, Kanada (sebagian besar Labrador, New Brunswick, Nova Scotia, Pulau Prince Edward), sebagian besar Cile, Greenland (Pangkalan Antariksa Pituffik);
+Waktu musim panas: Bahama, Kanada (Nunavut timur, sebagian besar Ontario, sebagian besar Quebec), Kuba, Haiti, Kepulauan Turks dan Caicos, Amerika Serikat (Connecticut, Delaware, Distrik Columbia, sebagian besar Florida, Georgia, sebagian besar Indiana, Kentucky timur, Maine, Maryland, Massachusetts, sebagian besar Michigan, New Hampshire, New Jersey, New York, Carolina Utara, Ohio, Pennsylvania, Rhode Island, Carolina Selatan, Tennessee timur, Vermont, Virginia, Virginia Barat)</value>
+  </data>
+  <data name="timeZone_neg0345" xml:space="preserve">
+    <value>Dahulu digunakan di: Guyana</value>
   </data>
   <data name="timeZone_neg0330" xml:space="preserve">
-    <value>Kanada (Newfoundland, Labrador tenggara) (waktu standar)</value>
+    <value>Waktu standar: Kanada (Newfoundland, Labrador tenggara)</value>
   </data>
   <data name="timeZone_neg0300" xml:space="preserve">
     <value>Argentina, sebagian besar Brasil, Cile (Aysén, Magallanes), Kepulauan Falkland, Guyana Prancis, Paraguay, Suriname, Uruguay;
-Saint Pierre dan Miquelon (waktu standar);
-Bermuda, Kanada (sebagian besar Labrador, New Brunswick, Nova Scotia, Pulau Prince Edward), sebagian besar Cile, Greenland (Pangkalan Antariksa Pituffik) (waktu musim panas)</value>
+Waktu standar: Saint Pierre dan Miquelon;
+Waktu musim panas: Bermuda, Kanada (sebagian besar Labrador, New Brunswick, Nova Scotia, Pulau Prince Edward), sebagian besar Cile, Greenland (Pangkalan Antariksa Pituffik)</value>
   </data>
   <data name="timeZone_neg0230" xml:space="preserve">
-    <value>Kanada (Newfoundland, Labrador tenggara) (waktu musim panas)</value>
+    <value>Waktu musim panas: Kanada (Newfoundland, Labrador tenggara)</value>
   </data>
   <data name="timeZone_neg0200" xml:space="preserve">
     <value>Brasil (Fernando de Noronha), Georgia Selatan dan Kepulauan Sandwich Selatan;
-Sebagian besar Greenland (waktu standar);
-Saint Pierre dan Miquelon (waktu musim panas)</value>
+Waktu standar: Sebagian besar Greenland;
+Waktu musim panas: Saint Pierre dan Miquelon</value>
+  </data>
+  <data name="timeZone_neg0130" xml:space="preserve">
+    <value>Dahulu digunakan di: Kanada (Newfoundland), Uruguay</value>
   </data>
   <data name="timeZone_neg0100" xml:space="preserve">
     <value>Tanjung Verde;
-Portugal (Azores) (waktu standar);
-Sebagian besar Greenland (waktu musim panas)</value>
+Waktu standar: Portugal (Azores);
+Waktu musim panas: Sebagian besar Greenland</value>
   </data>
   <data name="timeZone_pos0000" xml:space="preserve">
-    <value>Burkina Faso, Gambia, Ghana, Greenland (pesisir timur taman nasional), Guinea, Guinea-Bissau, Islandia, Pantai Gading, Liberia, Mali, Mauritania, Saint Helena, Ascension dan Tristan da Cunha, Senegal, Sierra Leone, São Tomé dan Príncipe, Togo;
-Kepulauan Faroe, Guernsey, Irlandia, Pulau Man, Jersey, sebagian besar Portugal, Spanyol (Kepulauan Canaria), Britania Raya (waktu standar);
-Portugal (Azores) (waktu musim panas)</value>
+    <value>Burkina Faso, Gambia, Ghana, Greenland (pesisir timur taman nasional), Guinea, Guinea-Bissau, Islandia, Pantai Gading, Liberia, Mali, Mauritania, Maroko, Saint Helena, Ascension dan Tristan da Cunha, Senegal, Sierra Leone, São Tomé dan Príncipe, Togo, Sahara Barat;
+Waktu standar: Kepulauan Faroe, Guernsey, Irlandia, Pulau Man, Jersey, sebagian besar Portugal, Spanyol (Kepulauan Canaria), Britania Raya;
+Waktu musim panas: Portugal (Azores)</value>
   </data>
   <data name="timeZone_pos0048" xml:space="preserve">
-    <value>Kerajaan Elleore (waktu standar)</value>
+    <value>Waktu standar: Kerajaan Elleore</value>
   </data>
   <data name="timeZone_pos0100" xml:space="preserve">
-    <value>Aljazair, Angola, Benin, Kamerun, Republik Afrika Tengah, Chad, Republik Kongo, Republik Demokratik Kongo (Équateur, Kinshasa, Kongo Tengah, Kwango, Kwilu, Mai-Ndombe, Mongala, Nord-Ubangi, Sud-Ubangi, Tshuapa), Guinea Khatulistiwa, Gabon, Maroko, Niger, Nigeria, Tunisia;
-Albania, Andorra, Austria, Belgia, Bosnia dan Herzegovina, Kroasia, Ceko, Denmark, Prancis metropolitan, Jerman, Gibraltar, Hungaria, Italia, Liechtenstein, Luksemburg, Malta, Monako, Montenegro, Belanda (bagian Eropa), Makedonia Utara, Norwegia, Polandia, San Marino, Serbia, Slowakia, Slovenia, sebagian besar Spanyol, Swedia, Swiss, Vatikan (waktu standar);
-Kepulauan Faroe, Guernsey, Irlandia, Pulau Man, Jersey, sebagian besar Portugal, Spanyol (Kepulauan Canaria), Britania Raya (waktu musim panas)</value>
+    <value>Aljazair, Angola, Benin, Kamerun, Republik Afrika Tengah, Chad, Republik Kongo, Republik Demokratik Kongo (Équateur, Kinshasa, Kongo Tengah, Kwango, Kwilu, Mai-Ndombe, Mongala, Nord-Ubangi, Sud-Ubangi, Tshuapa), Guinea Khatulistiwa, Gabon, Niger, Nigeria, Tunisia;
+Waktu standar: Albania, Andorra, Austria, Belgia, Bosnia dan Herzegovina, Kroasia, Ceko, Denmark, Prancis metropolitan, Jerman, Gibraltar, Hungaria, Italia, Liechtenstein, Luksemburg, Malta, Monako, Montenegro, Belanda (bagian Eropa), Makedonia Utara, Norwegia, Polandia, San Marino, Serbia, Slowakia, Slovenia, sebagian besar Spanyol, Swedia, Swiss, Vatikan;
+Waktu musim panas: Kepulauan Faroe, Guernsey, Irlandia, Pulau Man, Jersey, sebagian besar Portugal, Spanyol (Kepulauan Canaria), Britania Raya</value>
   </data>
   <data name="timeZone_pos0148" xml:space="preserve">
-    <value>Kerajaan Elleore (waktu musim panas)</value>
+    <value>Waktu musim panas: Kerajaan Elleore</value>
   </data>
   <data name="timeZone_pos0200" xml:space="preserve">
     <value>Botswana, Burundi, sebagian besar Republik Demokratik Kongo, Eswatini, Lesotho, Libia, Malawi, Mozambik, Namibia, Rusia (Kaliningrad), Rwanda, sebagian besar Afrika Selatan, Sudan Selatan, Sudan, Zambia, Zimbabwe;
-Akrotiri dan Dhekelia, Bulgaria, Siprus, Mesir, Estonia, Finlandia, Yunani, Israel, Latvia, Lebanon, Lituania, Moldova, Palestina, Rumania, sebagian besar Ukraina (waktu standar);
-Albania, Andorra, Austria, Belgia, Bosnia dan Herzegovina, Kroasia, Ceko, Denmark, Prancis metropolitan, Jerman, Gibraltar, Hungaria, Italia, Liechtenstein, Luksemburg, Malta, Monako, Montenegro, Belanda (bagian Eropa), Makedonia Utara, Norwegia, Polandia, San Marino, Serbia, Slowakia, Slovenia, sebagian besar Spanyol, Swedia, Swiss, Vatikan (waktu musim panas)</value>
+Waktu standar: Akrotiri dan Dhekelia, Bulgaria, Siprus, Mesir, Estonia, Finlandia, Yunani, Israel, Latvia, Lebanon, Lituania, Moldova, Palestina, Rumania, sebagian besar Ukraina;
+Waktu musim panas: Albania, Andorra, Austria, Belgia, Bosnia dan Herzegovina, Kroasia, Ceko, Denmark, Prancis metropolitan, Jerman, Gibraltar, Hungaria, Italia, Liechtenstein, Luksemburg, Malta, Monako, Montenegro, Belanda (bagian Eropa), Makedonia Utara, Norwegia, Polandia, San Marino, Serbia, Slowakia, Slovenia, sebagian besar Spanyol, Swedia, Swiss, Vatikan</value>
   </data>
   <data name="timeZone_pos0300" xml:space="preserve">
     <value>Bahrain, Belarus, Komoro, Jibuti, Eritrea, Etiopia, Wilayah Selatan dan Antarktika Prancis (Kepulauan Tersebar), Irak, Yordania, Kenya, Kuwait, Madagaskar, Mayotte, Qatar, Rusia (sebagian besar wilayah Eropa), Arab Saudi, Somalia, Afrika Selatan (Kepulauan Prince Edward), Suriah, Tanzania, Turki, Uganda, Ukraina (wilayah pendudukan), Yaman;
-Akrotiri dan Dhekelia, Bulgaria, Siprus, Mesir, Estonia, Finlandia, Yunani, Israel, Latvia, Lebanon, Lituania, Moldova, Palestina, Rumania, sebagian besar Ukraina (waktu musim panas)</value>
+Waktu musim panas: Akrotiri dan Dhekelia, Bulgaria, Siprus, Mesir, Estonia, Finlandia, Yunani, Israel, Latvia, Lebanon, Lituania, Moldova, Palestina, Rumania, sebagian besar Ukraina</value>
   </data>
   <data name="timeZone_pos0330" xml:space="preserve">
     <value>Iran</value>
@@ -325,8 +343,14 @@ Akrotiri dan Dhekelia, Bulgaria, Siprus, Mesir, Estonia, Finlandia, Yunani, Isra
   <data name="timeZone_pos0700" xml:space="preserve">
     <value>Kamboja, Pulau Natal, Indonesia (Sumatra, Jawa, Kalimantan Barat, Kalimantan Tengah), Laos, Mongolia (Bayan-Ölgii, Khovd, Uvs), Rusia (Krai Altai, Republik Altai, Kemerovo, Khakassia, Krasnoyarsk, Novosibirsk, Tomsk, Tuva), Thailand, Vietnam</value>
   </data>
+  <data name="timeZone_pos0730" xml:space="preserve">
+    <value>Dahulu digunakan di: Semenanjung Malaysia, Singapura</value>
+  </data>
   <data name="timeZone_pos0800" xml:space="preserve">
     <value>Australia (Australia Barat), Brunei, Tiongkok, Indonesia (Kalimantan Selatan, Kalimantan Timur, Kalimantan Utara, Sulawesi, Kepulauan Sunda Kecil), Malaysia, sebagian besar Mongolia, Filipina, Rusia (Buryatia, Irkutsk), Singapura</value>
+  </data>
+  <data name="timeZone_pos0830" xml:space="preserve">
+    <value>Dahulu digunakan di: Korea Utara</value>
   </data>
   <data name="timeZone_pos0845" xml:space="preserve">
     <value>Australia (Eucla)</value>
@@ -336,35 +360,44 @@ Akrotiri dan Dhekelia, Bulgaria, Siprus, Mesir, Estonia, Finlandia, Yunani, Isra
   </data>
   <data name="timeZone_pos0930" xml:space="preserve">
     <value>Australia (Wilayah Utara);
-Australia (Australia Selatan, County Yancowinna) (waktu standar)</value>
+Waktu standar: Australia (Australia Selatan, County Yancowinna)</value>
+  </data>
+  <data name="timeZone_pos0945" xml:space="preserve">
+    <value>Dahulu digunakan di: Australia (Eucla)</value>
   </data>
   <data name="timeZone_pos1000" xml:space="preserve">
     <value>Australia (Queensland), Guam, Mikronesia (Chuuk, Yap), Kepulauan Mariana Utara, sebagian besar Papua Nugini, Rusia (Oblast Otonom Yahudi, Khabarovsk, Primorsky, Sakha tengah bagian timur);
-Australia (Wilayah Ibu Kota Australia, Wilayah Teluk Jervis, sebagian besar New South Wales, Tasmania, Victoria) (waktu standar)</value>
+Waktu standar: Australia (Wilayah Ibu Kota Australia, Wilayah Teluk Jervis, sebagian besar New South Wales, Tasmania, Victoria)</value>
   </data>
   <data name="timeZone_pos1030" xml:space="preserve">
-    <value>Australia (Pulau Lord Howe) (waktu standar);
-Australia (Australia Selatan, County Yancowinna) (waktu musim panas)</value>
+    <value>Waktu standar: Australia (Pulau Lord Howe);
+Waktu musim panas: Australia (Australia Selatan, County Yancowinna)</value>
   </data>
   <data name="timeZone_pos1100" xml:space="preserve">
     <value>Mikronesia (Kosrae, Pohnpei), Kaledonia Baru, Papua Nugini (Bougainville), Rusia (Magadan, Sakha timur, Sakhalin), Kepulauan Solomon, Vanuatu;
-Pulau Norfolk (waktu standar);
-Australia (Wilayah Ibu Kota Australia, Wilayah Teluk Jervis, Pulau Lord Howe, sebagian besar New South Wales, Tasmania, Victoria) (waktu musim panas)</value>
+Waktu standar: Pulau Norfolk;
+Waktu musim panas: Australia (Wilayah Ibu Kota Australia, Wilayah Teluk Jervis, Pulau Lord Howe, sebagian besar New South Wales, Tasmania, Victoria)</value>
+  </data>
+  <data name="timeZone_pos1130" xml:space="preserve">
+    <value>Dahulu digunakan di: Australia (Pulau Lord Howe), Nauru, Pulau Norfolk</value>
   </data>
   <data name="timeZone_pos1200" xml:space="preserve">
     <value>Fiji, Kiribati (Kepulauan Gilbert), Kepulauan Marshall, Nauru, Rusia (Chukotka, Kamchatka), Tuvalu, Pulau Wake, Wallis dan Futuna;
-Sebagian besar Selandia Baru (waktu standar);
-Pulau Norfolk (waktu musim panas)</value>
+Waktu standar: Sebagian besar Selandia Baru;
+Waktu musim panas: Pulau Norfolk</value>
+  </data>
+  <data name="timeZone_pos1230" xml:space="preserve">
+    <value>Dahulu digunakan di: Pulau Norfolk</value>
   </data>
   <data name="timeZone_pos1245" xml:space="preserve">
-    <value>Selandia Baru (Kepulauan Chatham) (waktu standar)</value>
+    <value>Waktu standar: Selandia Baru (Kepulauan Chatham)</value>
   </data>
   <data name="timeZone_pos1300" xml:space="preserve">
     <value>Kiribati (Kepulauan Phoenix), Samoa, Tokelau, Tonga;
-Sebagian besar Selandia Baru (waktu musim panas)</value>
+Waktu musim panas: Sebagian besar Selandia Baru</value>
   </data>
   <data name="timeZone_pos1345" xml:space="preserve">
-    <value>Selandia Baru (Kepulauan Chatham) (waktu musim panas)</value>
+    <value>Waktu musim panas: Selandia Baru (Kepulauan Chatham)</value>
   </data>
   <data name="timeZone_pos1400" xml:space="preserve">
     <value>Kiribati (Kepulauan Line)</value>
@@ -374,12 +407,6 @@ Sebagian besar Selandia Baru (waktu musim panas)</value>
   </data>
   <data name="settings_save" xml:space="preserve">
     <value>Simpan pengaturan</value>
-  </data>
-  <data name="ui_settings_language" xml:space="preserve">
-    <value>Perubahan bahasa akan berlaku setelah aplikasi dimulai ulang.</value>
-  </data>
-  <data name="ui_settings_language_title" xml:space="preserve">
-    <value>Bahasa diubah</value>
   </data>
   <data name="ui_search" xml:space="preserve">
     <value>Cari...</value>
@@ -431,12 +458,6 @@ Sebagian besar Selandia Baru (waktu musim panas)</value>
   </data>
   <data name="settings_font_default" xml:space="preserve">
     <value>Font bawaan</value>
-  </data>
-  <data name="ui_settings_font" xml:space="preserve">
-    <value>Perubahan font akan berlaku setelah aplikasi dimulai ulang.</value>
-  </data>
-  <data name="ui_settings_font_title" xml:space="preserve">
-    <value>Font diubah</value>
   </data>
   <data name="ui_delete_warn_multi" xml:space="preserve">
     <value>Hapus {0} acara ini?
