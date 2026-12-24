@@ -429,8 +429,215 @@
   <data name="settings_dateTimeFormat" xml:space="preserve">
     <value>日期同時間格式</value>
   </data>
-  <data name="settings_dateTimeFormat_helpUrl" xml:space="preserve">
-    <value>https://learn.microsoft.com/zh-hk/dotnet/standard/base-types/custom-date-and-time-format-strings</value>
+  <data name="formatHelp_unused" xml:space="preserve">
+    <value>呢個曆法唔用干支</value>
+  </data>
+  <data name="formatHelp_empty" xml:space="preserve">
+    <value>唔顯示</value>
+  </data>
+  <data name="formatHelp_padded" xml:space="preserve">
+    <value>唔夠兩位就喺前面補零</value>
+  </data>
+  <data name="formatHelp_lunarNote" xml:space="preserve">
+    <value>農曆閏月會自動加上「閏」字。用中文、日文或者韓文顯示農曆嗰陣，MMM 同 MMMM 顯示月份名，D 同 DD 顯示日名，F 會一齊顯示農曆年份同干支。用其他語言或者曆法嗰陣，D 同 DD 分別同 d、dd 一樣。</value>
+  </data>
+  <data name="formatHelp_timeNote" xml:space="preserve">
+    <value>H 用 24 小時制，h 用 12 小時制，tt 顯示上午或者下午。mm 係分鐘，ss 係秒，fff 係毫秒。zzz 顯示 UTC 時差。</value>
+  </data>
+  <data name="formatHelp_literalNote" xml:space="preserve">
+    <value>用單引號括住固定文字，反斜線可以令下一個字元照原樣顯示。單獨用一個自訂欄位嗰陣，喺前面加 %，例如 %M 代表月份，%Y 代表紀元內嘅年份。</value>
+  </data>
+  <data name="formatHelp_specialNote" xml:space="preserve">
+    <value>s、O、u 同 R 用公曆格式。u、R 同 U 顯示協調世界時。</value>
+  </data>
+  <data name="formatHelp_specifier" xml:space="preserve">
+    <value>格式</value>
+  </data>
+  <data name="formatHelp_description" xml:space="preserve">
+    <value>用法</value>
+  </data>
+  <data name="formatHelp_example" xml:space="preserve">
+    <value>例子</value>
+  </data>
+  <data name="formatHelp_reference" xml:space="preserve">
+    <value>例子用嘅公曆日期</value>
+  </data>
+  <data name="formatHelp_standard" xml:space="preserve">
+    <value>標準格式</value>
+  </data>
+  <data name="formatHelp_standalone" xml:space="preserve">
+    <value>單獨輸入一個英文字母。大寫同細寫顯示出嚟嘅結果可能唔同。</value>
+  </data>
+  <data name="formatHelp_custom" xml:space="preserve">
+    <value>自訂日期欄位</value>
+  </data>
+  <data name="formatHelp_combine" xml:space="preserve">
+    <value>單獨用一個字母做自訂欄位嗰陣，喺前面加 %。幾個欄位一齊用就唔使加 %。例如 %M 淨係顯示月份，MM-dd 就顯示月份同日子。</value>
+  </data>
+  <data name="formatHelp_clock" xml:space="preserve">
+    <value>時間同時差</value>
+  </data>
+  <data name="formatHelp_patterns" xml:space="preserve">
+    <value>組合欄位同加入文字</value>
+  </data>
+  <data name="formatHelp_shortDate" xml:space="preserve">
+    <value>短日期</value>
+  </data>
+  <data name="formatHelp_longDate" xml:space="preserve">
+    <value>長日期</value>
+  </data>
+  <data name="formatHelp_fullShort" xml:space="preserve">
+    <value>長日期同短時間</value>
+  </data>
+  <data name="formatHelp_full" xml:space="preserve">
+    <value>長日期同長時間</value>
+  </data>
+  <data name="formatHelp_lunarFull" xml:space="preserve">
+    <value>農曆年份、干支、月日、星期同時間</value>
+  </data>
+  <data name="formatHelp_shortShort" xml:space="preserve">
+    <value>短日期同短時間</value>
+  </data>
+  <data name="formatHelp_shortLong" xml:space="preserve">
+    <value>短日期同長時間</value>
+  </data>
+  <data name="formatHelp_monthDay" xml:space="preserve">
+    <value>月份同日子</value>
+  </data>
+  <data name="formatHelp_yearMonth" xml:space="preserve">
+    <value>年份同月份</value>
+  </data>
+  <data name="formatHelp_shortTime" xml:space="preserve">
+    <value>短時間</value>
+  </data>
+  <data name="formatHelp_longTime" xml:space="preserve">
+    <value>長時間</value>
+  </data>
+  <data name="formatHelp_roundTrip" xml:space="preserve">
+    <value>公曆日期同時間，連秒嘅小數部分同時區（ISO 8601）</value>
+  </data>
+  <data name="formatHelp_rfc" xml:space="preserve">
+    <value>用 UTC 顯示嘅公曆日期同時間（RFC 1123）</value>
+  </data>
+  <data name="formatHelp_sortable" xml:space="preserve">
+    <value>方便排序嘅公曆日期同時間</value>
+  </data>
+  <data name="formatHelp_universal" xml:space="preserve">
+    <value>方便排序嘅公曆日期同時間（UTC）</value>
+  </data>
+  <data name="formatHelp_universalFull" xml:space="preserve">
+    <value>完整嘅公曆日期同時間（UTC）</value>
+  </data>
+  <data name="formatHelp_yearShort" xml:space="preserve">
+    <value>年份最後兩位數字</value>
+  </data>
+  <data name="formatHelp_yearShortPadded" xml:space="preserve">
+    <value>年份最後兩位數字，唔夠兩位就喺前面補零</value>
+  </data>
+  <data name="formatHelp_year" xml:space="preserve">
+    <value>帶正負號嘅年份。1 年嘅上一年係 0 年。</value>
+  </data>
+  <data name="formatHelp_eraYear" xml:space="preserve">
+    <value>紀元內嘅年份，由 1 開始計</value>
+  </data>
+  <data name="formatHelp_era" xml:space="preserve">
+    <value>紀元名</value>
+  </data>
+  <data name="formatHelp_numberMonth" xml:space="preserve">
+    <value>月份數字</value>
+  </data>
+  <data name="formatHelp_numberMonthPadded" xml:space="preserve">
+    <value>兩位數字嘅月份</value>
+  </data>
+  <data name="formatHelp_monthShort" xml:space="preserve">
+    <value>月份簡稱</value>
+  </data>
+  <data name="formatHelp_month" xml:space="preserve">
+    <value>月份全名</value>
+  </data>
+  <data name="formatHelp_lunarMonth" xml:space="preserve">
+    <value>農曆月份，逢閏月會加「閏」字</value>
+  </data>
+  <data name="formatHelp_hebrewMonth" xml:space="preserve">
+    <value>月份名。閏年有兩個阿達爾月。</value>
+  </data>
+  <data name="formatHelp_numberDay" xml:space="preserve">
+    <value>一個月入面嘅第幾日</value>
+  </data>
+  <data name="formatHelp_numberDayPadded" xml:space="preserve">
+    <value>用兩位數字顯示第幾日</value>
+  </data>
+  <data name="formatHelp_dayName" xml:space="preserve">
+    <value>傳統日名</value>
+  </data>
+  <data name="formatHelp_weekdayShort" xml:space="preserve">
+    <value>星期簡稱</value>
+  </data>
+  <data name="formatHelp_weekday" xml:space="preserve">
+    <value>星期全名</value>
+  </data>
+  <data name="formatHelp_stem" xml:space="preserve">
+    <value>嗰年嘅天干</value>
+  </data>
+  <data name="formatHelp_branch" xml:space="preserve">
+    <value>嗰年嘅地支</value>
+  </data>
+  <data name="formatHelp_cycle" xml:space="preserve">
+    <value>嗰年嘅干支</value>
+  </data>
+  <data name="formatHelp_zodiac" xml:space="preserve">
+    <value>嗰年嘅干支同生肖</value>
+  </data>
+  <data name="formatHelp_hour12" xml:space="preserve">
+    <value>鐘數（12 小時制）</value>
+  </data>
+  <data name="formatHelp_hour24" xml:space="preserve">
+    <value>鐘數（24 小時制）</value>
+  </data>
+  <data name="formatHelp_minute" xml:space="preserve">
+    <value>分鐘</value>
+  </data>
+  <data name="formatHelp_second" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="formatHelp_fraction" xml:space="preserve">
+    <value>秒嘅小數部分（1 至 7 位）</value>
+  </data>
+  <data name="formatHelp_fractionTrim" xml:space="preserve">
+    <value>秒嘅小數部分，會略過尾段嘅零</value>
+  </data>
+  <data name="formatHelp_period" xml:space="preserve">
+    <value>上午或者下午</value>
+  </data>
+  <data name="formatHelp_offset" xml:space="preserve">
+    <value>同 UTC 嘅時差（鐘數）</value>
+  </data>
+  <data name="formatHelp_offsetFull" xml:space="preserve">
+    <value>同 UTC 嘅時差（鐘數同分鐘）</value>
+  </data>
+  <data name="formatHelp_zone" xml:space="preserve">
+    <value>時區資料</value>
+  </data>
+  <data name="formatHelp_dateSeparator" xml:space="preserve">
+    <value>當地嘅日期分隔符號</value>
+  </data>
+  <data name="formatHelp_timeSeparator" xml:space="preserve">
+    <value>當地嘅時間分隔符號</value>
+  </data>
+  <data name="formatHelp_literal" xml:space="preserve">
+    <value>引號入面嘅文字會照原樣顯示</value>
+  </data>
+  <data name="formatHelp_escape" xml:space="preserve">
+    <value>反斜線後面嗰個字元會照原樣顯示</value>
+  </data>
+  <data name="formatHelp_default" xml:space="preserve">
+    <value>預設嘅日期同時間格式</value>
+  </data>
+  <data name="formatHelp_beforeEra" xml:space="preserve">
+    <value>紀元開始之前嘅年份</value>
+  </data>
+  <data name="formatHelp_leap" xml:space="preserve">
+    <value>閏月同日子</value>
   </data>
   <data name="color_title" xml:space="preserve">
     <value>顏色選擇器</value>
@@ -471,6 +678,30 @@
   </data>
   <data name="editor_calendar_lunisolar" xml:space="preserve">
     <value>中國農曆</value>
+  </data>
+  <data name="calendar_era_ah" xml:space="preserve">
+    <value>徙志後</value>
+  </data>
+  <data name="calendar_era_sh" xml:space="preserve">
+    <value>徙志後</value>
+  </data>
+  <data name="calendar_era_am" xml:space="preserve">
+    <value>創世後</value>
+  </data>
+  <data name="calendar_era_bc" xml:space="preserve">
+    <value>公元前</value>
+  </data>
+  <data name="calendar_era_bh" xml:space="preserve">
+    <value>徙志前</value>
+  </data>
+  <data name="calendar_era_before_am" xml:space="preserve">
+    <value>創世前</value>
+  </data>
+  <data name="calendar_zodiac_animals" xml:space="preserve">
+    <value>鼠|牛|虎|兔|龍|蛇|馬|羊|猴|雞|狗|豬</value>
+  </data>
+  <data name="calendar_leap_month" xml:space="preserve">
+    <value>閏{0}</value>
   </data>
   <data name="editor_month_leap" xml:space="preserve">
     <value>（閏 {0} 月）</value>
@@ -552,10 +783,16 @@
     <value>猶太曆</value>
   </data>
   <data name="editor_year_leap" xml:space="preserve">
-    <value>（閏年）</value>
+    <value>閏年</value>
+  </data>
+  <data name="editor_year_description" xml:space="preserve">
+    <value>（{0}）</value>
+  </data>
+  <data name="editor_year_description_before" xml:space="preserve">
+    <value>（{0}，{1} {2}）</value>
   </data>
   <data name="editor_year_common" xml:space="preserve">
-    <value>（平年）</value>
+    <value>平年</value>
   </data>
   <data name="ui_event_detail_close" xml:space="preserve">
     <value>關閉視窗</value>

@@ -1,17 +1,20 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Collections.Concurrent;
 
 namespace DaysCounter2.Utils.ChineseLunisolar
 {
-    internal class LunisolarDateTime
+    internal class LunisolarDateTime : IFormattable
     {
         // Month value: 1~12 indicats ordinary month, 101~112 indicates leap month
         public int year, month, day, hour, minute, second;
         public readonly int timeZoneDelta;
+
+        public override string ToString() => ToString(null, null);
+        public string ToString(string? format) => ToString(format, null);
+        public string ToString(IFormatProvider? provider) => ToString(null, provider);
+        public string ToString(string? format, IFormatProvider? provider) =>
+            CalendarDateFormatter.For(provider, DisplayCalendarTypes.ChineseLunisolar)
+                .Format(new CalendarDate(year, month, day, (long)Math.Floor(GetJulianDay() * 86400), timeZoneDelta), format);
 
         public LunisolarDateTime(int year, int month, int day, int hour = 0, int minute = 0, int second = 0,
             int? timeZoneDelta = null)
@@ -32,17 +35,9 @@ namespace DaysCounter2.Utils.ChineseLunisolar
         const int ChineseCalendarTimeZoneMinutes = 480;
         const double ChineseTimeOffset = ChineseCalendarTimeZoneMinutes / 1440.0;
 
-        // Zhongqi since previous Winter Solstice
-        static Dictionary<int, double[]> zhongqiCache = [];
-
         // Get 17 zhongqis from Winter Solstice
         static double[] ZhongqiSinceWinterSolstice(int year)
         {
-            if (zhongqiCache.ContainsKey(year))
-            {
-                return zhongqiCache[year];
-            }
-
             double[] zhongqi = new double[17];
             var lastYearSt = SolarTerm.LastYearSolarTerms(year);
 
@@ -60,7 +55,6 @@ namespace DaysCounter2.Utils.ChineseLunisolar
                 zhongqi[i / 2 + 3] = st[i] + ChineseTimeOffset;
             }
 
-            zhongqiCache.Add(year, zhongqi);
             return zhongqi;
         }
 
@@ -68,15 +62,20 @@ namespace DaysCounter2.Utils.ChineseLunisolar
         static double[] NewMoonPointsSinceMonth11(int year, double winterSolstice)
         {
             double[] newMoonPoints = new double[21];
-            double november = new MyDateTime(year - 1, 11, 1, timeZoneDelta: ChineseCalendarTimeZoneMinutes).GetJulianDay();
-            int kn = Astronomy.ReferenceLunarMonthNumber(november); // Index of new moon point before previous November
+            static int NovemberLunation(int y) => Astronomy.ReferenceLunarMonthNumber(
+                new MyDateTime(y, 11, 1, timeZoneDelta: ChineseCalendarTimeZoneMinutes).GetJulianDay());
+            int kn = NovemberLunation(year - 1);
+            int next = NovemberLunation(year);
 
             // Get 21 new moon points
             for (int i = 0; i < 21; i++)
             {
                 int k = kn + i;
                 newMoonPoints[i] = Astronomy.TrueNewMoon(k) + ChineseTimeOffset;
-                newMoonPoints[i] -= Astronomy.DeltaTDays(year, i - 1);
+                // Adjacent tables overlap. Use the same delta T for the same moon,
+                // or a near-midnight conjunction can land on two different dates.
+                newMoonPoints[i] -= k >= next ? Astronomy.DeltaTDays(year + 1, k - next - 1)
+                    : Astronomy.DeltaTDays(year, i - 1);
             }
 
             int begin = 0;
@@ -149,11 +148,17 @@ namespace DaysCounter2.Utils.ChineseLunisolar
             return new(year, nmonth);
         }
 
+        // Updating the clock or another event in the same year reuses the whole table.
+        private static readonly ConcurrentDictionary<int, Tuple<double[], double[], int[]>> YearTables = new();
+
+        static Tuple<double[], double[], int[]> LunarMonthInfo(int year) =>
+            YearTables.GetOrAdd(year, CalculateMonths);
+
         // Lunar Month Information
         // Item1: 17 Zhongqis from previous Winter Solstice
         // Item2: 17 New Moon Points from previous 11th month
         // Item3: Moon codes, larger than 100 indecates leap month
-        static Tuple<double[], double[], int[]> LunarMonthInfo(int year)
+        static Tuple<double[], double[], int[]> CalculateMonths(int year)
         {
             int[] monthCodes = new int[17];
             double[] zhongqis = ZhongqiSinceWinterSolstice(year);

@@ -11,17 +11,32 @@ namespace DaysCounter2.Utils
 
         internal static string FormatDateTime(DateTime dateTime, CultureInfo culture, string outOfRangeText, SettingsManager settings)
         {
+            return FormatDateTime(dateTime, 0, culture, outOfRangeText, settings);
+        }
+
+        private static string FormatDateTime(DateTime? dateTime, long julianSecond, CultureInfo culture,
+            string outOfRangeText, SettingsManager settings)
+        {
             var calendar = (DisplayCalendarTypes)settings.dateTimeCalendar;
             var formatter = CalendarDateFormatter.For(culture, calendar);
-            if (!formatter.InRange(dateTime)) return outOfRangeText;
+            string Format(string pattern) => dateTime.HasValue
+                ? formatter.Format(dateTime.Value, pattern)
+                : formatter.Format(CalendarDate.FromInstant(calendar, julianSecond,
+                    (int)TimeZoneInfo.Local.BaseUtcOffset.TotalMinutes), pattern);
+
             try
             {
-                return formatter.Format(dateTime, settings.dateTimeFormat);
+                try { return Format(settings.dateTimeFormat); }
+                catch (FormatException)
+                {
+                    settings.dateTimeFormat = DefaultDateTimeFormat;
+                    return Format(DefaultDateTimeFormat);
+                }
             }
-            catch (FormatException)
+            catch (Exception error) when (error is ArgumentOutOfRangeException or IndexOutOfRangeException or OverflowException)
             {
-                settings.dateTimeFormat = DefaultDateTimeFormat;
-                return formatter.Format(dateTime, DefaultDateTimeFormat);
+                // Some calendar algorithms have narrower limits than the stored instant.
+                return outOfRangeText;
             }
         }
 
@@ -35,9 +50,8 @@ namespace DaysCounter2.Utils
 
         internal static string GetDestinationText(long destinationJulian, CultureInfo culture, string outOfRangeText, SettingsManager settings)
         {
-            return Event.GetDestinationDateTime(destinationJulian) is DateTime destination
-                ? FormatDateTime(destination, culture, outOfRangeText, settings)
-                : outOfRangeText;
+            return FormatDateTime(Event.GetDestinationDateTime(destinationJulian), destinationJulian,
+                culture, outOfRangeText, settings);
         }
 
         internal static Color GetBackground(Event ev, long delta, SettingsManager settings)

@@ -2,10 +2,21 @@
 
 namespace DaysCounter2.Utils
 {
-    public class MyDateTime
+    public class MyDateTime : IFormattable
     {
         public int year, month, day, hour, minute, second;
         public int? timeZoneDelta;
+
+        public override string ToString() => ToString(null, null);
+        public string ToString(string? format) => ToString(format, null);
+        public string ToString(IFormatProvider? provider) => ToString(null, provider);
+        public string ToString(string? format, IFormatProvider? provider)
+        {
+            // A missing offset in a legacy event must stay missing when we display it.
+            var date = timeZoneDelta.HasValue ? this : Clone();
+            return CalendarDateFormatter.For(provider, DisplayCalendarTypes.Gregorian)
+                .Format(new CalendarDate(year, month, day, date.GetJulianSecond(), date.timeZoneDelta!.Value), format);
+        }
 
         public MyDateTime() { }
 

@@ -429,8 +429,215 @@ Waktu musim panas: Sebagian besar Selandia Baru</value>
   <data name="settings_dateTimeFormat" xml:space="preserve">
     <value>Format waktu</value>
   </data>
-  <data name="settings_dateTimeFormat_helpUrl" xml:space="preserve">
-    <value>https://learn.microsoft.com/id-id/dotnet/standard/base-types/custom-date-and-time-format-strings</value>
+  <data name="formatHelp_unused" xml:space="preserve">
+    <value>Tidak digunakan dalam kalender ini</value>
+  </data>
+  <data name="formatHelp_empty" xml:space="preserve">
+    <value>Tidak ditampilkan</value>
+  </data>
+  <data name="formatHelp_padded" xml:space="preserve">
+    <value>Dua digit dengan nol di depan</value>
+  </data>
+  <data name="formatHelp_lunarNote" xml:space="preserve">
+    <value>Kalender Imlek menandai bulan sisipan secara otomatis. Dalam bahasa Mandarin, Jepang, dan Korea, MMM dan MMMM menampilkan nama bulan, D dan DD nama hari dalam bulan, dan F kedua nama beserta batang dan cabang tahun. Dalam bahasa atau kalender lain, D dan DD sama dengan d dan dd.</value>
+  </data>
+  <data name="formatHelp_timeNote" xml:space="preserve">
+    <value>H menggunakan format 24 jam, h menggunakan format 12 jam, dan tt menunjukkan AM atau PM. mm menampilkan menit, ss detik, fff milidetik, dan zzz selisih waktu dari UTC.</value>
+  </data>
+  <data name="formatHelp_literalNote" xml:space="preserve">
+    <value>Apit teks tetap dengan tanda petik tunggal. Garis miring terbalik menampilkan karakter berikutnya apa adanya. Tambahkan % di depan satu kolom khusus yang digunakan sendiri. Misalnya, %M menunjukkan bulan dan %Y menunjukkan tahun dalam era.</value>
+  </data>
+  <data name="formatHelp_specialNote" xml:space="preserve">
+    <value>s, O, u, dan R menggunakan kalender Gregorian. u, R, dan U menampilkan Waktu Universal Terkoordinasi (UTC).</value>
+  </data>
+  <data name="formatHelp_specifier" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="formatHelp_description" xml:space="preserve">
+    <value>Keterangan</value>
+  </data>
+  <data name="formatHelp_example" xml:space="preserve">
+    <value>Contoh</value>
+  </data>
+  <data name="formatHelp_reference" xml:space="preserve">
+    <value>Tanggal Gregorian yang digunakan dalam contoh</value>
+  </data>
+  <data name="formatHelp_standard" xml:space="preserve">
+    <value>Format standar</value>
+  </data>
+  <data name="formatHelp_standalone" xml:space="preserve">
+    <value>Masukkan satu huruf saja. Huruf besar dan huruf kecil dapat memberikan hasil yang berbeda.</value>
+  </data>
+  <data name="formatHelp_custom" xml:space="preserve">
+    <value>Kolom tanggal kustom</value>
+  </data>
+  <data name="formatHelp_combine" xml:space="preserve">
+    <value>Tambahkan % di depan satu huruf kustom jika digunakan sendiri. Hilangkan % saat menggabungkan beberapa kolom. Misalnya, %M menampilkan bulan dan MM-dd menampilkan bulan dan tanggal.</value>
+  </data>
+  <data name="formatHelp_clock" xml:space="preserve">
+    <value>Waktu dan selisih waktu</value>
+  </data>
+  <data name="formatHelp_patterns" xml:space="preserve">
+    <value>Menggabungkan kolom dan menambahkan teks</value>
+  </data>
+  <data name="formatHelp_shortDate" xml:space="preserve">
+    <value>Tanggal pendek</value>
+  </data>
+  <data name="formatHelp_longDate" xml:space="preserve">
+    <value>Tanggal panjang</value>
+  </data>
+  <data name="formatHelp_fullShort" xml:space="preserve">
+    <value>Tanggal panjang dan waktu pendek</value>
+  </data>
+  <data name="formatHelp_full" xml:space="preserve">
+    <value>Tanggal panjang dan waktu panjang</value>
+  </data>
+  <data name="formatHelp_lunarFull" xml:space="preserve">
+    <value>Batang dan cabang tahun, nama bulan dan tanggal tradisional, hari, serta waktu</value>
+  </data>
+  <data name="formatHelp_shortShort" xml:space="preserve">
+    <value>Tanggal pendek dan waktu pendek</value>
+  </data>
+  <data name="formatHelp_shortLong" xml:space="preserve">
+    <value>Tanggal pendek dan waktu panjang</value>
+  </data>
+  <data name="formatHelp_monthDay" xml:space="preserve">
+    <value>Bulan dan tanggal</value>
+  </data>
+  <data name="formatHelp_yearMonth" xml:space="preserve">
+    <value>Tahun dan bulan</value>
+  </data>
+  <data name="formatHelp_shortTime" xml:space="preserve">
+    <value>Waktu pendek</value>
+  </data>
+  <data name="formatHelp_longTime" xml:space="preserve">
+    <value>Waktu panjang</value>
+  </data>
+  <data name="formatHelp_roundTrip" xml:space="preserve">
+    <value>Tanggal dan waktu Gregorian dengan pecahan detik dan zona waktu (ISO 8601)</value>
+  </data>
+  <data name="formatHelp_rfc" xml:space="preserve">
+    <value>Tanggal dan waktu Gregorian dalam UTC (RFC 1123)</value>
+  </data>
+  <data name="formatHelp_sortable" xml:space="preserve">
+    <value>Tanggal dan waktu Gregorian yang dapat diurutkan</value>
+  </data>
+  <data name="formatHelp_universal" xml:space="preserve">
+    <value>Tanggal dan waktu Gregorian dalam UTC yang dapat diurutkan</value>
+  </data>
+  <data name="formatHelp_universalFull" xml:space="preserve">
+    <value>Tanggal dan waktu Gregorian lengkap dalam UTC</value>
+  </data>
+  <data name="formatHelp_yearShort" xml:space="preserve">
+    <value>Dua digit terakhir tahun</value>
+  </data>
+  <data name="formatHelp_yearShortPadded" xml:space="preserve">
+    <value>Dua digit terakhir tahun dengan tambahan nol di depan jika perlu</value>
+  </data>
+  <data name="formatHelp_year" xml:space="preserve">
+    <value>Tahun bertanda. Tahun sebelum tahun 1 adalah tahun 0.</value>
+  </data>
+  <data name="formatHelp_eraYear" xml:space="preserve">
+    <value>Tahun dalam era, dimulai dari 1</value>
+  </data>
+  <data name="formatHelp_era" xml:space="preserve">
+    <value>Nama era</value>
+  </data>
+  <data name="formatHelp_numberMonth" xml:space="preserve">
+    <value>Nomor bulan</value>
+  </data>
+  <data name="formatHelp_numberMonthPadded" xml:space="preserve">
+    <value>Nomor bulan dua digit</value>
+  </data>
+  <data name="formatHelp_monthShort" xml:space="preserve">
+    <value>Singkatan nama bulan</value>
+  </data>
+  <data name="formatHelp_month" xml:space="preserve">
+    <value>Nama lengkap bulan</value>
+  </data>
+  <data name="formatHelp_lunarMonth" xml:space="preserve">
+    <value>Bulan Imlek dengan penanda bulan sisipan jika perlu</value>
+  </data>
+  <data name="formatHelp_hebrewMonth" xml:space="preserve">
+    <value>Nama bulan. Tahun kabisat memiliki dua bulan Adar.</value>
+  </data>
+  <data name="formatHelp_numberDay" xml:space="preserve">
+    <value>Tanggal dalam bulan</value>
+  </data>
+  <data name="formatHelp_numberDayPadded" xml:space="preserve">
+    <value>Tanggal dua digit</value>
+  </data>
+  <data name="formatHelp_dayName" xml:space="preserve">
+    <value>Nama tradisional tanggal</value>
+  </data>
+  <data name="formatHelp_weekdayShort" xml:space="preserve">
+    <value>Singkatan nama hari</value>
+  </data>
+  <data name="formatHelp_weekday" xml:space="preserve">
+    <value>Nama lengkap hari</value>
+  </data>
+  <data name="formatHelp_stem" xml:space="preserve">
+    <value>Batang langit tahun</value>
+  </data>
+  <data name="formatHelp_branch" xml:space="preserve">
+    <value>Cabang bumi tahun</value>
+  </data>
+  <data name="formatHelp_cycle" xml:space="preserve">
+    <value>Batang dan cabang tahun</value>
+  </data>
+  <data name="formatHelp_zodiac" xml:space="preserve">
+    <value>Batang, cabang, dan shio tahun</value>
+  </data>
+  <data name="formatHelp_hour12" xml:space="preserve">
+    <value>Jam dalam format 12 jam</value>
+  </data>
+  <data name="formatHelp_hour24" xml:space="preserve">
+    <value>Jam dalam format 24 jam</value>
+  </data>
+  <data name="formatHelp_minute" xml:space="preserve">
+    <value>Menit</value>
+  </data>
+  <data name="formatHelp_second" xml:space="preserve">
+    <value>Detik</value>
+  </data>
+  <data name="formatHelp_fraction" xml:space="preserve">
+    <value>Pecahan detik, 1 hingga 7 digit</value>
+  </data>
+  <data name="formatHelp_fractionTrim" xml:space="preserve">
+    <value>Pecahan detik tanpa nol di akhir</value>
+  </data>
+  <data name="formatHelp_period" xml:space="preserve">
+    <value>AM atau PM</value>
+  </data>
+  <data name="formatHelp_offset" xml:space="preserve">
+    <value>Selisih dari UTC dalam jam</value>
+  </data>
+  <data name="formatHelp_offsetFull" xml:space="preserve">
+    <value>Selisih dari UTC dalam jam dan menit</value>
+  </data>
+  <data name="formatHelp_zone" xml:space="preserve">
+    <value>Informasi zona waktu</value>
+  </data>
+  <data name="formatHelp_dateSeparator" xml:space="preserve">
+    <value>Pemisah tanggal setempat</value>
+  </data>
+  <data name="formatHelp_timeSeparator" xml:space="preserve">
+    <value>Pemisah waktu setempat</value>
+  </data>
+  <data name="formatHelp_literal" xml:space="preserve">
+    <value>Teks dalam tanda petik ditampilkan apa adanya</value>
+  </data>
+  <data name="formatHelp_escape" xml:space="preserve">
+    <value>Garis miring terbalik menampilkan karakter berikutnya apa adanya</value>
+  </data>
+  <data name="formatHelp_default" xml:space="preserve">
+    <value>Format tanggal dan waktu bawaan</value>
+  </data>
+  <data name="formatHelp_beforeEra" xml:space="preserve">
+    <value>Tahun sebelum awal era</value>
+  </data>
+  <data name="formatHelp_leap" xml:space="preserve">
+    <value>Bulan sisipan dan tanggal</value>
   </data>
   <data name="color_title" xml:space="preserve">
     <value>Pemilih warna</value>
@@ -471,6 +678,30 @@ Tindakan ini tidak dapat dibatalkan!</value>
   </data>
   <data name="editor_calendar_lunisolar" xml:space="preserve">
     <value>Imlek</value>
+  </data>
+  <data name="calendar_era_ah" xml:space="preserve">
+    <value>Hijriah</value>
+  </data>
+  <data name="calendar_era_sh" xml:space="preserve">
+    <value>Hijriah Syamsiah</value>
+  </data>
+  <data name="calendar_era_am" xml:space="preserve">
+    <value>sejak penciptaan</value>
+  </data>
+  <data name="calendar_era_bc" xml:space="preserve">
+    <value>SM</value>
+  </data>
+  <data name="calendar_era_bh" xml:space="preserve">
+    <value>SH</value>
+  </data>
+  <data name="calendar_era_before_am" xml:space="preserve">
+    <value>sebelum penciptaan</value>
+  </data>
+  <data name="calendar_zodiac_animals" xml:space="preserve">
+    <value>tikus|kerbau|macan|kelinci|naga|ular|kuda|kambing|monyet|ayam|anjing|babi</value>
+  </data>
+  <data name="calendar_leap_month" xml:space="preserve">
+    <value>Sisipan {0}</value>
   </data>
   <data name="editor_month_leap" xml:space="preserve">
     <value> (Sisipan {0})</value>
@@ -552,10 +783,16 @@ Tindakan ini tidak dapat dibatalkan!</value>
     <value>Ibrani</value>
   </data>
   <data name="editor_year_leap" xml:space="preserve">
-    <value> (Kabisat)</value>
+    <value>Kabisat</value>
+  </data>
+  <data name="editor_year_description" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="editor_year_description_before" xml:space="preserve">
+    <value> ({0}, {2} {1})</value>
   </data>
   <data name="editor_year_common" xml:space="preserve">
-    <value> (Biasa)</value>
+    <value>Biasa</value>
   </data>
   <data name="ui_event_detail_close" xml:space="preserve">
     <value>Tutup jendela</value>

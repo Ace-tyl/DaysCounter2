@@ -429,8 +429,215 @@
   <data name="settings_dateTimeFormat" xml:space="preserve">
     <value>תבנית תאריך ושעה</value>
   </data>
-  <data name="settings_dateTimeFormat_helpUrl" xml:space="preserve">
-    <value>https://learn.microsoft.com/he-il/dotnet/standard/base-types/custom-date-and-time-format-strings</value>
+  <data name="formatHelp_unused" xml:space="preserve">
+    <value>לא בשימוש בלוח זה</value>
+  </data>
+  <data name="formatHelp_empty" xml:space="preserve">
+    <value>ללא פלט</value>
+  </data>
+  <data name="formatHelp_padded" xml:space="preserve">
+    <value>שתי ספרות עם אפס מוביל לפי הצורך</value>
+  </data>
+  <data name="formatHelp_lunarNote" xml:space="preserve">
+    <value>בלוח הסיני חודשי העיבור מסומנים אוטומטית. בסינית, ביפנית ובקוריאנית, MMM ו־MMMM מציגים את שם החודש, D ו־DD את שם היום ו־F את שני השמות לצד הגזע והענף של השנה. בשפות אחרות או בלוחות אחרים, D ו־DD פועלים כמו d ו־dd בהתאמה.</value>
+  </data>
+  <data name="formatHelp_timeNote" xml:space="preserve">
+    <value>H מציג שעה בתבנית של 24 שעות, h בתבנית של 12 שעות ו־tt מציין לפני הצהריים או אחרי הצהריים. mm מציג דקות, ss שניות, fff אלפיות שנייה ו־zzz את הפרש השעות מ־UTC.</value>
+  </data>
+  <data name="formatHelp_literalNote" xml:space="preserve">
+    <value>יש להקיף טקסט קבוע במירכאות בודדות. לוכסן הפוך מציג את התו הבא כמות שהוא. כשמשתמשים בשדה מותאם אישית יחיד, יש להוסיף % לפניו. למשל, ‎%M‎ מציין את החודש ו־‎%Y‎ את מספר השנה בתקופה.</value>
+  </data>
+  <data name="formatHelp_specialNote" xml:space="preserve">
+    <value>s, O, u ו־R משתמשים בלוח הגרגוריאני. u, R ו־U מציגים זמן אוניברסלי מתואם (UTC).</value>
+  </data>
+  <data name="formatHelp_specifier" xml:space="preserve">
+    <value>תבנית</value>
+  </data>
+  <data name="formatHelp_description" xml:space="preserve">
+    <value>תיאור</value>
+  </data>
+  <data name="formatHelp_example" xml:space="preserve">
+    <value>דוגמה</value>
+  </data>
+  <data name="formatHelp_reference" xml:space="preserve">
+    <value>התאריך הגרגוריאני המשמש בדוגמאות</value>
+  </data>
+  <data name="formatHelp_standard" xml:space="preserve">
+    <value>תבניות רגילות</value>
+  </data>
+  <data name="formatHelp_standalone" xml:space="preserve">
+    <value>יש להזין אות אחת בלבד. אות גדולה ואות קטנה עשויות להניב תוצאות שונות.</value>
+  </data>
+  <data name="formatHelp_custom" xml:space="preserve">
+    <value>שדות תאריך מותאמים אישית</value>
+  </data>
+  <data name="formatHelp_combine" xml:space="preserve">
+    <value>כשמשתמשים באות מותאמת אישית לבדה, מוסיפים % לפניה. כשמשלבים שדות, משמיטים את הסימן %. למשל, ‎%M‎ מציג את החודש ו־‎MM-dd‎ מציג את החודש והיום.</value>
+  </data>
+  <data name="formatHelp_clock" xml:space="preserve">
+    <value>שעה והפרש שעות</value>
+  </data>
+  <data name="formatHelp_patterns" xml:space="preserve">
+    <value>שילוב שדות והוספת טקסט</value>
+  </data>
+  <data name="formatHelp_shortDate" xml:space="preserve">
+    <value>תאריך קצר</value>
+  </data>
+  <data name="formatHelp_longDate" xml:space="preserve">
+    <value>תאריך ארוך</value>
+  </data>
+  <data name="formatHelp_fullShort" xml:space="preserve">
+    <value>תאריך ארוך ושעה קצרה</value>
+  </data>
+  <data name="formatHelp_full" xml:space="preserve">
+    <value>תאריך ארוך ושעה ארוכה</value>
+  </data>
+  <data name="formatHelp_lunarFull" xml:space="preserve">
+    <value>השנה במחזור הסיני, השמות המסורתיים של החודש והיום, היום בשבוע והשעה</value>
+  </data>
+  <data name="formatHelp_shortShort" xml:space="preserve">
+    <value>תאריך קצר ושעה קצרה</value>
+  </data>
+  <data name="formatHelp_shortLong" xml:space="preserve">
+    <value>תאריך קצר ושעה ארוכה</value>
+  </data>
+  <data name="formatHelp_monthDay" xml:space="preserve">
+    <value>חודש ויום</value>
+  </data>
+  <data name="formatHelp_yearMonth" xml:space="preserve">
+    <value>שנה וחודש</value>
+  </data>
+  <data name="formatHelp_shortTime" xml:space="preserve">
+    <value>שעה קצרה</value>
+  </data>
+  <data name="formatHelp_longTime" xml:space="preserve">
+    <value>שעה ארוכה</value>
+  </data>
+  <data name="formatHelp_roundTrip" xml:space="preserve">
+    <value>תאריך גרגוריאני ושעה עם שברי שנייה ואזור זמן (ISO 8601)</value>
+  </data>
+  <data name="formatHelp_rfc" xml:space="preserve">
+    <value>תאריך גרגוריאני ושעה לפי UTC ‏(RFC 1123)</value>
+  </data>
+  <data name="formatHelp_sortable" xml:space="preserve">
+    <value>תאריך גרגוריאני ושעה בתבנית הניתנת למיון</value>
+  </data>
+  <data name="formatHelp_universal" xml:space="preserve">
+    <value>תאריך גרגוריאני ושעה לפי UTC בתבנית הניתנת למיון</value>
+  </data>
+  <data name="formatHelp_universalFull" xml:space="preserve">
+    <value>תאריך גרגוריאני ושעה בתבנית מלאה לפי UTC</value>
+  </data>
+  <data name="formatHelp_yearShort" xml:space="preserve">
+    <value>שתי הספרות האחרונות של השנה</value>
+  </data>
+  <data name="formatHelp_yearShortPadded" xml:space="preserve">
+    <value>שתי הספרות האחרונות של השנה, בתוספת אפס בהתחלה לפי הצורך</value>
+  </data>
+  <data name="formatHelp_year" xml:space="preserve">
+    <value>השנה עם סימן. השנה שלפני שנת 1 היא שנת 0.</value>
+  </data>
+  <data name="formatHelp_eraYear" xml:space="preserve">
+    <value>מספר השנה בתקופה, החל מ־1</value>
+  </data>
+  <data name="formatHelp_era" xml:space="preserve">
+    <value>שם התקופה</value>
+  </data>
+  <data name="formatHelp_numberMonth" xml:space="preserve">
+    <value>מספר החודש</value>
+  </data>
+  <data name="formatHelp_numberMonthPadded" xml:space="preserve">
+    <value>מספר החודש בשתי ספרות</value>
+  </data>
+  <data name="formatHelp_monthShort" xml:space="preserve">
+    <value>שם החודש המקוצר</value>
+  </data>
+  <data name="formatHelp_month" xml:space="preserve">
+    <value>שם החודש המלא</value>
+  </data>
+  <data name="formatHelp_lunarMonth" xml:space="preserve">
+    <value>חודש ירחי עם סימון לחודש עיבור לפי הצורך</value>
+  </data>
+  <data name="formatHelp_hebrewMonth" xml:space="preserve">
+    <value>שם החודש. בשנה מעוברת יש אדר א׳ ואדר ב׳.</value>
+  </data>
+  <data name="formatHelp_numberDay" xml:space="preserve">
+    <value>היום בחודש</value>
+  </data>
+  <data name="formatHelp_numberDayPadded" xml:space="preserve">
+    <value>היום בחודש בשתי ספרות</value>
+  </data>
+  <data name="formatHelp_dayName" xml:space="preserve">
+    <value>השם המסורתי של היום</value>
+  </data>
+  <data name="formatHelp_weekdayShort" xml:space="preserve">
+    <value>השם המקוצר של היום בשבוע</value>
+  </data>
+  <data name="formatHelp_weekday" xml:space="preserve">
+    <value>השם המלא של היום בשבוע</value>
+  </data>
+  <data name="formatHelp_stem" xml:space="preserve">
+    <value>הגזע השמימי של השנה</value>
+  </data>
+  <data name="formatHelp_branch" xml:space="preserve">
+    <value>הענף הארצי של השנה</value>
+  </data>
+  <data name="formatHelp_cycle" xml:space="preserve">
+    <value>הגזע והענף של השנה</value>
+  </data>
+  <data name="formatHelp_zodiac" xml:space="preserve">
+    <value>הגזע, הענף וחיית השנה בגלגל המזלות הסיני</value>
+  </data>
+  <data name="formatHelp_hour12" xml:space="preserve">
+    <value>שעה בתבנית של 12 שעות</value>
+  </data>
+  <data name="formatHelp_hour24" xml:space="preserve">
+    <value>שעה בתבנית של 24 שעות</value>
+  </data>
+  <data name="formatHelp_minute" xml:space="preserve">
+    <value>דקה</value>
+  </data>
+  <data name="formatHelp_second" xml:space="preserve">
+    <value>שנייה</value>
+  </data>
+  <data name="formatHelp_fraction" xml:space="preserve">
+    <value>שברי שנייה, מ־1 עד 7 ספרות</value>
+  </data>
+  <data name="formatHelp_fractionTrim" xml:space="preserve">
+    <value>שברי שנייה ללא אפסים בסוף</value>
+  </data>
+  <data name="formatHelp_period" xml:space="preserve">
+    <value>לפני הצהריים או אחרי הצהריים</value>
+  </data>
+  <data name="formatHelp_offset" xml:space="preserve">
+    <value>ההפרש מ־UTC בשעות</value>
+  </data>
+  <data name="formatHelp_offsetFull" xml:space="preserve">
+    <value>ההפרש מ־UTC בשעות ובדקות</value>
+  </data>
+  <data name="formatHelp_zone" xml:space="preserve">
+    <value>פרטי אזור הזמן</value>
+  </data>
+  <data name="formatHelp_dateSeparator" xml:space="preserve">
+    <value>מפריד התאריך המקומי</value>
+  </data>
+  <data name="formatHelp_timeSeparator" xml:space="preserve">
+    <value>מפריד השעה המקומי</value>
+  </data>
+  <data name="formatHelp_literal" xml:space="preserve">
+    <value>טקסט במירכאות מוצג כפי שנכתב</value>
+  </data>
+  <data name="formatHelp_escape" xml:space="preserve">
+    <value>לוכסן הפוך מציג את התו הבא כמות שהוא</value>
+  </data>
+  <data name="formatHelp_default" xml:space="preserve">
+    <value>תבנית ברירת המחדל לתאריך ולשעה</value>
+  </data>
+  <data name="formatHelp_beforeEra" xml:space="preserve">
+    <value>השנה שלפני תחילת התקופה</value>
+  </data>
+  <data name="formatHelp_leap" xml:space="preserve">
+    <value>חודש העיבור והיום בחודש</value>
   </data>
   <data name="color_title" xml:space="preserve">
     <value>בורר צבעים</value>
@@ -471,6 +678,30 @@
   </data>
   <data name="editor_calendar_lunisolar" xml:space="preserve">
     <value>סיני ירחי־שמשי</value>
+  </data>
+  <data name="calendar_era_ah" xml:space="preserve">
+    <value>להג׳רה</value>
+  </data>
+  <data name="calendar_era_sh" xml:space="preserve">
+    <value>להג׳רה השמשית</value>
+  </data>
+  <data name="calendar_era_am" xml:space="preserve">
+    <value>לבריאת העולם</value>
+  </data>
+  <data name="calendar_era_bc" xml:space="preserve">
+    <value>לפנה״ס</value>
+  </data>
+  <data name="calendar_era_bh" xml:space="preserve">
+    <value>לפני ההג׳רה</value>
+  </data>
+  <data name="calendar_era_before_am" xml:space="preserve">
+    <value>לפני בריאת העולם</value>
+  </data>
+  <data name="calendar_zodiac_animals" xml:space="preserve">
+    <value>חולדה|שור|טיגריס|ארנב|דרקון|נחש|סוס|עז|קוף|תרנגול|כלב|חזיר</value>
+  </data>
+  <data name="calendar_leap_month" xml:space="preserve">
+    <value>{0} (מעובר)</value>
   </data>
   <data name="editor_month_leap" xml:space="preserve">
     <value> (חודש {0} מעובר)</value>
@@ -552,10 +783,16 @@
     <value>עברי</value>
   </data>
   <data name="editor_year_leap" xml:space="preserve">
-    <value> (שנה מעוברת)</value>
+    <value>שנה מעוברת</value>
+  </data>
+  <data name="editor_year_description" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="editor_year_description_before" xml:space="preserve">
+    <value> ({0}, {2} {1})</value>
   </data>
   <data name="editor_year_common" xml:space="preserve">
-    <value> (שנה פשוטה)</value>
+    <value>שנה פשוטה</value>
   </data>
   <data name="ui_event_detail_close" xml:space="preserve">
     <value>סגירת החלון</value>

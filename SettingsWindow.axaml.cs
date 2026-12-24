@@ -1,5 +1,4 @@
 using System;
-using System.Diagnostics;
 using System.Linq;
 using Avalonia.Automation;
 using MsBox.Avalonia;
@@ -51,7 +50,7 @@ namespace DaysCounter2
             BackgroundGradientLow.Value = (decimal)App.settings.backgroundGradientLow;
             BackgroundGradientHigh.Value = (decimal)App.settings.backgroundGradientHigh;
             DateTimeFormatInput.Text = App.settings.dateTimeFormat;
-            DateTimeCalendarSelector.SelectedIndex = App.settings.dateTimeCalendar;
+            DateTimeCalendarSelector.SelectedIndex = DisplayCalendars.IndexOf((DisplayCalendarTypes)App.settings.dateTimeCalendar);
             DatePreviewLabel.Text = HomeText.Get("datePreview");
             DateTimeFormatPreview.Attach(DateTimeFormatInput, DateTimeCalendarSelector, LanguageSelector, DatePreview, SaveButton);
             DestModeSelector.SelectedIndex = App.settings.destinationShowingMode;
@@ -124,7 +123,7 @@ namespace DaysCounter2
             App.settings.backgroundGradientLow = (double)(BackgroundGradientLow.Value ?? (decimal)1.0);
             App.settings.backgroundGradientHigh = (double)(BackgroundGradientHigh.Value ?? (decimal)1000.0);
             App.settings.dateTimeFormat = DateTimeFormatInput.Text ?? "yyyy-MM-dd HH:mm:ss";
-            App.settings.dateTimeCalendar = (byte)DateTimeCalendarSelector.SelectedIndex;
+            App.settings.dateTimeCalendar = (byte)DisplayCalendars.FromIndex(DateTimeCalendarSelector.SelectedIndex);
             App.settings.destinationShowingMode = (byte)DestModeSelector.SelectedIndex;
             App.settings.updateMode = (byte)UpdateModeSelector.SelectedIndex;
             var languageId = (LanguageSelector.SelectedItem as LanguageData)?.id ?? App.settings.languageId;
@@ -174,9 +173,10 @@ namespace DaysCounter2
             }
         }
 
-        private void DateTimeFormatText_PointerPressed(object? sender, Avalonia.Input.PointerPressedEventArgs e)
+        private async void DateTimeFormatHelp_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
         {
-            Process.Start(new ProcessStartInfo() { FileName = Lang.Resources.settings_dateTimeFormat_helpUrl, UseShellExecute = true });
+            await WorkspaceViews.ShowDateTimeFormatHelpAsync(this,
+                LanguageSelector.SelectedItem as LanguageData, DateTimeCalendarSelector.SelectedIndex);
         }
 
         private void LangDefault_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -187,7 +187,7 @@ namespace DaysCounter2
         private void TimeFormatDefault_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
         {
             DateTimeFormatInput.Text = "yyyy-MM-dd HH:mm:ss";
-            DateTimeCalendarSelector.SelectedIndex = 0;
+            DateTimeCalendarSelector.SelectedIndex = DisplayCalendars.IndexOf(DisplayCalendarTypes.Gregorian);
         }
 
         private void ColorDefault_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)

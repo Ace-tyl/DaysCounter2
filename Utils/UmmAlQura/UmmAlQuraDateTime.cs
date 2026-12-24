@@ -6,7 +6,7 @@ namespace DaysCounter2.Utils.UmmAlQura
     /// An inferred Umm al-Qura civil date and a clock time in a fixed UTC offset.
     /// Year 0 represents the year before 1 AH. Civil dates change at midnight.
     /// </summary>
-    internal sealed class UmmAlQuraDateTime
+    internal sealed class UmmAlQuraDateTime : IFormattable
     {
         private const int SecondsPerDay = 86_400;
         private const int SecondsBeforeJulianNoon = SecondsPerDay / 2;
@@ -20,6 +20,13 @@ namespace DaysCounter2.Utils.UmmAlQura
         public int Minute { get; }
         public int Second { get; }
         public int TimeZoneDelta { get; }
+
+        public override string ToString() => ToString(null, null);
+        public string ToString(string? format) => ToString(format, null);
+        public string ToString(IFormatProvider? provider) => ToString(null, provider);
+        public string ToString(string? format, IFormatProvider? provider) =>
+            CalendarDateFormatter.For(provider, DisplayCalendarTypes.UmmAlQura)
+                .Format(new CalendarDate(Year, Month, Day, GetJulianSecond(), TimeZoneDelta), format);
 
         public UmmAlQuraDateTime(int year, int month, int day, int hour = 0, int minute = 0, int second = 0,
             int? timeZoneDelta = null)

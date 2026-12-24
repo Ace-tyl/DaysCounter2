@@ -15,6 +15,24 @@ namespace DaysCounter2.Utils
         internal static MyDateTime NewEventDate(DateTimeOffset clock) =>
             new(clock.Year, clock.Month, clock.Day, timeZoneDelta: (int)clock.Offset.TotalMinutes);
 
+        internal static string YearSuffix(CalendarTypes calendar, int year)
+        {
+            if (calendar is CalendarTypes.Hebrew or CalendarTypes.ChineseLunisolar)
+            {
+                bool lunar = calendar == CalendarTypes.ChineseLunisolar;
+                string description = lunar ? LunisolarNames.Year(year, 3, Lang.Resources.Culture)
+                    : HebrewDateTime.IsLeapYear(year) ? Lang.Resources.editor_year_leap : Lang.Resources.editor_year_common;
+                if (year > 0) return string.Format(Lang.Resources.editor_year_description, description);
+                string beforeEra = lunar ? Lang.Resources.calendar_era_bc : Lang.Resources.calendar_era_before_am;
+                return DisplayNumbers.Format(string.Format(Lang.Resources.editor_year_description_before,
+                    description, beforeEra, 1 - year));
+            }
+            if (year > 0) return "";
+            string era = calendar is CalendarTypes.UmmAlQura or CalendarTypes.Persian
+                ? Lang.Resources.editor_year_bh : Lang.Resources.editor_year_bc;
+            return DisplayNumbers.Format(string.Format(era, 1 - year));
+        }
+
         // Calculate the exact month and day only when the user edits a boundary year.
         private const int FirstUmmAlQuraYear = -5498;
         private const int LastUmmAlQuraYear = 9666;
@@ -140,7 +158,7 @@ namespace DaysCounter2.Utils
             {
                 if (year == -952 && month == 4)
                 {
-                    minimum = 18;
+                    minimum = 20;
                 }
                 if (year == 13760 && month == 2)
                 {
@@ -160,31 +178,12 @@ namespace DaysCounter2.Utils
 
         internal static (int Year, int Month, int Day) FromDate(MyDateTime date, CalendarTypes calendar)
         {
-            int year = date.year;
-            int month = date.month;
-            int day = date.day;
-            int timeZone = date.timeZoneDelta ?? (int)TimeZoneInfo.Local.BaseUtcOffset.TotalMinutes;
-            switch (calendar)
-            {
-                case CalendarTypes.ChineseLunisolar:
-                    var lunar = LunisolarDateTime.FromJulianDay(date.GetJulianDay(), timeZone);
-                    (year, month, day) = (lunar.year, lunar.month > 100 ? 0 : lunar.month, lunar.day);
-                    break;
-                case CalendarTypes.UmmAlQura:
-                    var ummAlQura = UmmAlQuraDateTime.FromJulianSecond(date.GetJulianSecond(), timeZone);
-                    (year, month, day) = (ummAlQura.Year, ummAlQura.Month, ummAlQura.Day);
-                    break;
-                case CalendarTypes.Persian:
-                    var persian = PersianDateTime.FromJulianDay(date.GetJulianDay(), timeZone);
-                    (year, month, day) = (persian.year, persian.month, persian.day);
-                    break;
-                case CalendarTypes.Hebrew:
-                    var hebrew = HebrewDateTime.FromJulianDay(date.GetJulianDay(), timeZone);
-                    (year, month, day) = (hebrew.year, hebrew.month, hebrew.day);
-                    break;
-            }
-
-            return (year, month, day);
+            if (calendar == CalendarTypes.Gregorian) return (date.year, date.month, date.day);
+            var local = date.timeZoneDelta.HasValue ? date : date.Clone();
+            var fields = CalendarDate.FromInstant(DisplayCalendars.FromIndex((int)calendar),
+                local.GetJulianSecond(), local.timeZoneDelta!.Value);
+            // Only the editor uses 0. A formatted leap month needs its actual month number.
+            return (fields.Year, fields.Month > 100 ? 0 : fields.Month, fields.Day);
         }
 
         internal static MyDateTime? ToDate(CalendarTypes calendar, int year, int month, int day,

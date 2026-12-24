@@ -1,29 +1,17 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Collections.Concurrent;
 
 namespace DaysCounter2.Utils
 {
     internal class SolarTerm
     {
         // Mean solar terms of specific years
-        static Dictionary<int, double[]> mstCache = [];
+        private static readonly ConcurrentDictionary<int, double[]> mstCache = new();
 
         // Get adjusted solar terms by Delta T and Perturbation from Vernal Equinox
         public static double[] AdjustedSolarTerms(int year, int start = 0, int end = 27)
         {
-            double[] mst;
-            if (mstCache.ContainsKey(year))
-            {
-                mst = mstCache[year];
-            }
-            else
-            {
-                mst = Astronomy.MeanSolarTerms(year);
-                mstCache.Add(year, mst);
-            }
+            double[] mst = mstCache.GetOrAdd(year, Astronomy.MeanSolarTerms);
 
             double[] jieqi = new double[mst.Length]; // Length is 28
             for (int i = 0; i < 28; i++)

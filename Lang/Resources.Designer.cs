@@ -61,6 +61,69 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to A.H.
+        /// </summary>
+        public static string calendar_era_ah {
+            get {
+                return ResourceManager.GetString("calendar_era_ah", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to S.H.
+        /// </summary>
+        public static string calendar_era_sh {
+            get {
+                return ResourceManager.GetString("calendar_era_sh", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A.M.
+        /// </summary>
+        public static string calendar_era_am {
+            get {
+                return ResourceManager.GetString("calendar_era_am", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to BC.
+        /// </summary>
+        public static string calendar_era_bc {
+            get {
+                return ResourceManager.GetString("calendar_era_bc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to B.H.
+        /// </summary>
+        public static string calendar_era_bh {
+            get {
+                return ResourceManager.GetString("calendar_era_bh", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Before Creation.
+        /// </summary>
+        public static string calendar_era_before_am {
+            get {
+                return ResourceManager.GetString("calendar_era_before_am", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Leap {0}.
+        /// </summary>
+        public static string calendar_leap_month {
+            get {
+                return ResourceManager.GetString("calendar_leap_month", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Select Color.
         /// </summary>
         public static string color_select {
@@ -349,7 +412,7 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to  ({0:.} BH).
+        ///   Looks up a localized string similar to  ({0:.} B.H.).
         /// </summary>
         public static string editor_year_bh {
             get {
@@ -358,7 +421,7 @@ namespace DaysCounter2.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to  (Common).
+        ///   Looks up a localized string similar to Common.
         /// </summary>
         public static string editor_year_common {
             get {
@@ -366,8 +429,20 @@ namespace DaysCounter2.Lang {
             }
         }
         
+        public static string editor_year_description {
+            get {
+                return ResourceManager.GetString("editor_year_description", resourceCulture);
+            }
+        }
+
+        public static string editor_year_description_before {
+            get {
+                return ResourceManager.GetString("editor_year_description_before", resourceCulture);
+            }
+        }
+
         /// <summary>
-        ///   Looks up a localized string similar to  (Leap).
+        ///   Looks up a localized string similar to Leap.
         /// </summary>
         public static string editor_year_leap {
             get {
@@ -417,15 +492,6 @@ namespace DaysCounter2.Lang {
         public static string settings_dateTimeFormat {
             get {
                 return ResourceManager.GetString("settings_dateTimeFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to https://learn.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings.
-        /// </summary>
-        public static string settings_dateTimeFormat_helpUrl {
-            get {
-                return ResourceManager.GetString("settings_dateTimeFormat_helpUrl", resourceCulture);
             }
         }
         

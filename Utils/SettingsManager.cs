@@ -1,4 +1,5 @@
 ﻿using Avalonia.Media;
+using System;
 using System.Collections.Generic;
 
 namespace DaysCounter2.Utils
@@ -9,6 +10,26 @@ namespace DaysCounter2.Utils
         UmmAlQura = 1,
         Persian = 2,
         Hebrew = 3,
+        ChineseLunisolar = 4,
+    }
+
+    // The selectors follow the event editor's order. Preserve the calendar IDs in settings files.
+    internal static class DisplayCalendars
+    {
+        private static readonly DisplayCalendarTypes[] Order =
+        [
+            DisplayCalendarTypes.Gregorian,
+            DisplayCalendarTypes.ChineseLunisolar,
+            DisplayCalendarTypes.UmmAlQura,
+            DisplayCalendarTypes.Persian,
+            DisplayCalendarTypes.Hebrew,
+        ];
+
+        internal static DisplayCalendarTypes FromIndex(int index) =>
+            (uint)index < Order.Length ? Order[index] : DisplayCalendarTypes.Gregorian;
+
+        internal static int IndexOf(DisplayCalendarTypes calendar) =>
+            Math.Max(0, Array.IndexOf(Order, calendar));
     }
 
     public enum DestinationShowingModes
@@ -48,6 +69,10 @@ namespace DaysCounter2.Utils
 
         public string dateTimeFormat = "yyyy-MM-dd HH:mm:ss";
         public byte dateTimeCalendar = (byte)DisplayCalendarTypes.Gregorian;
+
+        // Saved display IDs differ from event calendars. The editor uses the selector order.
+        internal CalendarTypes NewEventCalendar =>
+            (CalendarTypes)DisplayCalendars.IndexOf((DisplayCalendarTypes)dateTimeCalendar);
 
         public byte destinationShowingMode = (byte)DestinationShowingModes.Always;
 

@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -47,6 +48,7 @@ internal static partial class WorkspaceViews
 
         internal bool Mobile => overlayHost != null;
         internal bool RequireAction { get; set; }
+        internal Control? Header { get; set; }
         internal Control Host => (Control?)window ?? overlayHost!;
         internal CancellationToken Token => lifetime.Token;
         internal bool IsClosed => lifetime.IsCancellationRequested;
@@ -156,6 +158,7 @@ internal static partial class WorkspaceViews
                 footer.Children.Add(actions[i]);
             }
 
+            if (Mobile && Header != null) body.Children.Add(Header);
             body.Children.Add(content);
             var layout = new Grid
             {
@@ -170,8 +173,14 @@ internal static partial class WorkspaceViews
                 HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
                 VerticalScrollBarVisibility = ScrollBarVisibility.Auto
             };
+            if (!Mobile && Header != null)
+            {
+                layout.RowDefinitions.Insert(0, new RowDefinition(GridLength.Auto));
+                layout.Children.Add(Header);
+                SetRow(scroll, 1);
+            }
             layout.Children.Add(scroll);
-            SetRow(footer, 1);
+            SetRow(footer, layout.RowDefinitions.Count - 1);
             layout.Children.Add(footer);
             Children.Add(layout);
             // On a short display the buttons must remain reachable even with large fonts.
@@ -268,6 +277,25 @@ internal static partial class WorkspaceViews
         };
         WrappedSelector.Configure<string>(box, text => Label(text));
         return box;
+    }
+
+    internal static Task ShowDateTimeFormatHelpAsync(Control host, LanguageData? language, int calendarIndex)
+    {
+        // Use the same draft as the preview. Opening help must not apply unsaved settings.
+        language ??= LanguageManager.languages[0];
+        var culture = CultureInfo.GetCultureInfo(language.id);
+        var resources = Lang.Resources.ResourceManager;
+        string title = resources.GetString(nameof(Lang.Resources.settings_dateTimeFormat), culture)!;
+        string close = resources.GetString("workspace_Close", culture)!;
+        var dialog = new Dialog(host, title, 1000, 720) { FlowDirection = language.flowDirection };
+        if (dialog.Host is Window window) window.MinHeight = 320;
+        var calendar = Selector();
+        calendar.ItemsSource = Enum.GetValues<DisplayCalendarTypes>().OrderBy(DisplayCalendars.IndexOf)
+            .Select(kind => CalendarDateFormatter.For(culture, kind).Name).ToArray();
+        calendar.SelectedIndex = DisplayCalendars.IndexOf(DisplayCalendars.FromIndex(calendarIndex));
+        dialog.Header = Field(dialog, resources.GetString(nameof(Lang.Resources.editor_calendar), culture)!, calendar);
+        var content = DateTimeFormatHelp.Create(culture, calendar, dialog.Mobile);
+        return dialog.ShowAsync(host, content, ActionButton(close, dialog.Close));
     }
 
     internal static async Task<bool> ConfirmAsync(Control host, string question)

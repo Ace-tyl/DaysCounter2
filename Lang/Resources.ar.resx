@@ -429,8 +429,215 @@
   <data name="settings_dateTimeFormat" xml:space="preserve">
     <value>تنسيق التاريخ والوقت</value>
   </data>
-  <data name="settings_dateTimeFormat_helpUrl" xml:space="preserve">
-    <value>https://learn.microsoft.com/ar-sa/dotnet/standard/base-types/custom-date-and-time-format-strings</value>
+  <data name="formatHelp_unused" xml:space="preserve">
+    <value>لا يُستخدم في هذا التقويم</value>
+  </data>
+  <data name="formatHelp_empty" xml:space="preserve">
+    <value>لا يظهر شيء</value>
+  </data>
+  <data name="formatHelp_padded" xml:space="preserve">
+    <value>رقمان مع إضافة صفر إلى اليسار عند الحاجة</value>
+  </data>
+  <data name="formatHelp_lunarNote" xml:space="preserve">
+    <value>يميّز التقويم الصيني الأشهر الإضافية تلقائيًا. بالصينية واليابانية والكورية، يعرض MMM وMMMM اسم الشهر، وD وDD اسم اليوم، ويجمع F بين الاسمين وساق السنة وفرعها. في اللغات أو التقاويم الأخرى، يعادل D وDD الحقلين d وdd على الترتيب.</value>
+  </data>
+  <data name="formatHelp_timeNote" xml:space="preserve">
+    <value>يستخدم H نظام 24 ساعة وh نظام 12 ساعة، ويشير tt إلى الصباح أو المساء. يعرض mm الدقائق وss الثواني وfff أجزاء الألف من الثانية وzzz فرق التوقيت عن UTC.</value>
+  </data>
+  <data name="formatHelp_literalNote" xml:space="preserve">
+    <value>ضع النص الثابت بين علامتي اقتباس مفردتين. تعرض الشرطة المائلة العكسية الحرف التالي كما هو. عند استخدام حقل مخصص واحد، أضف % قبله. مثلًا، يشير ‎%M‎ إلى الشهر و‎%Y‎ إلى رقم السنة في الحقبة.</value>
+  </data>
+  <data name="formatHelp_specialNote" xml:space="preserve">
+    <value>تستخدم s وO وu وR التقويم الميلادي. تعرض u وR وU التوقيت العالمي المنسق (UTC).</value>
+  </data>
+  <data name="formatHelp_specifier" xml:space="preserve">
+    <value>التنسيق</value>
+  </data>
+  <data name="formatHelp_description" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="formatHelp_example" xml:space="preserve">
+    <value>مثال</value>
+  </data>
+  <data name="formatHelp_reference" xml:space="preserve">
+    <value>التاريخ الميلادي المستخدم في الأمثلة</value>
+  </data>
+  <data name="formatHelp_standard" xml:space="preserve">
+    <value>التنسيقات القياسية</value>
+  </data>
+  <data name="formatHelp_standalone" xml:space="preserve">
+    <value>أدخل حرفًا واحدًا فقط. قد تختلف النتيجة بين الحرف الكبير والحرف الصغير.</value>
+  </data>
+  <data name="formatHelp_custom" xml:space="preserve">
+    <value>حقول التاريخ المخصصة</value>
+  </data>
+  <data name="formatHelp_combine" xml:space="preserve">
+    <value>ضع % قبل الحرف المخصص عند استخدامه وحده، واحذفها عند الجمع بين الحقول. مثلًا، يعرض ‎%M‎ الشهر ويعرض ‎MM-dd‎ الشهر واليوم.</value>
+  </data>
+  <data name="formatHelp_clock" xml:space="preserve">
+    <value>الوقت وفرق التوقيت</value>
+  </data>
+  <data name="formatHelp_patterns" xml:space="preserve">
+    <value>الجمع بين الحقول وإضافة نص</value>
+  </data>
+  <data name="formatHelp_shortDate" xml:space="preserve">
+    <value>التاريخ القصير</value>
+  </data>
+  <data name="formatHelp_longDate" xml:space="preserve">
+    <value>التاريخ الطويل</value>
+  </data>
+  <data name="formatHelp_fullShort" xml:space="preserve">
+    <value>التاريخ الطويل والوقت القصير</value>
+  </data>
+  <data name="formatHelp_full" xml:space="preserve">
+    <value>التاريخ الطويل والوقت الطويل</value>
+  </data>
+  <data name="formatHelp_lunarFull" xml:space="preserve">
+    <value>السنة في الدورة الصينية والشهر واليوم باسميهما التقليديين ويوم الأسبوع والوقت</value>
+  </data>
+  <data name="formatHelp_shortShort" xml:space="preserve">
+    <value>التاريخ القصير والوقت القصير</value>
+  </data>
+  <data name="formatHelp_shortLong" xml:space="preserve">
+    <value>التاريخ القصير والوقت الطويل</value>
+  </data>
+  <data name="formatHelp_monthDay" xml:space="preserve">
+    <value>الشهر واليوم</value>
+  </data>
+  <data name="formatHelp_yearMonth" xml:space="preserve">
+    <value>السنة والشهر</value>
+  </data>
+  <data name="formatHelp_shortTime" xml:space="preserve">
+    <value>الوقت القصير</value>
+  </data>
+  <data name="formatHelp_longTime" xml:space="preserve">
+    <value>الوقت الطويل</value>
+  </data>
+  <data name="formatHelp_roundTrip" xml:space="preserve">
+    <value>التاريخ الميلادي والوقت مع أجزاء الثانية والمنطقة الزمنية (ISO 8601)</value>
+  </data>
+  <data name="formatHelp_rfc" xml:space="preserve">
+    <value>التاريخ الميلادي والوقت بتوقيت UTC ‏(RFC 1123)</value>
+  </data>
+  <data name="formatHelp_sortable" xml:space="preserve">
+    <value>التاريخ الميلادي والوقت بتنسيق قابل للفرز</value>
+  </data>
+  <data name="formatHelp_universal" xml:space="preserve">
+    <value>التاريخ الميلادي والوقت بتوقيت UTC بتنسيق قابل للفرز</value>
+  </data>
+  <data name="formatHelp_universalFull" xml:space="preserve">
+    <value>التاريخ الميلادي والوقت بالتنسيق الكامل بتوقيت UTC</value>
+  </data>
+  <data name="formatHelp_yearShort" xml:space="preserve">
+    <value>آخر رقمين من السنة</value>
+  </data>
+  <data name="formatHelp_yearShortPadded" xml:space="preserve">
+    <value>آخر رقمين من السنة مع إضافة صفر في البداية عند الحاجة</value>
+  </data>
+  <data name="formatHelp_year" xml:space="preserve">
+    <value>السنة بإشارتها. السنة التي تسبق السنة 1 هي السنة 0.</value>
+  </data>
+  <data name="formatHelp_eraYear" xml:space="preserve">
+    <value>رقم السنة في الحقبة، بدءًا من 1</value>
+  </data>
+  <data name="formatHelp_era" xml:space="preserve">
+    <value>اسم الحقبة</value>
+  </data>
+  <data name="formatHelp_numberMonth" xml:space="preserve">
+    <value>رقم الشهر</value>
+  </data>
+  <data name="formatHelp_numberMonthPadded" xml:space="preserve">
+    <value>رقم الشهر من خانتين</value>
+  </data>
+  <data name="formatHelp_monthShort" xml:space="preserve">
+    <value>اسم الشهر المختصر</value>
+  </data>
+  <data name="formatHelp_month" xml:space="preserve">
+    <value>اسم الشهر الكامل</value>
+  </data>
+  <data name="formatHelp_lunarMonth" xml:space="preserve">
+    <value>الشهر القمري مع تمييز الأشهر الإضافية</value>
+  </data>
+  <data name="formatHelp_hebrewMonth" xml:space="preserve">
+    <value>اسم الشهر. يتكرر شهر آذار في السنة الكبيسة.</value>
+  </data>
+  <data name="formatHelp_numberDay" xml:space="preserve">
+    <value>اليوم من الشهر</value>
+  </data>
+  <data name="formatHelp_numberDayPadded" xml:space="preserve">
+    <value>اليوم من الشهر من خانتين</value>
+  </data>
+  <data name="formatHelp_dayName" xml:space="preserve">
+    <value>الاسم التقليدي لليوم</value>
+  </data>
+  <data name="formatHelp_weekdayShort" xml:space="preserve">
+    <value>اسم يوم الأسبوع المختصر</value>
+  </data>
+  <data name="formatHelp_weekday" xml:space="preserve">
+    <value>اسم يوم الأسبوع الكامل</value>
+  </data>
+  <data name="formatHelp_stem" xml:space="preserve">
+    <value>الساق السماوية للسنة</value>
+  </data>
+  <data name="formatHelp_branch" xml:space="preserve">
+    <value>الفرع الأرضي للسنة</value>
+  </data>
+  <data name="formatHelp_cycle" xml:space="preserve">
+    <value>ساق السنة وفرعها</value>
+  </data>
+  <data name="formatHelp_zodiac" xml:space="preserve">
+    <value>الساق والفرع وحيوان البرج الصيني</value>
+  </data>
+  <data name="formatHelp_hour12" xml:space="preserve">
+    <value>الساعة بنظام 12 ساعة</value>
+  </data>
+  <data name="formatHelp_hour24" xml:space="preserve">
+    <value>الساعة بنظام 24 ساعة</value>
+  </data>
+  <data name="formatHelp_minute" xml:space="preserve">
+    <value>الدقيقة</value>
+  </data>
+  <data name="formatHelp_second" xml:space="preserve">
+    <value>الثانية</value>
+  </data>
+  <data name="formatHelp_fraction" xml:space="preserve">
+    <value>أجزاء الثانية من 1 إلى 7 خانات</value>
+  </data>
+  <data name="formatHelp_fractionTrim" xml:space="preserve">
+    <value>أجزاء الثانية دون الأصفار النهائية</value>
+  </data>
+  <data name="formatHelp_period" xml:space="preserve">
+    <value>صباحًا أو مساءً</value>
+  </data>
+  <data name="formatHelp_offset" xml:space="preserve">
+    <value>فرق التوقيت عن UTC بالساعات</value>
+  </data>
+  <data name="formatHelp_offsetFull" xml:space="preserve">
+    <value>فرق التوقيت عن UTC بالساعات والدقائق</value>
+  </data>
+  <data name="formatHelp_zone" xml:space="preserve">
+    <value>معلومات المنطقة الزمنية</value>
+  </data>
+  <data name="formatHelp_dateSeparator" xml:space="preserve">
+    <value>فاصل التاريخ المحلي</value>
+  </data>
+  <data name="formatHelp_timeSeparator" xml:space="preserve">
+    <value>فاصل الوقت المحلي</value>
+  </data>
+  <data name="formatHelp_literal" xml:space="preserve">
+    <value>يظهر النص بين علامتي اقتباس كما هو</value>
+  </data>
+  <data name="formatHelp_escape" xml:space="preserve">
+    <value>تعرض الشرطة المائلة العكسية الحرف التالي كما هو</value>
+  </data>
+  <data name="formatHelp_default" xml:space="preserve">
+    <value>التنسيق الافتراضي للتاريخ والوقت</value>
+  </data>
+  <data name="formatHelp_beforeEra" xml:space="preserve">
+    <value>السنة التي تسبق بداية الحقبة</value>
+  </data>
+  <data name="formatHelp_leap" xml:space="preserve">
+    <value>الشهر الإضافي واليوم</value>
   </data>
   <data name="color_title" xml:space="preserve">
     <value>محدد اللون</value>
@@ -471,6 +678,30 @@
   </data>
   <data name="editor_calendar_lunisolar" xml:space="preserve">
     <value>القمري الصيني</value>
+  </data>
+  <data name="calendar_era_ah" xml:space="preserve">
+    <value>بعد الهجرة</value>
+  </data>
+  <data name="calendar_era_sh" xml:space="preserve">
+    <value>هجري شمسي</value>
+  </data>
+  <data name="calendar_era_am" xml:space="preserve">
+    <value>منذ خلق العالم</value>
+  </data>
+  <data name="calendar_era_bc" xml:space="preserve">
+    <value>قبل الميلاد</value>
+  </data>
+  <data name="calendar_era_bh" xml:space="preserve">
+    <value>قبل الهجرة</value>
+  </data>
+  <data name="calendar_era_before_am" xml:space="preserve">
+    <value>قبل خلق العالم</value>
+  </data>
+  <data name="calendar_zodiac_animals" xml:space="preserve">
+    <value>فأر|ثور|نمر|أرنب|تنين|ثعبان|حصان|ماعز|قرد|ديك|كلب|خنزير</value>
+  </data>
+  <data name="calendar_leap_month" xml:space="preserve">
+    <value>{0} (إضافي)</value>
   </data>
   <data name="editor_month_leap" xml:space="preserve">
     <value> (شهر إضافي {0})</value>
@@ -552,10 +783,16 @@
     <value>العبري</value>
   </data>
   <data name="editor_year_leap" xml:space="preserve">
-    <value> (كبيسة)</value>
+    <value>كبيسة</value>
+  </data>
+  <data name="editor_year_description" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="editor_year_description_before" xml:space="preserve">
+    <value> ({0}، {1} {2})</value>
   </data>
   <data name="editor_year_common" xml:space="preserve">
-    <value> (عادية)</value>
+    <value>عادية</value>
   </data>
   <data name="ui_event_detail_close" xml:space="preserve">
     <value>إغلاق النافذة</value>

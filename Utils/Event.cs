@@ -336,9 +336,6 @@ namespace DaysCounter2.Utils
             }
         }
 
-        public static long displayRangeStart = 199190664000L; // 1600/1/1 0:00 UTC
-        public static long displayRangeEnd = 464268974400L; // 9999/12/31 0:00 UTC
-
         public long GetDelta(MyDateTime now, long nowJulian)
         {
             return GetDestinationJulian(now, nowJulian) - nowJulian;
@@ -351,14 +348,16 @@ namespace DaysCounter2.Utils
 
         internal static DateTime? GetDestinationDateTime(long destinationJulian)
         {
-            if (destinationJulian < displayRangeStart || destinationJulian > displayRangeEnd)
-            {
+            // Dates before the Gregorian reform use Julian rules in the editor.
+            // Return null if converting through DateTime would change or clamp the date.
+            if (destinationJulian < CalendarDate.DotNetEpoch ||
+                destinationJulian > CalendarDate.DotNetEpoch + DateTime.MaxValue.Ticks / TimeSpan.TicksPerSecond)
                 return null;
-            }
-            DateTime destDateTime = new DateTime(1600, 1, 1, 0, 0, 0);
-            long timeDelta = destinationJulian - displayRangeStart;
-            destDateTime = destDateTime.AddSeconds(timeDelta).ToLocalTime();
-            return destDateTime;
+            var utc = new DateTime((destinationJulian - CalendarDate.DotNetEpoch) * TimeSpan.TicksPerSecond, DateTimeKind.Utc);
+            long localTicks = utc.Ticks + TimeZoneInfo.Local.GetUtcOffset(utc).Ticks;
+            if (localTicks < new DateTime(1582, 10, 15).Ticks || localTicks > DateTime.MaxValue.Ticks)
+                return null;
+            return utc.ToLocalTime();
         }
     }
 }

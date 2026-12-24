@@ -392,7 +392,7 @@ internal sealed class MainView : UserControl
 
     private void OpenEditor(Event? original)
     {
-        OpenPage(new EventEditorView(original, saved =>
+        OpenPage(new EventEditorView(original, settings.NewEventCalendar, saved =>
         {
             var updated = events.ToList();
             int index = original is null ? -1 : updated.FindIndex(ev => ev.uuid == original.uuid);

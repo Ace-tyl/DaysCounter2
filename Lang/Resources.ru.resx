@@ -429,8 +429,215 @@
   <data name="settings_dateTimeFormat" xml:space="preserve">
     <value>Формат даты и времени</value>
   </data>
-  <data name="settings_dateTimeFormat_helpUrl" xml:space="preserve">
-    <value>https://learn.microsoft.com/ru-ru/dotnet/standard/base-types/custom-date-and-time-format-strings</value>
+  <data name="formatHelp_unused" xml:space="preserve">
+    <value>В этом календаре не используется</value>
+  </data>
+  <data name="formatHelp_empty" xml:space="preserve">
+    <value>Пустая строка</value>
+  </data>
+  <data name="formatHelp_padded" xml:space="preserve">
+    <value>Две цифры с ведущим нулём</value>
+  </data>
+  <data name="formatHelp_lunarNote" xml:space="preserve">
+    <value>В китайском календаре дополнительные месяцы отмечаются автоматически. На китайском, японском и корейском языках MMM и MMMM показывают название месяца, D и DD — название дня, а F — оба названия, а также ствол и ветвь года. В других языках и календарях D и DD соответствуют d и dd.</value>
+  </data>
+  <data name="formatHelp_timeNote" xml:space="preserve">
+    <value>H задаёт 24-часовой формат, h — 12-часовой, а tt показывает AM или PM. mm обозначает минуты, ss — секунды, fff — миллисекунды, zzz — смещение относительно UTC.</value>
+  </data>
+  <data name="formatHelp_literalNote" xml:space="preserve">
+    <value>Заключите неизменяемый текст в одинарные кавычки. После обратной косой черты следующий символ выводится как есть. Перед одиночным полем своего формата добавьте %. Например, %M обозначает месяц, а %Y — номер года в пределах эры.</value>
+  </data>
+  <data name="formatHelp_specialNote" xml:space="preserve">
+    <value>s, O, u и R используют григорианский календарь. u, R и U показывают всемирное координированное время (UTC).</value>
+  </data>
+  <data name="formatHelp_specifier" xml:space="preserve">
+    <value>Формат</value>
+  </data>
+  <data name="formatHelp_description" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="formatHelp_example" xml:space="preserve">
+    <value>Пример</value>
+  </data>
+  <data name="formatHelp_reference" xml:space="preserve">
+    <value>Дата по григорианскому календарю в примерах</value>
+  </data>
+  <data name="formatHelp_standard" xml:space="preserve">
+    <value>Стандартные форматы</value>
+  </data>
+  <data name="formatHelp_standalone" xml:space="preserve">
+    <value>Введите одну букву. Прописные и строчные буквы могут давать разные результаты.</value>
+  </data>
+  <data name="formatHelp_custom" xml:space="preserve">
+    <value>Настраиваемые поля даты</value>
+  </data>
+  <data name="formatHelp_combine" xml:space="preserve">
+    <value>Если поле состоит из одной буквы и используется отдельно, поставьте перед ней %. При сочетании полей знак % не нужен. Например, %M показывает месяц, а MM-dd — месяц и день.</value>
+  </data>
+  <data name="formatHelp_clock" xml:space="preserve">
+    <value>Время и смещение</value>
+  </data>
+  <data name="formatHelp_patterns" xml:space="preserve">
+    <value>Сочетание полей и добавление текста</value>
+  </data>
+  <data name="formatHelp_shortDate" xml:space="preserve">
+    <value>Краткая дата</value>
+  </data>
+  <data name="formatHelp_longDate" xml:space="preserve">
+    <value>Полная дата</value>
+  </data>
+  <data name="formatHelp_fullShort" xml:space="preserve">
+    <value>Полная дата и краткое время</value>
+  </data>
+  <data name="formatHelp_full" xml:space="preserve">
+    <value>Полная дата и полное время</value>
+  </data>
+  <data name="formatHelp_lunarFull" xml:space="preserve">
+    <value>Год по китайскому циклу, традиционные названия месяца и дня, день недели и время</value>
+  </data>
+  <data name="formatHelp_shortShort" xml:space="preserve">
+    <value>Краткая дата и краткое время</value>
+  </data>
+  <data name="formatHelp_shortLong" xml:space="preserve">
+    <value>Краткая дата и полное время</value>
+  </data>
+  <data name="formatHelp_monthDay" xml:space="preserve">
+    <value>Месяц и день</value>
+  </data>
+  <data name="formatHelp_yearMonth" xml:space="preserve">
+    <value>Год и месяц</value>
+  </data>
+  <data name="formatHelp_shortTime" xml:space="preserve">
+    <value>Краткое время</value>
+  </data>
+  <data name="formatHelp_longTime" xml:space="preserve">
+    <value>Полное время</value>
+  </data>
+  <data name="formatHelp_roundTrip" xml:space="preserve">
+    <value>Дата по григорианскому календарю и время с долями секунды и часовым поясом (ISO 8601)</value>
+  </data>
+  <data name="formatHelp_rfc" xml:space="preserve">
+    <value>Дата по григорианскому календарю и время по UTC (RFC 1123)</value>
+  </data>
+  <data name="formatHelp_sortable" xml:space="preserve">
+    <value>Дата по григорианскому календарю и время в формате для сортировки</value>
+  </data>
+  <data name="formatHelp_universal" xml:space="preserve">
+    <value>Дата по григорианскому календарю и время по UTC в формате для сортировки</value>
+  </data>
+  <data name="formatHelp_universalFull" xml:space="preserve">
+    <value>Полная дата по григорианскому календарю и полное время по UTC</value>
+  </data>
+  <data name="formatHelp_yearShort" xml:space="preserve">
+    <value>Две последние цифры года</value>
+  </data>
+  <data name="formatHelp_yearShortPadded" xml:space="preserve">
+    <value>Две последние цифры года с нулём в начале при необходимости</value>
+  </data>
+  <data name="formatHelp_year" xml:space="preserve">
+    <value>Год со знаком. Перед годом 1 идёт год 0.</value>
+  </data>
+  <data name="formatHelp_eraYear" xml:space="preserve">
+    <value>Номер года в пределах эры, начиная с 1</value>
+  </data>
+  <data name="formatHelp_era" xml:space="preserve">
+    <value>Название эры</value>
+  </data>
+  <data name="formatHelp_numberMonth" xml:space="preserve">
+    <value>Номер месяца</value>
+  </data>
+  <data name="formatHelp_numberMonthPadded" xml:space="preserve">
+    <value>Номер месяца из двух цифр</value>
+  </data>
+  <data name="formatHelp_monthShort" xml:space="preserve">
+    <value>Сокращённое название месяца</value>
+  </data>
+  <data name="formatHelp_month" xml:space="preserve">
+    <value>Полное название месяца</value>
+  </data>
+  <data name="formatHelp_lunarMonth" xml:space="preserve">
+    <value>Лунный месяц с отметкой о дополнительном месяце, если он есть</value>
+  </data>
+  <data name="formatHelp_hebrewMonth" xml:space="preserve">
+    <value>Название месяца. В високосном году два месяца адар.</value>
+  </data>
+  <data name="formatHelp_numberDay" xml:space="preserve">
+    <value>День месяца</value>
+  </data>
+  <data name="formatHelp_numberDayPadded" xml:space="preserve">
+    <value>День месяца из двух цифр</value>
+  </data>
+  <data name="formatHelp_dayName" xml:space="preserve">
+    <value>Традиционное название дня</value>
+  </data>
+  <data name="formatHelp_weekdayShort" xml:space="preserve">
+    <value>Сокращённое название дня недели</value>
+  </data>
+  <data name="formatHelp_weekday" xml:space="preserve">
+    <value>Полное название дня недели</value>
+  </data>
+  <data name="formatHelp_stem" xml:space="preserve">
+    <value>Небесный ствол года</value>
+  </data>
+  <data name="formatHelp_branch" xml:space="preserve">
+    <value>Земная ветвь года</value>
+  </data>
+  <data name="formatHelp_cycle" xml:space="preserve">
+    <value>Ствол и ветвь года</value>
+  </data>
+  <data name="formatHelp_zodiac" xml:space="preserve">
+    <value>Ствол, ветвь и животное года</value>
+  </data>
+  <data name="formatHelp_hour12" xml:space="preserve">
+    <value>Час в 12-часовом формате</value>
+  </data>
+  <data name="formatHelp_hour24" xml:space="preserve">
+    <value>Час в 24-часовом формате</value>
+  </data>
+  <data name="formatHelp_minute" xml:space="preserve">
+    <value>Минуты</value>
+  </data>
+  <data name="formatHelp_second" xml:space="preserve">
+    <value>Секунды</value>
+  </data>
+  <data name="formatHelp_fraction" xml:space="preserve">
+    <value>Доли секунды, от 1 до 7 цифр</value>
+  </data>
+  <data name="formatHelp_fractionTrim" xml:space="preserve">
+    <value>Доли секунды без конечных нулей</value>
+  </data>
+  <data name="formatHelp_period" xml:space="preserve">
+    <value>До или после полудня</value>
+  </data>
+  <data name="formatHelp_offset" xml:space="preserve">
+    <value>Смещение относительно UTC в часах</value>
+  </data>
+  <data name="formatHelp_offsetFull" xml:space="preserve">
+    <value>Смещение относительно UTC в часах и минутах</value>
+  </data>
+  <data name="formatHelp_zone" xml:space="preserve">
+    <value>Сведения о часовом поясе</value>
+  </data>
+  <data name="formatHelp_dateSeparator" xml:space="preserve">
+    <value>Разделитель даты для выбранного региона</value>
+  </data>
+  <data name="formatHelp_timeSeparator" xml:space="preserve">
+    <value>Разделитель времени для выбранного региона</value>
+  </data>
+  <data name="formatHelp_literal" xml:space="preserve">
+    <value>Текст в кавычках выводится без изменений</value>
+  </data>
+  <data name="formatHelp_escape" xml:space="preserve">
+    <value>Обратная косая черта сохраняет следующий символ без изменений</value>
+  </data>
+  <data name="formatHelp_default" xml:space="preserve">
+    <value>Формат даты и времени по умолчанию</value>
+  </data>
+  <data name="formatHelp_beforeEra" xml:space="preserve">
+    <value>Год перед началом эры</value>
+  </data>
+  <data name="formatHelp_leap" xml:space="preserve">
+    <value>Дополнительный месяц и день</value>
   </data>
   <data name="color_title" xml:space="preserve">
     <value>Выбор цвета</value>
@@ -471,6 +678,30 @@
   </data>
   <data name="editor_calendar_lunisolar" xml:space="preserve">
     <value>Китайский лунный</value>
+  </data>
+  <data name="calendar_era_ah" xml:space="preserve">
+    <value>по хиджре</value>
+  </data>
+  <data name="calendar_era_sh" xml:space="preserve">
+    <value>по солнечной хиджре</value>
+  </data>
+  <data name="calendar_era_am" xml:space="preserve">
+    <value>от сотворения мира</value>
+  </data>
+  <data name="calendar_era_bc" xml:space="preserve">
+    <value>до н. э.</value>
+  </data>
+  <data name="calendar_era_bh" xml:space="preserve">
+    <value>до хиджры</value>
+  </data>
+  <data name="calendar_era_before_am" xml:space="preserve">
+    <value>до сотворения мира</value>
+  </data>
+  <data name="calendar_zodiac_animals" xml:space="preserve">
+    <value>крыса|бык|тигр|кролик|дракон|змея|лошадь|коза|обезьяна|петух|собака|свинья</value>
+  </data>
+  <data name="calendar_leap_month" xml:space="preserve">
+    <value>{0} (високосный)</value>
   </data>
   <data name="editor_month_leap" xml:space="preserve">
     <value> (високосный {0})</value>
@@ -552,10 +783,16 @@
     <value>Еврейский</value>
   </data>
   <data name="editor_year_leap" xml:space="preserve">
-    <value> (високосный)</value>
+    <value>високосный</value>
+  </data>
+  <data name="editor_year_description" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="editor_year_description_before" xml:space="preserve">
+    <value> ({0}, {2} {1})</value>
   </data>
   <data name="editor_year_common" xml:space="preserve">
-    <value> (средний)</value>
+    <value>обычный</value>
   </data>
   <data name="ui_event_detail_close" xml:space="preserve">
     <value>Закрыть окно</value>

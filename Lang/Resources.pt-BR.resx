@@ -429,8 +429,215 @@ Horário de verão: Maior parte da Nova Zelândia</value>
   <data name="settings_dateTimeFormat" xml:space="preserve">
     <value>Formato de data/hora</value>
   </data>
-  <data name="settings_dateTimeFormat_helpUrl" xml:space="preserve">
-    <value>https://learn.microsoft.com/pt-br/dotnet/standard/base-types/custom-date-and-time-format-strings</value>
+  <data name="formatHelp_unused" xml:space="preserve">
+    <value>Não usado neste calendário</value>
+  </data>
+  <data name="formatHelp_empty" xml:space="preserve">
+    <value>Sem saída</value>
+  </data>
+  <data name="formatHelp_padded" xml:space="preserve">
+    <value>Dois dígitos com zero à esquerda</value>
+  </data>
+  <data name="formatHelp_lunarNote" xml:space="preserve">
+    <value>O calendário lunissolar chinês marca os meses intercalares automaticamente. Em chinês, japonês e coreano, MMM e MMMM mostram o nome do mês, D e DD o nome do dia e F os dois nomes com o tronco e o ramo do ano. Em outros idiomas ou calendários, D e DD equivalem a d e dd.</value>
+  </data>
+  <data name="formatHelp_timeNote" xml:space="preserve">
+    <value>H usa o formato de 24 horas e h o de 12 horas. tt indica AM ou PM. mm mostra os minutos, ss os segundos, fff os milissegundos e zzz a diferença em relação ao UTC.</value>
+  </data>
+  <data name="formatHelp_literalNote" xml:space="preserve">
+    <value>Coloque o texto fixo entre aspas simples. A barra invertida exibe o próximo caractere como está. Para usar um único campo personalizado, coloque % antes dele. Por exemplo, %M indica o mês e %Y o ano dentro da era.</value>
+  </data>
+  <data name="formatHelp_specialNote" xml:space="preserve">
+    <value>s, O, u e R usam o calendário gregoriano. u, R e U mostram o Tempo Universal Coordenado (UTC).</value>
+  </data>
+  <data name="formatHelp_specifier" xml:space="preserve">
+    <value>Formato</value>
+  </data>
+  <data name="formatHelp_description" xml:space="preserve">
+    <value>Descrição</value>
+  </data>
+  <data name="formatHelp_example" xml:space="preserve">
+    <value>Exemplo</value>
+  </data>
+  <data name="formatHelp_reference" xml:space="preserve">
+    <value>Data gregoriana dos exemplos</value>
+  </data>
+  <data name="formatHelp_standard" xml:space="preserve">
+    <value>Formatos padrão</value>
+  </data>
+  <data name="formatHelp_standalone" xml:space="preserve">
+    <value>Digite uma única letra. Maiúsculas e minúsculas podem produzir resultados diferentes.</value>
+  </data>
+  <data name="formatHelp_custom" xml:space="preserve">
+    <value>Campos de data personalizados</value>
+  </data>
+  <data name="formatHelp_combine" xml:space="preserve">
+    <value>Coloque % antes de uma letra isolada. Ao combinar campos, omita o %. Por exemplo, %M mostra o mês e MM-dd mostra o mês e o dia.</value>
+  </data>
+  <data name="formatHelp_clock" xml:space="preserve">
+    <value>Hora e diferença em relação ao UTC</value>
+  </data>
+  <data name="formatHelp_patterns" xml:space="preserve">
+    <value>Combinar campos e adicionar texto</value>
+  </data>
+  <data name="formatHelp_shortDate" xml:space="preserve">
+    <value>Data curta</value>
+  </data>
+  <data name="formatHelp_longDate" xml:space="preserve">
+    <value>Data longa</value>
+  </data>
+  <data name="formatHelp_fullShort" xml:space="preserve">
+    <value>Data longa e hora curta</value>
+  </data>
+  <data name="formatHelp_full" xml:space="preserve">
+    <value>Data longa e hora longa</value>
+  </data>
+  <data name="formatHelp_lunarFull" xml:space="preserve">
+    <value>Ano do ciclo, mês e dia tradicionais, dia da semana e hora</value>
+  </data>
+  <data name="formatHelp_shortShort" xml:space="preserve">
+    <value>Data curta e hora curta</value>
+  </data>
+  <data name="formatHelp_shortLong" xml:space="preserve">
+    <value>Data curta e hora longa</value>
+  </data>
+  <data name="formatHelp_monthDay" xml:space="preserve">
+    <value>Mês e dia</value>
+  </data>
+  <data name="formatHelp_yearMonth" xml:space="preserve">
+    <value>Ano e mês</value>
+  </data>
+  <data name="formatHelp_shortTime" xml:space="preserve">
+    <value>Hora curta</value>
+  </data>
+  <data name="formatHelp_longTime" xml:space="preserve">
+    <value>Hora longa</value>
+  </data>
+  <data name="formatHelp_roundTrip" xml:space="preserve">
+    <value>Data gregoriana e hora com frações de segundo e fuso horário (ISO 8601)</value>
+  </data>
+  <data name="formatHelp_rfc" xml:space="preserve">
+    <value>Data gregoriana e hora em UTC (RFC 1123)</value>
+  </data>
+  <data name="formatHelp_sortable" xml:space="preserve">
+    <value>Data gregoriana e hora em formato classificável</value>
+  </data>
+  <data name="formatHelp_universal" xml:space="preserve">
+    <value>Data gregoriana e hora em UTC em formato classificável</value>
+  </data>
+  <data name="formatHelp_universalFull" xml:space="preserve">
+    <value>Data gregoriana e hora em UTC em formato completo</value>
+  </data>
+  <data name="formatHelp_yearShort" xml:space="preserve">
+    <value>Dois últimos dígitos do ano</value>
+  </data>
+  <data name="formatHelp_yearShortPadded" xml:space="preserve">
+    <value>Dois últimos dígitos do ano, com zero à esquerda se necessário</value>
+  </data>
+  <data name="formatHelp_year" xml:space="preserve">
+    <value>Ano com sinal. O ano anterior ao ano 1 é o ano 0.</value>
+  </data>
+  <data name="formatHelp_eraYear" xml:space="preserve">
+    <value>Ano dentro da era, a partir de 1</value>
+  </data>
+  <data name="formatHelp_era" xml:space="preserve">
+    <value>Nome da era</value>
+  </data>
+  <data name="formatHelp_numberMonth" xml:space="preserve">
+    <value>Número do mês</value>
+  </data>
+  <data name="formatHelp_numberMonthPadded" xml:space="preserve">
+    <value>Mês com dois dígitos</value>
+  </data>
+  <data name="formatHelp_monthShort" xml:space="preserve">
+    <value>Nome abreviado do mês</value>
+  </data>
+  <data name="formatHelp_month" xml:space="preserve">
+    <value>Nome completo do mês</value>
+  </data>
+  <data name="formatHelp_lunarMonth" xml:space="preserve">
+    <value>Mês lunar com indicação de mês intercalar quando aplicável</value>
+  </data>
+  <data name="formatHelp_hebrewMonth" xml:space="preserve">
+    <value>Nome do mês. Anos bissextos têm dois meses de Adar.</value>
+  </data>
+  <data name="formatHelp_numberDay" xml:space="preserve">
+    <value>Dia do mês</value>
+  </data>
+  <data name="formatHelp_numberDayPadded" xml:space="preserve">
+    <value>Dia do mês com dois dígitos</value>
+  </data>
+  <data name="formatHelp_dayName" xml:space="preserve">
+    <value>Nome tradicional do dia</value>
+  </data>
+  <data name="formatHelp_weekdayShort" xml:space="preserve">
+    <value>Nome abreviado do dia da semana</value>
+  </data>
+  <data name="formatHelp_weekday" xml:space="preserve">
+    <value>Nome completo do dia da semana</value>
+  </data>
+  <data name="formatHelp_stem" xml:space="preserve">
+    <value>Tronco celeste do ano</value>
+  </data>
+  <data name="formatHelp_branch" xml:space="preserve">
+    <value>Ramo terrestre do ano</value>
+  </data>
+  <data name="formatHelp_cycle" xml:space="preserve">
+    <value>Tronco e ramo do ano</value>
+  </data>
+  <data name="formatHelp_zodiac" xml:space="preserve">
+    <value>Tronco, ramo e animal do zodíaco</value>
+  </data>
+  <data name="formatHelp_hour12" xml:space="preserve">
+    <value>Hora no formato de 12 horas</value>
+  </data>
+  <data name="formatHelp_hour24" xml:space="preserve">
+    <value>Hora no formato de 24 horas</value>
+  </data>
+  <data name="formatHelp_minute" xml:space="preserve">
+    <value>Minuto</value>
+  </data>
+  <data name="formatHelp_second" xml:space="preserve">
+    <value>Segundo</value>
+  </data>
+  <data name="formatHelp_fraction" xml:space="preserve">
+    <value>Frações de segundo com 1 a 7 dígitos</value>
+  </data>
+  <data name="formatHelp_fractionTrim" xml:space="preserve">
+    <value>Frações de segundo sem zeros à direita</value>
+  </data>
+  <data name="formatHelp_period" xml:space="preserve">
+    <value>AM ou PM</value>
+  </data>
+  <data name="formatHelp_offset" xml:space="preserve">
+    <value>Diferença em relação ao UTC em horas</value>
+  </data>
+  <data name="formatHelp_offsetFull" xml:space="preserve">
+    <value>Diferença em relação ao UTC em horas e minutos</value>
+  </data>
+  <data name="formatHelp_zone" xml:space="preserve">
+    <value>Informações do fuso horário</value>
+  </data>
+  <data name="formatHelp_dateSeparator" xml:space="preserve">
+    <value>Separador de data local</value>
+  </data>
+  <data name="formatHelp_timeSeparator" xml:space="preserve">
+    <value>Separador de hora local</value>
+  </data>
+  <data name="formatHelp_literal" xml:space="preserve">
+    <value>O texto entre aspas aparece como foi digitado</value>
+  </data>
+  <data name="formatHelp_escape" xml:space="preserve">
+    <value>A barra invertida exibe o próximo caractere como está</value>
+  </data>
+  <data name="formatHelp_default" xml:space="preserve">
+    <value>Formato padrão de data e hora</value>
+  </data>
+  <data name="formatHelp_beforeEra" xml:space="preserve">
+    <value>Ano anterior ao início da era</value>
+  </data>
+  <data name="formatHelp_leap" xml:space="preserve">
+    <value>Mês intercalar e dia</value>
   </data>
   <data name="color_title" xml:space="preserve">
     <value>Seletor de cores</value>
@@ -471,6 +678,30 @@ Esta ação não pode ser desfeita.</value>
   </data>
   <data name="editor_calendar_lunisolar" xml:space="preserve">
     <value>Lunissolar chinês</value>
+  </data>
+  <data name="calendar_era_ah" xml:space="preserve">
+    <value>da Hégira</value>
+  </data>
+  <data name="calendar_era_sh" xml:space="preserve">
+    <value>da Hégira solar</value>
+  </data>
+  <data name="calendar_era_am" xml:space="preserve">
+    <value>desde a criação</value>
+  </data>
+  <data name="calendar_era_bc" xml:space="preserve">
+    <value>a.C.</value>
+  </data>
+  <data name="calendar_era_bh" xml:space="preserve">
+    <value>a.H.</value>
+  </data>
+  <data name="calendar_era_before_am" xml:space="preserve">
+    <value>antes da criação</value>
+  </data>
+  <data name="calendar_zodiac_animals" xml:space="preserve">
+    <value>rato|boi|tigre|coelho|dragão|cobra|cavalo|cabra|macaco|galo|cão|porco</value>
+  </data>
+  <data name="calendar_leap_month" xml:space="preserve">
+    <value>{0} (intercalar)</value>
   </data>
   <data name="editor_month_leap" xml:space="preserve">
     <value> (intercalar {0})</value>
@@ -552,10 +783,16 @@ Esta ação não pode ser desfeita.</value>
     <value>Hebraico</value>
   </data>
   <data name="editor_year_leap" xml:space="preserve">
-    <value> (bissexto)</value>
+    <value>bissexto</value>
+  </data>
+  <data name="editor_year_description" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="editor_year_description_before" xml:space="preserve">
+    <value> ({0}, {2} {1})</value>
   </data>
   <data name="editor_year_common" xml:space="preserve">
-    <value> (comum)</value>
+    <value>comum</value>
   </data>
   <data name="ui_event_detail_close" xml:space="preserve">
     <value>Fechar janela</value>

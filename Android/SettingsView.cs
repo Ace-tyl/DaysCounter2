@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -27,8 +28,9 @@ internal sealed class SettingsView : UserControl
             Lang.Resources.settings_destination_always,
             Lang.Resources.settings_destination_future,
             Lang.Resources.settings_destination_none);
-        var calendar = Choose(settings.dateTimeCalendar,
+        var calendar = Choose(DisplayCalendars.IndexOf((DisplayCalendarTypes)settings.dateTimeCalendar),
             Lang.Resources.editor_calendar_gregorian,
+            Lang.Resources.editor_calendar_lunisolar,
             Lang.Resources.editor_calendar_alhijri,
             Lang.Resources.editor_calendar_persian,
             Lang.Resources.editor_calendar_hebrew);
@@ -175,9 +177,10 @@ internal sealed class SettingsView : UserControl
                 () =>
                 {
                     format.Text = defaults.dateTimeFormat;
-                    calendar.SelectedIndex = defaults.dateTimeCalendar;
+                    calendar.SelectedIndex = DisplayCalendars.IndexOf((DisplayCalendarTypes)defaults.dateTimeCalendar);
                 },
-                Lang.Resources.settings_dateTimeFormat_helpUrl),
+                () => WorkspaceViews.ShowDateTimeFormatHelpAsync(root,
+                    language.SelectedItem as LanguageData, calendar.SelectedIndex)),
             Setting(UpdateText.Get("Title"), updates, () => updates.SelectedIndex = defaults.updateMode));
         form.Margin = new Thickness(16, 6, 16, 20);
 
@@ -201,7 +204,7 @@ internal sealed class SettingsView : UserControl
             }
 
             settings.destinationShowingMode = (byte)destination.SelectedIndex;
-            settings.dateTimeCalendar = (byte)calendar.SelectedIndex;
+            settings.dateTimeCalendar = (byte)DisplayCalendars.FromIndex(calendar.SelectedIndex);
             settings.dateTimeFormat = format.Text!;
             settings.futureColor = futureColor;
             settings.pastColor = pastColor;
@@ -289,7 +292,7 @@ internal sealed class SettingsView : UserControl
         return button;
     }
 
-    private static Control Setting(string title, Control input, Action reset, string? helpUrl = null)
+    private static Control Setting(string title, Control input, Action reset, Func<Task>? showHelp = null)
     {
         var heading = MobileApp.WithFontSize(new TextBlock
         {
@@ -299,18 +302,19 @@ internal sealed class SettingsView : UserControl
             VerticalAlignment = VerticalAlignment.Center,
         }, 17);
         Control label = heading;
-        if (Uri.TryCreate(helpUrl, UriKind.Absolute, out var uri))
+        if (showHelp != null)
         {
-            label = new HyperlinkButton
+            var link = new HyperlinkButton
             {
                 Content = heading,
-                NavigateUri = uri,
                 MinHeight = 44,
                 Padding = new Thickness(0),
                 HorizontalAlignment = HorizontalAlignment.Stretch,
                 HorizontalContentAlignment = HorizontalAlignment.Stretch,
             };
-            AutomationProperties.SetName(label, title);
+            link.Click += async (_, _) => await showHelp();
+            AutomationProperties.SetName(link, title);
+            label = link;
         }
         var defaultButton = new Button
         {

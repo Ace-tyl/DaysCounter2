@@ -4,7 +4,6 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using DaysCounter2.Utils;
 using DaysCounter2.Utils.ChineseLunisolar;
-using DaysCounter2.Utils.Hebrew;
 
 namespace DaysCounter2
 {
@@ -40,7 +39,7 @@ namespace DaysCounter2
             InitializeEditor();
             var date = EventDateFields.NewEventDate(DateTimeOffset.Now);
             defaultTimeZone = date.timeZoneDelta!.Value;
-            LoadDate(date, CalendarTypes.Gregorian);
+            LoadDate(date, App.settings.NewEventCalendar);
             selectedColor = Color.FromRgb(102, 204, 255);
             SelectedColorChanged();
         }
@@ -281,17 +280,7 @@ namespace DaysCounter2
                 return;
             }
 
-            if (editedCalendar == CalendarTypes.Hebrew)
-            {
-                YearText.Text += HebrewCalendarHelper.IsLeapYear((int)year)
-                    ? Lang.Resources.editor_year_leap : Lang.Resources.editor_year_common;
-            }
-            else if (year <= 0)
-            {
-                string era = editedCalendar is CalendarTypes.UmmAlQura or CalendarTypes.Persian
-                    ? Lang.Resources.editor_year_bh : Lang.Resources.editor_year_bc;
-                YearText.Text += DisplayNumbers.Format(string.Format(era, 1 - year));
-            }
+            YearText.Text += EventDateFields.YearSuffix(editedCalendar, (int)year);
             if (editedCalendar == CalendarTypes.ChineseLunisolar && MonthValue.Value == 0)
             {
                 MonthText.Text += DisplayNumbers.Format(string.Format(Lang.Resources.editor_month_leap,

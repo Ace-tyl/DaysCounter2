@@ -6,10 +6,17 @@ using System.Threading.Tasks;
 
 namespace DaysCounter2.Utils.Hebrew
 {
-    internal class HebrewDateTime
+    internal class HebrewDateTime : IFormattable
     {
         public int year, month, day, hour, minute, second;
         public int timeZoneDelta;
+
+        public override string ToString() => ToString(null, null);
+        public string ToString(string? format) => ToString(format, null);
+        public string ToString(IFormatProvider? provider) => ToString(null, provider);
+        public string ToString(string? format, IFormatProvider? provider) =>
+            CalendarDateFormatter.For(provider, DisplayCalendarTypes.Hebrew)
+                .Format(new CalendarDate(year, month, day, GetJulianSecond(), timeZoneDelta), format);
 
         public HebrewDateTime(int year, int month, int day, int hour = 0, int minute = 0, int second = 0, int? timeZoneDelta = null)
         {
@@ -130,8 +137,7 @@ namespace DaysCounter2.Utils.Hebrew
 
         public static int GetDayCountOfYear(int year)
         {
-            YearPattern pattern = HebrewCalendarHelper.GetYearPattern(year);
-            return (((int)pattern & 0x010) == 0x010 ? 353 : 383) + ((int)pattern & 0x00F);
+            return JulianYearOffset(year + 1) - JulianYearOffset(year);
         }
 
         static int GetDayOfYear(int year, int month, int day)

@@ -429,8 +429,215 @@
   <data name="settings_dateTimeFormat" xml:space="preserve">
     <value>日付時刻フォーマット</value>
   </data>
-  <data name="settings_dateTimeFormat_helpUrl" xml:space="preserve">
-    <value>https://learn.microsoft.com/ja-jp/dotnet/standard/base-types/custom-date-and-time-format-strings</value>
+  <data name="formatHelp_unused" xml:space="preserve">
+    <value>この暦では干支を使用しません</value>
+  </data>
+  <data name="formatHelp_empty" xml:space="preserve">
+    <value>表示なし</value>
+  </data>
+  <data name="formatHelp_padded" xml:space="preserve">
+    <value>先頭に 0 を付けて 2 桁で表示</value>
+  </data>
+  <data name="formatHelp_lunarNote" xml:space="preserve">
+    <value>中国の旧暦では閏月に「閏」が付きます。中国語・日本語・韓国語では MMM と MMMM で月名、D と DD で日の呼び名を表示し、F では旧暦の年と干支を併記します。その他の言語や暦では D と DD はそれぞれ d と dd と同じです。</value>
+  </data>
+  <data name="formatHelp_timeNote" xml:space="preserve">
+    <value>H は 24 時間制、h は 12 時間制で、tt は午前または午後を表示します。mm は分、ss は秒、fff はミリ秒、zzz は UTC との時差です。</value>
+  </data>
+  <data name="formatHelp_literalNote" xml:space="preserve">
+    <value>固定の文字列は一重引用符で囲みます。バックスラッシュの次の文字はそのまま表示されます。書式指定子を単独で使うには、先頭に % を付けます。例として %M は月、%Y は紀元内の年を表します。</value>
+  </data>
+  <data name="formatHelp_specialNote" xml:space="preserve">
+    <value>s、O、u、R はグレゴリオ暦を使います。u、R、U は協定世界時（UTC）を表示します。</value>
+  </data>
+  <data name="formatHelp_specifier" xml:space="preserve">
+    <value>書式</value>
+  </data>
+  <data name="formatHelp_description" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="formatHelp_example" xml:space="preserve">
+    <value>例</value>
+  </data>
+  <data name="formatHelp_reference" xml:space="preserve">
+    <value>例に使うグレゴリオ暦の日付</value>
+  </data>
+  <data name="formatHelp_standard" xml:space="preserve">
+    <value>標準書式</value>
+  </data>
+  <data name="formatHelp_standalone" xml:space="preserve">
+    <value>英字を 1 文字だけ入力します。大文字と小文字で結果が異なることがあります。</value>
+  </data>
+  <data name="formatHelp_custom" xml:space="preserve">
+    <value>日付のカスタム書式</value>
+  </data>
+  <data name="formatHelp_combine" xml:space="preserve">
+    <value>英字 1 文字の指定子を単独で使うときは、先頭に % を付けます。組み合わせるときは % を省きます。例えば %M は月、MM-dd は月日を表示します。</value>
+  </data>
+  <data name="formatHelp_clock" xml:space="preserve">
+    <value>時刻と時差</value>
+  </data>
+  <data name="formatHelp_patterns" xml:space="preserve">
+    <value>書式の組み合わせと文字の挿入</value>
+  </data>
+  <data name="formatHelp_shortDate" xml:space="preserve">
+    <value>短い日付</value>
+  </data>
+  <data name="formatHelp_longDate" xml:space="preserve">
+    <value>長い日付</value>
+  </data>
+  <data name="formatHelp_fullShort" xml:space="preserve">
+    <value>長い日付と短い時刻</value>
+  </data>
+  <data name="formatHelp_full" xml:space="preserve">
+    <value>長い日付と長い時刻</value>
+  </data>
+  <data name="formatHelp_lunarFull" xml:space="preserve">
+    <value>旧暦の年と干支、月日、曜日、時刻</value>
+  </data>
+  <data name="formatHelp_shortShort" xml:space="preserve">
+    <value>短い日付と短い時刻</value>
+  </data>
+  <data name="formatHelp_shortLong" xml:space="preserve">
+    <value>短い日付と長い時刻</value>
+  </data>
+  <data name="formatHelp_monthDay" xml:space="preserve">
+    <value>月日</value>
+  </data>
+  <data name="formatHelp_yearMonth" xml:space="preserve">
+    <value>年月</value>
+  </data>
+  <data name="formatHelp_shortTime" xml:space="preserve">
+    <value>短い時刻</value>
+  </data>
+  <data name="formatHelp_longTime" xml:space="preserve">
+    <value>長い時刻</value>
+  </data>
+  <data name="formatHelp_roundTrip" xml:space="preserve">
+    <value>秒の小数部とタイムゾーンを含むグレゴリオ暦の日時（ISO 8601）</value>
+  </data>
+  <data name="formatHelp_rfc" xml:space="preserve">
+    <value>グレゴリオ暦の UTC 日時（RFC 1123）</value>
+  </data>
+  <data name="formatHelp_sortable" xml:space="preserve">
+    <value>並べ替えに適したグレゴリオ暦の日時</value>
+  </data>
+  <data name="formatHelp_universal" xml:space="preserve">
+    <value>並べ替えに適したグレゴリオ暦の UTC 日時</value>
+  </data>
+  <data name="formatHelp_universalFull" xml:space="preserve">
+    <value>グレゴリオ暦の完全な UTC 日時</value>
+  </data>
+  <data name="formatHelp_yearShort" xml:space="preserve">
+    <value>年の下 2 桁</value>
+  </data>
+  <data name="formatHelp_yearShortPadded" xml:space="preserve">
+    <value>年の下 2 桁（1 桁なら先頭に 0 を追加）</value>
+  </data>
+  <data name="formatHelp_year" xml:space="preserve">
+    <value>符号付きの年。1 年の前年は 0 年です。</value>
+  </data>
+  <data name="formatHelp_eraYear" xml:space="preserve">
+    <value>紀元内の年（1 から開始）</value>
+  </data>
+  <data name="formatHelp_era" xml:space="preserve">
+    <value>紀元名</value>
+  </data>
+  <data name="formatHelp_numberMonth" xml:space="preserve">
+    <value>月の数字</value>
+  </data>
+  <data name="formatHelp_numberMonthPadded" xml:space="preserve">
+    <value>月（2 桁）</value>
+  </data>
+  <data name="formatHelp_monthShort" xml:space="preserve">
+    <value>月の略称</value>
+  </data>
+  <data name="formatHelp_month" xml:space="preserve">
+    <value>月の正式名称</value>
+  </data>
+  <data name="formatHelp_lunarMonth" xml:space="preserve">
+    <value>旧暦の月名（閏月には「閏」を付加）</value>
+  </data>
+  <data name="formatHelp_hebrewMonth" xml:space="preserve">
+    <value>月名。閏年にはアダルが 2 回あります。</value>
+  </data>
+  <data name="formatHelp_numberDay" xml:space="preserve">
+    <value>月内の日</value>
+  </data>
+  <data name="formatHelp_numberDayPadded" xml:space="preserve">
+    <value>月内の日（2 桁）</value>
+  </data>
+  <data name="formatHelp_dayName" xml:space="preserve">
+    <value>伝統的な日の呼び名</value>
+  </data>
+  <data name="formatHelp_weekdayShort" xml:space="preserve">
+    <value>曜日の略称</value>
+  </data>
+  <data name="formatHelp_weekday" xml:space="preserve">
+    <value>曜日の正式名称</value>
+  </data>
+  <data name="formatHelp_stem" xml:space="preserve">
+    <value>年の十干</value>
+  </data>
+  <data name="formatHelp_branch" xml:space="preserve">
+    <value>年の十二支</value>
+  </data>
+  <data name="formatHelp_cycle" xml:space="preserve">
+    <value>年の干支</value>
+  </data>
+  <data name="formatHelp_zodiac" xml:space="preserve">
+    <value>干支とその年の動物</value>
+  </data>
+  <data name="formatHelp_hour12" xml:space="preserve">
+    <value>時（12 時間制）</value>
+  </data>
+  <data name="formatHelp_hour24" xml:space="preserve">
+    <value>時（24 時間制）</value>
+  </data>
+  <data name="formatHelp_minute" xml:space="preserve">
+    <value>分</value>
+  </data>
+  <data name="formatHelp_second" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="formatHelp_fraction" xml:space="preserve">
+    <value>秒の小数部（1 ～ 7 桁）</value>
+  </data>
+  <data name="formatHelp_fractionTrim" xml:space="preserve">
+    <value>秒の小数部（末尾の 0 を省略）</value>
+  </data>
+  <data name="formatHelp_period" xml:space="preserve">
+    <value>午前または午後</value>
+  </data>
+  <data name="formatHelp_offset" xml:space="preserve">
+    <value>UTC との時差（時）</value>
+  </data>
+  <data name="formatHelp_offsetFull" xml:space="preserve">
+    <value>UTC との時差（時・分）</value>
+  </data>
+  <data name="formatHelp_zone" xml:space="preserve">
+    <value>タイムゾーン情報</value>
+  </data>
+  <data name="formatHelp_dateSeparator" xml:space="preserve">
+    <value>地域の日付区切り記号</value>
+  </data>
+  <data name="formatHelp_timeSeparator" xml:space="preserve">
+    <value>地域の時刻区切り記号</value>
+  </data>
+  <data name="formatHelp_literal" xml:space="preserve">
+    <value>引用符で囲んだ文字をそのまま表示</value>
+  </data>
+  <data name="formatHelp_escape" xml:space="preserve">
+    <value>バックスラッシュの次の文字をそのまま表示</value>
+  </data>
+  <data name="formatHelp_default" xml:space="preserve">
+    <value>既定の日時書式</value>
+  </data>
+  <data name="formatHelp_beforeEra" xml:space="preserve">
+    <value>紀元が始まる前の年</value>
+  </data>
+  <data name="formatHelp_leap" xml:space="preserve">
+    <value>閏月と日</value>
   </data>
   <data name="color_title" xml:space="preserve">
     <value>色の選択</value>
@@ -471,6 +678,30 @@
   </data>
   <data name="editor_calendar_lunisolar" xml:space="preserve">
     <value>中国の旧暦</value>
+  </data>
+  <data name="calendar_era_ah" xml:space="preserve">
+    <value>ヒジュラ紀元</value>
+  </data>
+  <data name="calendar_era_sh" xml:space="preserve">
+    <value>太陽ヒジュラ紀元</value>
+  </data>
+  <data name="calendar_era_am" xml:space="preserve">
+    <value>創世紀元</value>
+  </data>
+  <data name="calendar_era_bc" xml:space="preserve">
+    <value>紀元前</value>
+  </data>
+  <data name="calendar_era_bh" xml:space="preserve">
+    <value>聖遷前</value>
+  </data>
+  <data name="calendar_era_before_am" xml:space="preserve">
+    <value>創世前</value>
+  </data>
+  <data name="calendar_zodiac_animals" xml:space="preserve">
+    <value>鼠|牛|虎|兎|竜|蛇|馬|羊|猿|鶏|犬|猪</value>
+  </data>
+  <data name="calendar_leap_month" xml:space="preserve">
+    <value>閏{0}</value>
   </data>
   <data name="editor_month_leap" xml:space="preserve">
     <value>（閏 {0} 月）</value>
@@ -552,10 +783,16 @@
     <value>ヘブライ暦</value>
   </data>
   <data name="editor_year_leap" xml:space="preserve">
-    <value>（閏年）</value>
+    <value>閏年</value>
+  </data>
+  <data name="editor_year_description" xml:space="preserve">
+    <value>（{0}）</value>
+  </data>
+  <data name="editor_year_description_before" xml:space="preserve">
+    <value>（{0}、{1} {2}）</value>
   </data>
   <data name="editor_year_common" xml:space="preserve">
-    <value>（平年）</value>
+    <value>平年</value>
   </data>
   <data name="ui_event_detail_close" xml:space="preserve">
     <value>ウィンドウを閉じる</value>

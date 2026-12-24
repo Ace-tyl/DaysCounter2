@@ -15,13 +15,7 @@ internal static class DateTimeFormatPreview
     {
         if (string.IsNullOrWhiteSpace(pattern)) return null;
         var formatter = CalendarDateFormatter.For(culture, calendar);
-        try
-        {
-            if (formatter.InRange(now)) return formatter.Format(now, pattern);
-            // Validate the pattern even if the device clock lies outside the calendar.
-            _ = formatter.Format(new DateTime(2000, 1, 1), pattern);
-            return Lang.Resources.ResourceManager.GetString(nameof(Lang.Resources.ui_outOfRange), culture);
-        }
+        try { return formatter.Format(now, pattern); }
         catch (FormatException) { return null; }
     }
 
@@ -32,7 +26,7 @@ internal static class DateTimeFormatPreview
         {
             var selected = language.SelectedItem as LanguageData ?? LanguageManager.languages[0];
             var text = Format(DateTime.Now, CultureInfo.GetCultureInfo(selected.id),
-                (DisplayCalendarTypes)calendar.SelectedIndex, input.Text);
+                DisplayCalendars.FromIndex(calendar.SelectedIndex), input.Text);
             preview.Text = text ?? HomeText.Get("invalidFormat");
             save.IsEnabled = text != null;
             if (text == null)

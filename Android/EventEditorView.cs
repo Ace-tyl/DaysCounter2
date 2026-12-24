@@ -10,7 +10,6 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using DaysCounter2.Utils;
 using DaysCounter2.Utils.ChineseLunisolar;
-using DaysCounter2.Utils.Hebrew;
 
 namespace DaysCounter2.Mobile;
 
@@ -42,7 +41,7 @@ internal sealed class EventEditorView : UserControl
     private MobileColorPicker? colorPicker;
     private bool updatingDate;
 
-    public EventEditorView(Event? ev, Action<Event> save, Action cancel)
+    public EventEditorView(Event? ev, CalendarTypes defaultCalendar, Action<Event> save, Action cancel)
     {
         this.save = save;
         color = ev is { customizeColor: true } ? ev.color : Color.FromRgb(102, 204, 255);
@@ -65,7 +64,7 @@ internal sealed class EventEditorView : UserControl
         year = Number(EventDateFields.FirstGregorianYear, EventDateFields.LastGregorianYear, Lang.Resources.editor_date_year);
         month = Number(1, 12, Lang.Resources.editor_date_month);
         day = Number(1, 31, Lang.Resources.editor_date_day);
-        form.Children.Add(Field(Label(Lang.Resources.editor_date), Columns(82,
+        form.Children.Add(Field(Label(Lang.Resources.editor_date), ThreeFields(
             Field(yearLabel, year), Field(monthLabel, month), Field(Label(Lang.Resources.editor_date_day, 13), day))));
 
         calendarPicker = Picker(Lang.Resources.editor_calendar,
@@ -78,7 +77,7 @@ internal sealed class EventEditorView : UserControl
         hour = Number(0, 23, Lang.Resources.editor_time_hour, "00");
         minute = Number(0, 59, Lang.Resources.editor_time_minute, "00");
         second = Number(0, 59, Lang.Resources.editor_time_second, "00");
-        form.Children.Add(Field(Label(Lang.Resources.editor_time), Columns(70,
+        form.Children.Add(Field(Label(Lang.Resources.editor_time), ThreeFields(
             Field(Label(Lang.Resources.editor_time_hour, 13), hour),
             Field(Label(Lang.Resources.editor_time_minute, 13), minute),
             Field(Label(Lang.Resources.editor_time_second, 13), second))));
@@ -181,7 +180,7 @@ internal sealed class EventEditorView : UserControl
         chooseColor.Click += (_, _) => ShowColorPicker();
         cancelButton.Click += (_, _) => cancel();
         saveButton.Click += (_, _) => Save();
-        LoadDate(date, ev?.calendar ?? CalendarTypes.Gregorian, timeZone);
+        LoadDate(date, ev?.calendar ?? defaultCalendar, timeZone);
     }
 
     internal bool DismissColorPicker()
@@ -299,18 +298,7 @@ internal sealed class EventEditorView : UserControl
         {
             return;
         }
-        if (calendar == CalendarTypes.Hebrew)
-        {
-            yearLabel.Text += HebrewCalendarHelper.IsLeapYear(selectedYear)
-                ? Lang.Resources.editor_year_leap : Lang.Resources.editor_year_common;
-        }
-        else if (selectedYear <= 0)
-        {
-            string era = calendar is CalendarTypes.UmmAlQura or CalendarTypes.Persian
-                ? Lang.Resources.editor_year_bh : Lang.Resources.editor_year_bc;
-            yearLabel.Text += DisplayNumbers.Format(string.Format(era, 1 - selectedYear));
-        }
-
+        yearLabel.Text += EventDateFields.YearSuffix(calendar, selectedYear);
         if (calendar == CalendarTypes.ChineseLunisolar && month.Value == 0)
         {
             monthLabel.Text += DisplayNumbers.Format(string.Format(
@@ -455,7 +443,26 @@ internal sealed class EventEditorView : UserControl
         MobileApp.WithFontSize(new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap }, fontSize);
 
     private static StackPanel Field(TextBlock label, Control field) =>
-        new() { Spacing = 5, Children = { label, field } };
+        new() { Spacing = 5, VerticalAlignment = VerticalAlignment.Bottom, Children = { label, field } };
+
+    // Only the labels wrap. Reserve room for a signed or five-digit year even
+    // when Android requests large text, keeping all six numbers the same size.
+    private static UniformGrid ThreeFields(StackPanel first, StackPanel second, StackPanel third) =>
+        new DateTimeRow { Columns = 3, ColumnSpacing = 8, Children = { first, second, third } };
+
+    private sealed class DateTimeRow : UniformGrid
+    {
+        protected override Size MeasureOverride(Size availableSize)
+        {
+            double width = (availableSize.Width - 2 * ColumnSpacing) / 3;
+            // Allow 20 dp for padding, borders and the caret, and 3.2 em for the digits.
+            double size = Math.Min(MobileApp.ScaledFontSize(16), Math.Max(14, (width - 20) / 3.2));
+            foreach (StackPanel panel in Children)
+                if (panel.Children[1] is NumericUpDown input && input.FontSize != size)
+                    input.SetCurrentValue(TemplatedControl.FontSizeProperty, size);
+            return base.MeasureOverride(availableSize);
+        }
+    }
 
     private static UniformGrid Columns(double minimumWidth, params Control[] items)
     {

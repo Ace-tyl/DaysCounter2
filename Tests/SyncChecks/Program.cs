@@ -10,6 +10,7 @@ var scratch = Directory.CreateTempSubdirectory("dayscounter2-sync-");
 try
 {
     LanguageChecks.Run();
+    CalendarFormatChecks.Run();
     CheckClockOffsets();
     SearchChecks.Run();
     await UpdateChecks.RunAsync(scratch.FullName);

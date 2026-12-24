@@ -33,12 +33,12 @@ namespace DaysCounter2.Utils.Hebrew
         // Returns 0 to 6, where 0 stands for Sunday
         static int GetWeekdayOfJd(int jd)
         {
-            return (jd + 1) % 7;
+            return ((jd + 1) % 7 + 7) % 7;
         }
 
         static double GetWeekdayOfJd(double jd)
         {
-            return (jd + 1) % 7;
+            return ((jd + 1) % 7 + 7) % 7;
         }
 
         // The 3rd, 6th, 8th, 11th, 14th, 17th, 19th year of a Machzor (loop of 19 years) is leap year
@@ -75,7 +75,9 @@ namespace DaysCounter2.Utils.Hebrew
             // The new day starts in 18:00 of previous day in Hebrew Calendar
             double njd = jd + 0.25;
             double weekday = GetWeekdayOfJd(njd);
-            return (int)((weekday + 1) * 24 * 1080);
+            // A molad falls on a whole part. Truncation can move an exact
+            // boundary one part earlier after the conversion from Julian days.
+            return (int)Math.Round((weekday + 1) * 24 * 1080);
         }
 
         static YearPattern[] patternList1 = [
@@ -192,8 +194,10 @@ namespace DaysCounter2.Utils.Hebrew
             double molad = GetMoladJd(year);
             YearPattern pattern = GetYearPattern(year, molad);
             int weekday = ((int)pattern & 0xF00) >> 8;
-            int moladDay = (int)Math.Floor(molad);
-            return moladDay + weekday - GetWeekdayOfJd(moladDay);
+            // Use the same 18:00 boundary as GetPartIndexOfWeek. A postponed
+            // New Year may cross into the following week, never the previous one.
+            int moladDay = (int)Math.Floor(molad + 0.25);
+            return moladDay + (weekday - GetWeekdayOfJd(moladDay) + 7) % 7;
         }
     }
 }

@@ -156,8 +156,8 @@ internal static class LanguageChecks
             var min = calendar.MinSupportedDateTime;
             var max = calendar.MaxSupportedDateTime;
             if (Format(min, "yyyy-MM-dd") == "!" || Format(max, "yyyy-MM-dd") == "!" ||
-                Format(min.AddTicks(-1), "yyyy-MM-dd") != "!" ||
-                max < DateTime.MaxValue && Format(max.AddTicks(1), "yyyy-MM-dd") != "!")
+                Format(min.AddTicks(-1), "yyyy-MM-dd") == "!" ||
+                max < DateTime.MaxValue && Format(max.AddTicks(1), "yyyy-MM-dd") == "!")
                 throw new InvalidOperationException($"Unexpected date range for {kind}.");
         }
     }

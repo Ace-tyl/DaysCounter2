@@ -102,10 +102,16 @@
             <Button Grid.Row="4" Grid.Column="2" Classes="defaultValue" Click="GradientDefault_Click" />
 
             <!-- Date Time Format -->
-            <TextBlock Grid.Row="5" Grid.Column="0" VerticalAlignment="Center" TextWrapping="Wrap" Text="{x:Static lang:Resources.settings_dateTimeFormat}" PointerPressed="DateTimeFormatText_PointerPressed" Cursor="Hand" TextDecorations="Underline"></TextBlock>
+            <HyperlinkButton Grid.Row="5" Grid.Column="0" Padding="0" VerticalAlignment="Center"
+                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                             AutomationProperties.Name="{x:Static lang:Resources.settings_dateTimeFormat}"
+                             Click="DateTimeFormatHelp_Click">
+                <TextBlock TextWrapping="Wrap" Text="{x:Static lang:Resources.settings_dateTimeFormat}" TextDecorations="Underline" />
+            </HyperlinkButton>
             <DockPanel Grid.Row="5" Grid.Column="1" HorizontalSpacing="10">
-                <ComboBox DockPanel.Dock="Right" VerticalAlignment="Stretch" Width="190" VerticalContentAlignment="Center" x:Name="DateTimeCalendarSelector" SelectedIndex="0">
+                <ComboBox DockPanel.Dock="Right" VerticalAlignment="Stretch" Width="220" VerticalContentAlignment="Center" x:Name="DateTimeCalendarSelector" SelectedIndex="0">
                     <ComboBoxItem Content="{x:Static lang:Resources.editor_calendar_gregorian}"></ComboBoxItem>
+                    <ComboBoxItem Content="{x:Static lang:Resources.editor_calendar_lunisolar}"></ComboBoxItem>
                     <ComboBoxItem Content="{x:Static lang:Resources.editor_calendar_alhijri}"></ComboBoxItem>
                     <ComboBoxItem Content="{x:Static lang:Resources.editor_calendar_persian}"></ComboBoxItem>
                     <ComboBoxItem Content="{x:Static lang:Resources.editor_calendar_hebrew}"></ComboBoxItem>

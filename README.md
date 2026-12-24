@@ -47,7 +47,9 @@ Changes are saved locally right away. In a synced workspace, deletions also reac
 
 ### Event Date
 
-The event editor's **Calendar** selector lets you enter dates in five calendars. The default **Gregorian** option supports dates from 4713 BC to AD 9999.
+New events start with the [display calendar](#displaying-dates) selected in Settings. You can change the **Calendar** for an individual event. When you edit an existing event, the editor uses its saved calendar.
+
+The **Gregorian** option supports dates from 4713 BC to AD 9999.
 
 * Through October 4, 1582, the app uses Julian rules, with a leap year every four years. It applies these rules even to dates before the introduction of the Julian calendar.
 * October 15, 1582 follows October 4 directly. The editor skips October 5–14.
@@ -55,7 +57,7 @@ The event editor's **Calendar** selector lets you enter dates in five calendars.
 
 For a year before AD 1, enter `0` for 1 BC, `-1` for 2 BC, and so on. For example, to record the unification of China in 221 BC, enter `-220` in **Year**. The editor shows a reminder when you enter a nonpositive year.
 
-The **Chinese Lunisolar** option calculates months using astronomical methods adapted from [liujiawm/php-calendar](https://github.com/liujiawm/php-calendar). Calendar calculations always use UTC+08:00, even when you set the event to another time zone. In a year with a leap month (闰月), enter `0` for that month. Dates outside 1000 BC to AD 3000 are estimates and may be less accurate.
+The **Chinese Lunisolar** option calculates months using astronomical methods adapted from [liujiawm/php-calendar](https://github.com/liujiawm/php-calendar). Calendar calculations always use UTC+08:00, even when you set the event to another time zone. When you select this calendar in the event editor, the year label shows its name in the 60-year cycle, such as 丙午 (Bing-Wu) for 2026. In a year with a leap month (闰月), enter `0` for that month. Dates outside 1000 BC to AD 3000 are estimates and may be less accurate.
 
 The **Al-Hijri** option uses Saudi Arabia's Umm al-Qura calendar. The event editor and recurring events use the published .NET table and estimate dates outside it.
 
@@ -65,13 +67,21 @@ The **Hebrew** option uses the civil month order, with Tishrei as month `1`. Com
 
 ### Displaying Dates
 
-Under **Settings → Date Time Format**, choose **Gregorian**, **Al-Hijri**, **Persian**, or **Hebrew**. This controls how the current time and target dates appear. The event's saved date, time zone, and repeat schedule stay the same.
+Under **Settings → Date Time Format**, choose **Gregorian**, **Chinese Lunisolar**, **Al-Hijri**, **Persian**, or **Hebrew**. This controls how the current time and target dates appear. The event's saved date, time zone, and repeat schedule stay the same.
+
+Click or tap **Date Time Format** to open the built-in guide. Its tables show each format, its meaning and a result you can copy. The examples use the local time when you opened the guide. Use the calendar menu at the top to compare the same instant across calendars without changing your settings. Leap months and years before an era have their own examples.
 
 **Preview** shows the current date and time as you change the format, calendar, or language. If the format is invalid, correct it or choose **Default** before saving.
 
-The app uses your interface language for month and weekday names. Enter `F` for a full date with the time, `D` for a long date, or a custom pattern such as `yyyy-MM-dd HH:mm:ss` (the default). For example, with Simplified Chinese and **Al-Hijri** selected, `yyyy年M月d日 dddd` displays December 16, 2026 as `1448年7月7日 星期三`. Hebrew calendar dates use traditional Hebrew numerals in the Hebrew interface.
+The app uses your interface language for month and weekday names. Enter `F` for a full date with the time, `D` for a long date, or a custom pattern such as `yyyy-MM-dd HH:mm:ss` (the default). For example, with Simplified Chinese and **Al-Hijri** selected, `yyyy年M月d日 dddd` displays December 16, 2026 as `1448年7月7日 星期三`. The Hebrew interface uses traditional Hebrew numerals for dates covered by the .NET Hebrew calendar.
 
-An event can still count down when its target date falls outside the display range. In that case, the list shows **Beyond Display Range**. The app can display targets from January 1, 1600 at 00:00 UTC through December 31, 9999 at 00:00 UTC, subject to the selected .NET calendar's own date range.
+The app can display dates before AD 1 and dates beyond the built-in .NET calendar tables. The same Julian and Gregorian rules apply as in the event editor. Some distant dates are estimates.
+
+* For 1046 BC, `yyyy` displays `-1045` and `YYYY` displays `1046`. Use `YYYY gg` to include the era. In English, a year before the Hijra is marked `B.H.` in both the Al-Hijri and Persian calendars.
+* A single `Y` still displays the year and month. Use `%Y` for just the year within its era, without padding.
+* Chinese lunisolar dates automatically mark leap months. For example, in Simplified Chinese, `yyyy年M月d日` displays March 22, 2023 as `2023年闰2月1日`. Use `MMM` or `MMMM` for the traditional month name, `闰二月`.
+* In the Chinese, Japanese and Korean interfaces, the Chinese lunisolar calendar uses traditional day names for `D` and `DD` within a pattern. For example, `MMMDD` shows `正月初一` in Simplified Chinese on February 17, 2026. Use `%D` for the day alone. A standalone `D` still displays the long date.
+* For the same date, `C` gives the heavenly stem `丙`, `CC` the earthly branch `午`, `CCC` the pair `丙午`, and `CCCC` the pair with its zodiac animal `丙午马`. These fields are empty in other calendars. In Chinese, Japanese and Korean, the lunisolar `F` format includes both the numeric lunar year and the stem–branch pair. For example, in Simplified Chinese it displays `2026年（丙午）正月初一 星期二 13:05:09`.
 
 ### Searching for Events
 
