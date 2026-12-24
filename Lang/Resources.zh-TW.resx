@@ -439,7 +439,7 @@
     <value>不足兩位補零</value>
   </data>
   <data name="formatHelp_lunarNote" xml:space="preserve">
-    <value>農曆會自動標示閏月。以中文、日文或韓文顯示農曆時，MMM 和 MMMM 顯示月名，D 和 DD 顯示日名，F 同時顯示農曆年份與干支。其他語言或曆法中，D 和 DD 分別與 d 和 dd 相同。</value>
+    <value>農曆會自動標示閏月。以中文、日文或韓文顯示農曆時，標準格式 D、f、F 都包含農曆年份、干支和傳統月日。M/m 只顯示月日，Y/y 顯示年份、干支和月名。自訂格式中，MMM 和 MMMM 顯示月名，D 和 DD 顯示日名。單獨顯示日名請用 %D。其他語言或曆法中，自訂欄位 D 和 DD 分別與 d 和 dd 相同。</value>
   </data>
   <data name="formatHelp_timeNote" xml:space="preserve">
     <value>H 使用 24 小時制，h 使用 12 小時制，tt 表示上午或下午。mm 是分鐘，ss 是秒，fff 是毫秒。zzz 顯示 UTC 時差。</value>
@@ -696,6 +696,15 @@
   </data>
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>創世前</value>
+  </data>
+  <data name="calendar_months_hebrew" xml:space="preserve">
+    <value>提斯利月|瑪西班月|基斯流月|提別月|細罷特月|阿達爾月|尼散月|以珥月|西彎月|搭模斯月|埃波月|以祿月|第一阿達爾月|第二阿達爾月</value>
+  </data>
+  <data name="calendar_months_islamic" xml:space="preserve">
+    <value>穆哈蘭姆月|色法爾月|第一賴比月|第二賴比月|第一主馬達月|第二主馬達月|賴哲卜月|舍爾邦月|賴買丹月|閃瓦魯月|都爾喀爾德月|都爾黑哲月</value>
+  </data>
+  <data name="calendar_months_persian" xml:space="preserve">
+    <value>法爾瓦丁月|阿爾迪貝赫什特月|霍爾達德月|提爾月|莫爾達德月|沙赫里瓦爾月|梅赫爾月|阿班月|阿扎爾月|戴月|巴赫曼月|埃斯凡德月</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>鼠|牛|虎|兔|龍|蛇|馬|羊|猴|雞|狗|豬</value>

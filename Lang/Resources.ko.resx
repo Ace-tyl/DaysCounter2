@@ -439,7 +439,7 @@
     <value>한 자리이면 앞에 0을 붙여 두 자리로 표시</value>
   </data>
   <data name="formatHelp_lunarNote" xml:space="preserve">
-    <value>중국 음력에서는 윤달을 자동으로 표시합니다. 한국어, 중국어, 일본어에서는 MMM과 MMMM으로 달 이름을, D와 DD로 날짜 이름을 표시하며 F는 음력 연도와 간지를 함께 표시합니다. 다른 언어나 달력에서 D와 DD는 각각 d, dd와 같습니다.</value>
+    <value>중국 음력에서는 윤달을 자동으로 표시합니다. 한국어, 중국어, 일본어에서는 표준 형식 D, f, F에 음력 연도와 간지, 전통적인 달 이름과 날짜가 표시됩니다. M/m은 월일만, Y/y는 연도와 간지, 달 이름을 표시합니다. 사용자 지정 형식에서 MMM과 MMMM은 달 이름을, D와 DD는 날짜 이름을 나타냅니다. 날짜 이름만 표시하려면 %D를 사용하세요. 다른 언어나 달력에서는 사용자 지정 형식의 D와 DD가 각각 d, dd와 같습니다.</value>
   </data>
   <data name="formatHelp_timeNote" xml:space="preserve">
     <value>H는 24시간제, h는 12시간제이며 tt는 오전 또는 오후를 나타냅니다. mm은 분, ss는 초, fff는 밀리초, zzz는 UTC와의 시차를 표시합니다.</value>
@@ -696,6 +696,15 @@
   </data>
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>창세 전</value>
+  </data>
+  <data name="calendar_months_hebrew" xml:space="preserve">
+    <value>디스리월|말케스월|기슬르월|데벳월|스밧월|아달월|닛산월|이야르월|시완월|담무르월|압월|엘룰월|아달월 1|아달월 2</value>
+  </data>
+  <data name="calendar_months_islamic" xml:space="preserve">
+    <value>무하람|사파르|라비 알 아왈|라비 알 쎄니|주마다 알 아왈|주마다 알 쎄니|라잡|쉐아반|라마단|쉐왈|듀 알 까다|듀 알 히자</value>
+  </data>
+  <data name="calendar_months_persian" xml:space="preserve">
+    <value>화르바딘|오르디베헤쉬트|호르다드|티르|모르다드|샤흐리바르|메흐르|아반|아자르|다이|바흐만|에스판드</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>쥐|소|호랑이|토끼|용|뱀|말|양|원숭이|닭|개|돼지</value>

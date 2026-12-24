@@ -439,7 +439,7 @@ Daylight saving time: New Zealand (most)</value>
     <value>Two digits, padded with a leading zero</value>
   </data>
   <data name="formatHelp_lunarNote" xml:space="preserve">
-    <value>The Chinese calendar marks leap months automatically. In Chinese, Japanese and Korean, MMM and MMMM give the month name, D and DD give the day name, and F also includes the numeric lunar year and its stem and branch. Otherwise, D and DD work like d and dd.</value>
+    <value>The Chinese calendar marks leap months automatically. In Chinese, Japanese and Korean, the standard formats D, f and F show the lunar year, its stem and branch, and the traditional month and day. M/m shows just the month and day. Y/y shows the year, stem, branch and month. In custom formats, MMM and MMMM give the month name, and D and DD give the day name. Use %D for the day alone. In other languages or calendars, custom D and DD work like d and dd.</value>
   </data>
   <data name="formatHelp_timeNote" xml:space="preserve">
     <value>Use H for a 24-hour clock or h with tt for a 12-hour clock. Lowercase mm shows minutes, ss shows seconds, and fff shows milliseconds. Use zzz to include the UTC offset.</value>
@@ -696,6 +696,16 @@ The operation is irrevocable!</value>
   </data>
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>Before Creation</value>
+  </data>
+  <data name="calendar_months_hebrew" xml:space="preserve">
+    <value>Tishri|Heshvan|Kislev|Tevet|Shevat|Adar|Nisan|Iyar|Sivan|Tamuz|Av|Elul|Adar I|Adar II</value>
+    <comment>12 months in civil order for a common year, followed by Adar I and Adar II for leap years.</comment>
+  </data>
+  <data name="calendar_months_islamic" xml:space="preserve">
+    <value>Muharram|Safar|Rabiʻ I|Rabiʻ II|Jumada I|Jumada II|Rajab|Shaʻban|Ramadan|Shawwal|Dhuʻl-Qiʻdah|Dhuʻl-Hijjah</value>
+  </data>
+  <data name="calendar_months_persian" xml:space="preserve">
+    <value>Farvardin|Ordibehesht|Khordad|Tir|Mordad|Shahrivar|Mehr|Aban|Azar|Dey|Bahman|Esfand</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>Rat|Ox|Tiger|Rabbit|Dragon|Snake|Horse|Goat|Monkey|Rooster|Dog|Pig</value>

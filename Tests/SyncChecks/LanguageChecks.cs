@@ -33,6 +33,15 @@ internal static class LanguageChecks
                     throw new InvalidOperationException($"Missing or invalid resource {language.name}/{key}.");
                 if (key.EndsWith("_position", StringComparison.Ordinal) && text is not ("before" or "after"))
                     throw new InvalidOperationException($"Invalid timer order {language.name}/{key}.");
+                if (key.StartsWith("calendar_months_", StringComparison.Ordinal))
+                {
+                    // Also validate fallback tables on machines where ICU supplies all the names.
+                    var months = text.Split('|');
+                    int expectedCount = key == "calendar_months_hebrew" ? 14 : 12;
+                    if (months.Length != expectedCount || months.Any(string.IsNullOrWhiteSpace) ||
+                        months.Distinct().Count() != expectedCount)
+                        throw new InvalidOperationException($"Invalid month names for {language.name}/{key}.");
+                }
             }
 
             var settings = new SettingsManager { dateTimeFormat = "yyyy-MM-dd HH':'mm':'ss" };
@@ -106,11 +115,11 @@ internal static class LanguageChecks
             return result;
         }
 
-        foreach (var (kind, date) in new[]
+        foreach (var (kind, date, namedDate) in new[]
         {
-            (DisplayCalendarTypes.UmmAlQura, "1448年7月7日"),
-            (DisplayCalendarTypes.Persian, "1405年9月25日"),
-            (DisplayCalendarTypes.Hebrew, "5787年4月6日")
+            (DisplayCalendarTypes.UmmAlQura, "1448年7月7日", "1448年赖哲卜月7日"),
+            (DisplayCalendarTypes.Persian, "1405年9月25日", "1405年阿扎尔月25日"),
+            (DisplayCalendarTypes.Hebrew, "5787年4月6日", "5787年提别月6日")
         })
         {
             settings.dateTimeCalendar = (byte)kind;
@@ -134,7 +143,7 @@ internal static class LanguageChecks
             if (culture.Name == "zh-CN")
             {
                 string full = Format(sample, "F");
-                if (!full.Contains(date) || !full.Contains("星期三") || !full.Contains("11:45:14") || full.Contains("上午"))
+                if (!full.Contains(namedDate) || !full.Contains("星期三") || !full.Contains("11:45:14") || full.Contains("上午"))
                     throw new InvalidOperationException($"Wrong Chinese full date for {kind}: {full}");
             }
             if (Format(sample, "yyyy MMMM d") == "!" || !ReferenceEquals(culture.DateTimeFormat.Calendar, original))

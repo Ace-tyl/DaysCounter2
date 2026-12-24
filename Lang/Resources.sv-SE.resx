@@ -439,7 +439,7 @@ Sommartid: Nya Zeeland (större delen)</value>
     <value>Två siffror med inledande nolla</value>
   </data>
   <data name="formatHelp_lunarNote" xml:space="preserve">
-    <value>Den kinesiska kalendern markerar skottmånader automatiskt. På kinesiska, japanska och koreanska visar MMM och MMMM månadens namn, D och DD dagens namn och F båda namnen samt årets stam och gren. För andra språk eller kalendrar motsvarar D och DD fälten d och dd.</value>
+    <value>Den kinesiska kalendern markerar skottmånader automatiskt. På kinesiska, japanska och koreanska visar standardformaten D, f och F året med dess stam och gren samt de traditionella namnen på månaden och dagen. M/m visar bara månad och dag. Y/y visar år, stam, gren och månad. I egna format visar MMM och MMMM månadens namn och D och DD dagens namn. Använd %D för att bara visa dagens namn. På andra språk eller i andra kalendrar motsvarar fälten D och DD d och dd.</value>
   </data>
   <data name="formatHelp_timeNote" xml:space="preserve">
     <value>H använder 24-timmarsformat och h använder 12-timmarsformat. tt visar AM eller PM. mm visar minuter, ss sekunder, fff millisekunder och zzz tidsskillnaden mot UTC.</value>
@@ -696,6 +696,15 @@ Du kan inte ångra den operationen!</value>
   </data>
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>före skapelsen</value>
+  </data>
+  <data name="calendar_months_hebrew" xml:space="preserve">
+    <value>Tishrí|Heshván|Kislév|Tevét|Shevát|Adár|Nisán|Ijjár|Siván|Tammúz|Ab|Elúl|Adár I|Adár II</value>
+  </data>
+  <data name="calendar_months_islamic" xml:space="preserve">
+    <value>Muharram|Safar|Rabi’ al-awwal|Rabi’ al-akhir|Jumada-l-ula|Jumada-l-akhira|Rajab|Sha’ban|Ramadan|Shawwal|Dhu-l-ga’da|Dhu-l-hijja</value>
+  </data>
+  <data name="calendar_months_persian" xml:space="preserve">
+    <value>Farvardin|Ordibehesht|Khordād|Tir|Mordād|Shahrivar|Mehr|Ābān|Āzar|Dey|Bahman|Esfand</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>råtta|oxe|tiger|kanin|drake|orm|häst|get|apa|tupp|hund|gris</value>

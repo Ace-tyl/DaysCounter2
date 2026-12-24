@@ -439,7 +439,7 @@
     <value>先頭に 0 を付けて 2 桁で表示</value>
   </data>
   <data name="formatHelp_lunarNote" xml:space="preserve">
-    <value>中国の旧暦では閏月に「閏」が付きます。中国語・日本語・韓国語では MMM と MMMM で月名、D と DD で日の呼び名を表示し、F では旧暦の年と干支を併記します。その他の言語や暦では D と DD はそれぞれ d と dd と同じです。</value>
+    <value>中国の旧暦では閏月に「閏」が付きます。中国語・日本語・韓国語では、標準書式の D、f、F は旧暦の年と干支、伝統的な月日を表示します。M/m は月日のみ、Y/y は年と干支、月名を表示します。カスタム書式では MMM と MMMM が月名、D と DD が日の呼び名を表します。日の呼び名だけを表示するには %D を使います。他の言語や暦では、カスタム書式の D と DD はそれぞれ d と dd と同じです。</value>
   </data>
   <data name="formatHelp_timeNote" xml:space="preserve">
     <value>H は 24 時間制、h は 12 時間制で、tt は午前または午後を表示します。mm は分、ss は秒、fff はミリ秒、zzz は UTC との時差です。</value>
@@ -696,6 +696,15 @@
   </data>
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>創世前</value>
+  </data>
+  <data name="calendar_months_hebrew" xml:space="preserve">
+    <value>ティスレ|へシボン|キスレブ|テベット|シバット|アダル|ニサン|イヤル|シバン|タムズ|アヴ|エルル|アダル I|アダル II</value>
+  </data>
+  <data name="calendar_months_islamic" xml:space="preserve">
+    <value>ムハッラム|サフアル|ラビー・ウル・アウワル|ラビー・ウッ・サーニー|ジュマーダル・アウワル|ジュマーダッサーニー|ラジャブ|シャアバーン|ラマダーン|シャウワール|ズル・カイダ|ズル・ヒッジャ</value>
+  </data>
+  <data name="calendar_months_persian" xml:space="preserve">
+    <value>ファルヴァルディーン|オルディーベヘシュト|ホルダード|ティール|モルダード|シャハリーヴァル|メフル|アーバーン|アーザル|デイ|バフマン|エスファンド</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>鼠|牛|虎|兎|竜|蛇|馬|羊|猿|鶏|犬|猪</value>

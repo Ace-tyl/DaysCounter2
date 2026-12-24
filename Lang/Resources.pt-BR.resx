@@ -439,7 +439,7 @@ Horário de verão: Maior parte da Nova Zelândia</value>
     <value>Dois dígitos com zero à esquerda</value>
   </data>
   <data name="formatHelp_lunarNote" xml:space="preserve">
-    <value>O calendário lunissolar chinês marca os meses intercalares automaticamente. Em chinês, japonês e coreano, MMM e MMMM mostram o nome do mês, D e DD o nome do dia e F os dois nomes com o tronco e o ramo do ano. Em outros idiomas ou calendários, D e DD equivalem a d e dd.</value>
+    <value>O calendário chinês marca os meses intercalares automaticamente. Em chinês, japonês e coreano, os formatos padrão D, f e F exibem o ano com seu tronco e ramo e os nomes tradicionais do mês e do dia. M/m exibe apenas o mês e o dia. Y/y exibe o ano, o tronco, o ramo e o mês. Nos formatos personalizados, MMM e MMMM indicam o nome do mês, e D e DD, o nome do dia. Para exibir só o nome do dia, use %D. Em outros idiomas ou calendários, os campos D e DD equivalem a d e dd.</value>
   </data>
   <data name="formatHelp_timeNote" xml:space="preserve">
     <value>H usa o formato de 24 horas e h o de 12 horas. tt indica AM ou PM. mm mostra os minutos, ss os segundos, fff os milissegundos e zzz a diferença em relação ao UTC.</value>
@@ -696,6 +696,15 @@ Esta ação não pode ser desfeita.</value>
   </data>
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>antes da criação</value>
+  </data>
+  <data name="calendar_months_hebrew" xml:space="preserve">
+    <value>Tishri|Heshvan|Kislev|Tevet|Shevat|Adar|Nisan|Iyar|Sivan|Tamuz|Av|Elul|Adar I|Adar II</value>
+  </data>
+  <data name="calendar_months_islamic" xml:space="preserve">
+    <value>Muharram|Safar|Rabiʻ I|Rabiʻ II|Jumada I|Jumada II|Rajab|Shaʻban|Ramadan|Shawwal|Dhuʻl-Qiʻdah|Dhuʻl-Hijjah</value>
+  </data>
+  <data name="calendar_months_persian" xml:space="preserve">
+    <value>Farvardin|Ordibehesht|Khordad|Tir|Mordad|Shahrivar|Mehr|Aban|Azar|Dey|Bahman|Esfand</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>rato|boi|tigre|coelho|dragão|cobra|cavalo|cabra|macaco|galo|cão|porco</value>

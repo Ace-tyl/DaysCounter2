@@ -9,8 +9,8 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <ApplicationIcon>Resources/icon.ico</ApplicationIcon>
     <Platforms>AnyCPU;x64;ARM64</Platforms>
-    <Version>2.4.1</Version>
-    <FileVersion>2.4.1.20261218</FileVersion>
+    <Version>2.4.2</Version>
+    <FileVersion>2.4.2.20261224</FileVersion>
     <InformationalVersion>$(FileVersion)</InformationalVersion>
 	<GenerateSatelliteAssembliesForCore>true</GenerateSatelliteAssembliesForCore>
 	<Product>Days Counter 2</Product>

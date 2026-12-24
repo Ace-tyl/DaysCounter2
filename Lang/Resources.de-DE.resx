@@ -439,7 +439,7 @@ Sommerzeit: Neuseeland (größtenteils)</value>
     <value>Zweistellig mit führender Null</value>
   </data>
   <data name="formatHelp_lunarNote" xml:space="preserve">
-    <value>Der chinesische Kalender kennzeichnet Schaltmonate automatisch. Auf Chinesisch, Japanisch und Koreanisch zeigen MMM und MMMM den Monatsnamen, D und DD den Tagesnamen und F beide Namen samt Himmelsstamm und Erdzweig des Jahres. Sonst entsprechen D und DD den Feldern d und dd.</value>
+    <value>Der chinesische Kalender kennzeichnet Schaltmonate automatisch. Auf Chinesisch, Japanisch und Koreanisch zeigen die Standardformate D, f und F das Jahr mit Himmelsstamm und Erdzweig sowie die traditionellen Monats- und Tagesnamen. M/m zeigt nur Monat und Tag, Y/y das Jahr mit Stamm, Zweig und Monatsnamen. In eigenen Formaten stehen MMM und MMMM für den Monatsnamen, D und DD für den Tagesnamen. Für den Tagesnamen allein verwenden Sie %D. In anderen Sprachen oder Kalendern entsprechen die Felder D und DD den Feldern d und dd.</value>
   </data>
   <data name="formatHelp_timeNote" xml:space="preserve">
     <value>H verwendet das 24-Stunden-Format, h das 12-Stunden-Format. tt zeigt AM oder PM. mm steht für Minuten, ss für Sekunden, fff für Millisekunden und zzz für die Abweichung von UTC.</value>
@@ -696,6 +696,15 @@ Das lässt sich nicht rückgängig machen.</value>
   </data>
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>vor der Schöpfung</value>
+  </data>
+  <data name="calendar_months_hebrew" xml:space="preserve">
+    <value>Tischri|Cheschwan|Kislew|Tevet|Schevat|Adar|Nisan|Ijjar|Siwan|Tammus|Aw|Elul|Adar I|Adar II</value>
+  </data>
+  <data name="calendar_months_islamic" xml:space="preserve">
+    <value>Muharram|Safar|Rabiʻ I|Rabiʻ II|Dschumada I|Dschumada II|Radschab|Shaʻban|Ramadan|Shawwal|Dhu l-qaʿda|Dhu l-Hiddscha</value>
+  </data>
+  <data name="calendar_months_persian" xml:space="preserve">
+    <value>Farwardin|Ordibehescht|Chordād|Tir|Mordād|Schahriwar|Mehr|Ābān|Āsar|Déi|Bahman|Essfand</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>Ratte|Büffel|Tiger|Hase|Drache|Schlange|Pferd|Ziege|Affe|Hahn|Hund|Schwein</value>

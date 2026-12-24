@@ -31,6 +31,8 @@ internal static class CalendarFormatChecks
         Equal("丙", date.ToString("%C", Chinese));
         Equal("初一", date.ToString("%D", Chinese));
         Equal("正月初一", date.ToString("MMMDD", Chinese));
+        Equal("2026年（丙午）正月初一 星期二", date.ToString("D", Chinese));
+        Equal("2026年（丙午）正月初一 星期二 13:05", date.ToString("f", Chinese));
         Equal("2026年（丙午）正月初一 星期二 13:05:09", date.ToString("F", Chinese));
         Equal("2026 丙午马 2026", date.ToString("YYYY CCCC yyyy", Chinese));
         Equal("CCCC D C D", date.ToString(@"'CCCC' ""D"" \C \D", Chinese));
@@ -39,6 +41,8 @@ internal static class CalendarFormatChecks
         Equal("冬月", new LunisolarDateTime(2026, 11, 1).ToString("MMM", Chinese));
         Equal("腊月", new LunisolarDateTime(2026, 12, 1).ToString("MMMM", Chinese));
         Equal("闰二月初一", zh.Format(new DateTime(2023, 3, 22), "MMMDD"));
+        Equal("闰二月初一", zh.Format(new DateTime(2023, 3, 22), "M"));
+        Equal("2023年（癸卯）闰二月", zh.Format(new DateTime(2023, 3, 22), "Y"));
         Equal("閏二月初一", new LunisolarDateTime(2023, 0, 1).ToString("MMMMDD", CultureInfo.GetCultureInfo("zh-TW")));
         Equal("丙午馬", date.ToString("CCCC", CultureInfo.GetCultureInfo("zh-HK")));
         Equal("丙午馬 正月初一", date.ToString("CCCC MMMDD", CultureInfo.GetCultureInfo("ja")));
@@ -68,9 +72,13 @@ internal static class CalendarFormatChecks
             }
             else
             {
-                string datePart = ui.TwoLetterISOLanguageName == "ko" ? "yyyy년(CCC) MMM DD" : "yyyy年（CCC）MMMDD";
-                if (!formatter.Format(start, "F").StartsWith(formatter.Format(start, datePart), StringComparison.Ordinal))
-                    throw new InvalidOperationException("Missing lunar date names in " + item.id);
+                bool korean = ui.TwoLetterISOLanguageName == "ko";
+                string longDate = date.ToString(korean ? "yyyy년(CCC) MMM DD dddd" : "yyyy年（CCC）MMMDD dddd", ui);
+                Equal(longDate, formatter.Format(start, "D"));
+                Equal(longDate + " " + date.ToString("t", ui), formatter.Format(start, "f"));
+                Equal(longDate + " " + date.ToString("T", ui), formatter.Format(start, "F"));
+                Equal(date.ToString(korean ? "MMM DD" : "MMMDD", ui), formatter.Format(start, "m"));
+                Equal(date.ToString(korean ? "yyyy년(CCC) MMM" : "yyyy年（CCC）MMM", ui), formatter.Format(start, "y"));
             }
             string[] zodiac = DaysCounter2.Lang.Resources.ResourceManager.GetString("calendar_zodiac_animals", ui)!.Split('|');
             if (zodiac.Distinct().Count() != 12 || zodiac.Length != 12 ||
@@ -104,6 +112,91 @@ internal static class CalendarFormatChecks
         Console.WriteLine("PASS lunar month and day names, 60-year cycle, zodiac and non-lunar fallbacks");
     }
 
+    private static void CheckMonthNames()
+    {
+        foreach (var (kind, calendar, year) in new (DisplayCalendarTypes, Calendar, int)[]
+        {
+            (DisplayCalendarTypes.Hebrew, new HebrewCalendar(), 5784),
+            (DisplayCalendarTypes.Hebrew, new HebrewCalendar(), 5785),
+            (DisplayCalendarTypes.UmmAlQura, new UmAlQuraCalendar(), 1448),
+            (DisplayCalendarTypes.Persian, new PersianCalendar(), 1405)
+        })
+        foreach (var language in LanguageManager.languages)
+        {
+            var ui = CultureInfo.GetCultureInfo(language.id);
+            var formatter = CalendarDateFormatter.For(ui, kind);
+            var names = new HashSet<string>();
+            for (int month = 1; month <= calendar.GetMonthsInYear(year); month++)
+            {
+                var date = calendar.ToDateTime(year, month, 12, 0, 0, 0, 0);
+                IFormattable model = kind switch
+                {
+                    DisplayCalendarTypes.Hebrew => new HebrewDateTime(year, month, 12),
+                    DisplayCalendarTypes.UmmAlQura => new UmmAlQuraDateTime(year, month, 12),
+                    _ => new PersianDateTime(year, month, 12)
+                };
+                string Format(string pattern) => formatter.Format(date, pattern);
+                string name = Format("MMMM");
+                if (!name.Any(c => char.IsLetter(c) && !"闰閏一二三四五六七八九十月월".Contains(c)) || !names.Add(name))
+                    throw new InvalidOperationException($"Missing month name for {language.id}/{kind}/{year}/{month}: {name}");
+
+                // A month next to a day may be inflected differently from its standalone form.
+                string inflected = Format("d|MMMM").Split('|')[1];
+                foreach (string standard in new[] { "D", "f", "F", "M", "m", "Y", "y" })
+                {
+                    string text = Format(standard);
+                    if ((!text.Contains(name) && !text.Contains(inflected)) || text.Contains("月月"))
+                        throw new InvalidOperationException($"Malformed {standard} month in {language.id}/{kind}: {text}");
+                    Equal(text, model.ToString(standard, ui));
+                }
+                Equal(name, model.ToString("MMMM", ui));
+                Equal(Format("M MM MMM"), model.ToString("M MM MMM", ui));
+                if (kind == DisplayCalendarTypes.Hebrew && year == 5785)
+                {
+                    if (ui.Name == "zh-CN") Equal($"{month}月", Format("MMM"));
+                    else if (month == 6)
+                    {
+                        string adar = Format("MMM");
+                        if (ui.Name is "zh-HK" or "zh-TW")
+                        {
+                            if (adar is not ("亞達月" or "阿達爾月"))
+                                throw new InvalidOperationException($"Unexpected common Adar in {language.id}: {adar}");
+                        }
+                        else Equal(name, adar);
+                        Equal(adar, DateTimeFormatPreview.Format(date, ui, kind, "MMM")!);
+                    }
+                }
+            }
+        }
+
+        var sample = new DateTime(2026, 12, 24);
+        string Fields(DisplayCalendarTypes kind) =>
+            CalendarDateFormatter.For(Chinese, kind).Format(sample, @"%M MM MMM MMMM MMMM月 'MMMM' \M");
+        Equal("4 04 四月 提别月 提别月 MMMM M", Fields(DisplayCalendarTypes.Hebrew));
+        Equal("7 07 7月 赖哲卜月 赖哲卜月 MMMM M", Fields(DisplayCalendarTypes.UmmAlQura));
+        Equal("10 10 10月 戴月 戴月 MMMM M", Fields(DisplayCalendarTypes.Persian));
+        foreach (string locale in new[] { "zh-HK", "zh-TW" })
+        {
+            var ui = CultureInfo.GetCultureInfo(locale);
+            Equal("提別月", CalendarDateFormatter.For(ui, DisplayCalendarTypes.Hebrew).Format(sample, "MMMM"));
+            Equal("賴哲卜月", CalendarDateFormatter.For(ui, DisplayCalendarTypes.UmmAlQura).Format(sample, "MMMM"));
+            Equal("戴月 戴月", CalendarDateFormatter.For(ui, DisplayCalendarTypes.Persian).Format(sample, @"MMMM'月' MMMM\月"));
+        }
+        Equal("第一阿达尔月", new HebrewDateTime(0, 6, 1).ToString("MMMM", Chinese));
+        Equal("第二阿达尔月", new HebrewDateTime(0, 7, 1).ToString("MMMM", Chinese));
+        Equal("阿达尔月", new HebrewDateTime(1, 6, 1).ToString("MMMM", Chinese));
+        Equal("Adar", new HebrewDateTime(1, 6, 1).ToString("MMM", English));
+        Equal("Adar I", new HebrewDateTime(0, 6, 1).ToString("MMM", English));
+        Equal("Adar II", new HebrewDateTime(0, 7, 1).ToString("MMM", English));
+        Equal("06 Adar Adar MMM", new HebrewDateTime(5785, 6, 1).ToString("MM MMM MMMM 'MMM'", English));
+        Equal("6月 6月 阿达尔月", new HebrewDateTime(5785, 6, 1).ToString("MMM MMM月 MMMM", Chinese));
+        Equal("7月 7月 尼散月", new HebrewDateTime(5785, 7, 1).ToString("MMM MMM月 MMMM", Chinese));
+        Equal(new HebrewDateTime(0, 8, 1).ToString("MMMM", Chinese), new HebrewDateTime(1, 7, 1).ToString("MMMM", Chinese));
+        Equal("赖哲卜月", new UmmAlQuraDateTime(0, 7, 1).ToString("MMMM", Chinese));
+        Equal("戴月", new PersianDateTime(0, 10, 1).ToString("MMMM", Chinese));
+        Console.WriteLine("PASS named Hebrew, Islamic and Persian months, full dates, abbreviations and Adar leap months");
+    }
+
     private static void CheckEras()
     {
         var sample = new DateTime(2026, 12, 24, 17, 17, 19);
@@ -131,8 +224,30 @@ internal static class CalendarFormatChecks
                 Equal(Text(era), DateTimeFormatPreview.Format(sample, ui, kind, "gg")!);
                 var settings = new SettingsManager { dateTimeCalendar = (byte)kind, dateTimeFormat = "gg" };
                 Equal(Text(era), EventPresentation.FormatDateTime(sample, ui, "!", settings));
+                if (kind == DisplayCalendarTypes.Persian)
+                {
+                    foreach (char letter in "dDfFgGmMyY")
+                    {
+                        settings.dateTimeFormat = letter.ToString();
+                        string text = Format(settings.dateTimeFormat);
+                        if (text.Contains(Text(era)) || text != text.Trim() || text.Contains("  "))
+                            throw new InvalidOperationException($"Unexpected Persian era or spacing for {language.id}/{letter}: {text}");
+                        Equal(text, EventPresentation.FormatDateTime(sample, ui, "!", settings));
+                        Equal(text, DateTimeFormatPreview.Format(sample, ui, kind, settings.dateTimeFormat)!);
+                    }
+                }
             }
         }
+        var persian = CalendarDateFormatter.For(Chinese, DisplayCalendarTypes.Persian);
+        Equal("1405年戴月3日 星期四", persian.Format(sample, "D"));
+        Equal("1405年戴月3日 星期四 17:17", persian.Format(sample, "f"));
+        Equal("1405年戴月3日 星期四 17:17:19", persian.Format(sample, "F"));
+        Equal("戴月3日", persian.Format(sample, "M"));
+        Equal("1405年戴月", persian.Format(sample, "Y"));
+        Equal("徙志后1405年", persian.Format(sample, "ggYYYY年"));
+        foreach (char letter in "DfFyY")
+            if (!new PersianDateTime(0, 1, 1).ToString(letter.ToString(), Chinese).Contains("徙志前"))
+                throw new InvalidOperationException($"Before-era marker missing from Persian {letter}.");
         Equal("徙志后 1448", CalendarDateFormatter.For(Chinese, DisplayCalendarTypes.UmmAlQura).Format(sample, "gg YYYY"));
         foreach (var locale in new[] { "zh-CN", "zh-HK", "zh-TW" })
         {
@@ -210,6 +325,7 @@ internal static class CalendarFormatChecks
     internal static void Run()
     {
         CheckLunisolarNames();
+        CheckMonthNames();
         CheckEras();
         CheckFormatGuide();
         int[] ids = [0, 4, 1, 2, 3];

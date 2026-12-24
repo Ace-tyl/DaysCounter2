@@ -1,5 +1,7 @@
 # Days Counter 2
 
+> [中文使用说明](README-zhCN.md)
+
 Days Counter 2 counts down to upcoming events and shows how much time has passed since earlier ones, down to the second. It runs on Windows, Linux, macOS, and Android.
 
 ![Screenshot](assets/screenshot.jpg)
@@ -79,9 +81,11 @@ The app can display dates before AD 1 and dates beyond the built-in .NET calenda
 
 * For 1046 BC, `yyyy` displays `-1045` and `YYYY` displays `1046`. Use `YYYY gg` to include the era. In English, a year before the Hijra is marked `B.H.` in both the Al-Hijri and Persian calendars.
 * A single `Y` still displays the year and month. Use `%Y` for just the year within its era, without padding.
+* In the Al-Hijri, Persian and Hebrew calendars, `D`, `f`, `F`, `M`/`m` and `Y`/`y` use the full month name in your interface language. In a custom pattern, use `MMMM` for the full name or `MMM` for the local short form, which can be numeric. For example, in Simplified Chinese, `yyyy年MMMMd日` displays the Al-Hijri date above as `1448年赖哲卜月7日`.
+* Standard Persian date formats omit the era for years 1 and later. Use `gg` in a custom pattern to show it explicitly.
 * Chinese lunisolar dates automatically mark leap months. For example, in Simplified Chinese, `yyyy年M月d日` displays March 22, 2023 as `2023年闰2月1日`. Use `MMM` or `MMMM` for the traditional month name, `闰二月`.
 * In the Chinese, Japanese and Korean interfaces, the Chinese lunisolar calendar uses traditional day names for `D` and `DD` within a pattern. For example, `MMMDD` shows `正月初一` in Simplified Chinese on February 17, 2026. Use `%D` for the day alone. A standalone `D` still displays the long date.
-* For the same date, `C` gives the heavenly stem `丙`, `CC` the earthly branch `午`, `CCC` the pair `丙午`, and `CCCC` the pair with its zodiac animal `丙午马`. These fields are empty in other calendars. In Chinese, Japanese and Korean, the lunisolar `F` format includes both the numeric lunar year and the stem–branch pair. For example, in Simplified Chinese it displays `2026年（丙午）正月初一 星期二 13:05:09`.
+* For the same date, `C` gives the heavenly stem `丙`, `CC` the earthly branch `午`, `CCC` the pair `丙午`, and `CCCC` the pair with its zodiac animal `丙午马`. These fields are empty in other calendars. In Chinese, Japanese and Korean, the lunisolar formats `D`, `f` and `F` include the lunar year, stem and branch, and traditional month and day. In Simplified Chinese, `F` displays `2026年（丙午）正月初一 星期二 13:05:09`, `M`/`m` gives `正月初一`, and `Y`/`y` gives `2026年（丙午）正月`.
 
 ### Searching for Events
 

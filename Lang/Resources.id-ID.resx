@@ -439,7 +439,7 @@ Waktu musim panas: Sebagian besar Selandia Baru</value>
     <value>Dua digit dengan nol di depan</value>
   </data>
   <data name="formatHelp_lunarNote" xml:space="preserve">
-    <value>Kalender Imlek menandai bulan sisipan secara otomatis. Dalam bahasa Mandarin, Jepang, dan Korea, MMM dan MMMM menampilkan nama bulan, D dan DD nama hari dalam bulan, dan F kedua nama beserta batang dan cabang tahun. Dalam bahasa atau kalender lain, D dan DD sama dengan d dan dd.</value>
+    <value>Kalender Imlek menandai bulan sisipan secara otomatis. Dalam bahasa Mandarin, Jepang, dan Korea, format standar D, f, dan F menampilkan tahun Imlek beserta batang dan cabangnya serta nama tradisional bulan dan tanggal. M/m hanya menampilkan bulan dan tanggal. Y/y menampilkan tahun, batang, cabang, dan nama bulan. Dalam format khusus, MMM dan MMMM menunjukkan nama bulan, sedangkan D dan DD menunjukkan nama tanggal. Gunakan %D untuk menampilkan nama tanggal saja. Dalam bahasa atau kalender lain, kolom D dan DD masing-masing sama dengan d dan dd.</value>
   </data>
   <data name="formatHelp_timeNote" xml:space="preserve">
     <value>H menggunakan format 24 jam, h menggunakan format 12 jam, dan tt menunjukkan AM atau PM. mm menampilkan menit, ss detik, fff milidetik, dan zzz selisih waktu dari UTC.</value>
@@ -696,6 +696,15 @@ Tindakan ini tidak dapat dibatalkan!</value>
   </data>
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>sebelum penciptaan</value>
+  </data>
+  <data name="calendar_months_hebrew" xml:space="preserve">
+    <value>Tishri|Heshvan|Kislev|Tevet|Shevat|Adar|Nisan|Iyar|Sivan|Tamuz|Av|Elul|Adar I|Adar II</value>
+  </data>
+  <data name="calendar_months_islamic" xml:space="preserve">
+    <value>Muharam|Safar|Rabiulawal|Rabiulakhir|Jumadilawal|Jumadilakhir|Rajab|Syakban|Ramadan|Syawal|Zulkaidah|Zulhijah</value>
+  </data>
+  <data name="calendar_months_persian" xml:space="preserve">
+    <value>Farvardin|Ordibehesht|Khordad|Tir|Mordad|Shahrivar|Mehr|Aban|Azar|Dey|Bahman|Esfand</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>tikus|kerbau|macan|kelinci|naga|ular|kuda|kambing|monyet|ayam|anjing|babi</value>

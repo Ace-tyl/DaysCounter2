@@ -18,6 +18,10 @@ internal sealed class CalendarDateFormatter
     private readonly DateTimeFormatInfo dateFormat;
     private readonly bool useNumericFields;
     private readonly bool missingCalendarData;
+    private readonly string[]? fullMonthNames;
+    private sealed record DatePatterns(string Short, string Long, string Full, string MonthDay, string YearMonth);
+    private readonly DatePatterns patterns;
+    private readonly DatePatterns? beforeEraPatterns;
 
     internal static CalendarDateFormatter For(IFormatProvider? provider, DisplayCalendarTypes kind)
     {
@@ -50,6 +54,7 @@ internal sealed class CalendarDateFormatter
         if (calendar is GregorianCalendar)
         {
             dateFormat = WithCalendar(ui, calendar) ?? CultureInfo.InvariantCulture.DateTimeFormat;
+            patterns = StandardDates();
             return;
         }
 
@@ -63,6 +68,58 @@ internal sealed class CalendarDateFormatter
 
         // .NET prints Hebrew letters even for numeric fields in other languages.
         useNumericFields = missingCalendarData || calendar is HebrewCalendar && locale.TwoLetterISOLanguageName != "he";
+
+        // Keep native grammatical forms where available. Some platforms omit the
+        // calendar entirely or supply ordinal labels such as 四月 or 10月.
+        if (missingCalendarData || locale.TwoLetterISOLanguageName == "zh" ||
+            dateFormat.MonthNames.Take(12).Any(name => name.Length == 0 || char.IsDigit(name[0])))
+        {
+            fullMonthNames = Text(kind switch
+            {
+                DisplayCalendarTypes.Hebrew => "calendar_months_hebrew",
+                DisplayCalendarTypes.UmmAlQura => "calendar_months_islamic",
+                DisplayCalendarTypes.Persian => "calendar_months_persian",
+                _ => throw new ArgumentOutOfRangeException(nameof(kind))
+            }).Split('|');
+        }
+        patterns = StandardDates();
+        if (calendar is PersianCalendar)
+        {
+            beforeEraPatterns = patterns;
+            patterns = new(WithoutEra(patterns.Short), WithoutEra(patterns.Long), WithoutEra(patterns.Full),
+                WithoutEra(patterns.MonthDay), WithoutEra(patterns.YearMonth));
+        }
+    }
+
+    // Build the standard patterns once per calendar and language. Keep the
+    // underlying culture unchanged for custom, sortable and UTC formats.
+    private DatePatterns StandardDates()
+    {
+        string shortDate = dateFormat.ShortDatePattern;
+        if (kind == DisplayCalendarTypes.ChineseLunisolar && language.TwoLetterISOLanguageName is "zh" or "ja" or "ko")
+        {
+            bool korean = language.TwoLetterISOLanguageName == "ko";
+            string year = korean ? "yyyy년(CCC) " : "yyyy年（CCC）";
+            string monthDay = korean ? "MMM DD" : "MMMDD";
+            string longDate = year + monthDay + " dddd";
+            return new(shortDate, longDate, longDate + " " + dateFormat.LongTimePattern, monthDay, year + "MMM");
+        }
+
+        string NamedMonth(string pattern) => calendar is GregorianCalendar ? pattern :
+            DateFields.Replace(pattern, m => m.Value is "M" or "MM" or "MMM" or "%M" ? "MMMM" : m.Value);
+        return new(shortDate, NamedMonth(dateFormat.LongDatePattern), NamedMonth(dateFormat.FullDateTimePattern),
+            NamedMonth(dateFormat.MonthDayPattern), NamedMonth(dateFormat.YearMonthPattern));
+    }
+
+    // The era can precede the year (gyyyy or g yyyy) or follow it (yyyy g).
+    // Drop only the field and its separator, preserving quoted and escaped text.
+    private static string WithoutEra(string pattern)
+    {
+        var era = DateFields.Matches(pattern).FirstOrDefault(m => m.Value[0] == 'g' || m.Value == "%g");
+        if (era == null) return pattern;
+        int end = era.Index + era.Length;
+        if (end < pattern.Length && char.IsWhiteSpace(pattern[end])) end++;
+        return pattern.Remove(era.Index, end - era.Index).TrimEnd();
     }
 
     private static DateTimeFormatInfo? WithCalendar(CultureInfo culture, Calendar calendar)
@@ -133,10 +190,14 @@ internal sealed class CalendarDateFormatter
             // long date. Expand before looking for g so a standalone g keeps
             // its standard short date + short time meaning.
             bool custom = format is { Length: > 1 };
+            string? expanded = calendar is GregorianCalendar ? null : Expand(format);
             if (useNumericFields || format == "C" ||
                 (custom && format.AsSpan().IndexOfAny('Y', 'C', 'D') >= 0) ||
-                (calendar is not GregorianCalendar && Expand(format).Contains('g')))
+                (expanded != null && (expanded.Contains('g') ||
+                    calendar is HebrewCalendar && expanded.Contains("MMM", StringComparison.Ordinal) ||
+                    fullMonthNames != null && expanded.Contains("MMMM", StringComparison.Ordinal))))
                 format = Rewrite(NativeFields(value), format, native: true, useClockOffset: true);
+            else if (expanded != null) format = expanded;
             return DisplayNumbers.Format(value.ToString(format, dateFormat), language);
         }
 
@@ -198,28 +259,26 @@ internal sealed class CalendarDateFormatter
 
     // As in DateTimeFormat.ExpandStandardFormatToCustomPattern, a single letter
     // is a standard format. %Y unambiguously requests a single era-year field.
-    private string Expand(string? format) => format switch
+    private string Expand(string? format, int year = 1)
     {
-        "d" => dateFormat.ShortDatePattern,
-        "D" => dateFormat.LongDatePattern,
-        "f" => dateFormat.LongDatePattern + " " + dateFormat.ShortTimePattern,
-        "F" when kind == DisplayCalendarTypes.ChineseLunisolar => language.TwoLetterISOLanguageName switch
+        var dates = year <= 0 && beforeEraPatterns != null ? beforeEraPatterns : patterns;
+        return format switch
         {
-            "zh" or "ja" => "yyyy年（CCC）MMMDD dddd " + dateFormat.LongTimePattern,
-            "ko" => "yyyy년(CCC) MMM DD dddd " + dateFormat.LongTimePattern,
-            _ => dateFormat.FullDateTimePattern
-        },
-        "F" => dateFormat.FullDateTimePattern,
-        "C" => "%C",
-        "g" => dateFormat.ShortDatePattern + " " + dateFormat.ShortTimePattern,
-        null or "" or "G" => dateFormat.ShortDatePattern + " " + dateFormat.LongTimePattern,
-        "m" or "M" => dateFormat.MonthDayPattern,
-        "t" => dateFormat.ShortTimePattern,
-        "T" => dateFormat.LongTimePattern,
-        "y" or "Y" => dateFormat.YearMonthPattern,
-        { Length: 1 } => throw new FormatException("Invalid date format."),
-        _ => format
-    };
+            "d" => dates.Short,
+            "D" => dates.Long,
+            "f" => dates.Long + " " + dateFormat.ShortTimePattern,
+            "F" => dates.Full,
+            "C" => "%C",
+            "g" => dates.Short + " " + dateFormat.ShortTimePattern,
+            null or "" or "G" => dates.Short + " " + dateFormat.LongTimePattern,
+            "m" or "M" => dates.MonthDay,
+            "t" => dateFormat.ShortTimePattern,
+            "T" => dateFormat.LongTimePattern,
+            "y" or "Y" => dates.YearMonth,
+            { Length: 1 } => throw new FormatException("Invalid date format."),
+            _ => format
+        };
+    }
 
     // Quoted and escaped letters are literals, including in culture-supplied patterns.
     private static readonly Regex DateFields = new(
@@ -230,13 +289,20 @@ internal sealed class CalendarDateFormatter
 
     private string Rewrite(CalendarDate date, string? format, bool native, bool useClockOffset = false)
     {
-        string pattern = Expand(format);
+        string pattern = Expand(format, date.Year);
         return DateFields.Replace(pattern, match =>
         {
             string token = match.Value;
             int start = token[0] == '%' ? 1 : 0;
             int width = token.Length - start;
             char field = token[start];
+            if (field == 'M' && width >= 3 && MonthNameOverride(date, width) is string monthName)
+            {
+                var suffix = pattern.AsSpan(match.Index + match.Length);
+                if (monthName.EndsWith('月') && suffix is ['月', ..] or ['\\' or '\'' or '"', '月', ..])
+                    monthName = monthName[..^1];
+                return Literal(monthName);
+            }
             if (native && !useNumericFields && field is not ('Y' or 'C' or 'D' or 'g' or 'K' or 'z')) return token;
             switch (field)
             {
@@ -278,6 +344,29 @@ internal sealed class CalendarDateFormatter
 
     private static string Number(long value, int width) =>
         value.ToString("D" + width, CultureInfo.InvariantCulture);
+
+    private string? MonthNameOverride(CalendarDate date, int width)
+    {
+        if (width >= 4) return fullMonthNames?[MonthNameIndex(date)];
+        if (calendar is not HebrewCalendar) return null;
+
+        // .NET's abbreviated table uses leap-year slots. In common years it
+        // calls Adar "Adar I" and skips 7 in the Simplified Chinese ordinals.
+        if (!Hebrew.HebrewDateTime.IsLeapYear(date.Year))
+        {
+            if (language.Name == "zh-CN") return Number(date.Month, 1) + "月";
+            if (date.Month == 6 && !missingCalendarData) return dateFormat.GetMonthName(6);
+        }
+        return missingCalendarData ? fullMonthNames![MonthNameIndex(date)] : null;
+    }
+
+    // The resource lists the twelve common-year months, then Adar I and II.
+    private int MonthNameIndex(CalendarDate date)
+    {
+        if (calendar is HebrewCalendar && date.Month >= 6 && Hebrew.HebrewDateTime.IsLeapYear(date.Year))
+            return date.Month switch { 6 => 12, 7 => 13, _ => date.Month - 2 };
+        return date.Month - 1;
+    }
 
     private string Month(CalendarDate date, int width, string pattern, int next)
     {

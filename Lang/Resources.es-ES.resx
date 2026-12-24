@@ -439,7 +439,7 @@ Horario de verano: Mayor parte de Nueva Zelanda</value>
     <value>Dos dígitos con cero inicial</value>
   </data>
   <data name="formatHelp_lunarNote" xml:space="preserve">
-    <value>El calendario lunisolar chino marca los meses intercalares. En chino, japonés y coreano, MMM y MMMM muestran el nombre del mes, D y DD el del día y F ambos nombres junto con el tronco y la rama del año. En otros idiomas o calendarios, D y DD equivalen a d y dd.</value>
+    <value>El calendario chino marca automáticamente los meses intercalares. En chino, japonés y coreano, los formatos estándar D, f y F muestran el año con su tronco y rama y los nombres tradicionales del mes y del día. M/m muestra solo el mes y el día. Y/y muestra el año, el tronco, la rama y el mes. En formatos personalizados, MMM y MMMM indican el nombre del mes, y D y DD el del día. Para ver solo el nombre del día, usa %D. En otros idiomas o calendarios, los campos D y DD equivalen a d y dd.</value>
   </data>
   <data name="formatHelp_timeNote" xml:space="preserve">
     <value>H usa el formato de 24 horas y h el de 12 horas. tt indica a. m. o p. m. mm muestra los minutos, ss los segundos, fff los milisegundos y zzz la diferencia respecto a UTC.</value>
@@ -696,6 +696,15 @@ Esta acción no se puede deshacer.</value>
   </data>
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>antes de la creación</value>
+  </data>
+  <data name="calendar_months_hebrew" xml:space="preserve">
+    <value>tishri|heshvan|kislev|tevet|shevat|adar|nisan|iyar|sivan|tamuz|av|elul|adar I|adar II</value>
+  </data>
+  <data name="calendar_months_islamic" xml:space="preserve">
+    <value>muharram|safar|rabiʻ I|rabiʻ II|jumada I|jumada II|rajab|shaʻban|ramadán|shawwal|dhuʻl-qiʻdah|dhuʻl-hijjah</value>
+  </data>
+  <data name="calendar_months_persian" xml:space="preserve">
+    <value>farvardin|ordibehesht|khordad|tir|mordad|shahrivar|mehr|aban|azar|dey|bahman|esfand</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>rata|buey|tigre|conejo|dragón|serpiente|caballo|cabra|mono|gallo|perro|cerdo</value>

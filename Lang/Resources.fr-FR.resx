@@ -439,7 +439,7 @@ Heure d’été : Nouvelle-Zélande (en grande partie)</value>
     <value>Deux chiffres avec un zéro initial si nécessaire</value>
   </data>
   <data name="formatHelp_lunarNote" xml:space="preserve">
-    <value>Le calendrier chinois signale les mois intercalaires. En chinois, japonais et coréen, MMM et MMMM affichent le nom du mois, D et DD celui du jour et F les deux noms avec le tronc et la branche de l’année. Dans les autres langues ou calendriers, D et DD équivalent à d et dd.</value>
+    <value>Le calendrier chinois signale automatiquement les mois intercalaires. En chinois, japonais et coréen, les formats standard D, f et F affichent l’année, son tronc et sa branche, ainsi que les noms traditionnels du mois et du jour. M/m affiche uniquement le mois et le jour. Y/y affiche l’année, le tronc, la branche et le mois. Dans un format personnalisé, MMM et MMMM indiquent le nom du mois, D et DD celui du jour. Pour le seul nom du jour, utilisez %D. Dans les autres langues ou calendriers, les champs D et DD équivalent à d et dd.</value>
   </data>
   <data name="formatHelp_timeNote" xml:space="preserve">
     <value>H utilise le format 24 heures et h le format 12 heures. tt indique AM ou PM. mm affiche les minutes, ss les secondes, fff les millisecondes et zzz le décalage par rapport à UTC.</value>
@@ -696,6 +696,15 @@ Cette action est irréversible.</value>
   </data>
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>avant la Création</value>
+  </data>
+  <data name="calendar_months_hebrew" xml:space="preserve">
+    <value>tichri|hèchvan|kislev|téveth|chevat|adar|nissan|iyar|sivan|tamouz|av|éloul|adar I|adar II</value>
+  </data>
+  <data name="calendar_months_islamic" xml:space="preserve">
+    <value>mouharram|safar|rabia al awal|rabia ath-thani|joumada al oula|joumada ath-thania|rajab|chaabane|ramadan|chawwal|dhou al qi`da|dhou al-hijja</value>
+  </data>
+  <data name="calendar_months_persian" xml:space="preserve">
+    <value>farvardin|ordibehešt|khordâd|tir|mordâd|šahrivar|mehr|âbân|âzar|dey|bahman|esfand</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>rat|buffle|tigre|lapin|dragon|serpent|cheval|chèvre|singe|coq|chien|cochon</value>
