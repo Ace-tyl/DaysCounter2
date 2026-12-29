@@ -848,6 +848,12 @@ Tindakan ini tidak dapat dibatalkan!</value>
   <data name="workspace_FileError" xml:space="preserve">
     <value>File tidak dapat dibaca atau disimpan.</value>
   </data>
+  <data name="workspace_LunarMigrationTitle" xml:space="preserve">
+    <value>Perubahan Tanggal Imlek</value>
+  </data>
+  <data name="workspace_LunarMigrationNotice" xml:space="preserve">
+    <value>Tanggal asli acara berikut tidak ada dalam kalender Imlek yang diperbarui. Tanggal Masehi dan jamnya tetap sama. Setiap baris menampilkan tanggal Imlek lama diikuti tanggal baru.</value>
+  </data>
   <data name="workspace_AddWorkspace" xml:space="preserve">
     <value>Tambah ruang kerja</value>
   </data>

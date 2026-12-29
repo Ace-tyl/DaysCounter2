@@ -18,12 +18,14 @@ internal sealed class WorkspaceManager
     public IReadOnlyList<Workspace> LocalWorkspaces => locals;
     public Workspace? OpenFile { get; }
     public Workspace Current { get; private set; }
+    internal ChineseLunisolar.LunarMigrationNotices LunarNotices { get; }
     public Workspace Default => locals[0];
     public IEnumerable<Workspace> Choices => OpenFile == null ? locals : locals.Prepend(OpenFile);
 
     public WorkspaceManager(string folder, SettingsManager settings, string? openedFile = null)
     {
         this.folder = folder;
+        LunarNotices = new(folder);
         this.settings = settings;
         settings.workspaces ??= [];
         locals.Add(new Workspace(DefaultName, Path.Combine(folder, DefaultFile), isDefault: true));

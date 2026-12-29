@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text.Json.Serialization;
 using Avalonia.Media;
 using DaysCounter2.Utils.ChineseLunisolar;
 using DaysCounter2.Utils.Hebrew;
@@ -27,17 +28,45 @@ namespace DaysCounter2.Utils
         Hebrew = 4,
     }
 
-    public class Event
+    public class Event : IJsonOnDeserializing, IJsonOnDeserialized
     {
-        [System.Text.Json.Serialization.JsonRequired]
+        [JsonRequired]
         public string uuid = Guid.NewGuid().ToString(), name = "Unnamed";
-        [System.Text.Json.Serialization.JsonRequired]
+        [JsonRequired]
         public MyDateTime dateTime = new MyDateTime();
         public LoopTypes loopType = LoopTypes.None;
         public int loopValue = 1;
         public CalendarTypes calendar = CalendarTypes.Gregorian;
         public bool customizeColor = false;
         public byte color_a = 0, color_r = 0, color_g = 0, color_b = 0;
+
+        // Older workspaces, exports and sync snapshots store the civil date from
+        // the astronomical calendar. Keep that representation for this UUID:
+        // opening the same event on two devices must not create competing edits.
+        private int? lunarVersion = 2;
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public int? lunarCalendarVersion
+        {
+            // Leave modern dates byte-compatible with older sync clients.
+            get => calendar == CalendarTypes.ChineseLunisolar && lunarVersion.HasValue &&
+                dateTime?.IsValidData() == true && HistoricalLunisolarTable.ContainsDay(dateTime.CivilDayNumber)
+                ? lunarVersion : null;
+            set => lunarVersion = value;
+        }
+
+        private MyDateTime? migratedStart;
+        internal MyDateTime Start => migratedStart ?? dateTime;
+        internal (int Year, int Month, int Day)? MissingLunarDate { get; private set; }
+
+        void IJsonOnDeserializing.OnDeserializing() => lunarVersion = null;
+
+        void IJsonOnDeserialized.OnDeserialized()
+        {
+            if (calendar != CalendarTypes.ChineseLunisolar || lunarVersion is >= 2 ||
+                dateTime?.IsValidData() != true) return;
+            migratedStart = LunarMigration.Convert(dateTime, out var missing);
+            MissingLunarDate = missing;
+        }
 
         internal Event WithNewId() => WithId(Guid.NewGuid().ToString());
 
@@ -48,7 +77,7 @@ namespace DaysCounter2.Utils
             return copy;
         }
 
-        [System.Text.Json.Serialization.JsonIgnore]
+        [JsonIgnore]
         public Color color
         {
             get
@@ -66,7 +95,7 @@ namespace DaysCounter2.Utils
 
         long GetLoopDestJulian(MyDateTime now, long nowJulian)
         {
-            MyDateTime destDateTime = dateTime.Clone();
+            MyDateTime destDateTime = Start.Clone();
             destDateTime.InitializeTimeZone();
             now.InitializeTimeZone();
             if (destDateTime.timeZoneDelta == null) { return -1; } // Impossible
@@ -157,7 +186,7 @@ namespace DaysCounter2.Utils
                 }
                 else
                 {
-                    int loopsCount = (now.year - dateTime.year + loopValue - 1) / loopValue;
+                    int loopsCount = (now.year - Start.year + loopValue - 1) / loopValue;
                     MyDateTime destDateTime2 = destDateTime.Clone();
                     destDateTime2.year += loopsCount * loopValue;
                     destDateTime2.AdjustData();
@@ -237,7 +266,7 @@ namespace DaysCounter2.Utils
                 }
                 else
                 {
-                    int dateTimeMonths = dateTime.year * 12 + dateTime.month - 1;
+                    int dateTimeMonths = Start.year * 12 + Start.month - 1;
                     int nowMonths = now.year * 12 + now.month - 1;
                     int loopsCount = (nowMonths - dateTimeMonths + loopValue - 1) / loopValue;
                     int destDateTimeMonths = dateTimeMonths + loopsCount * loopValue;
@@ -287,7 +316,7 @@ namespace DaysCounter2.Utils
 
         long GetUmmAlQuraLoopDestination(long nowJulian)
         {
-            MyDateTime initialDate = dateTime.Clone();
+            MyDateTime initialDate = Start.Clone();
             long initialJulian = initialDate.GetJulianSecond();
             if (nowJulian <= initialJulian || loopValue <= 0)
             {
@@ -325,7 +354,7 @@ namespace DaysCounter2.Utils
 
             // A missing offset in a legacy file means local time. Reading a countdown
             // must not add an offset to a saved UUID on just one of the devices.
-            var start = dateTime.timeZoneDelta == null ? dateTime.Clone() : dateTime;
+            var start = Start.timeZoneDelta == null ? Start.Clone() : Start;
             if (loopType != LoopTypes.None && start.EarlierThan(now))
             {
                 return GetLoopDestJulian(now, nowJulian);

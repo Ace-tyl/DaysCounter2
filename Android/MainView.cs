@@ -87,9 +87,15 @@ internal sealed class MainView : UserControl
         if (!ready) ShowNotice(MobileText.Actions, MobileText.FileError);
         search.TextChanged += (_, _) => Refresh(force: true);
         ActualThemeVariantChanged += (_, _) => Refresh(force: true);
-        timer.Tick += (_, _) =>
+        timer.Tick += async (_, _) =>
         {
             Refresh();
+            if (CanSyncHome && workspaces.Current.Activity != SyncActivity.Syncing &&
+                workspaces.LunarNotices.Pending(events) is { Length: > 0 } changes)
+            {
+                await WorkspaceViews.ShowLunarChangesAsync(root, workspaces, changes);
+                return;
+            }
             if (CanSyncHome) autoSync.PollIfDue();
             UpdateTick?.Invoke();
             RefreshUpdateButton();

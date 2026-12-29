@@ -854,6 +854,12 @@ Cette action est irréversible.</value>
   <data name="workspace_FileError" xml:space="preserve">
     <value>Impossible de lire ou d’enregistrer le fichier.</value>
   </data>
+  <data name="workspace_LunarMigrationTitle" xml:space="preserve">
+    <value>Changements de date dans le calendrier chinois</value>
+  </data>
+  <data name="workspace_LunarMigrationNotice" xml:space="preserve">
+    <value>Les dates d’origine des événements ci-dessous n’existent pas dans le calendrier chinois mis à jour. Les dates grégoriennes et les heures restent inchangées. Chaque ligne indique l’ancienne date chinoise, puis la nouvelle.</value>
+  </data>
   <data name="workspace_AddWorkspace" xml:space="preserve">
     <value>Ajouter un espace de travail</value>
   </data>

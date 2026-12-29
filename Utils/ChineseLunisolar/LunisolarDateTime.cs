@@ -116,16 +116,10 @@ namespace DaysCounter2.Utils.ChineseLunisolar
 
         public static int GetLeapMonth(int year)
         {
-            int[] monthCodes = LunarMonthInfo(year).Item3;
-            int pos = LeapMonthPos(monthCodes);
-            if (pos >= 3)
-            {
-                return pos - 2;
-            }
-            else
-            {
-                return 0;
-            }
+            if (HistoricalLunisolarTable.ContainsYear(year))
+                return HistoricalLunisolarTable.LeapMonth(year);
+
+            return Math.Max(0, LeapMonthPos(LunarMonthInfo(year).Item3) - 2);
         }
 
         public static Tuple<int, int> NextMonth(int year, int month)
@@ -211,70 +205,55 @@ namespace DaysCounter2.Utils.ChineseLunisolar
             return new(zhongqis, newMoons, monthCodes);
         }
 
-        public static int GetDayCountOfMonth(int year, int month, double[]? _newMoons = null, int? _leap = null)
+        public static int GetDayCountOfMonth(int year, int month) => MonthInfo(year, month).Days;
+
+        // Convert editor input (0) or a leap month code (101..112) to the
+        // chronological position within the year. Both calendars use this order.
+        private static int MonthIndex(int month, int leap)
         {
-            if (month < 0 || (month > 12 && month <= 100) || month > 112)
-            {
-                throw new IndexOutOfRangeException("Month should be between 1 and 12 or between 101 and 112");
-            }
-
-            double[] newMoons;
-            int leap;
-            if (_newMoons == null || _leap == null)
-            {
-                var lunarMonthInfo = LunarMonthInfo(year);
-                newMoons = lunarMonthInfo.Item2;
-                int[] monthCodes = lunarMonthInfo.Item3;
-                leap = LeapMonthPos(monthCodes);
-            }
-            else
-            {
-                newMoons = _newMoons;
-                leap = (int)_leap;
-            }
-
-            // The editor uses month 0 for the current year's leap month.
-            if (month == 0 && leap >= 3)
-            {
-                month = leap + 98;
-            }
-
-            if (month == 0 || (month > 100 && leap != month - 98))
-            {
-                throw new IndexOutOfRangeException("Invalid leap month position");
-            }
-
-            int nmonth = month + 2;
-            if (leap != 0 && nmonth > leap)
-            {
-                nmonth++;
-            }
-            if (nmonth > 100)
-            {
-                nmonth -= 100;
-            }
-            return (int)(Math.Floor(newMoons[nmonth] + 0.5) - Math.Floor(newMoons[nmonth - 1] + 0.5));
+            if (leap != 0 && (month == 0 || month == 100 + leap)) return leap;
+            if (month is < 1 or > 12) throw new IndexOutOfRangeException("Invalid lunisolar month");
+            return leap != 0 && month > leap ? month : month - 1;
         }
 
-        public bool IsValidData(double[]? _newMoons = null, int? _leap = null)
+        private static (int Start, int Days) MonthInfo(int year, int month)
+        {
+            if (HistoricalLunisolarTable.ContainsYear(year))
+            {
+                int leap = HistoricalLunisolarTable.LeapMonth(year);
+                return HistoricalLunisolarTable.Month(year, MonthIndex(month, leap));
+            }
+
+            // Astronomical tables start two months before New Year, plus
+            // any intercalary month belonging to the preceding year.
+            var (_, moons, codes) = LunarMonthInfo(year);
+            int position = LeapMonthPos(codes);
+            int first = position is 1 or 2 ? 3 : 2;
+            int index = first + MonthIndex(month, Math.Max(0, position - 2));
+            int start = (int)Math.Floor(moons[index] + 0.5);
+            return (start, (int)Math.Floor(moons[index + 1] + 0.5) - start);
+        }
+
+        public bool IsValidData()
+        {
+            if (year < -4713) return false;
+            try
+            {
+                return IsValidData(GetDayCountOfMonth(year, month));
+            }
+            catch (IndexOutOfRangeException)
+            {
+                return false;
+            }
+        }
+
+        private bool IsValidData(int daysInMonth)
         {
             if (year < -4713 || (year == -4713 && month < 10) || (year == -4713 && month == 10 && day < 22))
             {
                 return false;
             }
-            try
-            {
-                if (day < 1 || day > GetDayCountOfMonth(year, month, _newMoons, _leap))
-                {
-                    // Invalid day value
-                    return false;
-                }
-            }
-            catch (IndexOutOfRangeException)
-            {
-                // Invalid month value
-                return false;
-            }
+            if (day < 1 || day > daysInMonth) return false;
             if (hour < 0 || hour > 23)
             {
                 // Invalid hour value
@@ -296,39 +275,11 @@ namespace DaysCounter2.Utils.ChineseLunisolar
         // Convert from LunisolarDateTime to Julian Day
         public double GetJulianDay()
         {
-            var lunarMonthInfo = LunarMonthInfo(year);
-            double[] newMoons = lunarMonthInfo.Item2;
-            int[] monthCodes = lunarMonthInfo.Item3;
-            int leap = LeapMonthPos(monthCodes);
-
-            if (!IsValidData(newMoons, leap))
-            {
+            var (start, days) = MonthInfo(year, month);
+            if (!IsValidData(days))
                 throw new IndexOutOfRangeException("Invalid datetime");
-            }
 
-            int nmonth = month + 2;
-
-            double jd = 0;
-            if (month > 100)
-            {
-                // Since validity check is performed
-                // The month is a valid leap month
-                jd = newMoons[nmonth - 100] + day - 1;
-            }
-            else
-            {
-                if (leap == 0)
-                {
-                    jd = newMoons[nmonth - 1] + day - 1;
-                }
-                else
-                {
-                    jd = newMoons[nmonth + (nmonth > leap ? 1 : 0) - 1] + day - 1;
-                }
-            }
-
-            // Convert to time at 0:00:00
-            jd = Math.Floor(jd + 0.5);
+            double jd = start + day - 1;
             jd += ((hour - 12) * 3600 + minute * 60 + second + 0.5) / 86400.0;
             // The month starts already use Chinese calendar day labels. The
             // event's clock time and UTC offset determine its actual instant.
@@ -340,15 +291,25 @@ namespace DaysCounter2.Utils.ChineseLunisolar
         public static LunisolarDateTime FromJulianDay(double jd, int timeZoneDelta)
         {
             MyDateTime localTime = MyDateTime.FromJulianDay(jd, timeZoneDelta);
-            var lunarMonthInfo = LunarMonthInfo(localTime.year);
+            int njd = (int)Math.Floor(jd + 0.5 + timeZoneDelta / 1440.0);
+            var date = HistoricalLunisolarTable.ContainsDay(njd)
+                ? HistoricalLunisolarTable.FromDay(njd)
+                : AstronomicalDate(localTime.year, njd);
+            return new LunisolarDateTime(date.Year, date.Month, date.Day,
+                localTime.hour, localTime.minute, localTime.second, timeZoneDelta);
+        }
+
+        // The pre-table calendar used this calculation for all civil dates.
+        internal static (int Year, int Month, int Day) AstronomicalDate(int year, int njd)
+        {
+            var lunarMonthInfo = LunarMonthInfo(year);
             double[] newMoons = lunarMonthInfo.Item2;
             int[] monthCodes = lunarMonthInfo.Item3;
-            int njd = (int)Math.Floor(jd + 0.5 + timeZoneDelta / 1440.0);
             bool previous = false;
             if (njd < Math.Floor(newMoons[0] + 0.5))
             {
                 previous = true;
-                lunarMonthInfo = LunarMonthInfo(localTime.year - 1);
+                lunarMonthInfo = LunarMonthInfo(year - 1);
                 newMoons = lunarMonthInfo.Item2;
                 monthCodes = lunarMonthInfo.Item3;
             }
@@ -361,7 +322,6 @@ namespace DaysCounter2.Utils.ChineseLunisolar
                     break;
                 }
             }
-            int year = localTime.year;
             if (monthCodes[monthIndex] % 100 < 3 || previous)
             {
                 year--;
@@ -373,7 +333,7 @@ namespace DaysCounter2.Utils.ChineseLunisolar
                 month += 100;
             }
             int day = njd - (int)Math.Floor(newMoons[monthIndex] + 0.5) + 1;
-            return new LunisolarDateTime(year, month, day, localTime.hour, localTime.minute, localTime.second, timeZoneDelta);
+            return (year, month, day);
         }
 
         public bool EarlierThan(LunisolarDateTime another)

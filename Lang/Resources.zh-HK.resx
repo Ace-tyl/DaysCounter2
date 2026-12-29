@@ -850,6 +850,12 @@
   <data name="workspace_FileError" xml:space="preserve">
     <value>讀取唔到或者儲存唔到檔案。</value>
   </data>
+  <data name="workspace_LunarMigrationTitle" xml:space="preserve">
+    <value>農曆日期變更</value>
+  </data>
+  <data name="workspace_LunarMigrationNotice" xml:space="preserve">
+    <value>新版農曆冇以下事件原本嘅農曆日期，所以保留咗原本嘅公曆日期同時間。下面按「原本嘅農曆日期 → 新嘅農曆日期」列出。</value>
+  </data>
   <data name="workspace_AddWorkspace" xml:space="preserve">
     <value>新增工作區</value>
   </data>

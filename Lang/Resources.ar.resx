@@ -850,6 +850,12 @@
   <data name="workspace_FileError" xml:space="preserve">
     <value>تعذّرت قراءة الملف أو حفظه.</value>
   </data>
+  <data name="workspace_LunarMigrationTitle" xml:space="preserve">
+    <value>تغييرات في تواريخ التقويم الصيني</value>
+  </data>
+  <data name="workspace_LunarMigrationNotice" xml:space="preserve">
+    <value>تواريخ الأحداث التالية غير موجودة في النسخة المحدّثة من التقويم الصيني. بقيت التواريخ الميلادية والأوقات كما هي. يعرض كل سطر التاريخ الصيني الأصلي ثم التاريخ الجديد.</value>
+  </data>
   <data name="workspace_AddWorkspace" xml:space="preserve">
     <value>إضافة مساحة عمل</value>
   </data>

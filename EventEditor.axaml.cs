@@ -48,7 +48,7 @@ namespace DaysCounter2
         {
             InitializeEditor();
             EventNameValue.Text = ev.name;
-            var date = ev.dateTime.Clone();
+            var date = ev.Start.Clone();
             defaultTimeZone = date.timeZoneDelta!.Value;
             LoadDate(date, ev.calendar);
             LoopCheck.IsChecked = (ev.loopType != LoopTypes.None);

@@ -855,6 +855,12 @@ The operation is irrevocable!</value>
   <data name="workspace_FileError" xml:space="preserve">
     <value>Could not read or save the file.</value>
   </data>
+  <data name="workspace_LunarMigrationTitle" xml:space="preserve">
+    <value>Chinese Calendar Date Changes</value>
+  </data>
+  <data name="workspace_LunarMigrationNotice" xml:space="preserve">
+    <value>The original dates for the events below do not exist in the updated Chinese calendar. Their Gregorian dates and times are unchanged. Each line shows the original Chinese date followed by the new one.</value>
+  </data>
   <data name="workspace_AddWorkspace" xml:space="preserve">
     <value>Add Workspace</value>
   </data>

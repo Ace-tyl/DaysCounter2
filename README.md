@@ -59,7 +59,18 @@ The **Gregorian** option supports dates from 4713 BC to AD 9999.
 
 For a year before AD 1, enter `0` for 1 BC, `-1` for 2 BC, and so on. For example, to record the unification of China in 221 BC, enter `-220` in **Year**. The editor shows a reminder when you enter a nonpositive year.
 
-The **Chinese Lunisolar** option calculates months using astronomical methods adapted from [liujiawm/php-calendar](https://github.com/liujiawm/php-calendar). Calendar calculations always use UTC+08:00, even when you set the event to another time zone. When you select this calendar in the event editor, the year label shows its name in the 60-year cycle, such as 丙午 (Bing-Wu) for 2026. In a year with a leap month (闰月), enter `0` for that month. Dates outside 1000 BC to AD 3000 are estimates and may be less accurate.
+The **Chinese Lunisolar** calendar uses a built-in table of historical month starts and leap months from New Year in **715 BC** through the last day of the lunisolar year **1928**. Outside this interval, it applies modern rules using astronomical calculations adapted from [liujiawm/php-calendar](https://github.com/liujiawm/php-calendar). The calculations use UTC+08:00. You can set events in any time zone.
+
+| Transition | Why this date was chosen |
+|---|---|
+| January 28, 715 BC (Julian, enter `-714` for the year) | The [reconstructed calendar of Lu](https://ytliu0.github.io/ChineseCalendar/chunqiu.html) begins in 722 BC. For the first seven years, its New Year falls about a month earlier than the modern calculation. The first New Year’s Day they agree on is in 715 BC, so the table can start with a complete year. |
+| February 10, 1929 (Gregorian) | In 1929, calendar makers switched from Beijing local mean time to mean time at 120° east, matching the modern offset of UTC+08:00. Both methods agree on New Year’s Day, so the app resumes astronomical calculations that day. |
+
+The table is derived from [Y. T. Liu’s ChineseCalendar](https://github.com/ytliu0/ChineseCalendar) (GPL-3.0). [Historical reconstructions](https://ytliu0.github.io/ChineseCalendar/computation.html) are uncertain, and different states sometimes used different calendars. For the Spring and Autumn and Warring States periods, the app follows Lu’s calendar. For example, December 29, 697 BC (Julian) was already New Year’s Day of 696 BC in Lu. Where reforms skipped or repeated month names or shifted the start of the year, the app keeps the recorded month starts and fits them into twelve regular months and at most one leap month. Some month labels therefore differ from historical records. The table preserves unusual month lengths, including the 28-day twelfth month of AD 236 under the Wei dynasty.
+
+**Upgrading from an older version** preserves the original Chinese lunisolar year, month (including leap months), day, time and time zone. The corresponding Western date may change. If the historical table has no matching date, such as day 30 of a 29-day month, the app keeps the Western date and shows the old and new lunisolar dates once per device. This also applies to older events you import or sync.
+
+When you select this calendar in the event editor, the year label shows its name in the 60-year cycle, such as 丙午 (Bing-Wu) for 2026. In a year with a leap month (闰月), enter `0` for that month. Dates outside 1000 BC to AD 3000 are estimates and may be less accurate.
 
 The **Al-Hijri** option uses Saudi Arabia's Umm al-Qura calendar. The event editor and recurring events use the published .NET table and estimate dates outside it.
 

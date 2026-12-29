@@ -196,7 +196,7 @@ internal static partial class WorkspaceViews
     {
         // Calendar conversion may fill in a missing time zone on legacy dates.
         // Preview must not mutate a version before it is selected or exported.
-        var t = ev.dateTime.Clone();
+        var t = ev.Start.Clone();
         if (t.year is < EventDateFields.FirstGregorianYear or > EventDateFields.LastGregorianYear)
             return R.ui_event_detail_time_out_of_range;
         var (year, month, day) = EventDateFields.FromDate(t, ev.calendar);

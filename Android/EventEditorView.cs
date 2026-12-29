@@ -46,7 +46,7 @@ internal sealed class EventEditorView : UserControl
         this.save = save;
         color = ev is { customizeColor: true } ? ev.color : Color.FromRgb(102, 204, 255);
 
-        var date = ev?.dateTime.Clone() ?? EventDateFields.NewEventDate(DateTimeOffset.Now);
+        var date = ev?.Start.Clone() ?? EventDateFields.NewEventDate(DateTimeOffset.Now);
         date.InitializeTimeZone();
         int timeZone = date.timeZoneDelta!.Value;
 

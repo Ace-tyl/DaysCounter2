@@ -854,6 +854,12 @@
   <data name="workspace_FileError" xml:space="preserve">
     <value>לא ניתן לקרוא או לשמור את הקובץ.</value>
   </data>
+  <data name="workspace_LunarMigrationTitle" xml:space="preserve">
+    <value>שינויים בתאריכים בלוח השנה הסיני</value>
+  </data>
+  <data name="workspace_LunarMigrationNotice" xml:space="preserve">
+    <value>התאריכים המקוריים של האירועים הבאים אינם קיימים בלוח השנה הסיני המעודכן. התאריכים הלועזיים והשעות נשארו ללא שינוי. בכל שורה מופיע התאריך הסיני המקורי ואחריו התאריך החדש.</value>
+  </data>
   <data name="workspace_AddWorkspace" xml:space="preserve">
     <value>הוספת סביבת עבודה</value>
   </data>

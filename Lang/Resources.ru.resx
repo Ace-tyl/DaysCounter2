@@ -853,6 +853,12 @@
   <data name="workspace_FileError" xml:space="preserve">
     <value>Не удалось прочитать или сохранить файл.</value>
   </data>
+  <data name="workspace_LunarMigrationTitle" xml:space="preserve">
+    <value>Изменения дат по китайскому календарю</value>
+  </data>
+  <data name="workspace_LunarMigrationNotice" xml:space="preserve">
+    <value>Исходных дат перечисленных ниже событий нет в обновлённом китайском календаре. Даты по григорианскому календарю и время сохранены. В каждой строке указаны сначала прежняя, а затем новая дата по китайскому календарю.</value>
+  </data>
   <data name="workspace_AddWorkspace" xml:space="preserve">
     <value>Добавить рабочее пространство</value>
   </data>

@@ -13,6 +13,28 @@ namespace DaysCounter2.Utils;
 
 internal static partial class WorkspaceViews
 {
+    internal static async Task ShowLunarChangesAsync(Control host, WorkspaceManager manager, Event[] changes)
+    {
+        var dialog = new Dialog(host, Get("LunarMigrationTitle"), 620, changes.Length == 1 ? 260 : 420);
+        var panel = new StackPanel { Spacing = 14 };
+        panel.Children.Add(Label(Get("LunarMigrationNotice")));
+        foreach (var item in changes)
+        {
+            var dates = ChineseLunisolar.LunarMigrationNotices.Describe(item, R.Culture);
+            var row = new StackPanel { Spacing = 4 };
+            row.Children.Add(Label(item.name, true));
+            var comparison = Label($"{dates.Before} → {dates.After}");
+            comparison.FlowDirection = FlowDirection.LeftToRight;
+            row.Children.Add(comparison);
+            var civil = Label($"{R.editor_calendar_gregorian}  {dates.Civil}");
+            civil.Opacity = 0.75;
+            row.Children.Add(civil);
+            panel.Children.Add(row);
+        }
+        await dialog.ShowAsync(host, panel, dialog.CloseButton());
+        manager.LunarNotices.Acknowledge(changes);
+    }
+
     internal static async Task EditWorkspacesAsync(Control host, WorkspaceManager manager)
     {
         var dialog = new Dialog(host, Get("EditWorkspaces"), 590, 400);

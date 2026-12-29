@@ -854,6 +854,12 @@
   <data name="workspace_FileError" xml:space="preserve">
     <value>خواندن یا ذخیره‌سازی فایل ممکن نشد.</value>
   </data>
+  <data name="workspace_LunarMigrationTitle" xml:space="preserve">
+    <value>تغییر تاریخ‌ها در تقویم چینی</value>
+  </data>
+  <data name="workspace_LunarMigrationNotice" xml:space="preserve">
+    <value>تاریخ‌های اصلی رویدادهای زیر در نسخهٔ جدید تقویم چینی وجود ندارند. تاریخ و ساعت میلادی هر رویداد بدون تغییر مانده است. در هر سطر ابتدا تاریخ چینی قبلی و سپس تاریخ جدید آمده است.</value>
+  </data>
   <data name="workspace_AddWorkspace" xml:space="preserve">
     <value>افزودن فضای کاری</value>
   </data>

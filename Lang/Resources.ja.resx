@@ -850,6 +850,12 @@
   <data name="workspace_FileError" xml:space="preserve">
     <value>ファイルを読み込むか保存することができませんでした。</value>
   </data>
+  <data name="workspace_LunarMigrationTitle" xml:space="preserve">
+    <value>中国の旧暦の日付変更</value>
+  </data>
+  <data name="workspace_LunarMigrationNotice" xml:space="preserve">
+    <value>以下のイベントの元の日付は、更新後の中国の旧暦には存在しないため、西暦の日付と時刻はそのままにしました。各行に旧暦の日付を「変更前 → 変更後」の順で表示します。</value>
+  </data>
   <data name="workspace_AddWorkspace" xml:space="preserve">
     <value>ワークスペースを追加</value>
   </data>

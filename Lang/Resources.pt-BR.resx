@@ -854,6 +854,12 @@ Esta ação não pode ser desfeita.</value>
   <data name="workspace_FileError" xml:space="preserve">
     <value>Não foi possível ler ou salvar o arquivo.</value>
   </data>
+  <data name="workspace_LunarMigrationTitle" xml:space="preserve">
+    <value>Alterações de datas no calendário chinês</value>
+  </data>
+  <data name="workspace_LunarMigrationNotice" xml:space="preserve">
+    <value>As datas originais dos eventos abaixo não existem no calendário chinês atualizado. As datas do calendário gregoriano e os horários foram mantidos. Cada linha mostra a data chinesa original e depois a nova.</value>
+  </data>
   <data name="workspace_AddWorkspace" xml:space="preserve">
     <value>Adicionar espaço de trabalho</value>
   </data>

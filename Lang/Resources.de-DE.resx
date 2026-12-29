@@ -854,6 +854,12 @@ Der Import lässt sich nicht rückgängig machen.</value>
   <data name="workspace_FileError" xml:space="preserve">
     <value>Die Datei konnte nicht gelesen oder gespeichert werden.</value>
   </data>
+  <data name="workspace_LunarMigrationTitle" xml:space="preserve">
+    <value>Datumsänderungen im chinesischen Kalender</value>
+  </data>
+  <data name="workspace_LunarMigrationNotice" xml:space="preserve">
+    <value>Die ursprünglichen Daten der folgenden Ereignisse gibt es im aktualisierten chinesischen Kalender nicht. Das gregorianische Datum und die Uhrzeit bleiben jeweils gleich. Jede Zeile zeigt zuerst das alte und dann das neue chinesische Datum.</value>
+  </data>
   <data name="workspace_AddWorkspace" xml:space="preserve">
     <value>Arbeitsbereich hinzufügen</value>
   </data>

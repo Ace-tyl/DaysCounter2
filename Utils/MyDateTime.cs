@@ -226,10 +226,8 @@ namespace DaysCounter2.Utils
             }
         }
 
-        static int JulianDay(int year, int month, int day)
-        {
-            return JulianYearOffset(year) + GetDayOfYear(year, month, day);
-        }
+        // Civil day at the event's own offset, without resolving a missing offset.
+        internal int CivilDayNumber => JulianYearOffset(year) + GetDayOfYear(year, month, day);
 
         public void InitializeTimeZone()
         {
@@ -249,7 +247,7 @@ namespace DaysCounter2.Utils
             {
                 timeZoneDelta = (int)TimeZoneInfo.Local.BaseUtcOffset.TotalMinutes;
             }
-            return JulianDay(year, month, day) * 86400L + (hour - 12) * 3600 + (minute - (int)timeZoneDelta) * 60 + second;
+            return CivilDayNumber * 86400L + (hour - 12) * 3600 + (minute - (int)timeZoneDelta) * 60 + second;
         }
 
         public double GetJulianDay()

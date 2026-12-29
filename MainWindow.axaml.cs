@@ -214,13 +214,19 @@ namespace DaysCounter2
             catch (Exception ex) when (EventFile.IsFileError(ex)) { ShowError(WorkspaceText.Get("FileError")); }
         }
 
-        private void RefreshTimer(object? sender, EventArgs e)
+        private async void RefreshTimer(object? sender, EventArgs e)
         {
             var now = DateTimeOffset.Now;
             refreshTimer.Interval = TimeSpan.FromMilliseconds(1000 - now.Millisecond);
             RefreshWindow(now);
             if (!workspacePicker.IsOpen && !OwnedWindows.Any() && TimerList.SelectedItems?.Count is not > 1)
             {
+                if (workspaces.Current.Activity != SyncActivity.Syncing &&
+                    workspaces.LunarNotices.Pending(events) is { Length: > 0 } changes)
+                {
+                    await WorkspaceViews.ShowLunarChangesAsync(this, workspaces, changes);
+                    return;
+                }
                 TryPromptUpdate();
                 if (!promptingUpdate) autoSync.PollIfDue();
             }

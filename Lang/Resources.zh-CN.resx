@@ -850,6 +850,12 @@
   <data name="workspace_FileError" xml:space="preserve">
     <value>无法读取或保存文件。</value>
   </data>
+  <data name="workspace_LunarMigrationTitle" xml:space="preserve">
+    <value>农历日期变更</value>
+  </data>
+  <data name="workspace_LunarMigrationNotice" xml:space="preserve">
+    <value>以下事件原来的农历日期在新版农历中不存在，已保留原来的公历日期和时间。下方按「原农历日期 → 新农历日期」列出。</value>
+  </data>
   <data name="workspace_AddWorkspace" xml:space="preserve">
     <value>添加工作区</value>
   </data>

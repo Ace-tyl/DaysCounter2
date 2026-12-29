@@ -854,6 +854,12 @@ Operationen är oåterkallelig!</value>
   <data name="workspace_FileError" xml:space="preserve">
     <value>Kunde inte läsa eller spara filen.</value>
   </data>
+  <data name="workspace_LunarMigrationTitle" xml:space="preserve">
+    <value>Ändrade datum i den kinesiska kalendern</value>
+  </data>
+  <data name="workspace_LunarMigrationNotice" xml:space="preserve">
+    <value>De ursprungliga datumen för händelserna nedan finns inte i den uppdaterade kinesiska kalendern. De gregorianska datumen och klockslagen är oförändrade. Varje rad visar först det gamla kinesiska datumet och sedan det nya.</value>
+  </data>
   <data name="workspace_AddWorkspace" xml:space="preserve">
     <value>Lägg till arbetsyta</value>
   </data>

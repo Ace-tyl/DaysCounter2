@@ -11,6 +11,8 @@ try
 {
     LanguageChecks.Run();
     CalendarFormatChecks.Run();
+    HistoricalLunisolarChecks.Run();
+    await LunarMigrationChecks.RunAsync(scratch.FullName);
     CheckClockOffsets();
     SearchChecks.Run();
     await UpdateChecks.RunAsync(scratch.FullName);

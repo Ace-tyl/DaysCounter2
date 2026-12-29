@@ -850,6 +850,12 @@
   <data name="workspace_FileError" xml:space="preserve">
     <value>파일을 읽거나 저장할 수 없습니다.</value>
   </data>
+  <data name="workspace_LunarMigrationTitle" xml:space="preserve">
+    <value>중국 음력 날짜 변경</value>
+  </data>
+  <data name="workspace_LunarMigrationNotice" xml:space="preserve">
+    <value>업데이트된 중국 음력에는 아래 이벤트의 기존 음력 날짜가 없어 양력 날짜와 시각을 그대로 유지했습니다. 각 줄에 음력 날짜를 ‘변경 전 → 변경 후’ 순서로 표시합니다.</value>
+  </data>
   <data name="workspace_AddWorkspace" xml:space="preserve">
     <value>작업 공간 추가</value>
   </data>
