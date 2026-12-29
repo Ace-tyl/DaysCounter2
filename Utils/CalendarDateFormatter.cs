@@ -12,13 +12,14 @@ internal sealed class CalendarDateFormatter
 {
     private static readonly ConcurrentDictionary<(string Language, DisplayCalendarTypes Calendar), CalendarDateFormatter> Cache = new();
 
-    private readonly DisplayCalendarTypes kind;
+    private readonly ICalendarSystem system;
     private readonly CultureInfo language;
     private readonly Calendar calendar;
     private readonly DateTimeFormatInfo dateFormat;
     private readonly bool useNumericFields;
     private readonly bool missingCalendarData;
     private readonly string[]? fullMonthNames;
+    private readonly string[]? shortMonthNames;
     private sealed record DatePatterns(string Short, string Long, string Full, string MonthDay, string YearMonth);
     private readonly DatePatterns patterns;
     private readonly DatePatterns? beforeEraPatterns;
@@ -41,19 +42,17 @@ internal sealed class CalendarDateFormatter
 
     private CalendarDateFormatter(CultureInfo ui, DisplayCalendarTypes kind)
     {
-        this.kind = kind;
+        system = CalendarSystems.For(kind);
         language = ui;
-        calendar = kind switch
-        {
-            DisplayCalendarTypes.UmmAlQura => new UmAlQuraCalendar(),
-            DisplayCalendarTypes.Persian => new PersianCalendar(),
-            DisplayCalendarTypes.Hebrew => new HebrewCalendar(),
-            _ => new GregorianCalendar()
-        };
+        calendar = system.Formatting.CreateNative?.Invoke() ?? new GregorianCalendar();
 
         if (calendar is GregorianCalendar)
         {
             dateFormat = WithCalendar(ui, calendar) ?? CultureInfo.InvariantCulture.DateTimeFormat;
+            // Calendars without a .NET counterpart borrow the language's date
+            // patterns and clock, while supplying their own month names.
+            if (system.Formatting.MonthNamesKey is string fullKey) fullMonthNames = Text(fullKey).Split('|');
+            if (system.Formatting.ShortMonthNamesKey is string shortKey) shortMonthNames = Text(shortKey).Split('|');
             patterns = StandardDates();
             return;
         }
@@ -74,13 +73,7 @@ internal sealed class CalendarDateFormatter
         if (missingCalendarData || locale.TwoLetterISOLanguageName == "zh" ||
             dateFormat.MonthNames.Take(12).Any(name => name.Length == 0 || char.IsDigit(name[0])))
         {
-            fullMonthNames = Text(kind switch
-            {
-                DisplayCalendarTypes.Hebrew => "calendar_months_hebrew",
-                DisplayCalendarTypes.UmmAlQura => "calendar_months_islamic",
-                DisplayCalendarTypes.Persian => "calendar_months_persian",
-                _ => throw new ArgumentOutOfRangeException(nameof(kind))
-            }).Split('|');
+            fullMonthNames = system.Formatting.MonthNamesKey is string key ? Text(key).Split('|') : null;
         }
         patterns = StandardDates();
         if (calendar is PersianCalendar)
@@ -96,7 +89,7 @@ internal sealed class CalendarDateFormatter
     private DatePatterns StandardDates()
     {
         string shortDate = dateFormat.ShortDatePattern;
-        if (kind == DisplayCalendarTypes.ChineseLunisolar && language.TwoLetterISOLanguageName is "zh" or "ja" or "ko")
+        if (system.DisplayKind == DisplayCalendarTypes.ChineseLunisolar && language.TwoLetterISOLanguageName is "zh" or "ja" or "ko")
         {
             bool korean = language.TwoLetterISOLanguageName == "ko";
             string year = korean ? "yyyy년(CCC) " : "yyyy年（CCC）";
@@ -105,7 +98,7 @@ internal sealed class CalendarDateFormatter
             return new(shortDate, longDate, longDate + " " + dateFormat.LongTimePattern, monthDay, year + "MMM");
         }
 
-        string NamedMonth(string pattern) => calendar is GregorianCalendar ? pattern :
+        string NamedMonth(string pattern) => calendar is GregorianCalendar && fullMonthNames == null ? pattern :
             DateFields.Replace(pattern, m => m.Value is "M" or "MM" or "MMM" or "%M" ? "MMMM" : m.Value);
         return new(shortDate, NamedMonth(dateFormat.LongDatePattern), NamedMonth(dateFormat.FullDateTimePattern),
             NamedMonth(dateFormat.MonthDayPattern), NamedMonth(dateFormat.YearMonthPattern));
@@ -173,7 +166,7 @@ internal sealed class CalendarDateFormatter
         }
     }
 
-    private bool NativeRange(DateTime date) => kind != DisplayCalendarTypes.ChineseLunisolar &&
+    private bool NativeRange(DateTime date) => system.Formatting.CreateNative != null &&
         date >= calendar.MinSupportedDateTime && date <= calendar.MaxSupportedDateTime;
 
     internal string Format(DateTime value, string? format)
@@ -203,7 +196,7 @@ internal sealed class CalendarDateFormatter
 
         int offset = value.Kind == DateTimeKind.Utc ? 0 : (int)TimeZoneInfo.Local.GetUtcOffset(value).TotalMinutes;
         long second = CalendarDate.DotNetEpoch + value.Ticks / TimeSpan.TicksPerSecond - offset * 60L;
-        var date = CalendarDate.FromInstant(kind, second, offset);
+        var date = system.FromInstant(second, offset);
         string pattern = Rewrite(date, format, native: false, useClockOffset: true);
         return DisplayNumbers.Format(value.ToString(pattern, dateFormat), language);
     }
@@ -219,7 +212,7 @@ internal sealed class CalendarDateFormatter
         if (IsUniversalOrSortable(format))
         {
             bool utc = format is "r" or "R" or "u" or "U";
-            var civil = kind == DisplayCalendarTypes.Gregorian && (!utc || date.Offset == 0)
+            var civil = system.DisplayKind == DisplayCalendarTypes.Gregorian && (!utc || date.Offset == 0)
                 ? date : CalendarDate.FromInstant(DisplayCalendarTypes.Gregorian, date.JulianSecond, utc ? 0 : date.Offset);
             var gregorian = For(format == "U" ? language : CultureInfo.InvariantCulture, DisplayCalendarTypes.Gregorian);
             string pattern = format switch
@@ -299,7 +292,8 @@ internal sealed class CalendarDateFormatter
             if (field == 'M' && width >= 3 && MonthNameOverride(date, width) is string monthName)
             {
                 var suffix = pattern.AsSpan(match.Index + match.Length);
-                if (monthName.EndsWith('月') && suffix is ['月', ..] or ['\\' or '\'' or '"', '月', ..])
+                if ((monthName.EndsWith('月') && suffix is ['月', ..] or ['\\' or '\'' or '"', '月', ..]) ||
+                    (monthName.EndsWith('월') && suffix is ['월', ..] or ['\\' or '\'' or '"', '월', ..]))
                     monthName = monthName[..^1];
                 return Literal(monthName);
             }
@@ -307,10 +301,10 @@ internal sealed class CalendarDateFormatter
             switch (field)
             {
                 case 'C':
-                    return Literal(kind == DisplayCalendarTypes.ChineseLunisolar
+                    return Literal(system.DisplayKind == DisplayCalendarTypes.ChineseLunisolar
                         ? LunisolarNames.Year(date.Year, width, language) : "");
                 case 'D' when width <= 2:
-                    if (kind == DisplayCalendarTypes.ChineseLunisolar &&
+                    if (system.DisplayKind == DisplayCalendarTypes.ChineseLunisolar &&
                         LunisolarNames.Day(date.Day, language) is string name) return Literal(name);
                     // Let the runtime see the numeric day for Hebrew numerals and
                     // genitive month names. Empty literals keep DDdddd as two fields.
@@ -348,6 +342,7 @@ internal sealed class CalendarDateFormatter
     private string? MonthNameOverride(CalendarDate date, int width)
     {
         if (width >= 4) return fullMonthNames?[MonthNameIndex(date)];
+        if (shortMonthNames != null) return shortMonthNames[MonthNameIndex(date)];
         if (calendar is not HebrewCalendar) return null;
 
         // .NET's abbreviated table uses leap-year slots. In common years it
@@ -370,7 +365,7 @@ internal sealed class CalendarDateFormatter
 
     private string Month(CalendarDate date, int width, string pattern, int next)
     {
-        if (kind == DisplayCalendarTypes.ChineseLunisolar)
+        if (system.DisplayKind == DisplayCalendarTypes.ChineseLunisolar)
         {
             int month = date.Month % 100;
             char suffix = next < pattern.Length ? pattern[next] : '\0';
@@ -394,32 +389,14 @@ internal sealed class CalendarDateFormatter
 
     internal string Era(int year)
     {
-        if (year <= 0)
-            return Text(kind switch
-            {
-                DisplayCalendarTypes.UmmAlQura or DisplayCalendarTypes.Persian => nameof(Lang.Resources.calendar_era_bh),
-                DisplayCalendarTypes.Hebrew => nameof(Lang.Resources.calendar_era_before_am),
-                _ => nameof(Lang.Resources.calendar_era_bc)
-            });
         // Some runtimes return a fixed Arabic string for Um Al Qura and
         // "C.E." for Hebrew regardless of the requested display language.
-        return kind switch
-        {
-            DisplayCalendarTypes.UmmAlQura => Text(nameof(Lang.Resources.calendar_era_ah)),
-            DisplayCalendarTypes.Persian => Text(nameof(Lang.Resources.calendar_era_sh)),
-            DisplayCalendarTypes.Hebrew => Text(nameof(Lang.Resources.calendar_era_am)),
-            _ => dateFormat.GetEraName(Calendar.CurrentEra)
-        };
+        var keys = system.Formatting;
+        string? key = year <= 0 ? keys.BeforeEraKey : keys.EraKey;
+        return key == null ? dateFormat.GetEraName(Calendar.CurrentEra) : Text(key);
     }
 
-    internal string Name => Text(kind switch
-    {
-        DisplayCalendarTypes.ChineseLunisolar => nameof(Lang.Resources.editor_calendar_lunisolar),
-        DisplayCalendarTypes.UmmAlQura => nameof(Lang.Resources.editor_calendar_alhijri),
-        DisplayCalendarTypes.Persian => nameof(Lang.Resources.editor_calendar_persian),
-        DisplayCalendarTypes.Hebrew => nameof(Lang.Resources.editor_calendar_hebrew),
-        _ => nameof(Lang.Resources.editor_calendar_gregorian)
-    });
+    internal string Name => system.Name(language);
 
     private string Text(string key) => Lang.Resources.ResourceManager.GetString(key, language)!;
 }

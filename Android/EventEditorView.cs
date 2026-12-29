@@ -9,7 +9,6 @@ using Avalonia.Input.TextInput;
 using Avalonia.Layout;
 using Avalonia.Media;
 using DaysCounter2.Utils;
-using DaysCounter2.Utils.ChineseLunisolar;
 
 namespace DaysCounter2.Mobile;
 
@@ -67,11 +66,7 @@ internal sealed class EventEditorView : UserControl
         form.Children.Add(Field(Label(Lang.Resources.editor_date), ThreeFields(
             Field(yearLabel, year), Field(monthLabel, month), Field(Label(Lang.Resources.editor_date_day, 13), day))));
 
-        calendarPicker = Picker(Lang.Resources.editor_calendar,
-        [
-            Lang.Resources.editor_calendar_gregorian, Lang.Resources.editor_calendar_lunisolar,
-            Lang.Resources.editor_calendar_alhijri, Lang.Resources.editor_calendar_persian, Lang.Resources.editor_calendar_hebrew
-        ]);
+        calendarPicker = Picker(Lang.Resources.editor_calendar, CalendarSystems.Names(Lang.Resources.Culture));
         form.Children.Add(Field(Label(Lang.Resources.editor_calendar), calendarPicker));
 
         hour = Number(0, 23, Lang.Resources.editor_time_hour, "00");
@@ -221,7 +216,7 @@ internal sealed class EventEditorView : UserControl
         try
         {
             calendar = newCalendar;
-            calendarPicker.SelectedIndex = (int)calendar;
+            calendarPicker.SelectedIndex = CalendarSystems.IndexOf(calendar);
             timeZonePicker.SelectedIndex = timeZones.FindIndex(zone => zone.delta == timeZone);
             SetRange(year, EventDateFields.YearRange(calendar));
             year.Value = Math.Clamp(fields.Year, (int)year.Minimum, (int)year.Maximum);
@@ -243,12 +238,13 @@ internal sealed class EventEditorView : UserControl
 
     private void ChangeCalendar()
     {
-        if (updatingDate || calendarPicker.SelectedIndex < 0 || calendarPicker.SelectedIndex == (int)calendar)
+        if (updatingDate || calendarPicker.SelectedIndex < 0)
         {
             return;
         }
 
-        var newCalendar = (CalendarTypes)calendarPicker.SelectedIndex;
+        var newCalendar = CalendarSystems.EventAt(calendarPicker.SelectedIndex);
+        if (newCalendar == calendar) return;
         if (ReadDate() is { timeZoneDelta: int timeZone } date)
         {
             LoadDate(date, newCalendar, timeZone);
@@ -299,10 +295,9 @@ internal sealed class EventEditorView : UserControl
             return;
         }
         yearLabel.Text += EventDateFields.YearSuffix(calendar, selectedYear);
-        if (calendar == CalendarTypes.ChineseLunisolar && month.Value == 0)
+        if (ReadNumber(month, out int selectedMonth))
         {
-            monthLabel.Text += DisplayNumbers.Format(string.Format(
-                Lang.Resources.editor_month_leap, LunisolarDateTime.GetLeapMonth(selectedYear)));
+            monthLabel.Text += EventDateFields.MonthSuffix(calendar, selectedYear, selectedMonth);
         }
     }
 

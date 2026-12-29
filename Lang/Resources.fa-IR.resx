@@ -561,6 +561,9 @@
   <data name="formatHelp_hebrewMonth" xml:space="preserve">
     <value>نام ماه. در سال‌های کبیسه دو ماه آدار وجود دارد.</value>
   </data>
+  <data name="formatHelp_ethiopianMonth" xml:space="preserve">
+    <value>نام ماه. ماه 13 در سال‌های عادی 5 روز و در سال‌های کبیسه 6 روز دارد.</value>
+  </data>
   <data name="formatHelp_numberDay" xml:space="preserve">
     <value>روز ماه</value>
   </data>
@@ -688,6 +691,12 @@
   <data name="calendar_era_am" xml:space="preserve">
     <value>از آفرینش جهان</value>
   </data>
+  <data name="calendar_era_saka" xml:space="preserve">
+    <value>دوران ساکا</value>
+  </data>
+  <data name="calendar_era_ethiopian" xml:space="preserve">
+    <value>گاه‌شماری اتیوپی</value>
+  </data>
   <data name="calendar_era_bc" xml:space="preserve">
     <value>پیش از میلاد</value>
   </data>
@@ -697,6 +706,12 @@
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>پیش از آفرینش</value>
   </data>
+  <data name="calendar_era_before_saka" xml:space="preserve">
+    <value>پیش از دوران ساکا</value>
+  </data>
+  <data name="calendar_era_before_ethiopian" xml:space="preserve">
+    <value>پیش از مبدأ گاه‌شماری اتیوپی</value>
+  </data>
   <data name="calendar_months_hebrew" xml:space="preserve">
     <value>تشری|حشوان|کسلو|طوت|شباط|واذار|نیسان|ایار|سیوان|تموز|آب|ایلول|آذار|واذار الثانی</value>
   </data>
@@ -705,6 +720,18 @@
   </data>
   <data name="calendar_months_persian" xml:space="preserve">
     <value>فروردین|اردیبهشت|خرداد|تیر|مرداد|شهریور|مهر|آبان|آذر|دی|بهمن|اسفند</value>
+  </data>
+  <data name="calendar_months_indian" xml:space="preserve">
+    <value>چیتره|ویشاکهه|جییشته|آشادهه|شراونه|بهادره|آشوین|کارتیکه|آگرهینه|پاوشه|ماگهه|پهالگونه</value>
+  </data>
+  <data name="calendar_months_indian_short" xml:space="preserve">
+    <value>چیتر|ویشا|جیی|آشا|شرا|بها|آشو|کار|آگر|پاو|ماگ|پهال</value>
+  </data>
+  <data name="calendar_months_ethiopian" xml:space="preserve">
+    <value>مسکرم|تکیمت|هیدار|طه‌ساز|تر|یکوتیت|مگابیت|میازیا|گین‌بوت|سنه|حمله|نحسه|پاگومه</value>
+  </data>
+  <data name="calendar_months_ethiopian_short" xml:space="preserve">
+    <value>مسک|تکی|هید|طه‌س|تر|یکو|مگا|میا|گین|سنه|حمل|نحس|پاگ</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>موش|گاو|ببر|خرگوش|اژدها|مار|اسب|گوسفند|میمون|خروس|سگ|خوک</value>
@@ -720,6 +747,12 @@
   </data>
   <data name="editor_year_bh" xml:space="preserve">
     <value> ({0:.} پیش از هجرت)</value>
+  </data>
+  <data name="editor_year_before_saka" xml:space="preserve">
+    <value> ({0} پیش از دوران ساکا)</value>
+  </data>
+  <data name="editor_year_before_ethiopian" xml:space="preserve">
+    <value> ({0} پیش از مبدأ گاه‌شماری اتیوپی)</value>
   </data>
   <data name="settings_gradient" xml:space="preserve">
     <value>شیب رنگ پس‌زمینه</value>
@@ -790,6 +823,12 @@
   </data>
   <data name="editor_calendar_hebrew" xml:space="preserve">
     <value>عبری</value>
+  </data>
+  <data name="editor_calendar_indian" xml:space="preserve">
+    <value>ملی هند</value>
+  </data>
+  <data name="editor_calendar_ethiopian" xml:space="preserve">
+    <value>اتیوپیایی</value>
   </data>
   <data name="editor_year_leap" xml:space="preserve">
     <value>کبیسه</value>

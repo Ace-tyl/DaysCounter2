@@ -10,5 +10,15 @@
             <Setter Property="FontFamily" Value="{DynamicResource WindowFont}" />
             <Setter Property="FlowDirection" Value="{DynamicResource WindowDirection}" />
         </Style>
+        <!-- Keep long calendar names visible without shrinking the popup or the date fields. -->
+        <Style Selector="ComboBox.calendar">
+            <Setter Property="SelectionBoxItemTemplate">
+                <DataTemplate x:DataType="x:String">
+                    <Viewbox HorizontalAlignment="Left" StretchDirection="DownOnly">
+                        <TextBlock Text="{Binding}" />
+                    </Viewbox>
+                </DataTemplate>
+            </Setter>
+        </Style>
     </Application.Styles>
 </Application>

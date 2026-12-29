@@ -561,6 +561,9 @@
   <data name="formatHelp_hebrewMonth" xml:space="preserve">
     <value>Название месяца. В високосном году два месяца адар.</value>
   </data>
+  <data name="formatHelp_ethiopianMonth" xml:space="preserve">
+    <value>Название месяца. В 13-м месяце 5 дней в обычном году и 6 дней в високосном.</value>
+  </data>
   <data name="formatHelp_numberDay" xml:space="preserve">
     <value>День месяца</value>
   </data>
@@ -688,6 +691,12 @@
   <data name="calendar_era_am" xml:space="preserve">
     <value>от сотворения мира</value>
   </data>
+  <data name="calendar_era_saka" xml:space="preserve">
+    <value>эра Шака</value>
+  </data>
+  <data name="calendar_era_ethiopian" xml:space="preserve">
+    <value>эфиопская эра</value>
+  </data>
   <data name="calendar_era_bc" xml:space="preserve">
     <value>до н. э.</value>
   </data>
@@ -697,6 +706,12 @@
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>до сотворения мира</value>
   </data>
+  <data name="calendar_era_before_saka" xml:space="preserve">
+    <value>до эры Шака</value>
+  </data>
+  <data name="calendar_era_before_ethiopian" xml:space="preserve">
+    <value>до эфиопской эры</value>
+  </data>
   <data name="calendar_months_hebrew" xml:space="preserve">
     <value>тишрей|хешван|кислев|тевет|шеват|адар|нисан|ияр|сиван|таммуз|ав|элул|адар I|адар II</value>
   </data>
@@ -705,6 +720,18 @@
   </data>
   <data name="calendar_months_persian" xml:space="preserve">
     <value>фарвардин|ордибехешт|хордад|тир|мордад|шахривер|мехр|абан|азер|дей|бахман|эсфанд</value>
+  </data>
+  <data name="calendar_months_indian" xml:space="preserve">
+    <value>чайтра|вайшакха|джьяйштха|ашадха|шравана|бхадра|ашвина|картика|аграхаяна|пауша|магха|пхалгуна</value>
+  </data>
+  <data name="calendar_months_indian_short" xml:space="preserve">
+    <value>чайт.|вайш.|джьяй.|ашад.|шрав.|бхад.|ашв.|карт.|агр.|пауш.|магх.|пхал.</value>
+  </data>
+  <data name="calendar_months_ethiopian" xml:space="preserve">
+    <value>мескерем|текемт|хедар|тахсас|тер|якатит|магабит|миазия|генбот|сэнэ|хамлэ|нахасэ|эпагомен</value>
+  </data>
+  <data name="calendar_months_ethiopian_short" xml:space="preserve">
+    <value>мес.|тек.|хед.|тах.|тер|якат.|маг.|миа.|ген.|сэн.|хам.|нах.|эпаг.</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>крыса|бык|тигр|кролик|дракон|змея|лошадь|коза|обезьяна|петух|собака|свинья</value>
@@ -720,6 +747,12 @@
   </data>
   <data name="editor_year_bh" xml:space="preserve">
     <value> ({0:.} до хиджры)</value>
+  </data>
+  <data name="editor_year_before_saka" xml:space="preserve">
+    <value> ({0} до эры Шака)</value>
+  </data>
+  <data name="editor_year_before_ethiopian" xml:space="preserve">
+    <value> ({0} до эфиопской эры)</value>
   </data>
   <data name="settings_gradient" xml:space="preserve">
     <value>Фоновый градиент</value>
@@ -790,6 +823,12 @@
   </data>
   <data name="editor_calendar_hebrew" xml:space="preserve">
     <value>Еврейский</value>
+  </data>
+  <data name="editor_calendar_indian" xml:space="preserve">
+    <value>Индийский национальный</value>
+  </data>
+  <data name="editor_calendar_ethiopian" xml:space="preserve">
+    <value>Эфиопский</value>
   </data>
   <data name="editor_year_leap" xml:space="preserve">
     <value>високосный</value>

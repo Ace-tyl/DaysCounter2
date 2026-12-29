@@ -50,6 +50,7 @@ namespace DaysCounter2
             BackgroundGradientLow.Value = (decimal)App.settings.backgroundGradientLow;
             BackgroundGradientHigh.Value = (decimal)App.settings.backgroundGradientHigh;
             DateTimeFormatInput.Text = App.settings.dateTimeFormat;
+            DateTimeCalendarSelector.ItemsSource = CalendarSystems.Names(Lang.Resources.Culture);
             DateTimeCalendarSelector.SelectedIndex = DisplayCalendars.IndexOf((DisplayCalendarTypes)App.settings.dateTimeCalendar);
             DatePreviewLabel.Text = HomeText.Get("datePreview");
             DateTimeFormatPreview.Attach(DateTimeFormatInput, DateTimeCalendarSelector, LanguageSelector, DatePreview, SaveButton);

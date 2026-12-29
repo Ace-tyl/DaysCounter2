@@ -57,8 +57,7 @@ internal static partial class HistoricalLunisolarTable
         }
 
         int leap = (int)(row & 15);
-        int month = leap == 0 || index < leap ? index + 1
-            : index == leap ? 100 + leap : index;
+        int month = LunisolarDateTime.MonthAt(index, leap);
         return (FirstYear + i, month, remaining + 1);
     }
 }

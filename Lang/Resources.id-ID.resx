@@ -561,6 +561,9 @@ Waktu musim panas: Sebagian besar Selandia Baru</value>
   <data name="formatHelp_hebrewMonth" xml:space="preserve">
     <value>Nama bulan. Tahun kabisat memiliki dua bulan Adar.</value>
   </data>
+  <data name="formatHelp_ethiopianMonth" xml:space="preserve">
+    <value>Nama bulan. Bulan ke-13 memiliki 5 hari pada tahun biasa dan 6 hari pada tahun kabisat.</value>
+  </data>
   <data name="formatHelp_numberDay" xml:space="preserve">
     <value>Tanggal dalam bulan</value>
   </data>
@@ -688,6 +691,12 @@ Tindakan ini tidak dapat dibatalkan!</value>
   <data name="calendar_era_am" xml:space="preserve">
     <value>sejak penciptaan</value>
   </data>
+  <data name="calendar_era_saka" xml:space="preserve">
+    <value>Saka</value>
+  </data>
+  <data name="calendar_era_ethiopian" xml:space="preserve">
+    <value>era Etiopia</value>
+  </data>
   <data name="calendar_era_bc" xml:space="preserve">
     <value>SM</value>
   </data>
@@ -697,6 +706,12 @@ Tindakan ini tidak dapat dibatalkan!</value>
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>sebelum penciptaan</value>
   </data>
+  <data name="calendar_era_before_saka" xml:space="preserve">
+    <value>sebelum Saka</value>
+  </data>
+  <data name="calendar_era_before_ethiopian" xml:space="preserve">
+    <value>sebelum era Etiopia</value>
+  </data>
   <data name="calendar_months_hebrew" xml:space="preserve">
     <value>Tishri|Heshvan|Kislev|Tevet|Shevat|Adar|Nisan|Iyar|Sivan|Tamuz|Av|Elul|Adar I|Adar II</value>
   </data>
@@ -705,6 +720,18 @@ Tindakan ini tidak dapat dibatalkan!</value>
   </data>
   <data name="calendar_months_persian" xml:space="preserve">
     <value>Farvardin|Ordibehesht|Khordad|Tir|Mordad|Shahrivar|Mehr|Aban|Azar|Dey|Bahman|Esfand</value>
+  </data>
+  <data name="calendar_months_indian" xml:space="preserve">
+    <value>Chaitra|Vaisakha|Jyaishtha|Ashadha|Sravana|Bhadra|Asvina|Kartika|Agrahayana|Pausha|Magha|Phalguna</value>
+  </data>
+  <data name="calendar_months_indian_short" xml:space="preserve">
+    <value>Chai|Vai|Jyai|Asha|Sra|Bha|Asv|Kar|Agra|Pau|Mag|Phal</value>
+  </data>
+  <data name="calendar_months_ethiopian" xml:space="preserve">
+    <value>Meskerem|Tekemt|Hedar|Tahsas|Ter|Yekatit|Megabit|Miazia|Genbot|Sene|Hamle|Nehasse|Pagumen</value>
+  </data>
+  <data name="calendar_months_ethiopian_short" xml:space="preserve">
+    <value>Mes|Tek|Hed|Tah|Ter|Yek|Meg|Mia|Gen|Sen|Ham|Neh|Pag</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>tikus|kerbau|macan|kelinci|naga|ular|kuda|kambing|monyet|ayam|anjing|babi</value>
@@ -720,6 +747,12 @@ Tindakan ini tidak dapat dibatalkan!</value>
   </data>
   <data name="editor_year_bh" xml:space="preserve">
     <value> ({0:.} SH)</value>
+  </data>
+  <data name="editor_year_before_saka" xml:space="preserve">
+    <value> ({0} sebelum Saka)</value>
+  </data>
+  <data name="editor_year_before_ethiopian" xml:space="preserve">
+    <value> ({0} sebelum era Etiopia)</value>
   </data>
   <data name="settings_gradient" xml:space="preserve">
     <value>Gradasi latar</value>
@@ -790,6 +823,12 @@ Tindakan ini tidak dapat dibatalkan!</value>
   </data>
   <data name="editor_calendar_hebrew" xml:space="preserve">
     <value>Ibrani</value>
+  </data>
+  <data name="editor_calendar_indian" xml:space="preserve">
+    <value>Nasional India</value>
+  </data>
+  <data name="editor_calendar_ethiopian" xml:space="preserve">
+    <value>Etiopia</value>
   </data>
   <data name="editor_year_leap" xml:space="preserve">
     <value>Kabisat</value>

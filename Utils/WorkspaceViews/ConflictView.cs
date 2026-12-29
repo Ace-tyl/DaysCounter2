@@ -200,21 +200,13 @@ internal static partial class WorkspaceViews
         if (t.year is < EventDateFields.FirstGregorianYear or > EventDateFields.LastGregorianYear)
             return R.ui_event_detail_time_out_of_range;
         var (year, month, day) = EventDateFields.FromDate(t, ev.calendar);
-        string monthLabel = month == 0
-            ? string.Format(R.editor_month_leap, ChineseLunisolar.LunisolarDateTime.GetLeapMonth(year)).Trim()
-            : month.ToString("00");
+        string monthSuffix = EventDateFields.MonthSuffix(ev.calendar, year, month);
+        string monthLabel = monthSuffix.Length == 0 ? month.ToString("00") : monthSuffix.Trim();
         var delta = t.timeZoneDelta ?? (int)TimeZoneInfo.Local.BaseUtcOffset.TotalMinutes;
         long absoluteMinutes = Math.Abs((long)delta);
         string time = FormattableString.Invariant(
             $"{year:D4}-{monthLabel}-{day:00} {t.hour:00}:{t.minute:00}:{t.second:00} UTC{(delta < 0 ? "-" : "+")}{absoluteMinutes / 60:00}:{absoluteMinutes % 60:00}");
-        string calendar = ev.calendar switch
-        {
-            CalendarTypes.ChineseLunisolar => R.editor_calendar_lunisolar,
-            CalendarTypes.UmmAlQura => R.editor_calendar_alhijri,
-            CalendarTypes.Persian => R.editor_calendar_persian,
-            CalendarTypes.Hebrew => R.editor_calendar_hebrew,
-            _ => R.editor_calendar_gregorian,
-        };
+        string calendar = CalendarSystems.Name(ev.calendar, R.Culture);
         string unit = ev.loopType switch
         {
             LoopTypes.Seconds => R.editor_loop_second,

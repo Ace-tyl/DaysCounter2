@@ -262,7 +262,7 @@ namespace DaysCounter2.Utils.Hebrew
             }
             else
             {
-                return new Tuple<int, int>(year + 1, month);
+                return new Tuple<int, int>(year + 1, 1);
             }
         }
     }

@@ -14,7 +14,7 @@ namespace DaysCounter2.Utils.ChineseLunisolar
         public string ToString(IFormatProvider? provider) => ToString(null, provider);
         public string ToString(string? format, IFormatProvider? provider) =>
             CalendarDateFormatter.For(provider, DisplayCalendarTypes.ChineseLunisolar)
-                .Format(new CalendarDate(year, month, day, (long)Math.Floor(GetJulianDay() * 86400), timeZoneDelta), format);
+                .Format(new CalendarDate(year, month, day, GetJulianSecond(), timeZoneDelta), format);
 
         public LunisolarDateTime(int year, int month, int day, int hour = 0, int minute = 0, int second = 0,
             int? timeZoneDelta = null)
@@ -125,21 +125,8 @@ namespace DaysCounter2.Utils.ChineseLunisolar
         public static Tuple<int, int> NextMonth(int year, int month)
         {
             int leap = GetLeapMonth(year);
-            int nmonth = month + 1;
-            if (month > 100)
-            {
-                nmonth = month - 100 + 1;
-            }
-            if (leap == month)
-            {
-                nmonth = month + 100;
-            }
-            if (nmonth == 13)
-            {
-                year++;
-                nmonth = 1;
-            }
-            return new(year, nmonth);
+            int next = MonthIndex(month, leap) + 1;
+            return next == (leap == 0 ? 12 : 13) ? new(year + 1, 1) : new(year, MonthAt(next, leap));
         }
 
         // Updating the clock or another event in the same year reuses the whole table.
@@ -209,12 +196,15 @@ namespace DaysCounter2.Utils.ChineseLunisolar
 
         // Convert editor input (0) or a leap month code (101..112) to the
         // chronological position within the year. Both calendars use this order.
-        private static int MonthIndex(int month, int leap)
+        internal static int MonthIndex(int month, int leap)
         {
             if (leap != 0 && (month == 0 || month == 100 + leap)) return leap;
             if (month is < 1 or > 12) throw new IndexOutOfRangeException("Invalid lunisolar month");
             return leap != 0 && month > leap ? month : month - 1;
         }
+
+        internal static int MonthAt(int index, int leap) =>
+            leap == 0 || index < leap ? index + 1 : index == leap ? 100 + leap : index;
 
         private static (int Start, int Days) MonthInfo(int year, int month)
         {
@@ -272,20 +262,18 @@ namespace DaysCounter2.Utils.ChineseLunisolar
             return true;
         }
 
-        // Convert from LunisolarDateTime to Julian Day
-        public double GetJulianDay()
+        public long GetJulianSecond()
         {
             var (start, days) = MonthInfo(year, month);
             if (!IsValidData(days))
                 throw new IndexOutOfRangeException("Invalid datetime");
 
-            double jd = start + day - 1;
-            jd += ((hour - 12) * 3600 + minute * 60 + second + 0.5) / 86400.0;
-            // The month starts already use Chinese calendar day labels. The
-            // event's clock time and UTC offset determine its actual instant.
-            jd -= timeZoneDelta / 1440.0;
-            return jd;
+            // Month starts use Chinese calendar day labels. The event's clock
+            // time and UTC offset determine its actual instant.
+            return (start + day - 1) * 86400L + (hour - 12) * 3600 + (minute - timeZoneDelta) * 60 + second;
         }
+
+        public double GetJulianDay() => (GetJulianSecond() + 0.5) / 86400.0;
 
         // Convert from Julian Day to LunisolarDateTime
         public static LunisolarDateTime FromJulianDay(double jd, int timeZoneDelta)

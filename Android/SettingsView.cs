@@ -29,11 +29,7 @@ internal sealed class SettingsView : UserControl
             Lang.Resources.settings_destination_future,
             Lang.Resources.settings_destination_none);
         var calendar = Choose(DisplayCalendars.IndexOf((DisplayCalendarTypes)settings.dateTimeCalendar),
-            Lang.Resources.editor_calendar_gregorian,
-            Lang.Resources.editor_calendar_lunisolar,
-            Lang.Resources.editor_calendar_alhijri,
-            Lang.Resources.editor_calendar_persian,
-            Lang.Resources.editor_calendar_hebrew);
+            CalendarSystems.Names(Lang.Resources.Culture));
         var format = new TextBox
         {
             Text = settings.dateTimeFormat,

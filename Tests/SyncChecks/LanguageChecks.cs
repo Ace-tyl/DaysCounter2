@@ -37,7 +37,12 @@ internal static class LanguageChecks
                 {
                     // Also validate fallback tables on machines where ICU supplies all the names.
                     var months = text.Split('|');
-                    int expectedCount = key == "calendar_months_hebrew" ? 14 : 12;
+                    int expectedCount = key switch
+                    {
+                        "calendar_months_hebrew" => 14,
+                        "calendar_months_ethiopian" or "calendar_months_ethiopian_short" => 13,
+                        _ => 12
+                    };
                     if (months.Length != expectedCount || months.Any(string.IsNullOrWhiteSpace) ||
                         months.Distinct().Count() != expectedCount)
                         throw new InvalidOperationException($"Invalid month names for {language.name}/{key}.");

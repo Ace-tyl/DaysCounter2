@@ -290,8 +290,7 @@ internal static partial class WorkspaceViews
         var dialog = new Dialog(host, title, 1000, 720) { FlowDirection = language.flowDirection };
         if (dialog.Host is Window window) window.MinHeight = 320;
         var calendar = Selector();
-        calendar.ItemsSource = Enum.GetValues<DisplayCalendarTypes>().OrderBy(DisplayCalendars.IndexOf)
-            .Select(kind => CalendarDateFormatter.For(culture, kind).Name).ToArray();
+        calendar.ItemsSource = CalendarSystems.Names(culture);
         calendar.SelectedIndex = DisplayCalendars.IndexOf(DisplayCalendars.FromIndex(calendarIndex));
         dialog.Header = Field(dialog, resources.GetString(nameof(Lang.Resources.editor_calendar), culture)!, calendar);
         var content = DateTimeFormatHelp.Create(culture, calendar, dialog.Mobile);

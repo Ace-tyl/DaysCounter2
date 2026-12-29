@@ -561,6 +561,9 @@ Daylight saving time: New Zealand (most)</value>
   <data name="formatHelp_hebrewMonth" xml:space="preserve">
     <value>Month name. Leap years have two months of Adar.</value>
   </data>
+  <data name="formatHelp_ethiopianMonth" xml:space="preserve">
+    <value>Month name. Month 13 has 5 days in a common year and 6 in a leap year.</value>
+  </data>
   <data name="formatHelp_numberDay" xml:space="preserve">
     <value>Day of the month</value>
   </data>
@@ -688,6 +691,12 @@ The operation is irrevocable!</value>
   <data name="calendar_era_am" xml:space="preserve">
     <value>A.M.</value>
   </data>
+  <data name="calendar_era_saka" xml:space="preserve">
+    <value>Saka</value>
+  </data>
+  <data name="calendar_era_ethiopian" xml:space="preserve">
+    <value>E.C.</value>
+  </data>
   <data name="calendar_era_bc" xml:space="preserve">
     <value>BC</value>
   </data>
@@ -696,6 +705,12 @@ The operation is irrevocable!</value>
   </data>
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>Before Creation</value>
+  </data>
+  <data name="calendar_era_before_saka" xml:space="preserve">
+    <value>Before Saka</value>
+  </data>
+  <data name="calendar_era_before_ethiopian" xml:space="preserve">
+    <value>Before E.C.</value>
   </data>
   <data name="calendar_months_hebrew" xml:space="preserve">
     <value>Tishri|Heshvan|Kislev|Tevet|Shevat|Adar|Nisan|Iyar|Sivan|Tamuz|Av|Elul|Adar I|Adar II</value>
@@ -706,6 +721,18 @@ The operation is irrevocable!</value>
   </data>
   <data name="calendar_months_persian" xml:space="preserve">
     <value>Farvardin|Ordibehesht|Khordad|Tir|Mordad|Shahrivar|Mehr|Aban|Azar|Dey|Bahman|Esfand</value>
+  </data>
+  <data name="calendar_months_indian" xml:space="preserve">
+    <value>Chaitra|Vaisakha|Jyaishtha|Ashadha|Sravana|Bhadra|Asvina|Kartika|Agrahayana|Pausha|Magha|Phalguna</value>
+  </data>
+  <data name="calendar_months_indian_short" xml:space="preserve">
+    <value>Chai|Vai|Jyai|Asha|Sra|Bha|Asv|Kar|Agra|Pau|Mag|Phal</value>
+  </data>
+  <data name="calendar_months_ethiopian" xml:space="preserve">
+    <value>Meskerem|Tekemt|Hedar|Tahsas|Ter|Yekatit|Megabit|Miazia|Genbot|Sene|Hamle|Nehasse|Pagumen</value>
+  </data>
+  <data name="calendar_months_ethiopian_short" xml:space="preserve">
+    <value>Mes|Tek|Hed|Tah|Ter|Yek|Meg|Mia|Gen|Sen|Ham|Neh|Pag</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>Rat|Ox|Tiger|Rabbit|Dragon|Snake|Horse|Goat|Monkey|Rooster|Dog|Pig</value>
@@ -721,6 +748,12 @@ The operation is irrevocable!</value>
   </data>
   <data name="editor_year_bh" xml:space="preserve">
     <value> ({0:.} B.H.)</value>
+  </data>
+  <data name="editor_year_before_saka" xml:space="preserve">
+    <value> ({0} before Saka)</value>
+  </data>
+  <data name="editor_year_before_ethiopian" xml:space="preserve">
+    <value> ({0} before E.C.)</value>
   </data>
   <data name="settings_gradient" xml:space="preserve">
     <value>Background Gradient</value>
@@ -791,6 +824,12 @@ The operation is irrevocable!</value>
   </data>
   <data name="editor_calendar_hebrew" xml:space="preserve">
     <value>Hebrew</value>
+  </data>
+  <data name="editor_calendar_indian" xml:space="preserve">
+    <value>Indian National</value>
+  </data>
+  <data name="editor_calendar_ethiopian" xml:space="preserve">
+    <value>Ethiopian</value>
   </data>
   <data name="editor_year_leap" xml:space="preserve">
     <value>Leap</value>

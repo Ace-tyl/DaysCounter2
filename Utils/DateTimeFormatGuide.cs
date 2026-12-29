@@ -65,7 +65,13 @@ internal sealed class DateTimeFormatGuide
         Add("%M", "numberMonth");
         Add("MM", hebrewNumbers ? "numberMonth" : "numberMonthPadded");
         Add("MMM", lunar ? "lunarMonth" : "monthShort");
-        Add("MMMM", lunar ? "lunarMonth" : hebrew ? "hebrewMonth" : "month");
+        Add("MMMM", calendar switch
+        {
+            DisplayCalendarTypes.ChineseLunisolar => "lunarMonth",
+            DisplayCalendarTypes.Hebrew => "hebrewMonth",
+            DisplayCalendarTypes.Ethiopian => "ethiopianMonth",
+            _ => "month"
+        });
         Add("%d", "numberDay");
         Add("dd", hebrewNumbers ? "numberDay" : "numberDayPadded");
         Add("%D", traditional ? "dayName" : "numberDay");
@@ -107,15 +113,10 @@ internal sealed class DateTimeFormatGuide
         Add("'M' = %M", "literal");
         Add(@"\M = %M", "escape");
         const string eraPattern = "yyyy '→' gg YYYY";
-        IFormattable beforeEra = calendar switch
-        {
-            DisplayCalendarTypes.ChineseLunisolar => new ChineseLunisolar.LunisolarDateTime(-1045, 1, 1),
-            DisplayCalendarTypes.UmmAlQura => new UmmAlQura.UmmAlQuraDateTime(-1045, 1, 1),
-            DisplayCalendarTypes.Persian => new Persian.PersianDateTime(-1045, 1, 1),
-            DisplayCalendarTypes.Hebrew => new Hebrew.HebrewDateTime(0, 1, 1),
-            _ => new MyDateTime(-1045, 1, 1)
-        };
-        rows.Add(new Row(eraPattern, Text("beforeEra"), beforeEra.ToString(eraPattern, culture)));
+        var system = CalendarSystems.For(calendar);
+        int exampleYear = system.YearRange.Minimum <= -1045 ? -1045 : 0;
+        var beforeEra = system.FromInstant(system.ToJulianSecond(exampleYear, 1, 1, 0, 0, 0, 0), 0);
+        rows.Add(new Row(eraPattern, Text("beforeEra"), formatter.Format(beforeEra, eraPattern)));
 
         void OtherDate(DateTime day, string pattern, string description)
         {
@@ -129,5 +130,7 @@ internal sealed class DateTimeFormatGuide
             OtherDate(new DateTime(2024, 2, 10), "MMMM", "hebrewMonth");
             OtherDate(new DateTime(2024, 3, 11), "MMMM", "hebrewMonth");
         }
+        if (calendar == DisplayCalendarTypes.Ethiopian)
+            OtherDate(new DateTime(2027, 9, 11), "d MMMM yyyy", "ethiopianMonth");
     }
 }

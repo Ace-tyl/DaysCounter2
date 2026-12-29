@@ -1,7 +1,9 @@
 using System.Globalization;
 using DaysCounter2.Utils;
 using DaysCounter2.Utils.ChineseLunisolar;
+using DaysCounter2.Utils.Ethiopian;
 using DaysCounter2.Utils.Hebrew;
+using DaysCounter2.Utils.IndianNational;
 using DaysCounter2.Utils.Persian;
 using DaysCounter2.Utils.UmmAlQura;
 
@@ -209,7 +211,9 @@ internal static class CalendarFormatChecks
                 {
                     (DisplayCalendarTypes.UmmAlQura, "ah", "bh", new UmmAlQuraDateTime(1, 1, 1), new UmmAlQuraDateTime(0, 1, 1)),
                     (DisplayCalendarTypes.Persian, "sh", "bh", new PersianDateTime(1, 1, 1), new PersianDateTime(0, 1, 1)),
-                    (DisplayCalendarTypes.Hebrew, "am", "before_am", new HebrewDateTime(1, 1, 1), new HebrewDateTime(0, 1, 1))
+                    (DisplayCalendarTypes.Hebrew, "am", "before_am", new HebrewDateTime(1, 1, 1), new HebrewDateTime(0, 1, 1)),
+                    (DisplayCalendarTypes.IndianNational, "saka", "before_saka", new IndianNationalDateTime(1, 1, 1), new IndianNationalDateTime(0, 1, 1)),
+                    (DisplayCalendarTypes.Ethiopian, "ethiopian", "before_ethiopian", new EthiopianDateTime(1, 1, 1), new EthiopianDateTime(0, 1, 1))
                 })
             {
                 var display = CalendarDateFormatter.For(ui, kind);
@@ -306,6 +310,8 @@ internal static class CalendarFormatChecks
                 string era = calendar switch
                 {
                     DisplayCalendarTypes.Hebrew => "创世前",
+                    DisplayCalendarTypes.IndianNational => "塞迦纪元前",
+                    DisplayCalendarTypes.Ethiopian => "恩典纪元前",
                     DisplayCalendarTypes.Persian or DisplayCalendarTypes.UmmAlQura => "徙志前",
                     _ => "公元前"
                 };
@@ -328,7 +334,7 @@ internal static class CalendarFormatChecks
         CheckMonthNames();
         CheckEras();
         CheckFormatGuide();
-        int[] ids = [0, 4, 1, 2, 3];
+        int[] ids = [0, 4, 1, 2, 3, 5, 6];
         for (int i = 0; i < ids.Length; i++)
         {
             var kind = DisplayCalendars.FromIndex(i);
@@ -459,6 +465,6 @@ internal static class CalendarFormatChecks
                     throw new InvalidOperationException($"Failed editor round trip: {year} / {kind}.");
             }
         }
-        Console.WriteLine("PASS signed years, era years, leap months, five calendar formats, local offsets and extended ranges");
+        Console.WriteLine("PASS signed years, era years, leap months, seven calendar formats, local offsets and extended ranges");
     }
 }

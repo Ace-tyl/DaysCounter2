@@ -11,25 +11,16 @@ namespace DaysCounter2.Utils
         Persian = 2,
         Hebrew = 3,
         ChineseLunisolar = 4,
+        IndianNational = 5,
+        Ethiopian = 6,
     }
 
     // The selectors follow the event editor's order. Preserve the calendar IDs in settings files.
     internal static class DisplayCalendars
     {
-        private static readonly DisplayCalendarTypes[] Order =
-        [
-            DisplayCalendarTypes.Gregorian,
-            DisplayCalendarTypes.ChineseLunisolar,
-            DisplayCalendarTypes.UmmAlQura,
-            DisplayCalendarTypes.Persian,
-            DisplayCalendarTypes.Hebrew,
-        ];
+        internal static DisplayCalendarTypes FromIndex(int index) => CalendarSystems.At(index).DisplayKind;
 
-        internal static DisplayCalendarTypes FromIndex(int index) =>
-            (uint)index < Order.Length ? Order[index] : DisplayCalendarTypes.Gregorian;
-
-        internal static int IndexOf(DisplayCalendarTypes calendar) =>
-            Math.Max(0, Array.IndexOf(Order, calendar));
+        internal static int IndexOf(DisplayCalendarTypes calendar) => CalendarSystems.IndexOf(calendar);
     }
 
     public enum DestinationShowingModes
@@ -72,7 +63,7 @@ namespace DaysCounter2.Utils
 
         // Saved display IDs differ from event calendars. The editor uses the selector order.
         internal CalendarTypes NewEventCalendar =>
-            (CalendarTypes)DisplayCalendars.IndexOf((DisplayCalendarTypes)dateTimeCalendar);
+            CalendarSystems.For((DisplayCalendarTypes)dateTimeCalendar).Kind;
 
         public byte destinationShowingMode = (byte)DestinationShowingModes.Always;
 

@@ -561,6 +561,9 @@ Sommerzeit: Neuseeland (größtenteils)</value>
   <data name="formatHelp_hebrewMonth" xml:space="preserve">
     <value>Monatsname. In Schaltjahren gibt es zwei Adar-Monate.</value>
   </data>
+  <data name="formatHelp_ethiopianMonth" xml:space="preserve">
+    <value>Monatsname. Der 13. Monat hat in Gemeinjahren 5 Tage und in Schaltjahren 6 Tage.</value>
+  </data>
   <data name="formatHelp_numberDay" xml:space="preserve">
     <value>Tag des Monats</value>
   </data>
@@ -688,6 +691,12 @@ Das lässt sich nicht rückgängig machen.</value>
   <data name="calendar_era_am" xml:space="preserve">
     <value>seit der Schöpfung</value>
   </data>
+  <data name="calendar_era_saka" xml:space="preserve">
+    <value>Shaka-Ära</value>
+  </data>
+  <data name="calendar_era_ethiopian" xml:space="preserve">
+    <value>äthiopische Ära</value>
+  </data>
   <data name="calendar_era_bc" xml:space="preserve">
     <value>v. Chr.</value>
   </data>
@@ -697,6 +706,12 @@ Das lässt sich nicht rückgängig machen.</value>
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>vor der Schöpfung</value>
   </data>
+  <data name="calendar_era_before_saka" xml:space="preserve">
+    <value>vor der Shaka-Ära</value>
+  </data>
+  <data name="calendar_era_before_ethiopian" xml:space="preserve">
+    <value>vor der äthiopischen Ära</value>
+  </data>
   <data name="calendar_months_hebrew" xml:space="preserve">
     <value>Tischri|Cheschwan|Kislew|Tevet|Schevat|Adar|Nisan|Ijjar|Siwan|Tammus|Aw|Elul|Adar I|Adar II</value>
   </data>
@@ -705,6 +720,18 @@ Das lässt sich nicht rückgängig machen.</value>
   </data>
   <data name="calendar_months_persian" xml:space="preserve">
     <value>Farwardin|Ordibehescht|Chordād|Tir|Mordād|Schahriwar|Mehr|Ābān|Āsar|Déi|Bahman|Essfand</value>
+  </data>
+  <data name="calendar_months_indian" xml:space="preserve">
+    <value>Chaitra|Vaisakha|Jyaishtha|Ashadha|Sravana|Bhadrapada|Ashvina|Kartika|Margasirsha|Pausha|Magha|Phalguna</value>
+  </data>
+  <data name="calendar_months_indian_short" xml:space="preserve">
+    <value>Chai.|Vai.|Jyai.|Asha.|Sra.|Bha.|Ashv.|Kar.|Mar.|Pau.|Mag.|Phal.</value>
+  </data>
+  <data name="calendar_months_ethiopian" xml:space="preserve">
+    <value>Mäskäräm|Ṭəqəmt|Ḫədar|Taḫśaś|Ṭərr|Yäkatit|Mägabit|Miyazya|Gənbot|Säne|Ḥamle|Nähase|Ṗagumen</value>
+  </data>
+  <data name="calendar_months_ethiopian_short" xml:space="preserve">
+    <value>Mäs.|Ṭəq.|Ḫəd.|Taḫ.|Ṭərr|Yäk.|Mäg.|Miy.|Gən.|Sän.|Ḥam.|Näh.|Ṗag.</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>Ratte|Büffel|Tiger|Hase|Drache|Schlange|Pferd|Ziege|Affe|Hahn|Hund|Schwein</value>
@@ -720,6 +747,12 @@ Das lässt sich nicht rückgängig machen.</value>
   </data>
   <data name="editor_year_bh" xml:space="preserve">
     <value> ({0:.} v. d. H.)</value>
+  </data>
+  <data name="editor_year_before_saka" xml:space="preserve">
+    <value> ({0} vor der Shaka-Ära)</value>
+  </data>
+  <data name="editor_year_before_ethiopian" xml:space="preserve">
+    <value> ({0} vor der äthiopischen Ära)</value>
   </data>
   <data name="settings_gradient" xml:space="preserve">
     <value>Farbverlauf</value>
@@ -790,6 +823,12 @@ Der Import lässt sich nicht rückgängig machen.</value>
   </data>
   <data name="editor_calendar_hebrew" xml:space="preserve">
     <value>Hebräisch</value>
+  </data>
+  <data name="editor_calendar_indian" xml:space="preserve">
+    <value>Indisch (national)</value>
+  </data>
+  <data name="editor_calendar_ethiopian" xml:space="preserve">
+    <value>Äthiopisch</value>
   </data>
   <data name="editor_year_leap" xml:space="preserve">
     <value>Schaltjahr</value>

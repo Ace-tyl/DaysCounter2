@@ -561,6 +561,9 @@
   <data name="formatHelp_hebrewMonth" xml:space="preserve">
     <value>月名。閏年にはアダルが 2 回あります。</value>
   </data>
+  <data name="formatHelp_ethiopianMonth" xml:space="preserve">
+    <value>月名。第 13 月は平年が 5 日間、閏年が 6 日間です。</value>
+  </data>
   <data name="formatHelp_numberDay" xml:space="preserve">
     <value>月内の日</value>
   </data>
@@ -688,6 +691,12 @@
   <data name="calendar_era_am" xml:space="preserve">
     <value>創世紀元</value>
   </data>
+  <data name="calendar_era_saka" xml:space="preserve">
+    <value>シャカ紀元</value>
+  </data>
+  <data name="calendar_era_ethiopian" xml:space="preserve">
+    <value>エチオピア紀元</value>
+  </data>
   <data name="calendar_era_bc" xml:space="preserve">
     <value>紀元前</value>
   </data>
@@ -697,6 +706,12 @@
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>創世前</value>
   </data>
+  <data name="calendar_era_before_saka" xml:space="preserve">
+    <value>シャカ紀元前</value>
+  </data>
+  <data name="calendar_era_before_ethiopian" xml:space="preserve">
+    <value>エチオピア紀元前</value>
+  </data>
   <data name="calendar_months_hebrew" xml:space="preserve">
     <value>ティスレ|へシボン|キスレブ|テベット|シバット|アダル|ニサン|イヤル|シバン|タムズ|アヴ|エルル|アダル I|アダル II</value>
   </data>
@@ -705,6 +720,18 @@
   </data>
   <data name="calendar_months_persian" xml:space="preserve">
     <value>ファルヴァルディーン|オルディーベヘシュト|ホルダード|ティール|モルダード|シャハリーヴァル|メフル|アーバーン|アーザル|デイ|バフマン|エスファンド</value>
+  </data>
+  <data name="calendar_months_indian" xml:space="preserve">
+    <value>チャイトラ月|ヴァイシャーカ月|ジャイシュタ月|アーシャーダ月|シュラーヴァナ月|バードラ月|アーシュヴィナ月|カールティカ月|アグラハーヤナ月|パウシャ月|マーガ月|パールグナ月</value>
+  </data>
+  <data name="calendar_months_indian_short" xml:space="preserve">
+    <value>1月|2月|3月|4月|5月|6月|7月|8月|9月|10月|11月|12月</value>
+  </data>
+  <data name="calendar_months_ethiopian" xml:space="preserve">
+    <value>メスケレム月|テクムト月|ヒダル月|タフサス月|ティル月|イェカティト月|メガビト月|ミヤズヤ月|ギンボト月|サネ月|ハムレ月|ナハセ月|パグメ月</value>
+  </data>
+  <data name="calendar_months_ethiopian_short" xml:space="preserve">
+    <value>1月|2月|3月|4月|5月|6月|7月|8月|9月|10月|11月|12月|13月</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>鼠|牛|虎|兎|竜|蛇|馬|羊|猿|鶏|犬|猪</value>
@@ -720,6 +747,12 @@
   </data>
   <data name="editor_year_bh" xml:space="preserve">
     <value>（聖遷前 {0:.}）</value>
+  </data>
+  <data name="editor_year_before_saka" xml:space="preserve">
+    <value>（シャカ紀元前 {0}）</value>
+  </data>
+  <data name="editor_year_before_ethiopian" xml:space="preserve">
+    <value>（エチオピア紀元前 {0}）</value>
   </data>
   <data name="settings_gradient" xml:space="preserve">
     <value>背景グラデーション</value>
@@ -790,6 +823,12 @@
   </data>
   <data name="editor_calendar_hebrew" xml:space="preserve">
     <value>ヘブライ暦</value>
+  </data>
+  <data name="editor_calendar_indian" xml:space="preserve">
+    <value>インド国定暦</value>
+  </data>
+  <data name="editor_calendar_ethiopian" xml:space="preserve">
+    <value>エチオピア暦</value>
   </data>
   <data name="editor_year_leap" xml:space="preserve">
     <value>閏年</value>

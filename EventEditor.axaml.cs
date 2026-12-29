@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Media;
 using DaysCounter2.Utils;
-using DaysCounter2.Utils.ChineseLunisolar;
 
 namespace DaysCounter2
 {
@@ -30,6 +29,7 @@ namespace DaysCounter2
                 input.TextConverter = converter;
             }
             LoopValue.Value = 1;
+            CalendarSelector.ItemsSource = CalendarSystems.Names(Lang.Resources.Culture);
             TimeZoneSelector.ItemsSource = timeZoneData;
             PickColor.BorderBrush = new SolidColorBrush(Color.FromRgb(128, 128, 128));
         }
@@ -79,7 +79,7 @@ namespace DaysCounter2
             try
             {
                 editedCalendar = calendar;
-                CalendarSelector.SelectedIndex = (int)calendar;
+                CalendarSelector.SelectedIndex = CalendarSystems.IndexOf(calendar);
                 SelectTimeZone(timeZone);
                 ModifyYearLimits();
                 YearValue.Value = year;
@@ -138,22 +138,13 @@ namespace DaysCounter2
             {
                 DayValue.Value = DayValue.Minimum;
             }
-            if (YearValue.Value == null || MonthValue.Value == null)
+            if (YearValue.Value is decimal year && MonthValue.Value is decimal month
+                && TryReadValue(DayValue, out int day))
             {
-                return;
-            }
-            // To address October 1582
-            int year = (int)YearValue.Value;
-            int month = (int)MonthValue.Value;
-            if (CalendarSelector.SelectedIndex == (int)CalendarTypes.Gregorian && year == 1582 && month == 10)
-            {
-                if (DayValue.Value >= 5 && DayValue.Value < 14)
+                int adjusted = EventDateFields.AdjustEditorDay(editedCalendar, (int)year, (int)month, day);
+                if (adjusted != day)
                 {
-                    DayValue.Value = 15;
-                }
-                if (DayValue.Value == 14)
-                {
-                    DayValue.Value = 4;
+                    DayValue.Value = adjusted;
                 }
             }
         }
@@ -281,10 +272,9 @@ namespace DaysCounter2
             }
 
             YearText.Text += EventDateFields.YearSuffix(editedCalendar, (int)year);
-            if (editedCalendar == CalendarTypes.ChineseLunisolar && MonthValue.Value == 0)
+            if (TryReadValue(MonthValue, out int month))
             {
-                MonthText.Text += DisplayNumbers.Format(string.Format(Lang.Resources.editor_month_leap,
-                    LunisolarDateTime.GetLeapMonth((int)year)));
+                MonthText.Text += EventDateFields.MonthSuffix(editedCalendar, (int)year, month);
             }
         }
 
@@ -339,13 +329,13 @@ namespace DaysCounter2
 
         private void CalendarSelector_SelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
-            if (updatingDate || sender is not ComboBox selector || selector.SelectedIndex < 0
-                || selector.SelectedIndex == (int)editedCalendar)
+            if (updatingDate || sender is not ComboBox selector || selector.SelectedIndex < 0)
             {
                 return;
             }
 
-            CalendarTypes selected = (CalendarTypes)selector.SelectedIndex;
+            CalendarTypes selected = CalendarSystems.EventAt(selector.SelectedIndex);
+            if (selected == editedCalendar) return;
             MyDateTime? date = GetInputDateTime();
             if (date != null)
             {

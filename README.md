@@ -78,9 +78,19 @@ The **Persian** option uses the Solar Hijri calendar. The app calculates the sta
 
 The **Hebrew** option uses the civil month order, with Tishrei as month `1`. Common years have 12 months, with Adar as month `6`. Leap years have 13 months, with Adar I as month `6` and Adar II as month `7`. The editor adjusts the available months and days when you change the year.
 
+The **Indian National** option uses the Saka era. Set both month and day to `1` for New Year's Day. Add 78 to the Saka year to find the Gregorian year in which it begins. For example, 1 Chaitra 1948 falls on March 22, 2026.
+
+Under the [India Meteorological Department's calendar rules](https://packolkata.imd.gov.in/panchang/en/explanation), Chaitra begins on March 22 and lasts 30 days in common years. In Gregorian leap years it begins on March 21 and lasts 31 days. Months 2 through 6 have 31 days each and months 7 through 12 have 30. The app extends these rules to dates before the calendar's adoption in 1957, using Gregorian leap years throughout. Year `0` represents the year before Saka year 1.
+
+The **Ethiopian** calendar has 13 months every year. The first 12 months have 30 days each. Month 13 (Pagumen) has 5 days in common years and 6 days in leap years. Leap years occur every four years, including Ethiopian year 2019. For example, `2019-13-06` falls on September 11, 2027 in the Gregorian calendar. The following day is Ethiopian New Year's Day, `2020-01-01`. Year `0` is the year before Ethiopian year 1.
+
+Monthly intervals count Pagumen as a full month. An event that repeats on the 30th falls on the last day of Pagumen, then returns to the 30th of the first month of the next year. Enter the time and time zone as you would for any other calendar.
+
+Existing events open as before. If you sync a workspace, make sure every device supports the Indian National or Ethiopian calendar before creating events with it.
+
 ### Displaying Dates
 
-Under **Settings → Date Time Format**, choose **Gregorian**, **Chinese Lunisolar**, **Al-Hijri**, **Persian**, or **Hebrew**. This controls how the current time and target dates appear. The event's saved date, time zone, and repeat schedule stay the same.
+Under **Settings → Date Time Format**, choose **Gregorian**, **Chinese Lunisolar**, **Al-Hijri**, **Persian**, **Hebrew**, **Indian National**, or **Ethiopian**. This controls how the current time and target dates appear. The event's saved date, time zone, and repeat schedule stay the same.
 
 Click or tap **Date Time Format** to open the built-in guide. Its tables show each format, its meaning and a result you can copy. The examples use the local time when you opened the guide. Use the calendar menu at the top to compare the same instant across calendars without changing your settings. Leap months and years before an era have their own examples.
 
@@ -92,7 +102,7 @@ The app can display dates before AD 1 and dates beyond the built-in .NET calenda
 
 * For 1046 BC, `yyyy` displays `-1045` and `YYYY` displays `1046`. Use `YYYY gg` to include the era. In English, a year before the Hijra is marked `B.H.` in both the Al-Hijri and Persian calendars.
 * A single `Y` still displays the year and month. Use `%Y` for just the year within its era, without padding.
-* In the Al-Hijri, Persian and Hebrew calendars, `D`, `f`, `F`, `M`/`m` and `Y`/`y` use the full month name in your interface language. In a custom pattern, use `MMMM` for the full name or `MMM` for the local short form, which can be numeric. For example, in Simplified Chinese, `yyyy年MMMMd日` displays the Al-Hijri date above as `1448年赖哲卜月7日`.
+* In the Al-Hijri, Persian, Hebrew, Indian National, and Ethiopian calendars, `D`, `f`, `F`, `M`/`m` and `Y`/`y` use the full month name in your interface language. In a custom pattern, use `MMMM` for the full name or `MMM` for the local short form, which can be numeric. For example, in Simplified Chinese, `yyyy年MMMMd日` displays the Al-Hijri date above as `1448年赖哲卜月7日`.
 * Standard Persian date formats omit the era for years 1 and later. Use `gg` in a custom pattern to show it explicitly.
 * Chinese lunisolar dates automatically mark leap months. For example, in Simplified Chinese, `yyyy年M月d日` displays March 22, 2023 as `2023年闰2月1日`. Use `MMM` or `MMMM` for the traditional month name, `闰二月`.
 * In the Chinese, Japanese and Korean interfaces, the Chinese lunisolar calendar uses traditional day names for `D` and `DD` within a pattern. For example, `MMMDD` shows `正月初一` in Simplified Chinese on February 17, 2026. Use `%D` for the day alone. A standalone `D` still displays the long date.

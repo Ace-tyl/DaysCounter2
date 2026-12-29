@@ -1,8 +1,4 @@
 using System;
-using DaysCounter2.Utils.ChineseLunisolar;
-using DaysCounter2.Utils.Hebrew;
-using DaysCounter2.Utils.Persian;
-using DaysCounter2.Utils.UmmAlQura;
 
 namespace DaysCounter2.Utils;
 
@@ -17,26 +13,29 @@ internal readonly record struct CalendarDate(int Year, int Month, int Day, long 
     private long DayNumber => (LocalSecond + 43200 - SecondOfDay) / 86400;
     internal DayOfWeek Weekday => (DayOfWeek)(((DayNumber + 1) % 7 + 7) % 7);
 
-    internal static CalendarDate FromInstant(DisplayCalendarTypes kind, long second, int offset)
+    internal static CalendarDate FromInstant(DisplayCalendarTypes kind, long second, int offset) =>
+        CalendarSystems.For(kind).FromInstant(second, offset);
+
+    // Use Euclidean division for years before the epoch, including the last
+    // second of the preceding cycle. C# division by itself rounds toward zero.
+    internal static (long Cycles, long Remainder) SplitCycle(long value, long period)
     {
-        double jd = (second + 0.5) / 86400;
-        switch (kind)
-        {
-            case DisplayCalendarTypes.ChineseLunisolar:
-                var lunar = LunisolarDateTime.FromJulianDay(jd, offset);
-                return new(lunar.year, lunar.month, lunar.day, second, offset);
-            case DisplayCalendarTypes.UmmAlQura:
-                var islamic = UmmAlQuraDateTime.FromJulianSecond(second, offset);
-                return new(islamic.Year, islamic.Month, islamic.Day, second, offset);
-            case DisplayCalendarTypes.Persian:
-                var persian = PersianDateTime.FromJulianDay(jd, offset);
-                return new(persian.year, persian.month, persian.day, second, offset);
-            case DisplayCalendarTypes.Hebrew:
-                var hebrew = HebrewDateTime.FromJulianDay(jd, offset);
-                return new(hebrew.year, hebrew.month, hebrew.day, second, offset);
-            default:
-                var civil = MyDateTime.FromJulianDay(jd, offset);
-                return new(civil.year, civil.month, civil.day, second, offset);
-        }
+        long cycles = Math.DivRem(value, period, out long remainder);
+        return remainder < 0 ? (cycles - 1, remainder + period) : (cycles, remainder);
+    }
+
+    // midnight is the Julian second for the calendar day at 00:00 UTC.
+    internal static CalendarDate AtTime(int year, int month, int day, long midnight,
+        int hour, int minute, int second, int? timeZoneDelta)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(hour);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(hour, 23);
+        ArgumentOutOfRangeException.ThrowIfNegative(minute);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(minute, 59);
+        ArgumentOutOfRangeException.ThrowIfNegative(second);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(second, 59);
+        int offset = timeZoneDelta ?? (int)TimeZoneInfo.Local.BaseUtcOffset.TotalMinutes;
+        long instant = midnight + hour * 3600 + (minute - (long)offset) * 60 + second;
+        return new(year, month, day, instant, offset);
     }
 }

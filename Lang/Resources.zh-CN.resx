@@ -561,6 +561,9 @@
   <data name="formatHelp_hebrewMonth" xml:space="preserve">
     <value>月份全称，闰年区分第一和第二阿达尔月</value>
   </data>
+  <data name="formatHelp_ethiopianMonth" xml:space="preserve">
+    <value>月份全称。第 13 月平年有 5 天，闰年有 6 天。</value>
+  </data>
   <data name="formatHelp_numberDay" xml:space="preserve">
     <value>一个月中的第几日</value>
   </data>
@@ -688,6 +691,12 @@
   <data name="calendar_era_am" xml:space="preserve">
     <value>创世后</value>
   </data>
+  <data name="calendar_era_saka" xml:space="preserve">
+    <value>塞迦纪元</value>
+  </data>
+  <data name="calendar_era_ethiopian" xml:space="preserve">
+    <value>恩典纪元</value>
+  </data>
   <data name="calendar_era_bc" xml:space="preserve">
     <value>公元前</value>
   </data>
@@ -697,6 +706,12 @@
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>创世前</value>
   </data>
+  <data name="calendar_era_before_saka" xml:space="preserve">
+    <value>塞迦纪元前</value>
+  </data>
+  <data name="calendar_era_before_ethiopian" xml:space="preserve">
+    <value>恩典纪元前</value>
+  </data>
   <data name="calendar_months_hebrew" xml:space="preserve">
     <value>提斯利月|玛西班月|基斯流月|提别月|细罢特月|阿达尔月|尼散月|以珥月|西弯月|搭模斯月|埃波月|以禄月|第一阿达尔月|第二阿达尔月</value>
   </data>
@@ -705,6 +720,18 @@
   </data>
   <data name="calendar_months_persian" xml:space="preserve">
     <value>法尔瓦丁月|阿尔迪贝赫什特月|霍尔达德月|提尔月|莫尔达德月|沙赫里瓦尔月|梅赫尔月|阿班月|阿扎尔月|戴月|巴赫曼月|埃斯凡德月</value>
+  </data>
+  <data name="calendar_months_indian" xml:space="preserve">
+    <value>制呾逻月|吠舍佉月|逝瑟吒月|頞沙荼月|室罗伐拏月|婆罗钵陀月|頞湿缚庾阇月|迦剌底迦月|末伽始罗月|报沙月|磨祛月|颇勒窭拏月</value>
+  </data>
+  <data name="calendar_months_indian_short" xml:space="preserve">
+    <value>1月|2月|3月|4月|5月|6月|7月|8月|9月|10月|11月|12月</value>
+  </data>
+  <data name="calendar_months_ethiopian" xml:space="preserve">
+    <value>梅斯克雷姆月|特克姆特月|希达尔月|塔赫萨斯月|提尔月|耶卡提特月|梅加比特月|米亚济亚月|金博特月|塞内月|哈姆勒月|内哈塞月|帕古梅月</value>
+  </data>
+  <data name="calendar_months_ethiopian_short" xml:space="preserve">
+    <value>1月|2月|3月|4月|5月|6月|7月|8月|9月|10月|11月|12月|13月</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>鼠|牛|虎|兔|龙|蛇|马|羊|猴|鸡|狗|猪</value>
@@ -720,6 +747,12 @@
   </data>
   <data name="editor_year_bh" xml:space="preserve">
     <value>（徙志前 {0:.}）</value>
+  </data>
+  <data name="editor_year_before_saka" xml:space="preserve">
+    <value>（塞迦纪元前 {0}）</value>
+  </data>
+  <data name="editor_year_before_ethiopian" xml:space="preserve">
+    <value>（恩典纪元前 {0}）</value>
   </data>
   <data name="settings_gradient" xml:space="preserve">
     <value>背景色渐变</value>
@@ -790,6 +823,12 @@
   </data>
   <data name="editor_calendar_hebrew" xml:space="preserve">
     <value>犹太历</value>
+  </data>
+  <data name="editor_calendar_indian" xml:space="preserve">
+    <value>印度国定历</value>
+  </data>
+  <data name="editor_calendar_ethiopian" xml:space="preserve">
+    <value>埃塞俄比亚历</value>
   </data>
   <data name="editor_year_leap" xml:space="preserve">
     <value>闰年</value>

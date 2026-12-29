@@ -561,6 +561,9 @@ Heure d’été : Nouvelle-Zélande (en grande partie)</value>
   <data name="formatHelp_hebrewMonth" xml:space="preserve">
     <value>Nom du mois. Les années embolismiques comptent deux mois d’Adar.</value>
   </data>
+  <data name="formatHelp_ethiopianMonth" xml:space="preserve">
+    <value>Nom du mois. Le 13ᵉ mois compte 5 jours les années ordinaires et 6 les années bissextiles.</value>
+  </data>
   <data name="formatHelp_numberDay" xml:space="preserve">
     <value>Jour du mois</value>
   </data>
@@ -688,6 +691,12 @@ Cette action est irréversible.</value>
   <data name="calendar_era_am" xml:space="preserve">
     <value>depuis la Création</value>
   </data>
+  <data name="calendar_era_saka" xml:space="preserve">
+    <value>ère Saka</value>
+  </data>
+  <data name="calendar_era_ethiopian" xml:space="preserve">
+    <value>ère éthiopienne</value>
+  </data>
   <data name="calendar_era_bc" xml:space="preserve">
     <value>av. J.-C.</value>
   </data>
@@ -697,6 +706,12 @@ Cette action est irréversible.</value>
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>avant la Création</value>
   </data>
+  <data name="calendar_era_before_saka" xml:space="preserve">
+    <value>avant l’ère Saka</value>
+  </data>
+  <data name="calendar_era_before_ethiopian" xml:space="preserve">
+    <value>avant l’ère éthiopienne</value>
+  </data>
   <data name="calendar_months_hebrew" xml:space="preserve">
     <value>tichri|hèchvan|kislev|téveth|chevat|adar|nissan|iyar|sivan|tamouz|av|éloul|adar I|adar II</value>
   </data>
@@ -705,6 +720,18 @@ Cette action est irréversible.</value>
   </data>
   <data name="calendar_months_persian" xml:space="preserve">
     <value>farvardin|ordibehešt|khordâd|tir|mordâd|šahrivar|mehr|âbân|âzar|dey|bahman|esfand</value>
+  </data>
+  <data name="calendar_months_indian" xml:space="preserve">
+    <value>chaitra|vaishākh|jyaishtha|āshādha|shrāvana|bhādrapad|āshwin|kārtik|mārgashīrsha|paush|māgh|phālgun</value>
+  </data>
+  <data name="calendar_months_indian_short" xml:space="preserve">
+    <value>chai.|vai.|jyai.|āsha.|shrā.|bhā.|āshw.|kār.|mār.|pau.|māgh|phāl.</value>
+  </data>
+  <data name="calendar_months_ethiopian" xml:space="preserve">
+    <value>mäskäräm|teqemt|hedar|tahesas|ter|yäkatit|mägabit|miyazya|guenbot|säné|hamlé|nähasé|pagumén</value>
+  </data>
+  <data name="calendar_months_ethiopian_short" xml:space="preserve">
+    <value>mäs.|teq.|hed.|tah.|ter|yäk.|mäg.|miy.|gue.|sän.|ham.|näh.|pag.</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>rat|buffle|tigre|lapin|dragon|serpent|cheval|chèvre|singe|coq|chien|cochon</value>
@@ -720,6 +747,12 @@ Cette action est irréversible.</value>
   </data>
   <data name="editor_year_bh" xml:space="preserve">
     <value> ({0:.} av. l’hégire)</value>
+  </data>
+  <data name="editor_year_before_saka" xml:space="preserve">
+    <value> ({0} avant l’ère Saka)</value>
+  </data>
+  <data name="editor_year_before_ethiopian" xml:space="preserve">
+    <value> ({0} avant l’ère éthiopienne)</value>
   </data>
   <data name="settings_gradient" xml:space="preserve">
     <value>Dégradé de fond</value>
@@ -790,6 +823,12 @@ Cette action est irréversible.</value>
   </data>
   <data name="editor_calendar_hebrew" xml:space="preserve">
     <value>Hébraïque</value>
+  </data>
+  <data name="editor_calendar_indian" xml:space="preserve">
+    <value>National indien</value>
+  </data>
+  <data name="editor_calendar_ethiopian" xml:space="preserve">
+    <value>Éthiopien</value>
   </data>
   <data name="editor_year_leap" xml:space="preserve">
     <value>bissextile</value>

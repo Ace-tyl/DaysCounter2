@@ -561,6 +561,9 @@ Sommartid: Nya Zeeland (större delen)</value>
   <data name="formatHelp_hebrewMonth" xml:space="preserve">
     <value>Månadens namn. Skottår har två månader som heter Adar.</value>
   </data>
+  <data name="formatHelp_ethiopianMonth" xml:space="preserve">
+    <value>Månadens namn. Månad 13 har 5 dagar under vanliga år och 6 dagar under skottår.</value>
+  </data>
   <data name="formatHelp_numberDay" xml:space="preserve">
     <value>Dag i månaden</value>
   </data>
@@ -688,6 +691,12 @@ Du kan inte ångra den operationen!</value>
   <data name="calendar_era_am" xml:space="preserve">
     <value>efter skapelsen</value>
   </data>
+  <data name="calendar_era_saka" xml:space="preserve">
+    <value>Saka-eran</value>
+  </data>
+  <data name="calendar_era_ethiopian" xml:space="preserve">
+    <value>etiopiska eran</value>
+  </data>
   <data name="calendar_era_bc" xml:space="preserve">
     <value>f.Kr.</value>
   </data>
@@ -697,6 +706,12 @@ Du kan inte ångra den operationen!</value>
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>före skapelsen</value>
   </data>
+  <data name="calendar_era_before_saka" xml:space="preserve">
+    <value>före Saka-eran</value>
+  </data>
+  <data name="calendar_era_before_ethiopian" xml:space="preserve">
+    <value>före etiopiska eran</value>
+  </data>
   <data name="calendar_months_hebrew" xml:space="preserve">
     <value>Tishrí|Heshván|Kislév|Tevét|Shevát|Adár|Nisán|Ijjár|Siván|Tammúz|Ab|Elúl|Adár I|Adár II</value>
   </data>
@@ -705,6 +720,18 @@ Du kan inte ångra den operationen!</value>
   </data>
   <data name="calendar_months_persian" xml:space="preserve">
     <value>Farvardin|Ordibehesht|Khordād|Tir|Mordād|Shahrivar|Mehr|Ābān|Āzar|Dey|Bahman|Esfand</value>
+  </data>
+  <data name="calendar_months_indian" xml:space="preserve">
+    <value>chaitra|vaishākh|jyaishtha|āshādha|shrāvana|bhādrapad|āshwin|kārtik|mārgashīrsha|paush|māgh|phālgun</value>
+  </data>
+  <data name="calendar_months_indian_short" xml:space="preserve">
+    <value>chai.|vai.|jyai.|āshā.|shrā.|bhā.|āshw.|kār.|mār.|pau.|māgh|phāl.</value>
+  </data>
+  <data name="calendar_months_ethiopian" xml:space="preserve">
+    <value>mäskäräm|teqemt|hedar|tahesas|ter|yäkatit|mägabit|miyazya|guenbot|säné|hamlé|nähasé|pagumén</value>
+  </data>
+  <data name="calendar_months_ethiopian_short" xml:space="preserve">
+    <value>mäs.|teq.|hed.|tah.|ter|yäk.|mäg.|miy.|gue.|sän.|ham.|näh.|pag.</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>råtta|oxe|tiger|kanin|drake|orm|häst|get|apa|tupp|hund|gris</value>
@@ -720,6 +747,12 @@ Du kan inte ångra den operationen!</value>
   </data>
   <data name="editor_year_bh" xml:space="preserve">
     <value> (F.H. {0:.})</value>
+  </data>
+  <data name="editor_year_before_saka" xml:space="preserve">
+    <value> ({0} före Saka-eran)</value>
+  </data>
+  <data name="editor_year_before_ethiopian" xml:space="preserve">
+    <value> ({0} före etiopiska eran)</value>
   </data>
   <data name="settings_gradient" xml:space="preserve">
     <value>Bakgrundsgradient</value>
@@ -790,6 +823,12 @@ Operationen är oåterkallelig!</value>
   </data>
   <data name="editor_calendar_hebrew" xml:space="preserve">
     <value>Hebreisk</value>
+  </data>
+  <data name="editor_calendar_indian" xml:space="preserve">
+    <value>Indisk nationell</value>
+  </data>
+  <data name="editor_calendar_ethiopian" xml:space="preserve">
+    <value>Etiopisk</value>
   </data>
   <data name="editor_year_leap" xml:space="preserve">
     <value>skottår</value>

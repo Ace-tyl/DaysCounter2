@@ -48,7 +48,7 @@ namespace DaysCounter2.Utils.Hebrew
             return ((leapYearPattern >> ((year + 19000) % 19)) & 1) == 1; // Avoid negative results
         }
 
-        static int GetMonthId(int year, int month)
+        internal static int GetMonthId(int year, int month)
         {
             int[] monthCount = [0, 13, 25, 37, 50, 62, 74, 87, 99, 112, 124, 136, 149, 161, 173, 186, 198, 210, 223];
             int MachzorId = (year + 19000) / 19 - 1000;

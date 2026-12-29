@@ -561,6 +561,9 @@
   <data name="formatHelp_hebrewMonth" xml:space="preserve">
     <value>달 이름. 윤년에는 아다르월이 두 번 있습니다.</value>
   </data>
+  <data name="formatHelp_ethiopianMonth" xml:space="preserve">
+    <value>달 이름. 13월은 평년에는 5일, 윤년에는 6일입니다.</value>
+  </data>
   <data name="formatHelp_numberDay" xml:space="preserve">
     <value>일</value>
   </data>
@@ -688,6 +691,12 @@
   <data name="calendar_era_am" xml:space="preserve">
     <value>창세 기원</value>
   </data>
+  <data name="calendar_era_saka" xml:space="preserve">
+    <value>사카 기원</value>
+  </data>
+  <data name="calendar_era_ethiopian" xml:space="preserve">
+    <value>에티오피아 기원</value>
+  </data>
   <data name="calendar_era_bc" xml:space="preserve">
     <value>기원전</value>
   </data>
@@ -697,6 +706,12 @@
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>창세 전</value>
   </data>
+  <data name="calendar_era_before_saka" xml:space="preserve">
+    <value>사카 기원전</value>
+  </data>
+  <data name="calendar_era_before_ethiopian" xml:space="preserve">
+    <value>에티오피아 기원전</value>
+  </data>
   <data name="calendar_months_hebrew" xml:space="preserve">
     <value>디스리월|말케스월|기슬르월|데벳월|스밧월|아달월|닛산월|이야르월|시완월|담무르월|압월|엘룰월|아달월 1|아달월 2</value>
   </data>
@@ -705,6 +720,18 @@
   </data>
   <data name="calendar_months_persian" xml:space="preserve">
     <value>화르바딘|오르디베헤쉬트|호르다드|티르|모르다드|샤흐리바르|메흐르|아반|아자르|다이|바흐만|에스판드</value>
+  </data>
+  <data name="calendar_months_indian" xml:space="preserve">
+    <value>차이트라월|바이샤카월|자이슈타월|아샤다월|슈라바나월|바드라월|아슈비나월|카르티카월|아그라하야나월|파우샤월|마가월|팔구나월</value>
+  </data>
+  <data name="calendar_months_indian_short" xml:space="preserve">
+    <value>1월|2월|3월|4월|5월|6월|7월|8월|9월|10월|11월|12월</value>
+  </data>
+  <data name="calendar_months_ethiopian" xml:space="preserve">
+    <value>매스캐램월|테켐트월|헤다르월|타흐사스월|테르월|얘카티트월|매가비트월|미야지야월|겐보트월|새네월|함레월|내하세월|파구맨월</value>
+  </data>
+  <data name="calendar_months_ethiopian_short" xml:space="preserve">
+    <value>1월|2월|3월|4월|5월|6월|7월|8월|9월|10월|11월|12월|13월</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>쥐|소|호랑이|토끼|용|뱀|말|양|원숭이|닭|개|돼지</value>
@@ -720,6 +747,12 @@
   </data>
   <data name="editor_year_bh" xml:space="preserve">
     <value> ({0:.} BH)</value>
+  </data>
+  <data name="editor_year_before_saka" xml:space="preserve">
+    <value> (사카 기원전 {0})</value>
+  </data>
+  <data name="editor_year_before_ethiopian" xml:space="preserve">
+    <value> (에티오피아 기원전 {0})</value>
   </data>
   <data name="settings_gradient" xml:space="preserve">
     <value>배경색 그라데이션</value>
@@ -790,6 +823,12 @@
   </data>
   <data name="editor_calendar_hebrew" xml:space="preserve">
     <value>히브리</value>
+  </data>
+  <data name="editor_calendar_indian" xml:space="preserve">
+    <value>인도 국정력</value>
+  </data>
+  <data name="editor_calendar_ethiopian" xml:space="preserve">
+    <value>에티오피아력</value>
   </data>
   <data name="editor_year_leap" xml:space="preserve">
     <value>윤년</value>

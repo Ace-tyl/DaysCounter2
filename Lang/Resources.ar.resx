@@ -561,6 +561,9 @@
   <data name="formatHelp_hebrewMonth" xml:space="preserve">
     <value>اسم الشهر. يتكرر شهر آذار في السنة الكبيسة.</value>
   </data>
+  <data name="formatHelp_ethiopianMonth" xml:space="preserve">
+    <value>اسم الشهر. عدد أيام الشهر 13 هو 5 في السنة العادية و6 في السنة الكبيسة.</value>
+  </data>
   <data name="formatHelp_numberDay" xml:space="preserve">
     <value>اليوم من الشهر</value>
   </data>
@@ -688,6 +691,12 @@
   <data name="calendar_era_am" xml:space="preserve">
     <value>منذ خلق العالم</value>
   </data>
+  <data name="calendar_era_saka" xml:space="preserve">
+    <value>عصر شاكا</value>
+  </data>
+  <data name="calendar_era_ethiopian" xml:space="preserve">
+    <value>العصر الإثيوبي</value>
+  </data>
   <data name="calendar_era_bc" xml:space="preserve">
     <value>قبل الميلاد</value>
   </data>
@@ -697,6 +706,12 @@
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>قبل خلق العالم</value>
   </data>
+  <data name="calendar_era_before_saka" xml:space="preserve">
+    <value>قبل عصر شاكا</value>
+  </data>
+  <data name="calendar_era_before_ethiopian" xml:space="preserve">
+    <value>قبل العصر الإثيوبي</value>
+  </data>
   <data name="calendar_months_hebrew" xml:space="preserve">
     <value>تشري|مرحشوان|كيسلو|طيفت|شباط|آذار|نيسان|أيار|سيفان|تموز|آب|أيلول|آذار الأول|آذار الثاني</value>
   </data>
@@ -705,6 +720,18 @@
   </data>
   <data name="calendar_months_persian" xml:space="preserve">
     <value>فرفردن|أذربيهشت|خرداد|تار|مرداد|شهرفار|مهر|آيان|آذر|دي|بهمن|اسفندار</value>
+  </data>
+  <data name="calendar_months_indian" xml:space="preserve">
+    <value>تشايترا|فايشاخا|جيايشثا|آشادها|شرافانا|بهادرا|أشفينا|كارتيكا|أغراهايانا|باوشا|ماغا|فالغونا</value>
+  </data>
+  <data name="calendar_months_indian_short" xml:space="preserve">
+    <value>تشاي|فاي|جياي|آشا|شرا|بها|أشفي|كار|أغرا|باو|ماغ|فال</value>
+  </data>
+  <data name="calendar_months_ethiopian" xml:space="preserve">
+    <value>مسكريم|تكمت|هدار|تهساس|تر|يكتت|مجابيت|ميازيا|جنبت|سين|هامل|نهاس|باجمن</value>
+  </data>
+  <data name="calendar_months_ethiopian_short" xml:space="preserve">
+    <value>مسك|تكم|هدا|تهس|تر|يكت|مجا|ميا|جنب|سين|هام|نها|باج</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>فأر|ثور|نمر|أرنب|تنين|ثعبان|حصان|ماعز|قرد|ديك|كلب|خنزير</value>
@@ -720,6 +747,12 @@
   </data>
   <data name="editor_year_bh" xml:space="preserve">
     <value> (قبل الهجرة {0:.})</value>
+  </data>
+  <data name="editor_year_before_saka" xml:space="preserve">
+    <value> (قبل عصر شاكا {0})</value>
+  </data>
+  <data name="editor_year_before_ethiopian" xml:space="preserve">
+    <value> (قبل العصر الإثيوبي {0})</value>
   </data>
   <data name="settings_gradient" xml:space="preserve">
     <value>لون متدرج الخلفية</value>
@@ -790,6 +823,12 @@
   </data>
   <data name="editor_calendar_hebrew" xml:space="preserve">
     <value>العبري</value>
+  </data>
+  <data name="editor_calendar_indian" xml:space="preserve">
+    <value>الوطني الهندي</value>
+  </data>
+  <data name="editor_calendar_ethiopian" xml:space="preserve">
+    <value>الإثيوبي</value>
   </data>
   <data name="editor_year_leap" xml:space="preserve">
     <value>كبيسة</value>

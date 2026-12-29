@@ -561,6 +561,9 @@ Horario de verano: Mayor parte de Nueva Zelanda</value>
   <data name="formatHelp_hebrewMonth" xml:space="preserve">
     <value>Nombre del mes. Los años bisiestos tienen dos meses de adar.</value>
   </data>
+  <data name="formatHelp_ethiopianMonth" xml:space="preserve">
+    <value>Nombre del mes. El mes 13 tiene 5 días en los años comunes y 6 en los bisiestos.</value>
+  </data>
   <data name="formatHelp_numberDay" xml:space="preserve">
     <value>Día del mes</value>
   </data>
@@ -688,6 +691,12 @@ Esta acción no se puede deshacer.</value>
   <data name="calendar_era_am" xml:space="preserve">
     <value>desde la creación</value>
   </data>
+  <data name="calendar_era_saka" xml:space="preserve">
+    <value>era saka</value>
+  </data>
+  <data name="calendar_era_ethiopian" xml:space="preserve">
+    <value>era etíope</value>
+  </data>
   <data name="calendar_era_bc" xml:space="preserve">
     <value>a. C.</value>
   </data>
@@ -697,6 +706,12 @@ Esta acción no se puede deshacer.</value>
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>antes de la creación</value>
   </data>
+  <data name="calendar_era_before_saka" xml:space="preserve">
+    <value>antes de la era saka</value>
+  </data>
+  <data name="calendar_era_before_ethiopian" xml:space="preserve">
+    <value>antes de la era etíope</value>
+  </data>
   <data name="calendar_months_hebrew" xml:space="preserve">
     <value>tishri|heshvan|kislev|tevet|shevat|adar|nisan|iyar|sivan|tamuz|av|elul|adar I|adar II</value>
   </data>
@@ -705,6 +720,18 @@ Esta acción no se puede deshacer.</value>
   </data>
   <data name="calendar_months_persian" xml:space="preserve">
     <value>farvardin|ordibehesht|khordad|tir|mordad|shahrivar|mehr|aban|azar|dey|bahman|esfand</value>
+  </data>
+  <data name="calendar_months_indian" xml:space="preserve">
+    <value>chaitra|vaisakha|jyaistha|asadha|sravana|bhadra|asvina|kartika|agrahayana|pausa|magha|phalguna</value>
+  </data>
+  <data name="calendar_months_indian_short" xml:space="preserve">
+    <value>chai.|vai.|jyai.|asa.|sra.|bha.|asv.|kar.|agra.|pau.|mag.|phal.</value>
+  </data>
+  <data name="calendar_months_ethiopian" xml:space="preserve">
+    <value>meskerem|tekemt|hedar|tahsas|ter|yekatit|megabit|miazia|genbot|sene|hamle|nehasse|pagumen</value>
+  </data>
+  <data name="calendar_months_ethiopian_short" xml:space="preserve">
+    <value>mes.|tek.|hed.|tah.|ter|yek.|meg.|mia.|gen.|sen.|ham.|neh.|pag.</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>rata|buey|tigre|conejo|dragón|serpiente|caballo|cabra|mono|gallo|perro|cerdo</value>
@@ -720,6 +747,12 @@ Esta acción no se puede deshacer.</value>
   </data>
   <data name="editor_year_bh" xml:space="preserve">
     <value> ({0:.} a. H.)</value>
+  </data>
+  <data name="editor_year_before_saka" xml:space="preserve">
+    <value> ({0} antes de la era saka)</value>
+  </data>
+  <data name="editor_year_before_ethiopian" xml:space="preserve">
+    <value> ({0} antes de la era etíope)</value>
   </data>
   <data name="settings_gradient" xml:space="preserve">
     <value>Degradado de fondo</value>
@@ -790,6 +823,12 @@ Esta acción no se puede deshacer.</value>
   </data>
   <data name="editor_calendar_hebrew" xml:space="preserve">
     <value>Hebreo</value>
+  </data>
+  <data name="editor_calendar_indian" xml:space="preserve">
+    <value>Nacional indio</value>
+  </data>
+  <data name="editor_calendar_ethiopian" xml:space="preserve">
+    <value>Etíope</value>
   </data>
   <data name="editor_year_leap" xml:space="preserve">
     <value>bisiesto</value>

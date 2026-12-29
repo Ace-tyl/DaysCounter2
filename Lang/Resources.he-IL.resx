@@ -561,6 +561,9 @@
   <data name="formatHelp_hebrewMonth" xml:space="preserve">
     <value>שם החודש. בשנה מעוברת יש אדר א׳ ואדר ב׳.</value>
   </data>
+  <data name="formatHelp_ethiopianMonth" xml:space="preserve">
+    <value>שם החודש. בחודש ה־13 יש 5 ימים בשנה רגילה ו־6 ימים בשנה מעוברת.</value>
+  </data>
   <data name="formatHelp_numberDay" xml:space="preserve">
     <value>היום בחודש</value>
   </data>
@@ -688,6 +691,12 @@
   <data name="calendar_era_am" xml:space="preserve">
     <value>לבריאת העולם</value>
   </data>
+  <data name="calendar_era_saka" xml:space="preserve">
+    <value>למניין סאקא</value>
+  </data>
+  <data name="calendar_era_ethiopian" xml:space="preserve">
+    <value>למניין האתיופי</value>
+  </data>
   <data name="calendar_era_bc" xml:space="preserve">
     <value>לפנה״ס</value>
   </data>
@@ -697,6 +706,12 @@
   <data name="calendar_era_before_am" xml:space="preserve">
     <value>לפני בריאת העולם</value>
   </data>
+  <data name="calendar_era_before_saka" xml:space="preserve">
+    <value>לפני מניין סאקא</value>
+  </data>
+  <data name="calendar_era_before_ethiopian" xml:space="preserve">
+    <value>לפני המניין האתיופי</value>
+  </data>
   <data name="calendar_months_hebrew" xml:space="preserve">
     <value>תשרי|חשון|כסלו|טבת|שבט|אדר|ניסן|אייר|סיון|תמוז|אב|אלול|אדר א׳|אדר ב׳</value>
   </data>
@@ -705,6 +720,18 @@
   </data>
   <data name="calendar_months_persian" xml:space="preserve">
     <value>פרורדין|ארדיבהשת|ח׳רדאד|תיר|מרדאד|שהריור|מהר|אבאן|אד׳ר|די|בהמן|אספנד</value>
+  </data>
+  <data name="calendar_months_indian" xml:space="preserve">
+    <value>צ׳ייטרה|וייסקהה|ג׳יאסטהה|אשדהה|סראוואנה|בהדרה|אסווינה|קרטיקה|אגרהיאנה|פאוסה|מאגהה|פאלגונה</value>
+  </data>
+  <data name="calendar_months_indian_short" xml:space="preserve">
+    <value>צ׳יי׳|ויי׳|ג׳יא׳|אשד׳|סרא׳|בהד׳|אסו׳|קרט׳|אגר׳|פאו׳|מאג׳|פאל׳</value>
+  </data>
+  <data name="calendar_months_ethiopian" xml:space="preserve">
+    <value>מסקרם|טקמת|הדר|תהסס|טר|יכתית|מגבית|מיאזיה|גנבות|סאנה|המלה|נהסה|פגומן</value>
+  </data>
+  <data name="calendar_months_ethiopian_short" xml:space="preserve">
+    <value>מסק׳|טקמ׳|הדר|תהס׳|טר|יכת׳|מגב׳|מיא׳|גנב׳|סאנ׳|המל׳|נהס׳|פגו׳</value>
   </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>חולדה|שור|טיגריס|ארנב|דרקון|נחש|סוס|עז|קוף|תרנגול|כלב|חזיר</value>
@@ -720,6 +747,12 @@
   </data>
   <data name="editor_year_bh" xml:space="preserve">
     <value> ({0:.} לפני ההג׳רה)</value>
+  </data>
+  <data name="editor_year_before_saka" xml:space="preserve">
+    <value> ({0} לפני מניין סאקא)</value>
+  </data>
+  <data name="editor_year_before_ethiopian" xml:space="preserve">
+    <value> ({0} לפני המניין האתיופי)</value>
   </data>
   <data name="settings_gradient" xml:space="preserve">
     <value>מעבר צבע ברקע</value>
@@ -790,6 +823,12 @@
   </data>
   <data name="editor_calendar_hebrew" xml:space="preserve">
     <value>עברי</value>
+  </data>
+  <data name="editor_calendar_indian" xml:space="preserve">
+    <value>הודי לאומי</value>
+  </data>
+  <data name="editor_calendar_ethiopian" xml:space="preserve">
+    <value>אתיופי</value>
   </data>
   <data name="editor_year_leap" xml:space="preserve">
     <value>שנה מעוברת</value>

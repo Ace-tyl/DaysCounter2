@@ -88,6 +88,24 @@ namespace DaysCounter2.Lang {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Saka.
+        /// </summary>
+        public static string calendar_era_saka {
+            get {
+                return ResourceManager.GetString("calendar_era_saka", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to E.C..
+        /// </summary>
+        public static string calendar_era_ethiopian {
+            get {
+                return ResourceManager.GetString("calendar_era_ethiopian", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to BC.
         /// </summary>
         public static string calendar_era_bc {
@@ -111,6 +129,24 @@ namespace DaysCounter2.Lang {
         public static string calendar_era_before_am {
             get {
                 return ResourceManager.GetString("calendar_era_before_am", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Before Saka.
+        /// </summary>
+        public static string calendar_era_before_saka {
+            get {
+                return ResourceManager.GetString("calendar_era_before_saka", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Before E.C..
+        /// </summary>
+        public static string calendar_era_before_ethiopian {
+            get {
+                return ResourceManager.GetString("calendar_era_before_ethiopian", resourceCulture);
             }
         }
 
@@ -174,6 +210,24 @@ namespace DaysCounter2.Lang {
         public static string editor_calendar_hebrew {
             get {
                 return ResourceManager.GetString("editor_calendar_hebrew", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Indian National.
+        /// </summary>
+        public static string editor_calendar_indian {
+            get {
+                return ResourceManager.GetString("editor_calendar_indian", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ethiopian.
+        /// </summary>
+        public static string editor_calendar_ethiopian {
+            get {
+                return ResourceManager.GetString("editor_calendar_ethiopian", resourceCulture);
             }
         }
         
@@ -417,6 +471,24 @@ namespace DaysCounter2.Lang {
         public static string editor_year_bh {
             get {
                 return ResourceManager.GetString("editor_year_bh", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to  ({0} before Saka).
+        /// </summary>
+        public static string editor_year_before_saka {
+            get {
+                return ResourceManager.GetString("editor_year_before_saka", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to  ({0} before E.C.).
+        /// </summary>
+        public static string editor_year_before_ethiopian {
+            get {
+                return ResourceManager.GetString("editor_year_before_ethiopian", resourceCulture);
             }
         }
         
