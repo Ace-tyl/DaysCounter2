@@ -25,6 +25,9 @@ internal sealed class GregorianSystem() : CalendarSystem(CalendarTypes.Gregorian
 
     public override int DaysInMonth(int year, int month) => MyDateTime.GetDayCountOfMonth(year, month);
 
+    public override string YearSuffix(int year) =>
+        HistoricalEra.EditorSuffix(year) ?? base.YearSuffix(year);
+
     // The day spinner skips the Gregorian reform gap in the direction of travel.
     public override int AdjustEditorDay(int year, int month, int day) =>
         year == 1582 && month == 10 && day is >= 5 and <= 14 ? (day == 14 ? 4 : 15) : day;
@@ -75,8 +78,11 @@ internal sealed class ChineseLunisolarSystem() : CalendarSystem(CalendarTypes.Ch
         (LunisolarDateTime.GetLeapMonth(year) == 0 ? 1 : 0, 12);
     public override string MonthSuffix(int year, int month) => month == 0
         ? DisplayNumbers.Format(string.Format(R.editor_month_leap, LunisolarDateTime.GetLeapMonth(year))) : "";
-    public override string YearSuffix(int year) =>
-        DescribeYear(year, LunisolarNames.Year(year, 3, R.Culture), R.calendar_era_bc);
+    public override string YearSuffix(int year)
+    {
+        string cycle = LunisolarNames.Year(year, 3, R.Culture);
+        return HistoricalEra.EditorSuffix(year, cycle) ?? DescribeYear(year, cycle, R.calendar_era_bc);
+    }
 }
 
 internal sealed class UmmAlQuraSystem() : CalendarSystem(CalendarTypes.UmmAlQura, DisplayCalendarTypes.UmmAlQura,

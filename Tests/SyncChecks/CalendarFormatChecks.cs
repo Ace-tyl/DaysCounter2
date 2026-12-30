@@ -272,6 +272,160 @@ internal static class CalendarFormatChecks
         Console.WriteLine("PASS localized g and gg, single-letter standard g, escaped fields and year-zero boundaries");
     }
 
+    private static void CheckHistoricalEditorYears()
+    {
+        const CalendarTypes solar = CalendarTypes.Gregorian, lunar = CalendarTypes.ChineseLunisolar;
+        var previous = DaysCounter2.Lang.Resources.Culture;
+        try
+        {
+            foreach (var language in LanguageManager.languages)
+            {
+                var culture = CultureInfo.GetCultureInfo(language.id);
+                DaysCounter2.Lang.Resources.Culture = culture;
+                if (language.id == "ja")
+                {
+                    CheckJapaneseEditorYears();
+                    continue;
+                }
+                if (language.id == "ko")
+                {
+                    CheckKoreanEditorYears();
+                    continue;
+                }
+                if (culture.TwoLetterISOLanguageName != "zh")
+                {
+                    Equal("", EventDateFields.YearSuffix(solar, 627));
+                    // Same point in the 60-year cycle, outside the historical table.
+                    Equal(EventDateFields.YearSuffix(lunar, 2007), EventDateFields.YearSuffix(lunar, 627));
+                    continue;
+                }
+
+                bool simplified = language.id == "zh-CN";
+                string lu = simplified ? "鲁定公" : "魯定公";
+                string tang = simplified ? "唐贞观" : "唐貞觀";
+                Equal($"（公元前 500，{lu} 10）", EventDateFields.YearSuffix(solar, -499));
+                Equal($"（辛丑，公元前 500，{lu} 10）", EventDateFields.YearSuffix(lunar, -499));
+                Equal($"（{tang} 1）", EventDateFields.YearSuffix(solar, 627));
+                Equal($"（丁亥，{tang} 1）", EventDateFields.YearSuffix(lunar, 627));
+                Equal(simplified ? "（民国 38）" : "（民國 38）", EventDateFields.YearSuffix(solar, 1949));
+                Equal("", EventDateFields.YearSuffix(solar, 1950));
+                Equal("（庚寅）", EventDateFields.YearSuffix(lunar, 1950));
+                Equal("（公元前 1044）", EventDateFields.YearSuffix(solar, -1043));
+                Equal(simplified ? "（闰年）" : "（閏年）", EventDateFields.YearSuffix(CalendarTypes.Hebrew, 627));
+                foreach (var kind in Enum.GetValues<CalendarTypes>())
+                    if (kind is not (solar or lunar or CalendarTypes.Hebrew))
+                        Equal("", EventDateFields.YearSuffix(kind, 627));
+            }
+
+            DaysCounter2.Lang.Resources.Culture = Chinese;
+            foreach (var (year, label) in new (int, string)[]
+            {
+                (-1042, "鲁公伯禽 1"), (-248, "鲁顷公 24"), (-247, "秦庄襄王 2"),
+                (-220, "秦始皇 26"), (-205, "西汉高祖 1"), (-139, "西汉建元 1"),
+                (1, "西汉元始 1"), (9, "新始建国 1"), (25, "东汉建武 1"),
+                (189, "东汉中平 6"), (220, "魏黄初 1"), (265, "西晋泰始 1"),
+                (317, "东晋建武 1"), (420, "刘宋永初 1"), (479, "萧齐建元 1"),
+                (502, "萧梁天监 1"), (557, "陈永定 1"), (581, "陈太建 13"),
+                (582, "陈太建 14"), (583, "陈至德 1"), (588, "陈祯明 2"),
+                (589, "隋开皇 9"), (590, "隋开皇 10"),
+                (618, "唐武德 1"), (690, "武周天授 1"), (701, "武周长安 1"),
+                (705, "唐神龙 1"), (710, "唐景云 1"), (907, "后梁开平 1"),
+                (923, "后唐同光 1"), (936, "后晋天福 1"), (947, "后汉天福 12"),
+                (951, "后周广顺 1"), (960, "北宋建隆 1"), (1127, "南宋建炎 1"),
+                (1278, "南宋祥兴 1"), (1279, "元至元 16"), (1368, "明洪武 1"),
+                (1643, "明崇祯 16"), (1644, "清顺治 1"), (1911, "清宣统 3"), (1912, "民国 1")
+            })
+            {
+                string before = year <= 0 ? $"公元前 {1 - year}，" : "";
+                Equal($"（{before}{label}）", EventDateFields.YearSuffix(solar, year));
+            }
+        }
+        finally { DaysCounter2.Lang.Resources.Culture = previous; }
+    }
+
+    private static void CheckJapaneseEditorYears()
+    {
+        const CalendarTypes solar = CalendarTypes.Gregorian, lunar = CalendarTypes.ChineseLunisolar;
+        Equal("（紀元前 661）", EventDateFields.YearSuffix(solar, -660));
+        Equal("（庚申、紀元前 661）", EventDateFields.YearSuffix(lunar, -660));
+        Equal("（辛酉、紀元前 660、神武天皇 1）", EventDateFields.YearSuffix(lunar, -659));
+        Equal("（庚申、紀元前 1、垂仁天皇 29）", EventDateFields.YearSuffix(lunar, 0));
+        Equal("（壬戌、推古天皇 10）", EventDateFields.YearSuffix(lunar, 602));
+        Equal("（甲辰、令和 6）", EventDateFields.YearSuffix(lunar, 2024));
+        Equal("（己未、令和 981）", EventDateFields.YearSuffix(lunar, 2999));
+        Equal("（庚申）", EventDateFields.YearSuffix(lunar, 3000));
+        Equal("", EventDateFields.YearSuffix(solar, 3000));
+        foreach (var (year, label) in new (int, string)[]
+        {
+            (-659, "神武天皇 1"), (-499, "懿徳天皇 11"), (0, "垂仁天皇 29"), (1, "垂仁天皇 30"),
+            (201, "神功皇后摂政 1"), (602, "推古天皇 10"), (644, "皇極天皇 3"),
+            (645, "大化 1"), (654, "白雉 5"), (655, "斉明天皇 1"), (685, "天武天皇 14"),
+            (686, "朱鳥 1"), (687, "持統天皇 1"), (700, "文武天皇 4"), (701, "大宝 1"),
+            (749, "天平勝宝 1"), (1332, "元弘 2"), (1391, "元中 8"), (1392, "明徳 3"),
+            (1868, "明治 1"), (1912, "大正 1"), (1926, "昭和 1"), (1989, "平成 1"),
+            (2018, "平成 30"), (2019, "令和 1"), (2024, "令和 6"), (2999, "令和 981")
+        })
+        {
+            string before = year <= 0 ? $"紀元前 {1 - year}、" : "";
+            Equal($"（{before}{label}）", EventDateFields.YearSuffix(solar, year));
+        }
+        foreach (var kind in Enum.GetValues<CalendarTypes>())
+            if (kind is not (solar or lunar or CalendarTypes.Hebrew))
+                Equal("", EventDateFields.YearSuffix(kind, 2024));
+        Equal(EventDateFields.YearSuffix(CalendarTypes.Hebrew, 3012),
+            EventDateFields.YearSuffix(CalendarTypes.Hebrew, 2024)); // 52 Hebrew leap cycles.
+    }
+
+    private static void CheckKoreanEditorYears()
+    {
+        const CalendarTypes solar = CalendarTypes.Gregorian, lunar = CalendarTypes.ChineseLunisolar;
+        Equal(" (기원전 58)", EventDateFields.YearSuffix(solar, -57));
+        Equal(" (계해, 기원전 58)", EventDateFields.YearSuffix(lunar, -57));
+        Equal(" (갑자, 기원전 57, 신라 혁거세 1)", EventDateFields.YearSuffix(lunar, -56));
+        Equal(" (경신, 기원전 1, 신라 혁거세 57)", EventDateFields.YearSuffix(lunar, 0));
+        Equal(" (정해, 신라 건복 44)", EventDateFields.YearSuffix(lunar, 627));
+        Equal(" (병인, 조선 세종 28)", EventDateFields.YearSuffix(lunar, 1446));
+        Equal(" (경술, 대한제국 융희 4)", EventDateFields.YearSuffix(lunar, 1910));
+        Equal(" (신해)", EventDateFields.YearSuffix(lunar, 1911));
+        Equal("", EventDateFields.YearSuffix(solar, 1911));
+        foreach (var (year, label) in new (int, string)[]
+        {
+            (-56, "신라 혁거세 1"), (0, "신라 혁거세 57"), (1, "신라 혁거세 58"),
+            (4, "신라 남해 1"), (502, "신라 지증왕 3"), (503, "신라 지증왕 4"),
+            (535, "신라 법흥왕 22"), (536, "신라 건원 1"),
+            (647, "신라 태화 1"), (649, "신라 태화 3"), (650, "신라 진덕여왕 4"),
+            (839, "신라 문성왕 1"), (934, "신라 경순왕 8"), (935, "고려 태조 18"),
+            (950, "고려 광덕 1"), (952, "고려 광종 3"), (960, "고려 준풍 1"), (964, "고려 광종 15"),
+            (1332, "고려 충숙왕 1"), (1340, "고려 충혜왕 1"),
+            (1391, "고려 공양왕 3"), (1392, "조선 태조 1"), (1418, "조선 태종 18"),
+            (1419, "조선 세종 1"), (1446, "조선 세종 28"), (1455, "조선 세조 1"),
+            (1893, "조선 고종 30"), (1894, "조선 개국 503"), (1896, "조선 건양 1"),
+            (1897, "대한제국 광무 1"), (1907, "대한제국 융희 1"), (1910, "대한제국 융희 4")
+        })
+        {
+            string before = year <= 0 ? $"기원전 {1 - year}, " : "";
+            Equal($" ({before}{label})", EventDateFields.YearSuffix(solar, year));
+        }
+
+        // Keep the annotation to country, era (or short ruler name) and year.
+        for (int year = -56; year <= 1910; year++)
+        {
+            string label = EventDateFields.YearSuffix(solar, year);
+            string[] fields = label[(label.LastIndexOf('(') + 1)..^1].Split(", ")[^1].Split(' ');
+            if (fields.Length != 3 || !int.TryParse(fields[2], out int number) || number < 1)
+                throw new InvalidOperationException($"Invalid Korean era for {year}: {label}");
+        }
+
+        // The cutoff follows the selected year, including before lunar new year in 1911.
+        var january = EventDateFields.FromDate(new MyDateTime(1911, 1, 1), lunar);
+        var february = EventDateFields.FromDate(new MyDateTime(1911, 2, 1), lunar);
+        Equal(" (경술, 대한제국 융희 4)", EventDateFields.YearSuffix(lunar, january.Year));
+        Equal(" (신해)", EventDateFields.YearSuffix(lunar, february.Year));
+        foreach (var kind in Enum.GetValues<CalendarTypes>())
+            if (kind is not (solar or lunar))
+                Equal(EventDateFields.YearSuffix(kind, 1940), EventDateFields.YearSuffix(kind, 1446)); // 26 Hebrew cycles.
+    }
+
     private static void CheckFormatGuide()
     {
         var sample = new DateTime(2026, 9, 25, 18, 37, 46, 120, DateTimeKind.Local).AddTicks(1234);
@@ -333,6 +487,7 @@ internal static class CalendarFormatChecks
         CheckLunisolarNames();
         CheckMonthNames();
         CheckEras();
+        CheckHistoricalEditorYears();
         CheckFormatGuide();
         int[] ids = [0, 4, 1, 2, 3, 5, 6];
         for (int i = 0; i < ids.Length; i++)
@@ -374,10 +529,10 @@ internal static class CalendarFormatChecks
             Equal("（平年）", EventDateFields.YearSuffix(CalendarTypes.Hebrew, 1));
             Equal("（徙志前 1）", EventDateFields.YearSuffix(CalendarTypes.Persian, 0));
             Equal("（丙午）", EventDateFields.YearSuffix(CalendarTypes.ChineseLunisolar, 2026));
-            Equal("（庚申，公元前 1）", EventDateFields.YearSuffix(CalendarTypes.ChineseLunisolar, 0));
+            Equal("（庚申，公元前 1，西汉元寿 2）", EventDateFields.YearSuffix(CalendarTypes.ChineseLunisolar, 0));
             Equal("（乙未，公元前 1046）", EventDateFields.YearSuffix(CalendarTypes.ChineseLunisolar, -1045));
             Equal("", EventDateFields.YearSuffix(CalendarTypes.Gregorian, 2026));
-            Equal("（公元前 1）", EventDateFields.YearSuffix(CalendarTypes.Gregorian, 0));
+            Equal("（公元前 1，西汉元寿 2）", EventDateFields.YearSuffix(CalendarTypes.Gregorian, 0));
             var cycle = Enumerable.Range(1984, 60).Select(year =>
                 EventDateFields.YearSuffix(CalendarTypes.ChineseLunisolar, year)).ToArray();
             if (cycle.Distinct().Count() != 60) throw new InvalidOperationException("Incomplete sexagenary cycle.");
@@ -388,7 +543,7 @@ internal static class CalendarFormatChecks
                 var fields = EventDateFields.FromDate(new MyDateTime(2026, 2, day), CalendarTypes.ChineseLunisolar);
                 Equal(name, EventDateFields.YearSuffix(CalendarTypes.ChineseLunisolar, fields.Year));
             }
-            foreach (var (id, name) in new[] { ("ja", "（丙午）"), ("ko", " (병오)"), ("", " (Bing-Wu)") })
+            foreach (var (id, name) in new[] { ("ja", "（丙午、令和 8）"), ("ko", " (병오)"), ("", " (Bing-Wu)") })
             {
                 DaysCounter2.Lang.Resources.Culture = CultureInfo.GetCultureInfo(id);
                 Equal(name, EventDateFields.YearSuffix(CalendarTypes.ChineseLunisolar, 2026));
