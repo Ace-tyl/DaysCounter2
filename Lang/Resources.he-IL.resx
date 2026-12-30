@@ -733,6 +733,15 @@
   <data name="calendar_months_ethiopian_short" xml:space="preserve">
     <value>מסק׳|טקמ׳|הדר|תהס׳|טר|יכת׳|מגב׳|מיא׳|גנב׳|סאנ׳|המל׳|נהס׳|פגו׳</value>
   </data>
+  <data name="calendar_heavenly_stems" xml:space="preserve">
+    <value>ג׳יה|יי|בינג|דינג|וו|ג׳י|גנג|שין|רן|גווי</value>
+  </data>
+  <data name="calendar_earthly_branches" xml:space="preserve">
+    <value>דזה|צ׳ואו|יין|מאו|צ׳ן|סה|וו|ויי|שן|יו|שו|האי</value>
+  </data>
+  <data name="calendar_cycle_pattern" xml:space="preserve">
+    <value>{0}-{1}</value>
+  </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>חולדה|שור|טיגריס|ארנב|דרקון|נחש|סוס|עז|קוף|תרנגול|כלב|חזיר</value>
   </data>

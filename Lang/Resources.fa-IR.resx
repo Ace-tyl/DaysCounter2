@@ -733,6 +733,15 @@
   <data name="calendar_months_ethiopian_short" xml:space="preserve">
     <value>مسک|تکی|هید|طه‌س|تر|یکو|مگا|میا|گین|سنه|حمل|نحس|پاگ</value>
   </data>
+  <data name="calendar_heavenly_stems" xml:space="preserve">
+    <value>جیا|یی|بینگ|دینگ|وو|جی|گنگ|شین|رن|گوی</value>
+  </data>
+  <data name="calendar_earthly_branches" xml:space="preserve">
+    <value>زی|چو|یین|مائو|چن|سی|وو|وی|شن|یو|شو|های</value>
+  </data>
+  <data name="calendar_cycle_pattern" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>موش|گاو|ببر|خرگوش|اژدها|مار|اسب|گوسفند|میمون|خروس|سگ|خوک</value>
   </data>

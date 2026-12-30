@@ -266,15 +266,20 @@ namespace DaysCounter2
         {
             YearText.Text = Lang.Resources.editor_date_year;
             MonthText.Text = Lang.Resources.editor_date_month;
-            if (YearValue.Value is not decimal year)
+            DayText.Text = Lang.Resources.editor_date_day;
+            if (!TryReadValue(YearValue, out int year))
             {
                 return;
             }
 
-            YearText.Text += EventDateFields.YearSuffix(editedCalendar, (int)year);
+            YearText.Text += EventDateFields.YearSuffix(editedCalendar, year);
             if (TryReadValue(MonthValue, out int month))
             {
-                MonthText.Text += EventDateFields.MonthSuffix(editedCalendar, (int)year, month);
+                MonthText.Text += EventDateFields.MonthSuffix(editedCalendar, year, month);
+                if (TryReadValue(DayValue, out int day))
+                {
+                    DayText.Text += EventDateFields.DaySuffix(editedCalendar, year, month, day);
+                }
             }
         }
 

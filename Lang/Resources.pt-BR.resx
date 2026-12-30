@@ -733,6 +733,15 @@ Esta ação não pode ser desfeita.</value>
   <data name="calendar_months_ethiopian_short" xml:space="preserve">
     <value>Mes|Tek|Hed|Tah|Ter|Yek|Meg|Mia|Gen|Sen|Ham|Neh|Pag</value>
   </data>
+  <data name="calendar_heavenly_stems" xml:space="preserve">
+    <value>Jia|Yi|Bing|Ding|Wu|Ji|Geng|Xin|Ren|Gui</value>
+  </data>
+  <data name="calendar_earthly_branches" xml:space="preserve">
+    <value>Zi|Chou|Yin|Mao|Chen|Si|Wu|Wei|Shen|You|Xu|Hai</value>
+  </data>
+  <data name="calendar_cycle_pattern" xml:space="preserve">
+    <value>{0}-{1}</value>
+  </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>rato|boi|tigre|coelho|dragão|cobra|cavalo|cabra|macaco|galo|cão|porco</value>
   </data>

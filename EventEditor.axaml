@@ -22,7 +22,7 @@
       <Grid DockPanel.Dock="Top" MinHeight="75" RowDefinitions="*,40" ColumnDefinitions="175,*,*,*,220" ColumnSpacing="10" RowSpacing="10">
           <TextBlock Grid.Row="0" Grid.Column="1" VerticalAlignment="Bottom" TextWrapping="Wrap" x:Name="YearText" Text="{x:Static lang:Resources.editor_date_year}"></TextBlock>
           <TextBlock Grid.Row="0" Grid.Column="2" VerticalAlignment="Bottom" TextWrapping="Wrap" x:Name="MonthText" Text="{x:Static lang:Resources.editor_date_month}"></TextBlock>
-          <TextBlock Grid.Row="0" Grid.Column="3" VerticalAlignment="Bottom" TextWrapping="Wrap" Text="{x:Static lang:Resources.editor_date_day}"></TextBlock>
+          <TextBlock Grid.Row="0" Grid.Column="3" VerticalAlignment="Bottom" TextWrapping="Wrap" x:Name="DayText" Text="{x:Static lang:Resources.editor_date_day}"></TextBlock>
           <TextBlock Grid.Row="0" Grid.Column="4" VerticalAlignment="Bottom" TextWrapping="Wrap" Text="{x:Static lang:Resources.editor_calendar}"></TextBlock>
           <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" FontSize="18" Text="{x:Static lang:Resources.editor_date}"></TextBlock>
           <NumericUpDown Grid.Row="1" Grid.Column="1" Minimum="-4712" Maximum="9999" FormatString="0" FontSize="18" VerticalContentAlignment="Center" x:Name="YearValue" ValueChanged="DateValue_ValueChanged"></NumericUpDown>

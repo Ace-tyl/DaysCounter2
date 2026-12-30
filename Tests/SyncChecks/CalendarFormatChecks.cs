@@ -47,9 +47,24 @@ internal static class CalendarFormatChecks
         Equal("2023年（癸卯）闰二月", zh.Format(new DateTime(2023, 3, 22), "Y"));
         Equal("閏二月初一", new LunisolarDateTime(2023, 0, 1).ToString("MMMMDD", CultureInfo.GetCultureInfo("zh-TW")));
         Equal("丙午馬", date.ToString("CCCC", CultureInfo.GetCultureInfo("zh-HK")));
+        Equal("丙午馬", date.ToString("CCCC", CultureInfo.GetCultureInfo("zh-Hant")));
+        Equal("丙午马", date.ToString("CCCC", CultureInfo.GetCultureInfo("zh-SG")));
+        Equal("Bính Ngọ", date.ToString("CCC", CultureInfo.GetCultureInfo("vi")));
         Equal("丙午馬 正月初一", date.ToString("CCCC MMMDD", CultureInfo.GetCultureInfo("ja")));
         Equal("병오 말 정월 초하루", date.ToString("CCCC MMM DD", CultureInfo.GetCultureInfo("ko")));
         Equal("Bing Wu Bing-Wu Bing-Wu Horse", date.ToString(pattern, English));
+        foreach (var (id, fields) in new (string, string)[]
+        {
+            ("vi-VN", "Bính Ngọ Bính Ngọ Bính Ngọ Ngựa"),
+            ("th-TH", "ปิ่ง อู่ ปิ่งอู่ ปิ่งอู่ ม้า"),
+            ("ru", "Бин У Бин-у Бин-у лошадь"),
+            ("uk-UA", "Бін У Бін-у Бін-у Кінь")
+        })
+        {
+            var ui = CultureInfo.GetCultureInfo(id);
+            Equal(fields, date.ToString(pattern, ui));
+            Equal(fields, DateTimeFormatPreview.Format(start, ui, kind, pattern)!);
+        }
 
         string[] days = ("初一 初二 初三 初四 初五 初六 初七 初八 初九 初十 十一 十二 十三 十四 十五 " +
             "十六 十七 十八 十九 二十 廿一 廿二 廿三 廿四 廿五 廿六 廿七 廿八 廿九 三十").Split(' ');
@@ -65,6 +80,11 @@ internal static class CalendarFormatChecks
         {
             var ui = CultureInfo.GetCultureInfo(item.id);
             var formatter = CalendarDateFormatter.For(ui, kind);
+            var pairs = Enumerable.Range(1984, 60).Select(y => LunisolarNames.Year(y, 3, ui)).ToArray();
+            if (pairs.Distinct().Count() != 60)
+                throw new InvalidOperationException($"Incomplete sexagenary cycle for {item.id}.");
+            for (int i = 0; i < pairs.Length; i++)
+                Equal(pairs[i], LunisolarNames.Year(1984 + i - 60 * 40, 3, ui));
             Equal(date.ToString("F", ui), formatter.Format(start, "F"));
             if (ui.TwoLetterISOLanguageName is not ("zh" or "ja" or "ko"))
             {
@@ -272,6 +292,43 @@ internal static class CalendarFormatChecks
         Console.WriteLine("PASS localized g and gg, single-letter standard g, escaped fields and year-zero boundaries");
     }
 
+    private static void CheckEditorWeekdays()
+    {
+        var previous = DaysCounter2.Lang.Resources.Culture;
+        try
+        {
+            foreach (var language in LanguageManager.languages)
+            {
+                var ui = CultureInfo.GetCultureInfo(language.id);
+                DaysCounter2.Lang.Resources.Culture = ui;
+                foreach (var (year, month, day, expected) in new[]
+                {
+                    (-4712, 1, 1, DayOfWeek.Monday),
+                    (1582, 10, 4, DayOfWeek.Thursday),
+                    (1582, 10, 15, DayOfWeek.Friday),
+                    (2023, 3, 22, DayOfWeek.Wednesday), // First day of the Chinese leap month.
+                    (2024, 2, 29, DayOfWeek.Thursday),
+                    (2026, 2, 17, DayOfWeek.Tuesday),
+                    (9999, 12, 31, DayOfWeek.Friday)
+                })
+                {
+                    string name = ui.DateTimeFormat.GetDayName(expected);
+                    string suffix = ui.TwoLetterISOLanguageName is "zh" or "ja" ? $"（{name}）" : $" ({name})";
+                    var date = new MyDateTime(year, month, day, timeZoneDelta: 840);
+                    foreach (var kind in Enum.GetValues<CalendarTypes>())
+                    {
+                        var fields = EventDateFields.FromDate(date, kind);
+                        Equal(suffix, EventDateFields.DaySuffix(kind, fields.Year, fields.Month, fields.Day));
+                    }
+                }
+            }
+            Equal("", EventDateFields.DaySuffix(CalendarTypes.Gregorian, 1582, 10, 10));
+            Equal("", EventDateFields.DaySuffix(CalendarTypes.Gregorian, 2025, 2, 29));
+        }
+        finally { DaysCounter2.Lang.Resources.Culture = previous; }
+        Console.WriteLine("PASS localized editor weekdays across calendars, leap months, reform gap and endpoints");
+    }
+
     private static void CheckHistoricalEditorYears()
     {
         const CalendarTypes solar = CalendarTypes.Gregorian, lunar = CalendarTypes.ChineseLunisolar;
@@ -290,6 +347,20 @@ internal static class CalendarFormatChecks
                 if (language.id == "ko")
                 {
                     CheckKoreanEditorYears();
+                    continue;
+                }
+                if (language.id == "th-TH")
+                {
+                    Equal(" (ก่อน ค.ศ. 544)", EventDateFields.YearSuffix(solar, -543));
+                    Equal(" (ก่อน ค.ศ. 543, พ.ศ. 1)", EventDateFields.YearSuffix(solar, -542));
+                    Equal(" (ก่อน ค.ศ. 1, พ.ศ. 543)", EventDateFields.YearSuffix(solar, 0));
+                    Equal(" (พ.ศ. 544)", EventDateFields.YearSuffix(solar, 1));
+                    Equal(" (พ.ศ. 2569)", EventDateFields.YearSuffix(solar, 2026));
+                    Equal(" (พ.ศ. 10542)", EventDateFields.YearSuffix(solar, 9999));
+                    Equal(" (ปิ่งอู่)", EventDateFields.YearSuffix(lunar, 2026));
+                    foreach (var kind in Enum.GetValues<CalendarTypes>())
+                        if (kind != solar && EventDateFields.YearSuffix(kind, 2026).Contains("พ.ศ."))
+                            throw new InvalidOperationException($"Thai era leaked into {kind}.");
                     continue;
                 }
                 if (culture.TwoLetterISOLanguageName != "zh")
@@ -488,6 +559,7 @@ internal static class CalendarFormatChecks
         CheckMonthNames();
         CheckEras();
         CheckHistoricalEditorYears();
+        CheckEditorWeekdays();
         CheckFormatGuide();
         int[] ids = [0, 4, 1, 2, 3, 5, 6];
         for (int i = 0; i < ids.Length; i++)
@@ -543,7 +615,8 @@ internal static class CalendarFormatChecks
                 var fields = EventDateFields.FromDate(new MyDateTime(2026, 2, day), CalendarTypes.ChineseLunisolar);
                 Equal(name, EventDateFields.YearSuffix(CalendarTypes.ChineseLunisolar, fields.Year));
             }
-            foreach (var (id, name) in new[] { ("ja", "（丙午、令和 8）"), ("ko", " (병오)"), ("", " (Bing-Wu)") })
+            foreach (var (id, name) in new[] { ("ja", "（丙午、令和 8）"), ("ko", " (병오)"),
+                ("vi-VN", " (Bính Ngọ)"), ("ru", " (Бин-у)"), ("", " (Bing-Wu)") })
             {
                 DaysCounter2.Lang.Resources.Culture = CultureInfo.GetCultureInfo(id);
                 Equal(name, EventDateFields.YearSuffix(CalendarTypes.ChineseLunisolar, 2026));

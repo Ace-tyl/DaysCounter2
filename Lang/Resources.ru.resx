@@ -733,6 +733,15 @@
   <data name="calendar_months_ethiopian_short" xml:space="preserve">
     <value>мес.|тек.|хед.|тах.|тер|якат.|маг.|миа.|ген.|сэн.|хам.|нах.|эпаг.</value>
   </data>
+  <data name="calendar_heavenly_stems" xml:space="preserve">
+    <value>Цзя|И|Бин|Дин|У|Цзи|Гэн|Синь|Жэнь|Гуй</value>
+  </data>
+  <data name="calendar_earthly_branches" xml:space="preserve">
+    <value>Цзы|Чоу|Инь|Мао|Чэнь|Сы|У|Вэй|Шэнь|Ю|Сюй|Хай</value>
+  </data>
+  <data name="calendar_cycle_pattern" xml:space="preserve">
+    <value>{0}-{1}</value>
+  </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>крыса|бык|тигр|кролик|дракон|змея|лошадь|коза|обезьяна|петух|собака|свинья</value>
   </data>

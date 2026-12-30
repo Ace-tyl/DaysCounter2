@@ -1,0 +1,1161 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+
+    Version 2.0
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
+    associated with the data types.
+
+    Example:
+
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+
+    There are any number of "resheader" rows that contain simple
+    name/value pairs.
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
+    mimetype set.
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
+    extensible. For a given mimetype the value must be set accordingly:
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
+    read any of the formats listed below.
+
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ui_currentTime" xml:space="preserve">
+    <value>የአሁኑ ሰዓት፦ </value>
+  </data>
+  <data name="ui_delete" xml:space="preserve">
+    <value>ሰርዝ</value>
+  </data>
+  <data name="ui_edit" xml:space="preserve">
+    <value>አርትዕ</value>
+  </data>
+  <data name="editor_date" xml:space="preserve">
+    <value>የክስተቱ ቀን፦</value>
+  </data>
+  <data name="editor_date_day" xml:space="preserve">
+    <value>ቀን</value>
+  </data>
+  <data name="editor_date_month" xml:space="preserve">
+    <value>ወር</value>
+  </data>
+  <data name="editor_date_year" xml:space="preserve">
+    <value>ዓመት</value>
+  </data>
+  <data name="editor_name" xml:space="preserve">
+    <value>የክስተቱ ስም፦</value>
+  </data>
+  <data name="editor_title" xml:space="preserve">
+    <value>ክስተት አርትዕ</value>
+  </data>
+  <data name="ui_new" xml:space="preserve">
+    <value>አዲስ</value>
+  </data>
+  <data name="ui_settings" xml:space="preserve">
+    <value>ቅንብሮች</value>
+  </data>
+  <data name="ui_timerAgo" xml:space="preserve">
+    <value>ከ{0} ቀን {1} ሰዓ {2} ደቂ {3} ሰከ በፊት</value>
+  </data>
+  <data name="ui_timerLater" xml:space="preserve">
+    <value>ከ{0} ቀን {1} ሰዓ {2} ደቂ {3} ሰከ በኋላ</value>
+  </data>
+  <data name="ui_version" xml:space="preserve">
+    <value>ስሪት</value>
+  </data>
+  <data name="editor_year_bc" xml:space="preserve">
+    <value> ({0:.} ዓ.ዓ.)</value>
+  </data>
+  <data name="editor_time" xml:space="preserve">
+    <value>የክስተቱ ሰዓት፦</value>
+  </data>
+  <data name="editor_time_hour" xml:space="preserve">
+    <value>ሰዓት</value>
+  </data>
+  <data name="editor_time_minute" xml:space="preserve">
+    <value>ደቂቃ</value>
+  </data>
+  <data name="editor_time_second" xml:space="preserve">
+    <value>ሰከንድ</value>
+  </data>
+  <data name="editor_time_timeZone" xml:space="preserve">
+    <value>የሰዓት ሰቅ</value>
+  </data>
+  <data name="editor_loop" xml:space="preserve">
+    <value>ድገም</value>
+  </data>
+  <data name="editor_loop_warn" xml:space="preserve">
+    <value>ክስተቱ መደጋገም የሚጀምረው የተወሰነው ጊዜ ካለፈ በኋላ ብቻ ነው።</value>
+  </data>
+  <data name="editor_loop_second" xml:space="preserve">
+    <value>ሰከንድ</value>
+  </data>
+  <data name="editor_loop_minute" xml:space="preserve">
+    <value>ደቂቃ</value>
+  </data>
+  <data name="editor_loop_hour" xml:space="preserve">
+    <value>ሰዓት</value>
+  </data>
+  <data name="editor_loop_day" xml:space="preserve">
+    <value>ቀን</value>
+  </data>
+  <data name="editor_loop_month" xml:space="preserve">
+    <value>ወር</value>
+  </data>
+  <data name="editor_loop_year" xml:space="preserve">
+    <value>ዓመት</value>
+  </data>
+  <data name="editor_save" xml:space="preserve">
+    <value>አስቀምጥ</value>
+  </data>
+  <data name="ui_delete_warn" xml:space="preserve">
+    <value>ይህን ክስተት መሰረዝ ይፈልጋሉ?
+ከተሰረዘ በኋላ ወደነበረበት መመለስ አይቻልም።</value>
+  </data>
+  <data name="timeZone_neg1200" xml:space="preserve">
+    <value>በምድር ላይ በማንኛውም ቦታ (AoE)፤
+ቤከር ደሴት፣ ሃውላንድ ደሴት</value>
+  </data>
+  <data name="timeZone_neg1100" xml:space="preserve">
+    <value>የአሜሪካ ሳሞአ፣ ጃርቪስ ደሴት፣ ኪንግማን ሪፍ፣ ሚድዌይ አቶል፣ ኒዌ፣ ፓልሚራ አቶል</value>
+  </data>
+  <data name="timeZone_neg1040" xml:space="preserve">
+    <value>የቀድሞ የሰዓት ሰቅ፦ ኪሪባቲ (ኪሪቲማቲ)</value>
+  </data>
+  <data name="timeZone_neg1030" xml:space="preserve">
+    <value>የቀድሞ የሰዓት ሰቅ፦ ኩክ ደሴቶች</value>
+  </data>
+  <data name="timeZone_neg1000" xml:space="preserve">
+    <value>ኩክ ደሴቶች፣ የፈረንሳይ ፖሊኔዢያ (አብዛኛው ክፍል)፣ ጆንስተን አቶል፣ ዩናይትድ ስቴትስ (ሃዋይ)፤
+መደበኛ ሰዓት፦ ዩናይትድ ስቴትስ (የአንድሪያኖፍ ደሴቶች፣ የአራቱ ተራሮች ደሴቶች፣ የኒር ደሴቶች፣ የራት ደሴቶች)</value>
+  </data>
+  <data name="timeZone_neg0930" xml:space="preserve">
+    <value>የፈረንሳይ ፖሊኔዢያ (የማርኬሳስ ደሴቶች)</value>
+  </data>
+  <data name="timeZone_neg0900" xml:space="preserve">
+    <value>የፈረንሳይ ፖሊኔዢያ (የጋምቢየር ደሴቶች)፤
+መደበኛ ሰዓት፦ ዩናይትድ ስቴትስ (አላስካ (አብዛኛው ክፍል))፤
+የቀን ብርሃን ቁጠባ ሰዓት፦ ዩናይትድ ስቴትስ (የአንድሪያኖፍ ደሴቶች፣ የአራቱ ተራሮች ደሴቶች፣ የኒር ደሴቶች፣ የራት ደሴቶች)</value>
+  </data>
+  <data name="timeZone_neg0830" xml:space="preserve">
+    <value>የቀድሞ የሰዓት ሰቅ፦ ፒትካኢርን ደሴቶች</value>
+  </data>
+  <data name="timeZone_neg0800" xml:space="preserve">
+    <value>ክሊፐርቶን ደሴት፣ ፒትካኢርን ደሴቶች፤
+መደበኛ ሰዓት፦ ሜክሲኮ (ባሃ ካሊፎርኒያ)፣ ዩናይትድ ስቴትስ (ካሊፎርኒያ፣ አይዳሆ (ሰሜን)፣ ኔቫዳ (አብዛኛው ክፍል)፣ ኦሬጎን (አብዛኛው ክፍል)፣ ዋሽንግተን)፤
+የቀን ብርሃን ቁጠባ ሰዓት፦ ዩናይትድ ስቴትስ (አላስካ (አብዛኛው ክፍል))</value>
+  </data>
+  <data name="timeZone_neg0700" xml:space="preserve">
+    <value>ካናዳ (ብሪቲሽ ኮሎምቢያ (አብዛኛው ክፍል)፣ ዩኮን)፣ ሜክሲኮ (ባሃ ካሊፎርኒያ ሱር፣ ናያሪት (አብዛኛው ክፍል)፣ ሲናሎዋ፣ ሶኖራ)፣ ዩናይትድ ስቴትስ (አሪዞና (አብዛኛው ክፍል))፤
+መደበኛ ሰዓት፦ ካናዳ (ኑናቩት (ምዕራብ))፣ ሜክሲኮ (ቺዋዋ (ሰሜን ምዕራብ ድንበር))፣ ዩናይትድ ስቴትስ (አሪዞና (ናቫሆ ኔሽን)፣ ኮሎራዶ፣ አይዳሆ (አብዛኛው ክፍል)፣ ካንሳስ (ምዕራብ)፣ ሞንታና፣ ነብራስካ (ምዕራብ)፣ ኒው ሜክሲኮ፣ ኔቫዳ (ሰሜን ምሥራቅ ድንበር)፣ ሰሜን ዳኮታ (ደቡብ ምዕራብ)፣ ኦሬጎን (ምሥራቅ)፣ ደቡብ ዳኮታ (ምዕራብ)፣ ቴክሳስ (ምዕራብ)፣ ዩታ፣ ዋዮሚንግ)፤
+የቀን ብርሃን ቁጠባ ሰዓት፦ ሜክሲኮ (ባሃ ካሊፎርኒያ)፣ ዩናይትድ ስቴትስ (ካሊፎርኒያ፣ አይዳሆ (ሰሜን)፣ ኔቫዳ (አብዛኛው ክፍል)፣ ኦሬጎን (አብዛኛው ክፍል)፣ ዋሽንግተን)</value>
+  </data>
+  <data name="timeZone_neg0600" xml:space="preserve">
+    <value>በሊዝ፣ ካናዳ (አልበርታ፣ ብሪቲሽ ኮሎምቢያ (አንዳንድ የደቡብ ምሥራቅ ክፍሎች)፣ ሰሜን ምዕራብ ግዛቶች፣ ሳስካችዋን)፣ ኮስታሪካ፣ ኢኳዶር (ጋላፓጎስ)፣ ኤል ሳልቫዶር፣ ጉዋቲማላ፣ ሆንዱራስ፣ ሜክሲኮ (አብዛኛው ክፍል)፣ ኒካራጓ፤
+መደበኛ ሰዓት፦ ካናዳ (ኑናቩት (መካከለኛው ክፍል))፣ ቺሊ (ኢስተር ደሴት)፣ ሜክሲኮ (ሰሜን ምሥራቅ ድንበር)፣ ዩናይትድ ስቴትስ (አላባማ፣ አርካንሳስ፣ ፍሎሪዳ (ሰሜን ምዕራብ)፣ ኢሊኖይ፣ ኢንዲያና (ሰሜን ምዕራብ፣ ደቡብ ምዕራብ)፣ አዮዋ፣ ካንሳስ (አብዛኛው ክፍል)፣ ኬንታኪ (ምዕራብ)፣ ሉዊዚያና፣ ሚሺጋን (ሰሜን ምዕራብ ድንበር)፣ ሚኔሶታ፣ ሚሲሲፒ፣ ሚዙሪ፣ ነብራስካ (አብዛኛው ክፍል)፣ ሰሜን ዳኮታ (አብዛኛው ክፍል)፣ ኦክላሆማ፣ ደቡብ ዳኮታ (አብዛኛው ክፍል)፣ ቴነሲ (አብዛኛው ክፍል)፣ ቴክሳስ (አብዛኛው ክፍል)፣ ዊስኮንሲን)፤
+የቀን ብርሃን ቁጠባ ሰዓት፦ ካናዳ (ኑናቩት (ምዕራብ))፣ ሜክሲኮ (ቺዋዋ (ሰሜን ምዕራብ ድንበር))፣ ዩናይትድ ስቴትስ (አሪዞና (ናቫሆ ኔሽን)፣ ኮሎራዶ፣ አይዳሆ (አብዛኛው ክፍል)፣ ካንሳስ (ምዕራብ)፣ ሞንታና፣ ነብራስካ (ምዕራብ)፣ ኒው ሜክሲኮ፣ ኔቫዳ (ሰሜን ምሥራቅ ድንበር)፣ ሰሜን ዳኮታ (ደቡብ ምዕራብ)፣ ኦሬጎን (ምሥራቅ)፣ ደቡብ ዳኮታ (ምዕራብ)፣ ቴክሳስ (ምዕራብ)፣ ዩታ፣ ዋዮሚንግ)</value>
+  </data>
+  <data name="timeZone_neg0500" xml:space="preserve">
+    <value>ብራዚል (አክሬ፣ አማዞናስ (ደቡብ ምዕራብ))፣ ካናዳ (ማኒቶባ፣ ኦንታሪዮ (ከ90° ምዕራብ ኬንትሮስ በስተ ምዕራብ)፣ ሳውዝሃምፕተን ደሴት)፣ ካይማን ደሴቶች፣ ኮሎምቢያ፣ ኢኳዶር (አብዛኛው ክፍል)፣ ጃማይካ፣ ሜክሲኮ (ኪንታና ሩ)፣ ናቫሳ ደሴት፣ ፓናማ፣ ፔሩ፤
+መደበኛ ሰዓት፦ ባሃማስ፣ ካናዳ (ኑናቩት (ምሥራቅ)፣ ኦንታሪዮ (አብዛኛው ክፍል)፣ ኩቤክ (አብዛኛው ክፍል))፣ ኩባ፣ ሀይቲ፣ ተርክስና ኬይኮስ ደሴቶች፣ ዩናይትድ ስቴትስ (ኮነቲከት፣ ዴላዌር፣ የኮሎምቢያ ዲስትሪክት፣ ፍሎሪዳ (አብዛኛው ክፍል)፣ ጆርጂያ፣ ኢንዲያና (አብዛኛው ክፍል)፣ ኬንታኪ (ምሥራቅ)፣ ሜይን፣ ሜሪላንድ፣ ማሳቹሴትስ፣ ሚሺጋን (አብዛኛው ክፍል)፣ ኒው ሃምፕሻየር፣ ኒው ጀርሲ፣ ኒው ዮርክ፣ ሰሜን ካሮላይና፣ ኦሃዮ፣ ፔንስልቬንያ፣ ሮድ አይላንድ፣ ደቡብ ካሮላይና፣ ቴነሲ (ምሥራቅ)፣ ቨርሞንት፣ ቨርጂኒያ፣ ዌስት ቨርጂኒያ)፤
+የቀን ብርሃን ቁጠባ ሰዓት፦ ካናዳ (ኑናቩት (መካከለኛው ክፍል))፣ ቺሊ (ኢስተር ደሴት)፣ ሜክሲኮ (ሰሜን ምሥራቅ ድንበር)፣ ዩናይትድ ስቴትስ (አላባማ፣ አርካንሳስ፣ ፍሎሪዳ (ሰሜን ምዕራብ)፣ ኢሊኖይ፣ ኢንዲያና (ሰሜን ምዕራብ፣ ደቡብ ምዕራብ)፣ አዮዋ፣ ካንሳስ (አብዛኛው ክፍል)፣ ኬንታኪ (ምዕራብ)፣ ሉዊዚያና፣ ሚሺጋን (ሰሜን ምዕራብ ድንበር)፣ ሚኔሶታ፣ ሚሲሲፒ፣ ሚዙሪ፣ ነብራስካ (አብዛኛው ክፍል)፣ ሰሜን ዳኮታ (አብዛኛው ክፍል)፣ ኦክላሆማ፣ ደቡብ ዳኮታ (አብዛኛው ክፍል)፣ ቴነሲ (አብዛኛው ክፍል)፣ ቴክሳስ (አብዛኛው ክፍል)፣ ዊስኮንሲን)</value>
+  </data>
+  <data name="timeZone_neg0430" xml:space="preserve">
+    <value>የቀድሞ የሰዓት ሰቅ፦ ዶመኒካን ሪፑብሊክ፣ ቬንዙዌላ</value>
+  </data>
+  <data name="timeZone_neg0400" xml:space="preserve">
+    <value>አንጉይላ፣ አንቲጓ እና ባርቡዳ፣ አሩባ፣ ባርቤዶስ፣ ቦሊቪያ፣ ብራዚል (አማዞናስ (አብዛኛው ክፍል)፣ ማቶ ግሮሶ፣ ማቶ ግሮሶ ዶ ሱል፣ ሮንዶኒያ፣ ሮራይማ)፣ የእንግሊዝ ቨርጂን ደሴቶች፣ ካናዳ (ኩቤክ (ምሥራቅ))፣ የካሪቢያን ኔዘርላንድስ፣ ኩራሳዎ፣ ዶሚኒካ፣ ዶመኒካን ሪፑብሊክ፣ ግሬናዳ፣ ጉዋደሉፕ፣ ጉያና፣ ማርቲኒክ፣ ሞንትሴራት፣ ፑዌርቶ ሪኮ፣ ሴንት ባርቴሌሚ፣ ሴንት ኪትስና ኔቪስ፣ ሴንት ሉሲያ፣ ሴንት ማርቲን፣ ሴንት ቪንሰንትና ግሬናዲንስ፣ ሲንት ማርተን፣ ትሪኒዳድና ቶቤጎ፣ የአሜሪካ ቨርጂን ደሴቶች፣ ቬንዙዌላ፤
+መደበኛ ሰዓት፦ ቤርሙዳ፣ ካናዳ (ላብራዶር (አብዛኛው ክፍል)፣ ኒው ብራንዝዊክ፣ ኖቫ ስኮሺያ፣ ፕሪንስ ኤድዋርድ ደሴት)፣ ቺሊ (አብዛኛው ክፍል)፣ ግሪንላንድ (የፒቱፊክ የጠፈር ጣቢያ)፤
+የቀን ብርሃን ቁጠባ ሰዓት፦ ባሃማስ፣ ካናዳ (ኑናቩት (ምሥራቅ)፣ ኦንታሪዮ (አብዛኛው ክፍል)፣ ኩቤክ (አብዛኛው ክፍል))፣ ኩባ፣ ሀይቲ፣ ተርክስና ኬይኮስ ደሴቶች፣ ዩናይትድ ስቴትስ (ኮነቲከት፣ ዴላዌር፣ የኮሎምቢያ ዲስትሪክት፣ ፍሎሪዳ (አብዛኛው ክፍል)፣ ጆርጂያ፣ ኢንዲያና (አብዛኛው ክፍል)፣ ኬንታኪ (ምሥራቅ)፣ ሜይን፣ ሜሪላንድ፣ ማሳቹሴትስ፣ ሚሺጋን (አብዛኛው ክፍል)፣ ኒው ሃምፕሻየር፣ ኒው ጀርሲ፣ ኒው ዮርክ፣ ሰሜን ካሮላይና፣ ኦሃዮ፣ ፔንስልቬንያ፣ ሮድ አይላንድ፣ ደቡብ ካሮላይና፣ ቴነሲ (ምሥራቅ)፣ ቨርሞንት፣ ቨርጂኒያ፣ ዌስት ቨርጂኒያ)</value>
+  </data>
+  <data name="timeZone_neg0345" xml:space="preserve">
+    <value>የቀድሞ የሰዓት ሰቅ፦ ጉያና</value>
+  </data>
+  <data name="timeZone_neg0330" xml:space="preserve">
+    <value>መደበኛ ሰዓት፦ ካናዳ (ኒውፋውንድላንድ፣ ላብራዶር (ደቡብ ምሥራቅ))</value>
+  </data>
+  <data name="timeZone_neg0300" xml:space="preserve">
+    <value>አርጀንቲና፣ ብራዚል (አብዛኛው ክፍል)፣ ቺሊ (አይሴን፣ ማጋያኔስ)፣ የፎክላንድ ደሴቶች፣ የፈረንሳይ ጉዊአና፣ ፓራጓይ፣ ሱሪናም፣ ኡራጓይ፤
+መደበኛ ሰዓት፦ ሴንት ፒየርና ሚኬሎን፤
+የቀን ብርሃን ቁጠባ ሰዓት፦ ቤርሙዳ፣ ካናዳ (ላብራዶር (አብዛኛው ክፍል)፣ ኒው ብራንዝዊክ፣ ኖቫ ስኮሺያ፣ ፕሪንስ ኤድዋርድ ደሴት)፣ ቺሊ (አብዛኛው ክፍል)፣ ግሪንላንድ (የፒቱፊክ የጠፈር ጣቢያ)</value>
+  </data>
+  <data name="timeZone_neg0230" xml:space="preserve">
+    <value>የቀን ብርሃን ቁጠባ ሰዓት፦ ካናዳ (ኒውፋውንድላንድ፣ ላብራዶር (ደቡብ ምሥራቅ))</value>
+  </data>
+  <data name="timeZone_neg0200" xml:space="preserve">
+    <value>ብራዚል (ፈርናንዶ ጂ ኖሮንያ)፣ ደቡብ ጆርጂያና ደቡብ ሳንድዊች ደሴቶች፤
+መደበኛ ሰዓት፦ ግሪንላንድ (አብዛኛው ክፍል)፤
+የቀን ብርሃን ቁጠባ ሰዓት፦ ሴንት ፒየርና ሚኬሎን</value>
+  </data>
+  <data name="timeZone_neg0130" xml:space="preserve">
+    <value>የቀድሞ የሰዓት ሰቅ፦ ካናዳ (ኒውፋውንድላንድ)፣ ኡራጓይ</value>
+  </data>
+  <data name="timeZone_neg0100" xml:space="preserve">
+    <value>ኬፕቨርዴ፤
+መደበኛ ሰዓት፦ ፖርቱጋል (አዞሬስ)፤
+የቀን ብርሃን ቁጠባ ሰዓት፦ ግሪንላንድ (አብዛኛው ክፍል)</value>
+  </data>
+  <data name="timeZone_pos0000" xml:space="preserve">
+    <value>ቡርኪና ፋሶ፣ ጋምቢያ፣ ጋና፣ ግሪንላንድ (የብሔራዊ ፓርኩ ምሥራቃዊ ዳርቻ)፣ ጊኒ፣ ጊኒ-ቢሳው፣ አይስላንድ፣ ኮት ዲቯር፣ ላይቤሪያ፣ ማሊ፣ ሞሪቴኒያ፣ ሞሮኮ፣ ሴንት ሄሌና፣ አሰንሽንና ትሪስታን ዳ ኩንያ፣ ሴኔጋል፣ ሴራሊዮን፣ ሳኦ ቶሜና ፕሪንሲፔ፣ ቶጐ፣ ምዕራባዊ ሳህራ፤
+መደበኛ ሰዓት፦ የፋሮ ደሴቶች፣ ጉርነሲ፣ አየርላንድ፣ አይል ኦፍ ማን፣ ጀርዚ፣ ፖርቱጋል (አብዛኛው ክፍል)፣ ስፔን (የካናሪ ደሴቶች)፣ ዩናይትድ ኪንግደም፤
+የቀን ብርሃን ቁጠባ ሰዓት፦ ፖርቱጋል (አዞሬስ)</value>
+  </data>
+  <data name="timeZone_pos0048" xml:space="preserve">
+    <value>መደበኛ ሰዓት፦ የኤሌዎሬ መንግሥት</value>
+  </data>
+  <data name="timeZone_pos0100" xml:space="preserve">
+    <value>አልጄሪያ፣ አንጐላ፣ ቤኒን፣ ካሜሩን፣ ማዕከላዊ አፍሪካ ሪፑብሊክ፣ ቻድ፣ ኮንጎ፣ ዴሞክራቲክ ሪፐብሊክ ኮንጎ (ኤኳተር፣ ኪንሻሳ፣ ማዕከላዊ ኮንጎ፣ ኳንጎ፣ ኩዊሉ፣ ማይ ንዶምቤ፣ ሞንጋላ፣ ሰሜን ኡባንጊ፣ ደቡብ ኡባንጊ፣ ሹዋፓ)፣ ኢኳቶሪያል ጊኒ፣ ጋቦን፣ ኒጀር፣ ናይጄሪያ፣ ቱኒዚያ፤
+መደበኛ ሰዓት፦ አልባኒያ፣ አንዶራ፣ ኦስትሪያ፣ ቤልጄም፣ ቦስኒያና ሄርዞጎቪና፣ ክሮኤሽያ፣ ቼክ ሪፐብሊክ፣ ዴንማርክ፣ ፈረንሳይ (ዋናው ክፍል)፣ ጀርመን፣ ጂብራልተር፣ ሀንጋሪ፣ ጣሊያን፣ ሊችተንስታይን፣ ሉክሰምበርግ፣ ማልታ፣ ሞናኮ፣ ሞንተኔግሮ፣ ኔዘርላንድ (የአውሮፓ ክፍል)፣ ሰሜን መቄዶንያ፣ ኖርዌይ፣ ፖላንድ፣ ሳን ማሪኖ፣ ሰርብያ፣ ስሎቫኪያ፣ ስሎቬኒያ፣ ስፔን (አብዛኛው ክፍል)፣ ስዊድን፣ ስዊዘርላንድ፣ ቫቲካን ከተማ፤
+የቀን ብርሃን ቁጠባ ሰዓት፦ የፋሮ ደሴቶች፣ ጉርነሲ፣ አየርላንድ፣ አይል ኦፍ ማን፣ ጀርዚ፣ ፖርቱጋል (አብዛኛው ክፍል)፣ ስፔን (የካናሪ ደሴቶች)፣ ዩናይትድ ኪንግደም</value>
+  </data>
+  <data name="timeZone_pos0148" xml:space="preserve">
+    <value>የቀን ብርሃን ቁጠባ ሰዓት፦ የኤሌዎሬ መንግሥት</value>
+  </data>
+  <data name="timeZone_pos0200" xml:space="preserve">
+    <value>ቦትስዋና፣ ብሩንዲ፣ ዴሞክራቲክ ሪፐብሊክ ኮንጎ (አብዛኛው ክፍል)፣ ኤስዋቲኒ፣ ሌሶቶ፣ ሊቢያ፣ ማላዊ፣ ሞዛምቢክ፣ ናሚቢያ፣ ሩስያ (ካሊኒንግራድ)፣ ሩዋንዳ፣ ደቡብ አፍሪካ (አብዛኛው ክፍል)፣ ደቡብ ሱዳን፣ ሱዳን፣ ዛምቢያ፣ ዚምቧቤ፤
+መደበኛ ሰዓት፦ አክሮቲሪና ዴኬሊያ፣ ቡልጋሪያ፣ ሳይፕረስ፣ ግብጽ፣ ኤስቶኒያ፣ ፊንላንድ፣ ግሪክ፣ እስራኤል፣ ላትቪያ፣ ሊባኖስ፣ ሊቱዌኒያ፣ ሞልዶቫ፣ ፍልስጤም፣ ሮሜኒያ፣ ዩክሬን (አብዛኛው ክፍል)፤
+የቀን ብርሃን ቁጠባ ሰዓት፦ አልባኒያ፣ አንዶራ፣ ኦስትሪያ፣ ቤልጄም፣ ቦስኒያና ሄርዞጎቪና፣ ክሮኤሽያ፣ ቼክ ሪፐብሊክ፣ ዴንማርክ፣ ፈረንሳይ (ዋናው ክፍል)፣ ጀርመን፣ ጂብራልተር፣ ሀንጋሪ፣ ጣሊያን፣ ሊችተንስታይን፣ ሉክሰምበርግ፣ ማልታ፣ ሞናኮ፣ ሞንተኔግሮ፣ ኔዘርላንድ (የአውሮፓ ክፍል)፣ ሰሜን መቄዶንያ፣ ኖርዌይ፣ ፖላንድ፣ ሳን ማሪኖ፣ ሰርብያ፣ ስሎቫኪያ፣ ስሎቬኒያ፣ ስፔን (አብዛኛው ክፍል)፣ ስዊድን፣ ስዊዘርላንድ፣ ቫቲካን ከተማ</value>
+  </data>
+  <data name="timeZone_pos0300" xml:space="preserve">
+    <value>ባህሬን፣ ቤላሩስ፣ ኮሞሮስ፣ ጂቡቲ፣ ኤርትራ፣ ኢትዮጵያ፣ የፈረንሳይ ደቡባዊና አንታርክቲካ ግዛቶች (የተበታተኑ ደሴቶች)፣ ኢራቅ፣ ጆርዳን፣ ኬንያ፣ ኩዌት፣ ማዳጋስካር፣ ሜይኦቴ፣ ኳታር፣ ሩስያ (አብዛኛው የአውሮፓ ክፍል)፣ ሳውድአረቢያ፣ ሶማሊያ፣ ደቡብ አፍሪካ (የፕሪንስ ኤድዋርድ ደሴቶች)፣ ሶሪያ፣ ታንዛኒያ፣ ቱርክ፣ ዩጋንዳ፣ ዩክሬን (በወረራ ሥር ያሉ ግዛቶች)፣ የመን፤
+የቀን ብርሃን ቁጠባ ሰዓት፦ አክሮቲሪና ዴኬሊያ፣ ቡልጋሪያ፣ ሳይፕረስ፣ ግብጽ፣ ኤስቶኒያ፣ ፊንላንድ፣ ግሪክ፣ እስራኤል፣ ላትቪያ፣ ሊባኖስ፣ ሊቱዌኒያ፣ ሞልዶቫ፣ ፍልስጤም፣ ሮሜኒያ፣ ዩክሬን (አብዛኛው ክፍል)</value>
+  </data>
+  <data name="timeZone_pos0330" xml:space="preserve">
+    <value>ኢራን</value>
+  </data>
+  <data name="timeZone_pos0400" xml:space="preserve">
+    <value>አርሜኒያ፣ አዘርባጃን፣ የፈረንሳይ ደቡባዊና አንታርክቲካ ግዛቶች (የክሮዜ ደሴቶች)፣ ጆርጂያ፣ ሞሪሸስ፣ ኦማን፣ ሩስያ (አስትራካን፣ ሳማራ፣ ሳራቶቭ፣ ኡድሙርቲያ፣ ኡልያኖቭስክ)፣ ሪዩኒየን፣ ሲሼልስ፣ የተባበሩት ዓረብ ኤምሬትስ</value>
+  </data>
+  <data name="timeZone_pos0430" xml:space="preserve">
+    <value>አፍጋኒስታን</value>
+  </data>
+  <data name="timeZone_pos0500" xml:space="preserve">
+    <value>የፈረንሳይ ደቡባዊና አንታርክቲካ ግዛቶች (የኬርጌለን ደሴቶች፣ ሴንት ፖል ደሴት፣ አምስተርዳም ደሴት)፣ ሄርድ ደሴትና የማክዶናልድ ደሴቶች፣ ካዛኪስታን፣ ማልዲቭስ፣ ፓኪስታን፣ ሩስያ (ባሽኮርቶስታን፣ ቸልያቢንስክ፣ ካንቲ ማንሲ፣ ኩርጋን፣ ኦሬንቡርግ፣ ፔርም፣ ስቨርድሎቭስክ፣ ትዩሜን፣ ያማሊያ)፣ ታጃኪስታን፣ ቱርክሜኒስታን፣ ኡዝቤኪስታን</value>
+  </data>
+  <data name="timeZone_pos0530" xml:space="preserve">
+    <value>ህንድ፣ ሲሪላንካ</value>
+  </data>
+  <data name="timeZone_pos0545" xml:space="preserve">
+    <value>ኔፓል</value>
+  </data>
+  <data name="timeZone_pos0600" xml:space="preserve">
+    <value>ባንግላዲሽ፣ ቡህታን፣ የብሪታኒያ ህንድ ውቂያኖስ ግዛት፣ ኪርጊስታን፣ ሩስያ (ኦምስክ)</value>
+  </data>
+  <data name="timeZone_pos0630" xml:space="preserve">
+    <value>የኮኮስ ደሴቶች፣ ምያንማር</value>
+  </data>
+  <data name="timeZone_pos0700" xml:space="preserve">
+    <value>ካምቦዲያ፣ ክሪስማስ ደሴት፣ ኢንዶኔዢያ (ሱማትራ፣ ጃቫ፣ ምዕራብ ካሊማንታን፣ ማዕከላዊ ካሊማንታን)፣ ላኦስ፣ ሞንጎሊያ (ባያን ኡልጊ፣ ኮቭድ፣ ኡቭስ)፣ ሩስያ (አልታይ ክራይ፣ አልታይ ሪፐብሊክ፣ ኬሜሮቮ፣ ካካሲያ፣ ክራስኖያርስክ፣ ኖቮሲቢርስክ፣ ቶምስክ፣ ቱቫ)፣ ታይላንድ፣ ቬትናም</value>
+  </data>
+  <data name="timeZone_pos0730" xml:space="preserve">
+    <value>የቀድሞ የሰዓት ሰቅ፦ የማሌዢያ ባሕረ ገብ መሬት፣ ሲንጋፖር</value>
+  </data>
+  <data name="timeZone_pos0800" xml:space="preserve">
+    <value>አውስትራልያ (ምዕራብ አውስትራሊያ)፣ ብሩኒ፣ ቻይና፣ ኢንዶኔዢያ (ደቡብ ካሊማንታን፣ ምሥራቅ ካሊማንታን፣ ሰሜን ካሊማንታን፣ ሱላዌሲ፣ የትንሹ ሱንዳ ደሴቶች)፣ ማሌዢያ፣ ሞንጎሊያ (አብዛኛው ክፍል)፣ ፊሊፒንስ፣ ሩስያ (ቡርያቲያ፣ ኢርኩትስክ)፣ ሲንጋፖር</value>
+  </data>
+  <data name="timeZone_pos0830" xml:space="preserve">
+    <value>የቀድሞ የሰዓት ሰቅ፦ ሰሜን ኮሪያ</value>
+  </data>
+  <data name="timeZone_pos0845" xml:space="preserve">
+    <value>አውስትራልያ (ዩክላ)</value>
+  </data>
+  <data name="timeZone_pos0900" xml:space="preserve">
+    <value>ኢንዶኔዢያ (የማሉኩ ደሴቶች፣ ምዕራብ ኒው ጊኒ)፣ ጃፓን፣ ሰሜን ኮሪያ፣ ፓላው፣ ሩስያ (አሙር፣ ሳካ (አብዛኛው ክፍል)፣ ዛባይካልስኪ)፣ ደቡብ ኮሪያ፣ ቲሞር ሌስቴ</value>
+  </data>
+  <data name="timeZone_pos0930" xml:space="preserve">
+    <value>አውስትራልያ (ሰሜናዊ ግዛት)፤
+መደበኛ ሰዓት፦ አውስትራልያ (ደቡብ አውስትራሊያ፣ ያንኮዊና ካውንቲ)</value>
+  </data>
+  <data name="timeZone_pos0945" xml:space="preserve">
+    <value>የቀድሞ የሰዓት ሰቅ፦ አውስትራልያ (ዩክላ)</value>
+  </data>
+  <data name="timeZone_pos1000" xml:space="preserve">
+    <value>አውስትራልያ (ኩዊንስላንድ)፣ ጉዋም፣ ማይክሮኔዢያ (ቹክ፣ ያፕ)፣ የሰሜናዊ ማሪያና ደሴቶች፣ ፓፑዋ ኒው ጊኒ (አብዛኛው ክፍል)፣ ሩስያ (የአይሁድ ራስ ገዝ ክልል፣ ካባሮቭስክ፣ ፕሪሞርስኪ፣ ሳካ (ማዕከላዊ ምሥራቅ))፤
+መደበኛ ሰዓት፦ አውስትራልያ (የአውስትራሊያ ርዕሰ ከተማ ግዛት፣ የጀርቪስ ባሕረ ሰላጤ ግዛት፣ ኒው ሳውዝ ዌልስ (አብዛኛው ክፍል)፣ ታዝማኒያ፣ ቪክቶሪያ)</value>
+  </data>
+  <data name="timeZone_pos1030" xml:space="preserve">
+    <value>መደበኛ ሰዓት፦ አውስትራልያ (ሎርድ ሃው ደሴት)፤
+የቀን ብርሃን ቁጠባ ሰዓት፦ አውስትራልያ (ደቡብ አውስትራሊያ፣ ያንኮዊና ካውንቲ)</value>
+  </data>
+  <data name="timeZone_pos1100" xml:space="preserve">
+    <value>ማይክሮኔዢያ (ኮስራይ፣ ፖንፔይ)፣ ኒው ካሌዶኒያ፣ ፓፑዋ ኒው ጊኒ (ቡገንቪል)፣ ሩስያ (ማጋዳን፣ ሳካ (ምሥራቅ)፣ ሳካሊን)፣ ሰለሞን ደሴቶች፣ ቫኑአቱ፤
+መደበኛ ሰዓት፦ ኖርፎልክ ደሴት፤
+የቀን ብርሃን ቁጠባ ሰዓት፦ አውስትራልያ (የአውስትራሊያ ርዕሰ ከተማ ግዛት፣ የጀርቪስ ባሕረ ሰላጤ ግዛት፣ ሎርድ ሃው ደሴት፣ ኒው ሳውዝ ዌልስ (አብዛኛው ክፍል)፣ ታዝማኒያ፣ ቪክቶሪያ)</value>
+  </data>
+  <data name="timeZone_pos1130" xml:space="preserve">
+    <value>የቀድሞ የሰዓት ሰቅ፦ አውስትራልያ (ሎርድ ሃው ደሴት)፣ ናኡሩ፣ ኖርፎልክ ደሴት</value>
+  </data>
+  <data name="timeZone_pos1200" xml:space="preserve">
+    <value>ፊጂ፣ ኪሪባቲ (የጊልበርት ደሴቶች)፣ ማርሻል ደሴቶች፣ ናኡሩ፣ ሩስያ (ቹኮትካ፣ ካምቻትካ)፣ ቱቫሉ፣ ዌክ ደሴት፣ ዋሊስና ፉቱና፤
+መደበኛ ሰዓት፦ ኒው ዚላንድ (አብዛኛው ክፍል)፤
+የቀን ብርሃን ቁጠባ ሰዓት፦ ኖርፎልክ ደሴት</value>
+  </data>
+  <data name="timeZone_pos1230" xml:space="preserve">
+    <value>የቀድሞ የሰዓት ሰቅ፦ ኖርፎልክ ደሴት</value>
+  </data>
+  <data name="timeZone_pos1245" xml:space="preserve">
+    <value>መደበኛ ሰዓት፦ ኒው ዚላንድ (የቻተም ደሴቶች)</value>
+  </data>
+  <data name="timeZone_pos1300" xml:space="preserve">
+    <value>ኪሪባቲ (የፊኒክስ ደሴቶች)፣ ሳሞአ፣ ቶክላው፣ ቶንጋ፤
+የቀን ብርሃን ቁጠባ ሰዓት፦ ኒው ዚላንድ (አብዛኛው ክፍል)</value>
+  </data>
+  <data name="timeZone_pos1345" xml:space="preserve">
+    <value>የቀን ብርሃን ቁጠባ ሰዓት፦ ኒው ዚላንድ (የቻተም ደሴቶች)</value>
+  </data>
+  <data name="timeZone_pos1400" xml:space="preserve">
+    <value>ኪሪባቲ (የላይን ደሴቶች)</value>
+  </data>
+  <data name="settings_language" xml:space="preserve">
+    <value>ቋንቋ / Language</value>
+  </data>
+  <data name="settings_save" xml:space="preserve">
+    <value>ቅንብሮችን አስቀምጥ</value>
+  </data>
+  <data name="ui_search" xml:space="preserve">
+    <value>ፈልግ…</value>
+  </data>
+  <data name="settings_color" xml:space="preserve">
+    <value>የጀርባ ቀለም</value>
+  </data>
+  <data name="settings_color_future" xml:space="preserve">
+    <value>ወደፊት</value>
+  </data>
+  <data name="settings_color_past" xml:space="preserve">
+    <value>ያለፈ</value>
+  </data>
+  <data name="settings_color_distant" xml:space="preserve">
+    <value>ሩቅ</value>
+  </data>
+  <data name="color_select" xml:space="preserve">
+    <value>ቀለም ምረጥ</value>
+  </data>
+  <data name="settings_dateTimeFormat" xml:space="preserve">
+    <value>የቀንና የሰዓት ቅርጸት</value>
+  </data>
+  <data name="formatHelp_unused" xml:space="preserve">
+    <value>በዚህ የቀን አቆጣጠር አያገለግልም</value>
+  </data>
+  <data name="formatHelp_empty" xml:space="preserve">
+    <value>ምንም አይታይም</value>
+  </data>
+  <data name="formatHelp_padded" xml:space="preserve">
+    <value>ሁለት አኃዞች። አስፈላጊ ሲሆን ፊት ለፊት ዜሮ ይጨመራል።</value>
+  </data>
+  <data name="formatHelp_lunarNote" xml:space="preserve">
+    <value>የቻይና የቀን አቆጣጠር ተጨማሪ ወራትን በራሱ ይለያል። በቻይንኛ፣ በጃፓንኛ እና በኮሪያኛ መደበኛዎቹ D፣ f እና F የጨረቃውን ዓመት፣ የዓመቱን ሰማያዊ ግንድና ምድራዊ ቅርንጫፍ፣ እንዲሁም የወሩንና የቀኑን ባህላዊ ስሞች ያሳያሉ። M/m ወሩንና ቀኑን ብቻ ያሳያል። Y/y ዓመቱን፣ ግንዱን፣ ቅርንጫፉንና ወሩን ያሳያል። በብጁ ቅርጸቶች MMM እና MMMM የወሩን ስም፣ D እና DD ደግሞ የቀኑን ስም ያሳያሉ። ቀኑን ብቻ ለማሳየት %D ይጠቀሙ። በሌሎች ቋንቋዎች ወይም የቀን አቆጣጠሮች ብጁዎቹ D እና DD እንደ d እና dd ይሠራሉ።</value>
+  </data>
+  <data name="formatHelp_timeNote" xml:space="preserve">
+    <value>ለ24 ሰዓት አቆጣጠር H ይጠቀሙ። ለ12 ሰዓት አቆጣጠር h ከ tt ጋር ይጠቀሙ። በትንንሽ ፊደላት mm ደቂቃን፣ ss ሰከንድን፣ fff ሚሊሰከንድን ያሳያሉ። ከUTC ያለውን የሰዓት ልዩነት ለማሳየት zzz ይጠቀሙ።</value>
+  </data>
+  <data name="formatHelp_literalNote" xml:space="preserve">
+    <value>ቋሚ ጽሑፍን በትምህርተ ጥቅስ ውስጥ ያስገቡ ወይም ማሳየት ከሚፈልጉት ቁምፊ በፊት የኋላ ሰረዝ ያስቀምጡ። ለምሳሌ %M ወሩን፣ %Y ደግሞ ከዘመኑ መጀመሪያ የተቆጠረውን ዓመት ያሳያል።</value>
+  </data>
+  <data name="formatHelp_specialNote" xml:space="preserve">
+    <value>s፣ O፣ u እና R የጎርጎርዮሳዊውን የቀን አቆጣጠር ይጠቀማሉ። u፣ R እና U የUTC ሰዓትን ያሳያሉ።</value>
+  </data>
+  <data name="formatHelp_specifier" xml:space="preserve">
+    <value>ቅርጸት</value>
+  </data>
+  <data name="formatHelp_description" xml:space="preserve">
+    <value>መግለጫ</value>
+  </data>
+  <data name="formatHelp_example" xml:space="preserve">
+    <value>ምሳሌ</value>
+  </data>
+  <data name="formatHelp_reference" xml:space="preserve">
+    <value>ለምሳሌዎቹ ያገለገለው የጎርጎርዮሳዊ ቀን</value>
+  </data>
+  <data name="formatHelp_standard" xml:space="preserve">
+    <value>መደበኛ ቅርጸቶች</value>
+  </data>
+  <data name="formatHelp_standalone" xml:space="preserve">
+    <value>አንድ ፊደል ብቻውን ያስገቡ። ትላልቅና ትንንሽ ፊደላት የተለያዩ ውጤቶችን ሊሰጡ ይችላሉ።</value>
+  </data>
+  <data name="formatHelp_custom" xml:space="preserve">
+    <value>ብጁ የቀን መስኮች</value>
+  </data>
+  <data name="formatHelp_combine" xml:space="preserve">
+    <value>አንድ ብጁ ፊደል ብቻውን ሲጠቀሙ በፊቱ % ያስቀምጡ። መስኮችን ሲያጣምሩ % ያስቀሩ። ለምሳሌ %M ወሩን፣ MM-dd ደግሞ ወሩንና ቀኑን ያሳያል።</value>
+  </data>
+  <data name="formatHelp_clock" xml:space="preserve">
+    <value>ሰዓትና ከUTC ያለው ልዩነት</value>
+  </data>
+  <data name="formatHelp_patterns" xml:space="preserve">
+    <value>መስኮችን ማጣመርና ጽሑፍ መጨመር</value>
+  </data>
+  <data name="formatHelp_shortDate" xml:space="preserve">
+    <value>አጭር ቀን</value>
+  </data>
+  <data name="formatHelp_longDate" xml:space="preserve">
+    <value>ሙሉ ቀን</value>
+  </data>
+  <data name="formatHelp_fullShort" xml:space="preserve">
+    <value>ሙሉ ቀንና አጭር ሰዓት</value>
+  </data>
+  <data name="formatHelp_full" xml:space="preserve">
+    <value>ሙሉ ቀንና ሙሉ ሰዓት</value>
+  </data>
+  <data name="formatHelp_lunarFull" xml:space="preserve">
+    <value>የጨረቃ ዓመት፣ ግንድና ቅርንጫፍ፣ ባህላዊ ወርና ቀን፣ የሳምንቱ ቀንና ሰዓት</value>
+  </data>
+  <data name="formatHelp_shortShort" xml:space="preserve">
+    <value>አጭር ቀንና አጭር ሰዓት</value>
+  </data>
+  <data name="formatHelp_shortLong" xml:space="preserve">
+    <value>አጭር ቀንና ሙሉ ሰዓት</value>
+  </data>
+  <data name="formatHelp_monthDay" xml:space="preserve">
+    <value>ወርና ቀን</value>
+  </data>
+  <data name="formatHelp_yearMonth" xml:space="preserve">
+    <value>ዓመትና ወር</value>
+  </data>
+  <data name="formatHelp_shortTime" xml:space="preserve">
+    <value>አጭር ሰዓት</value>
+  </data>
+  <data name="formatHelp_longTime" xml:space="preserve">
+    <value>ሙሉ ሰዓት</value>
+  </data>
+  <data name="formatHelp_roundTrip" xml:space="preserve">
+    <value>የጎርጎርዮሳዊ ቀንና ሰዓት፣ ከሰከንድ ክፍልፋይና ከሰዓት ሰቅ ጋር (ISO 8601)</value>
+  </data>
+  <data name="formatHelp_rfc" xml:space="preserve">
+    <value>የጎርጎርዮሳዊ ቀንና ሰዓት በUTC (RFC 1123)</value>
+  </data>
+  <data name="formatHelp_sortable" xml:space="preserve">
+    <value>በቅደም ተከተል ሊደረደር የሚችል የጎርጎርዮሳዊ ቀንና ሰዓት</value>
+  </data>
+  <data name="formatHelp_universal" xml:space="preserve">
+    <value>በቅደም ተከተል ሊደረደር የሚችል የጎርጎርዮሳዊ ቀንና ሰዓት በUTC</value>
+  </data>
+  <data name="formatHelp_universalFull" xml:space="preserve">
+    <value>ሙሉ የጎርጎርዮሳዊ ቀንና ሰዓት በUTC</value>
+  </data>
+  <data name="formatHelp_yearShort" xml:space="preserve">
+    <value>የዓመቱ የመጨረሻ ሁለት አኃዞች</value>
+  </data>
+  <data name="formatHelp_yearShortPadded" xml:space="preserve">
+    <value>የዓመቱ የመጨረሻ ሁለት አኃዞች፣ ሲያስፈልግ ፊት ለፊት ዜሮ ይጨመራል</value>
+  </data>
+  <data name="formatHelp_year" xml:space="preserve">
+    <value>ዓመት ከምልክቱ ጋር። ከዓመት 1 በፊት ያለው ዓመት 0 ነው።</value>
+  </data>
+  <data name="formatHelp_eraYear" xml:space="preserve">
+    <value>ከዘመኑ መጀመሪያ አንሥቶ ከ1 የሚቆጠር ዓመት</value>
+  </data>
+  <data name="formatHelp_era" xml:space="preserve">
+    <value>የዘመኑ ስም</value>
+  </data>
+  <data name="formatHelp_numberMonth" xml:space="preserve">
+    <value>የወሩ ቁጥር</value>
+  </data>
+  <data name="formatHelp_numberMonthPadded" xml:space="preserve">
+    <value>ወር በሁለት አኃዞች</value>
+  </data>
+  <data name="formatHelp_monthShort" xml:space="preserve">
+    <value>አጭር የወር ስም</value>
+  </data>
+  <data name="formatHelp_month" xml:space="preserve">
+    <value>ሙሉ የወር ስም</value>
+  </data>
+  <data name="formatHelp_lunarMonth" xml:space="preserve">
+    <value>የጨረቃ ወር፣ ተጨማሪ ወር ከሆነ በምልክት ይለያል</value>
+  </data>
+  <data name="formatHelp_hebrewMonth" xml:space="preserve">
+    <value>የወሩ ስም። ተጨማሪ ወር ባለው ዓመት ሁለት የአዳር ወራት አሉ።</value>
+  </data>
+  <data name="formatHelp_ethiopianMonth" xml:space="preserve">
+    <value>የወሩ ስም። 13ኛው ወር በመደበኛ ዓመት 5 ቀናት፣ በዘመነ ሉቃስ ደግሞ 6 ቀናት አሉት።</value>
+  </data>
+  <data name="formatHelp_numberDay" xml:space="preserve">
+    <value>የወሩ ቀን</value>
+  </data>
+  <data name="formatHelp_numberDayPadded" xml:space="preserve">
+    <value>የወሩ ቀን በሁለት አኃዞች</value>
+  </data>
+  <data name="formatHelp_dayName" xml:space="preserve">
+    <value>የቀኑ ባህላዊ ስም</value>
+  </data>
+  <data name="formatHelp_weekdayShort" xml:space="preserve">
+    <value>አጭር የሳምንቱ ቀን ስም</value>
+  </data>
+  <data name="formatHelp_weekday" xml:space="preserve">
+    <value>ሙሉ የሳምንቱ ቀን ስም</value>
+  </data>
+  <data name="formatHelp_stem" xml:space="preserve">
+    <value>የዓመቱ ሰማያዊ ግንድ</value>
+  </data>
+  <data name="formatHelp_branch" xml:space="preserve">
+    <value>የዓመቱ ምድራዊ ቅርንጫፍ</value>
+  </data>
+  <data name="formatHelp_cycle" xml:space="preserve">
+    <value>የዓመቱ ግንድና ቅርንጫፍ</value>
+  </data>
+  <data name="formatHelp_zodiac" xml:space="preserve">
+    <value>ግንድ፣ ቅርንጫፍና የቻይና ዞዲያክ እንስሳ</value>
+  </data>
+  <data name="formatHelp_hour12" xml:space="preserve">
+    <value>ሰዓት በ12 ሰዓት አቆጣጠር</value>
+  </data>
+  <data name="formatHelp_hour24" xml:space="preserve">
+    <value>ሰዓት በ24 ሰዓት አቆጣጠር</value>
+  </data>
+  <data name="formatHelp_minute" xml:space="preserve">
+    <value>ደቂቃ</value>
+  </data>
+  <data name="formatHelp_second" xml:space="preserve">
+    <value>ሰከንድ</value>
+  </data>
+  <data name="formatHelp_fraction" xml:space="preserve">
+    <value>የሰከንድ ክፍልፋይ፣ ከ1 እስከ 7 አኃዞች</value>
+  </data>
+  <data name="formatHelp_fractionTrim" xml:space="preserve">
+    <value>የሰከንድ ክፍልፋይ፣ የመጨረሻ ዜሮዎች ሳይታዩ</value>
+  </data>
+  <data name="formatHelp_period" xml:space="preserve">
+    <value>ጠዋት ወይም ከሰዓት</value>
+  </data>
+  <data name="formatHelp_offset" xml:space="preserve">
+    <value>ከUTC ያለው ልዩነት በሰዓት</value>
+  </data>
+  <data name="formatHelp_offsetFull" xml:space="preserve">
+    <value>ከUTC ያለው ልዩነት በሰዓትና በደቂቃ</value>
+  </data>
+  <data name="formatHelp_zone" xml:space="preserve">
+    <value>የሰዓት ሰቅ መረጃ</value>
+  </data>
+  <data name="formatHelp_dateSeparator" xml:space="preserve">
+    <value>የአካባቢው የቀን መለያ</value>
+  </data>
+  <data name="formatHelp_timeSeparator" xml:space="preserve">
+    <value>የአካባቢው የሰዓት መለያ</value>
+  </data>
+  <data name="formatHelp_literal" xml:space="preserve">
+    <value>በትምህርተ ጥቅስ ውስጥ ያለ ጽሑፍ እንደተጻፈ ይታያል</value>
+  </data>
+  <data name="formatHelp_escape" xml:space="preserve">
+    <value>ከኋላ ሰረዝ ቀጥሎ ያለው ቁምፊ ሳይለወጥ ይታያል</value>
+  </data>
+  <data name="formatHelp_default" xml:space="preserve">
+    <value>ነባሪ የቀንና የሰዓት ቅርጸት</value>
+  </data>
+  <data name="formatHelp_beforeEra" xml:space="preserve">
+    <value>ከዘመኑ መጀመሪያ በፊት ያለ ዓመት</value>
+  </data>
+  <data name="formatHelp_leap" xml:space="preserve">
+    <value>ተጨማሪ ወርና ቀን</value>
+  </data>
+  <data name="color_title" xml:space="preserve">
+    <value>የቀለም መራጫ</value>
+  </data>
+  <data name="settings_default" xml:space="preserve">
+    <value>ነባሪ</value>
+  </data>
+  <data name="settings_destination" xml:space="preserve">
+    <value>የክስተቱን ሰዓት አሳይ</value>
+  </data>
+  <data name="settings_destination_always" xml:space="preserve">
+    <value>ሁልጊዜ</value>
+  </data>
+  <data name="settings_destination_future" xml:space="preserve">
+    <value>ለሚመጡ ክስተቶች ብቻ</value>
+  </data>
+  <data name="settings_destination_none" xml:space="preserve">
+    <value>በጭራሽ አታሳይ</value>
+  </data>
+  <data name="ui_outOfRange" xml:space="preserve">
+    <value>ከማሳያ ክልል ውጭ ነው</value>
+  </data>
+  <data name="settings_font" xml:space="preserve">
+    <value>የማሳያ ቅርጸ ቁምፊ</value>
+  </data>
+  <data name="settings_font_default" xml:space="preserve">
+    <value>ነባሪ ቅርጸ ቁምፊ</value>
+  </data>
+  <data name="ui_delete_warn_multi" xml:space="preserve">
+    <value>እነዚህን {0} ክስተቶች መሰረዝ ይፈልጋሉ?
+ከተሰረዙ በኋላ ወደነበሩበት መመለስ አይቻልም።</value>
+  </data>
+  <data name="editor_calendar" xml:space="preserve">
+    <value>የቀን አቆጣጠር</value>
+  </data>
+  <data name="editor_calendar_gregorian" xml:space="preserve">
+    <value>ጎርጎርዮሳዊ</value>
+  </data>
+  <data name="editor_calendar_lunisolar" xml:space="preserve">
+    <value>የቻይና የጨረቃና የፀሐይ</value>
+  </data>
+  <data name="calendar_era_ah" xml:space="preserve">
+    <value>ዓመተ ሂጅራ</value>
+  </data>
+  <data name="calendar_era_sh" xml:space="preserve">
+    <value>የፀሐይ ሂጅራ</value>
+  </data>
+  <data name="calendar_era_am" xml:space="preserve">
+    <value>ከፍጥረት በኋላ</value>
+  </data>
+  <data name="calendar_era_saka" xml:space="preserve">
+    <value>የሻካ ዘመን</value>
+  </data>
+  <data name="calendar_era_ethiopian" xml:space="preserve">
+    <value>ዓ.ም.</value>
+  </data>
+  <data name="calendar_era_bc" xml:space="preserve">
+    <value>ዓ.ዓ.</value>
+  </data>
+  <data name="calendar_era_bh" xml:space="preserve">
+    <value>ከሂጅራ በፊት</value>
+  </data>
+  <data name="calendar_era_before_am" xml:space="preserve">
+    <value>ከፍጥረት በፊት</value>
+  </data>
+  <data name="calendar_era_before_saka" xml:space="preserve">
+    <value>ከሻካ ዘመን በፊት</value>
+  </data>
+  <data name="calendar_era_before_ethiopian" xml:space="preserve">
+    <value>ከዓመተ ምሕረት በፊት</value>
+  </data>
+  <data name="calendar_months_hebrew" xml:space="preserve">
+    <value>ቲሽሪ|ሔሽቫን|ኪስሌቭ|ቴቬት|ሼቫት|አዳር|ኒሳን|ኢያር|ሲቫን|ታሙዝ|አቭ|ኤሉል|አዳር አንደኛ|አዳር ሁለተኛ</value>
+    <comment>12 months in civil order for a common year, followed by Adar I and Adar II for leap years.</comment>
+  </data>
+  <data name="calendar_months_islamic" xml:space="preserve">
+    <value>ሙሀረም|ሳፈር|ረቢዑል አወል|ረቢዑል አኺር|ጀማደል አወል|ጀማደል አኺር|ረጀብ|ሻዕባን|ረመዳን|ሸዋል|ዙልቂዳህ|ዙልሂጃህ</value>
+  </data>
+  <data name="calendar_months_persian" xml:space="preserve">
+    <value>ፋርቫርዲን|ኦርዲቤሄሽት|ኮርዳድ|ቲር|ሞርዳድ|ሻህሪቫር|ሜህር|አባን|አዛር|ዴይ|ባህማን|ኤስፋንድ</value>
+  </data>
+  <data name="calendar_months_indian" xml:space="preserve">
+    <value>ቻይትራ|ቫይሻካ|ጅዬሽታ|አሻዳ|ሽራቫና|ባድራ|አሽዊና|ካርቲካ|አግራሃያና|ፓውሻ|ማጋ|ፋልጉና</value>
+  </data>
+  <data name="calendar_months_indian_short" xml:space="preserve">
+    <value>ቻይ|ቫይ|ጅዬ|አሻ|ሽራ|ባድ|አሽ|ካር|አግራ|ፓው|ማጋ|ፋል</value>
+  </data>
+  <data name="calendar_months_ethiopian" xml:space="preserve">
+    <value>መስከረም|ጥቅምት|ኅዳር|ታኅሣሥ|ጥር|የካቲት|መጋቢት|ሚያዝያ|ግንቦት|ሰኔ|ሐምሌ|ነሐሴ|ጳጉሜን</value>
+  </data>
+  <data name="calendar_months_ethiopian_short" xml:space="preserve">
+    <value>መስ|ጥቅ|ኅዳ|ታኅ|ጥር|የካ|መጋ|ሚያ|ግን|ሰኔ|ሐም|ነሐ|ጳጉ</value>
+  </data>
+  <data name="calendar_heavenly_stems" xml:space="preserve">
+    <value>ጂያ|ዪ|ቢንግ|ዲንግ|ዉ|ጂ|ገንግ|ሺን|ረን|ጉይ</value>
+  </data>
+  <data name="calendar_earthly_branches" xml:space="preserve">
+    <value>ዝ|ቾው|ዪን|ማዎ|ቸን|ስ|ዉ|ዌይ|ሸን|ዮው|ሹ|ሃይ</value>
+  </data>
+  <data name="calendar_cycle_pattern" xml:space="preserve">
+    <value>{0}-{1}</value>
+  </data>
+  <data name="calendar_zodiac_animals" xml:space="preserve">
+    <value>አይጥ|በሬ|ነብር|ጥንቸል|ዘንዶ|እባብ|ፈረስ|ፍየል|ዝንጀሮ|ዶሮ|ውሻ|አሳማ</value>
+  </data>
+  <data name="calendar_leap_month" xml:space="preserve">
+    <value>ተጨማሪ {0}</value>
+  </data>
+  <data name="editor_month_leap" xml:space="preserve">
+    <value> (ተጨማሪ ወር {0})</value>
+  </data>
+  <data name="editor_calendar_alhijri" xml:space="preserve">
+    <value>ሂጅራ</value>
+  </data>
+  <data name="editor_year_bh" xml:space="preserve">
+    <value> (ከሂጅራ በፊት {0:.})</value>
+  </data>
+  <data name="editor_year_before_saka" xml:space="preserve">
+    <value> (ከሻካ ዘመን በፊት {0})</value>
+  </data>
+  <data name="editor_year_before_ethiopian" xml:space="preserve">
+    <value> (ከዓመተ ምሕረት በፊት {0})</value>
+  </data>
+  <data name="settings_gradient" xml:space="preserve">
+    <value>የጀርባ ቀለም ሽግግር</value>
+  </data>
+  <data name="settings_gradient_logarithm" xml:space="preserve">
+    <value>ሎጋሪዝማዊ</value>
+  </data>
+  <data name="settings_gradient_linear" xml:space="preserve">
+    <value>መስመራዊ</value>
+  </data>
+  <data name="settings_gradient_disabled" xml:space="preserve">
+    <value>ጠፍቷል</value>
+  </data>
+  <data name="settings_gradient_range" xml:space="preserve">
+    <value>ክልል (በቀናት)</value>
+  </data>
+  <data name="editor_color" xml:space="preserve">
+    <value>የክስተቱ ቀለም</value>
+  </data>
+  <data name="editor_color_warn" xml:space="preserve">
+    <value>ይህ ቀለም በተመረጠው የሽፋን መጠን በጀርባው ቀለም ላይ ይደረባል።</value>
+  </data>
+  <data name="ui_newVersion" xml:space="preserve">
+    <value>ዝማኔ አለ</value>
+  </data>
+  <data name="ui_newestVersion" xml:space="preserve">
+    <value>የቅርብ ጊዜ ስሪት</value>
+  </data>
+  <data name="ui_export_number" xml:space="preserve">
+    <value>ወደ ውጭ ላክ ({0})</value>
+  </data>
+  <data name="ui_import" xml:space="preserve">
+    <value>አስመጣ</value>
+  </data>
+  <data name="ui_delete_number" xml:space="preserve">
+    <value>{0} ክስተቶችን ሰርዝ</value>
+  </data>
+  <data name="ui_export" xml:space="preserve">
+    <value>ወደ ውጭ ላክ</value>
+  </data>
+  <data name="ui_export_to" xml:space="preserve">
+    <value>ክስተቶችን ወደዚህ ላክ…</value>
+  </data>
+  <data name="ui_export_defaultFilename" xml:space="preserve">
+    <value>ወደ ውጭ የተላኩ ክስተቶች</value>
+  </data>
+  <data name="ui_export_complete_title" xml:space="preserve">
+    <value>ወደ ውጭ መላክ ተጠናቋል</value>
+  </data>
+  <data name="ui_export_complete" xml:space="preserve">
+    <value>{0} ክስተቶች በሚገባ ወደ ውጭ ተልከዋል።</value>
+  </data>
+  <data name="ui_import_warn" xml:space="preserve">
+    <value>{0} ክስተቶች ይመጣሉ፣ {1} የተደገሙ ክስተቶች ይታለፋሉ።
+ይህን ድርጊት መቀልበስ አይቻልም።</value>
+  </data>
+  <data name="ui_delete_warn_title" xml:space="preserve">
+    <value>ማስጠንቀቂያ</value>
+  </data>
+  <data name="ui_import_from" xml:space="preserve">
+    <value>ክስተቶችን ከዚህ አስመጣ…</value>
+  </data>
+  <data name="ui_import_wasted" xml:space="preserve">
+    <value>ምንም ክስተት አይመጣም። {0} የተደገሙ ክስተቶች ይታለፋሉ።</value>
+  </data>
+  <data name="editor_calendar_persian" xml:space="preserve">
+    <value>የፋርስ</value>
+  </data>
+  <data name="editor_calendar_hebrew" xml:space="preserve">
+    <value>የዕብራውያን</value>
+  </data>
+  <data name="editor_calendar_indian" xml:space="preserve">
+    <value>የሕንድ ብሔራዊ</value>
+  </data>
+  <data name="editor_calendar_ethiopian" xml:space="preserve">
+    <value>የኢትዮጵያ</value>
+  </data>
+  <data name="editor_year_leap" xml:space="preserve">
+    <value>ተጨማሪ ወር ያለው ዓመት</value>
+  </data>
+  <data name="editor_year_description" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="editor_year_description_before" xml:space="preserve">
+    <value> ({0}፣ {1} {2})</value>
+  </data>
+  <data name="editor_year_common" xml:space="preserve">
+    <value>መደበኛ ዓመት</value>
+  </data>
+  <data name="ui_event_detail_close" xml:space="preserve">
+    <value>መስኮቱን ዝጋ</value>
+  </data>
+  <data name="ui_event_detail_day" xml:space="preserve">
+    <value>ቀን|ቀናት</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_hour" xml:space="preserve">
+    <value>ሰዓት|ሰዓቶች</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_minute" xml:space="preserve">
+    <value>ደቂቃ|ደቂቃዎች</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_second" xml:space="preserve">
+    <value>ሰከንድ|ሰከንዶች</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_time_out_of_range" xml:space="preserve">
+    <value>የክስተቱ ሰዓት ሊታይ ከሚችለው ክልል ውጭ ነው</value>
+  </data>
+  <data name="ui_event_detail_future" xml:space="preserve">
+    <value>ቀርቷል</value>
+  </data>
+  <data name="ui_event_detail_future_position" xml:space="preserve">
+    <value>after</value>
+    <comment>Use before or after to place the label relative to the countdown.</comment>
+  </data>
+  <data name="ui_event_detail_past" xml:space="preserve">
+    <value>አልፏል</value>
+  </data>
+  <data name="ui_event_detail_past_position" xml:space="preserve">
+    <value>after</value>
+    <comment>Use before or after to place the label relative to the countdown.</comment>
+  </data>
+  <data name="workspace_CurrentWorkspace" xml:space="preserve">
+    <value>የአሁኑ የሥራ ቦታ</value>
+  </data>
+  <data name="workspace_OnlineSync" xml:space="preserve">
+    <value>በመስመር ላይ አመሳስል</value>
+  </data>
+  <data name="workspace_EditWorkspaces" xml:space="preserve">
+    <value>የሥራ ቦታዎችን አርትዕ</value>
+  </data>
+  <data name="workspace_FileWorkspace" xml:space="preserve">
+    <value>ፋይል፦ {0}</value>
+  </data>
+  <data name="workspace_FileError" xml:space="preserve">
+    <value>ፋይሉን ማንበብ ወይም ማስቀመጥ አልተቻለም።</value>
+  </data>
+  <data name="workspace_LunarMigrationTitle" xml:space="preserve">
+    <value>በቻይና የቀን አቆጣጠር ላይ የተደረጉ ለውጦች</value>
+  </data>
+  <data name="workspace_LunarMigrationNotice" xml:space="preserve">
+    <value>ከታች የተዘረዘሩት ክስተቶች የመጀመሪያ ቀናት በተዘመነው የቻይና የቀን አቆጣጠር ውስጥ የሉም። የጎርጎርዮሳዊ ቀናቸውና ሰዓታቸው አልተቀየረም። በእያንዳንዱ መስመር ላይ በቻይና አቆጣጠር መጀመሪያ የቀድሞው ቀን፣ ቀጥሎም አዲሱ ቀን ይታያል።</value>
+  </data>
+  <data name="workspace_AddWorkspace" xml:space="preserve">
+    <value>የሥራ ቦታ ጨምር</value>
+  </data>
+  <data name="workspace_WorkspaceName" xml:space="preserve">
+    <value>የሥራ ቦታ ስም</value>
+  </data>
+  <data name="workspace_DuplicateWorkspace" xml:space="preserve">
+    <value>በዚህ ስም የተመዘገበ የሥራ ቦታ አስቀድሞ አለ።</value>
+  </data>
+  <data name="workspace_DeleteWorkspace" xml:space="preserve">
+    <value>«{0}» የተባለውን የሥራ ቦታና በዚህ መሣሪያ ላይ ያሉ ሁሉንም ክስተቶቹን ይሰርዙ? ይህን ድርጊት መቀልበስ አይቻልም።</value>
+  </data>
+  <data name="workspace_Addresses" xml:space="preserve">
+    <value>የመስመር ላይ ማመሳሰያ አድራሻዎች</value>
+  </data>
+  <data name="workspace_AddAddress" xml:space="preserve">
+    <value>የማመሳሰያ አድራሻ ጨምር</value>
+  </data>
+  <data name="workspace_Website" xml:space="preserve">
+    <value>የማመሳሰያ ድረ ገጽ</value>
+  </data>
+  <data name="workspace_PageName" xml:space="preserve">
+    <value>የገጹ ስም</value>
+  </data>
+  <data name="workspace_NameHint" xml:space="preserve">
+    <value>ቢያንስ 4 ቁምፊዎች። ትላልቅና ትንንሽ ፊደላት ይለያሉ። የተለመዱ ሐረጎችን ያስወግዱ።</value>
+  </data>
+  <data name="workspace_Password" xml:space="preserve">
+    <value>የገጹ የይለፍ ቃል</value>
+  </data>
+  <data name="workspace_PasswordHint" xml:space="preserve">
+    <value>ቢያንስ 8 ቁምፊዎች</value>
+  </data>
+  <data name="workspace_Occupied" xml:space="preserve">
+    <value>ገጹ አስቀድሞ ጥቅም ላይ ውሏል</value>
+  </data>
+  <data name="workspace_WrongPassword" xml:space="preserve">
+    <value>የተሳሳተ የይለፍ ቃል</value>
+  </data>
+  <data name="workspace_DuplicateAddress" xml:space="preserve">
+    <value>ይህ አድራሻ አስቀድሞ በዝርዝሩ ውስጥ አለ።</value>
+  </data>
+  <data name="workspace_DeleteAddress" xml:space="preserve">
+    <value>ይህን የማመሳሰያ አድራሻ ከዝርዝሩ ያስወግዱ?</value>
+  </data>
+  <data name="workspace_ReleaseAddress" xml:space="preserve">
+    <value>አድራሻው ተወግዷል። ገጹ ለሌላ አገልግሎት እንዲውል ይዘቱን ያጽዱ?</value>
+  </data>
+  <data name="workspace_ClearPage" xml:space="preserve">
+    <value>ገጹን አጽዳ</value>
+  </data>
+  <data name="workspace_ConfirmClearPage" xml:space="preserve">
+    <value>ገጹን ማጽዳት በመስመር ላይ ያለውን ይዘት ለዘለቄታው ይሰርዛል። ለማረጋገጥ የ«{0}» ገጽን የይለፍ ቃል ያስገቡ።</value>
+  </data>
+  <data name="workspace_ReleaseFailed" xml:space="preserve">
+    <value>ገጹ መጽዳቱን ማረጋገጥ አልተቻለም።</value>
+  </data>
+  <data name="workspace_ReadFailed" xml:space="preserve">
+    <value>ማንበብ አልተቻለም</value>
+  </data>
+  <data name="workspace_Outdated" xml:space="preserve">
+    <value>ያልተዘመነ</value>
+  </data>
+  <data name="workspace_Latest" xml:space="preserve">
+    <value>የተዘመነ</value>
+  </data>
+  <data name="workspace_Checking" xml:space="preserve">
+    <value>በመፈተሽ ላይ…</value>
+  </data>
+  <data name="workspace_SyncPending" xml:space="preserve">
+    <value>ማመሳሰልን በመጠባበቅ ላይ</value>
+  </data>
+  <data name="workspace_SyncComplete" xml:space="preserve">
+    <value>ማመሳሰል ተጠናቋል</value>
+  </data>
+  <data name="workspace_SyncPartial" xml:space="preserve">
+    <value>በከፊል ተመሳስሏል</value>
+  </data>
+  <data name="workspace_SyncError" xml:space="preserve">
+    <value>ማመሳሰል አልተሳካም</value>
+  </data>
+  <data name="workspace_SyncNeedsReview" xml:space="preserve">
+    <value>የማመሳሰል ግጭት</value>
+  </data>
+  <data name="workspace_Syncing" xml:space="preserve">
+    <value>በማመሳሰል ላይ…</value>
+  </data>
+  <data name="workspace_NoAddresses" xml:space="preserve">
+    <value>ምንም አድራሻ አልተጨመረም። ለዚህ የሥራ ቦታ የመስመር ላይ ማመሳሰል ጠፍቷል።</value>
+  </data>
+  <data name="workspace_Confirm" xml:space="preserve">
+    <value>አረጋግጥ</value>
+  </data>
+  <data name="workspace_Cancel" xml:space="preserve">
+    <value>ተው</value>
+  </data>
+  <data name="workspace_Yes" xml:space="preserve">
+    <value>አዎ</value>
+  </data>
+  <data name="workspace_No" xml:space="preserve">
+    <value>አይ</value>
+  </data>
+  <data name="workspace_Close" xml:space="preserve">
+    <value>ዝጋ</value>
+  </data>
+  <data name="workspace_SyncFailed" xml:space="preserve">
+    <value>ማመሳሰሉን ማጠናቀቅ አልተቻለም። አድራሻዎቹን ያረጋግጡና እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="workspace_SyncConflict" xml:space="preserve">
+    <value>የማመሳሰል ግጭትን ፍታ</value>
+  </data>
+  <data name="workspace_Local" xml:space="preserve">
+    <value>ይህ መሣሪያ</value>
+  </data>
+  <data name="workspace_Version" xml:space="preserve">
+    <value>ስሪት</value>
+  </data>
+  <data name="workspace_Changes" xml:space="preserve">
+    <value>ከተዋሃዱ በኋላ በዚህ የሥራ ቦታ ላይ የሚኖሩ ለውጦች</value>
+  </data>
+  <data name="workspace_StagedChanges" xml:space="preserve">
+    <value>በጊዜያዊ ውህደቱ ላይ የሚኖሩ ለውጦች</value>
+  </data>
+  <data name="workspace_Added" xml:space="preserve">
+    <value>የሚጨመሩ ክስተቶች</value>
+  </data>
+  <data name="workspace_Removed" xml:space="preserve">
+    <value>የሚወገዱ ክስተቶች</value>
+  </data>
+  <data name="workspace_AllEvents" xml:space="preserve">
+    <value>በተመረጠው ስሪት ውስጥ ያሉ ሁሉም ክስተቶች</value>
+  </data>
+  <data name="workspace_MergedEvents" xml:space="preserve">
+    <value>ከውህደቱ በኋላ የሚኖሩ ሁሉም ክስተቶች</value>
+  </data>
+  <data name="workspace_UseVersion" xml:space="preserve">
+    <value>ከአሁኑ የሥራ ቦታ ጋር አዋህድ</value>
+  </data>
+  <data name="workspace_ConfirmVersion" xml:space="preserve">
+    <value>የተመረጠውን ስሪት ከዚህ የሥራ ቦታ ጋር አዋህደው ያስቀምጡ?</value>
+  </data>
+  <data name="workspace_ConfirmStage" xml:space="preserve">
+    <value>ይህን ውህደት ለጊዜው ሳያስቀምጡ ያዘጋጁት?</value>
+  </data>
+  <data name="workspace_MergeRules" xml:space="preserve">
+    <value>በአንደኛው ወገን ብቻ ያሉ ክስተቶች ይቆያሉ። እንደተሰረዙ ምልክት የተደረገባቸው ክስተቶች አይመለሱም። ሁለት ክስተቶች ተመሳሳይ መለያ ግን የተለያየ ይዘት ካላቸው ሁለቱም ይቆያሉ።</value>
+  </data>
+  <data name="workspace_MergeOneVersion" xml:space="preserve">
+    <value>በዚህ ደረጃ የተመረጠው ስሪት ውህደት ለጊዜው ይዘጋጃል። የመጨረሻውን ማረጋገጫ ሲሰጡ ሁሉም ለውጦች በአንድ ጊዜ ይቀመጣሉ። ከዚያ በፊት የግጭት መፍቻውን መስኮት ከዘጉ የተዘጋጁት ውህደቶች በሙሉ ይሰረዛሉ።</value>
+  </data>
+  <data name="workspace_SaveStaged" xml:space="preserve">
+    <value>የመጨረሻውን ውህደት ሲያረጋግጡ ሁሉም ለውጦች በአንድ ጊዜ ይቀመጣሉ። ከማረጋገጥዎ በፊት የግጭት መፍቻውን መስኮት ከዘጉ የተዘጋጁት ውህደቶች በሙሉ ይሰረዛሉ።</value>
+  </data>
+  <data name="workspace_StageAdded" xml:space="preserve">
+    <value>ውህደቱ ለጊዜው ተዘጋጅቷል። የቀሩትን ስሪቶች ይመልከቱ።</value>
+  </data>
+  <data name="workspace_StagedVersion" xml:space="preserve">
+    <value>ጊዜያዊ ውህደት</value>
+  </data>
+  <data name="workspace_VersionChanged" xml:space="preserve">
+    <value>ያልተፈቱ ግጭቶች አሉ ወይም ውሂቡ ተቀይሯል። ከመቀጠልዎ በፊት ስሪቶቹን ይመልከቱ።</value>
+  </data>
+  <data name="workspace_ExportVersion" xml:space="preserve">
+    <value>የተመረጠውን ስሪት ወደ ውጭ ላክ (.dc2e)</value>
+  </data>
+  <data name="workspace_CredentialsNotice" xml:space="preserve">
+    <value>የማመሳሰያ ቁልፎች በሥራ ቦታው ፋይል ውስጥ ይቀመጣሉ። የማመሳሰያ አድራሻዎች ያሉባቸውን ፋይሎች ለሌሎች አያጋሩ።</value>
+  </data>
+  <data name="mobile_Back" xml:space="preserve">
+    <value>ተመለስ</value>
+  </data>
+  <data name="mobile_Actions" xml:space="preserve">
+    <value>ድርጊቶች</value>
+  </data>
+  <data name="mobile_Done" xml:space="preserve">
+    <value>ተከናውኗል</value>
+  </data>
+  <data name="mobile_NoEvents" xml:space="preserve">
+    <value>ምንም ክስተት የለም</value>
+  </data>
+  <data name="update_Title" xml:space="preserve">
+    <value>የሶፍትዌር ዝማኔ</value>
+  </data>
+  <data name="update_Ready" xml:space="preserve">
+    <value>ስሪት {0} ወርዷል። አሁን ይጫን? «አይ» ከመረጡ ከመተግበሪያው ሲወጡ ዝማኔው ይጫናል።</value>
+  </data>
+  <data name="update_ReadyAndroid" xml:space="preserve">
+    <value>ስሪት {0} ወርዷል። አሁን ይጫን? «አይ» ከመረጡ ለመውጣት በዋናው ማያ ገጽ ላይ «ተመለስ» ሲጫኑ የስርዓቱ መጫኛ ይከፈታል።</value>
+  </data>
+  <data name="update_Permission" xml:space="preserve">
+    <value>Days Counter 2 ከዚህ ምንጭ መተግበሪያዎችን እንዲጭን ይፍቀዱለት። ከዚያ ለመቀጠል ይመለሱ።</value>
+  </data>
+  <data name="update_InstallFailed" xml:space="preserve">
+    <value>ዝማኔውን መጫን አልተቻለም። የቅርብ ጊዜውን ስሪት ራስዎ አውርደው ይጫኑ።</value>
+  </data>
+  <data name="update_DownloadFailed" xml:space="preserve">
+    <value>ዝማኔውን ማውረድ ወይም ማረጋገጥ አልተቻለም።</value>
+  </data>
+  <data name="update_Downloading" xml:space="preserve">
+    <value>ዝማኔ በማውረድ ላይ…</value>
+  </data>
+  <data name="update_Deferred" xml:space="preserve">
+    <value>ሲወጡ ጫን</value>
+  </data>
+  <data name="update_Manual" xml:space="preserve">
+    <value>ራስዎ ለማውረድ እዚህ ይጫኑ</value>
+  </data>
+  <data name="update_InstallNow" xml:space="preserve">
+    <value>አሁን ጫን</value>
+  </data>
+  <data name="update_CheckOnly" xml:space="preserve">
+    <value>ዝማኔ መኖሩን ብቻ ፈትሽ</value>
+  </data>
+  <data name="update_Off" xml:space="preserve">
+    <value>ጠፍቷል</value>
+  </data>
+  <data name="update_Auto" xml:space="preserve">
+    <value>በራስ ሰር አውርድና ከመጫን በፊት ጠይቅ</value>
+  </data>
+  <data name="update_CheckNow" xml:space="preserve">
+    <value>ዝማኔ መኖሩን ፈትሽ</value>
+  </data>
+  <data name="update_Checking" xml:space="preserve">
+    <value>ዝማኔ መኖሩን በመፈተሽ ላይ…</value>
+  </data>
+  <data name="update_CheckFailed" xml:space="preserve">
+    <value>ዝማኔ መኖሩን ማረጋገጥ አልተቻለም።</value>
+  </data>
+  <data name="update_Download" xml:space="preserve">
+    <value>ዝማኔውን አውርድ</value>
+  </data>
+  <data name="ui_clearSearch" xml:space="preserve">
+    <value>ፍለጋውን አጽዳ</value>
+  </data>
+  <data name="ui_noMatches" xml:space="preserve">
+    <value>ከፍለጋው ጋር የሚዛመድ ክስተት የለም</value>
+  </data>
+  <data name="ui_syncNow" xml:space="preserve">
+    <value>አሁን አመሳስል</value>
+  </data>
+  <data name="ui_switchWorkspace" xml:space="preserve">
+    <value>የሥራ ቦታ ቀይር</value>
+  </data>
+  <data name="ui_invalidFormat" xml:space="preserve">
+    <value>የቀንና የሰዓት ቅርጸቱ ልክ አይደለም</value>
+  </data>
+  <data name="ui_datePreview" xml:space="preserve">
+    <value>ቅድመ ዕይታ</value>
+  </data>
+</root>

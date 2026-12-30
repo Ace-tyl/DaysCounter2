@@ -1,0 +1,1154 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+
+    Version 2.0
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
+    associated with the data types.
+
+    Example:
+
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+
+    There are any number of "resheader" rows that contain simple
+    name/value pairs.
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
+    mimetype set.
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
+    extensible. For a given mimetype the value must be set accordingly:
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
+    read any of the formats listed below.
+
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ui_currentTime" xml:space="preserve">
+    <value>Поточний час: </value>
+  </data>
+  <data name="ui_delete" xml:space="preserve">
+    <value>Видалити</value>
+  </data>
+  <data name="ui_edit" xml:space="preserve">
+    <value>Змінити</value>
+  </data>
+  <data name="editor_date" xml:space="preserve">
+    <value>Дата події:</value>
+  </data>
+  <data name="editor_date_day" xml:space="preserve">
+    <value>День</value>
+  </data>
+  <data name="editor_date_month" xml:space="preserve">
+    <value>Місяць</value>
+  </data>
+  <data name="editor_date_year" xml:space="preserve">
+    <value>Рік</value>
+  </data>
+  <data name="editor_name" xml:space="preserve">
+    <value>Назва події:</value>
+  </data>
+  <data name="editor_title" xml:space="preserve">
+    <value>Редагування події</value>
+  </data>
+  <data name="ui_new" xml:space="preserve">
+    <value>Додати</value>
+  </data>
+  <data name="ui_settings" xml:space="preserve">
+    <value>Налаштування</value>
+  </data>
+  <data name="ui_timerAgo" xml:space="preserve">
+    <value>{0} дн. {1} год {2} хв {3} с тому</value>
+  </data>
+  <data name="ui_timerLater" xml:space="preserve">
+    <value>через {0} дн. {1} год {2} хв {3} с</value>
+  </data>
+  <data name="ui_version" xml:space="preserve">
+    <value>Версія</value>
+  </data>
+  <data name="editor_year_bc" xml:space="preserve">
+    <value> ({0:.} до н. е.)</value>
+  </data>
+  <data name="editor_time" xml:space="preserve">
+    <value>Час події:</value>
+  </data>
+  <data name="editor_time_hour" xml:space="preserve">
+    <value>Година</value>
+  </data>
+  <data name="editor_time_minute" xml:space="preserve">
+    <value>Хвилина</value>
+  </data>
+  <data name="editor_time_second" xml:space="preserve">
+    <value>Секунда</value>
+  </data>
+  <data name="editor_time_timeZone" xml:space="preserve">
+    <value>Часовий пояс</value>
+  </data>
+  <data name="editor_loop" xml:space="preserve">
+    <value>Повторювати</value>
+  </data>
+  <data name="editor_loop_warn" xml:space="preserve">
+    <value>Повторення почнеться лише після вказаного часу події.</value>
+  </data>
+  <data name="editor_loop_second" xml:space="preserve">
+    <value>Секунди</value>
+  </data>
+  <data name="editor_loop_minute" xml:space="preserve">
+    <value>Хвилини</value>
+  </data>
+  <data name="editor_loop_hour" xml:space="preserve">
+    <value>Години</value>
+  </data>
+  <data name="editor_loop_day" xml:space="preserve">
+    <value>Дні</value>
+  </data>
+  <data name="editor_loop_month" xml:space="preserve">
+    <value>Місяці</value>
+  </data>
+  <data name="editor_loop_year" xml:space="preserve">
+    <value>Роки</value>
+  </data>
+  <data name="editor_save" xml:space="preserve">
+    <value>Зберегти</value>
+  </data>
+  <data name="ui_delete_warn" xml:space="preserve">
+    <value>Видалити цю подію?
+Цю дію не можна скасувати.</value>
+  </data>
+  <data name="timeZone_neg1200" xml:space="preserve">
+    <value>Будь-де на Землі (AoE);
+острів Бейкер, острів Гауленд</value>
+  </data>
+  <data name="timeZone_neg1100" xml:space="preserve">
+    <value>Американське Самоа, острів Джарвіс, риф Кінгмен, атол Мідвей, Ніуе, атол Пальміра</value>
+  </data>
+  <data name="timeZone_neg1040" xml:space="preserve">
+    <value>Колишній часовий пояс: Кірибаті (Кіритіматі)</value>
+  </data>
+  <data name="timeZone_neg1030" xml:space="preserve">
+    <value>Колишній часовий пояс: Острови Кука</value>
+  </data>
+  <data name="timeZone_neg1000" xml:space="preserve">
+    <value>Острови Кука, Французька Полінезія (більша частина), атол Джонстон, США (Гаваї);
+Стандартний час: США (Андреянівські острови, острови Чотирьох Сопок, Ближні острови, Щурячі острови)</value>
+  </data>
+  <data name="timeZone_neg0930" xml:space="preserve">
+    <value>Французька Полінезія (Маркізькі острови)</value>
+  </data>
+  <data name="timeZone_neg0900" xml:space="preserve">
+    <value>Французька Полінезія (острови Гамб’є);
+Стандартний час: США (Аляска (більша частина));
+Літній час: США (Андреянівські острови, острови Чотирьох Сопок, Ближні острови, Щурячі острови)</value>
+  </data>
+  <data name="timeZone_neg0830" xml:space="preserve">
+    <value>Колишній часовий пояс: Острови Піткерн</value>
+  </data>
+  <data name="timeZone_neg0800" xml:space="preserve">
+    <value>Острів Кліппертон, Острови Піткерн;
+Стандартний час: Мексика (Нижня Каліфорнія), США (Каліфорнія, Айдахо (північ), Невада (більша частина), Орегон (більша частина), Вашингтон);
+Літній час: США (Аляска (більша частина))</value>
+  </data>
+  <data name="timeZone_neg0700" xml:space="preserve">
+    <value>Канада (Британська Колумбія (більша частина), Юкон), Мексика (Південна Нижня Каліфорнія, Наярит (більша частина), Сіналоа, Сонора), США (Аризона (більша частина));
+Стандартний час: Канада (Нунавут (захід)), Мексика (Чіуауа (північно-західний кордон)), США (Аризона (резервація навахо), Колорадо, Айдахо (більша частина), Канзас (захід), Монтана, Небраска (захід), Нью-Мексико, Невада (північно-східний кордон), Північна Дакота (південний захід), Орегон (схід), Південна Дакота (захід), Техас (захід), Юта, Вайомінг);
+Літній час: Мексика (Нижня Каліфорнія), США (Каліфорнія, Айдахо (північ), Невада (більша частина), Орегон (більша частина), Вашингтон)</value>
+  </data>
+  <data name="timeZone_neg0600" xml:space="preserve">
+    <value>Беліз, Канада (Альберта, Британська Колумбія (окремі райони південного сходу), Північно-Західні території, Саскачеван), Коста-Рика, Еквадор (Галапагоські острови), Сальвадор, Гватемала, Гондурас, Мексика (більша частина), Нікарагуа;
+Стандартний час: Канада (Нунавут (центральна частина)), Чилі (острів Пасхи), Мексика (північно-східний кордон), США (Алабама, Арканзас, Флорида (північний захід), Іллінойс, Індіана (північний захід, південний захід), Айова, Канзас (більша частина), Кентуккі (захід), Луїзіана, Мічиган (північно-західний кордон), Міннесота, Міссісіпі, Міссурі, Небраска (більша частина), Північна Дакота (більша частина), Оклахома, Південна Дакота (більша частина), Теннессі (більша частина), Техас (більша частина), Вісконсин);
+Літній час: Канада (Нунавут (захід)), Мексика (Чіуауа (північно-західний кордон)), США (Аризона (резервація навахо), Колорадо, Айдахо (більша частина), Канзас (захід), Монтана, Небраска (захід), Нью-Мексико, Невада (північно-східний кордон), Північна Дакота (південний захід), Орегон (схід), Південна Дакота (захід), Техас (захід), Юта, Вайомінг)</value>
+  </data>
+  <data name="timeZone_neg0500" xml:space="preserve">
+    <value>Бразилія (Акрі, Амазонас (південний захід)), Канада (Манітоба, Онтаріо (на захід від 90° зх. д.), острів Саутгемптон), Кайманові Острови, Колумбія, Еквадор (більша частина), Ямайка, Мексика (Кінтана-Роо), острів Навасса, Панама, Перу;
+Стандартний час: Багамські Острови, Канада (Нунавут (схід), Онтаріо (більша частина), Квебек (більша частина)), Куба, Гаїті, Острови Теркс і Кайкос, США (Коннектикут, Делавер, округ Колумбія, Флорида (більша частина), Джорджія, Індіана (більша частина), Кентуккі (схід), Мен, Меріленд, Массачусетс, Мічиган (більша частина), Нью-Гемпшир, Нью-Джерсі, Нью-Йорк, Північна Кароліна, Огайо, Пенсильванія, Род-Айленд, Південна Кароліна, Теннессі (схід), Вермонт, Вірджинія, Західна Вірджинія);
+Літній час: Канада (Нунавут (центральна частина)), Чилі (острів Пасхи), Мексика (північно-східний кордон), США (Алабама, Арканзас, Флорида (північний захід), Іллінойс, Індіана (північний захід, південний захід), Айова, Канзас (більша частина), Кентуккі (захід), Луїзіана, Мічиган (північно-західний кордон), Міннесота, Міссісіпі, Міссурі, Небраска (більша частина), Північна Дакота (більша частина), Оклахома, Південна Дакота (більша частина), Теннессі (більша частина), Техас (більша частина), Вісконсин)</value>
+  </data>
+  <data name="timeZone_neg0430" xml:space="preserve">
+    <value>Колишній часовий пояс: Домініканська Республіка, Венесуела</value>
+  </data>
+  <data name="timeZone_neg0400" xml:space="preserve">
+    <value>Ангілья, Антигуа і Барбуда, Аруба, Барбадос, Болівія, Бразилія (Амазонас (більша частина), Мату-Гросу, Мату-Гросу-ду-Сул, Рондонія, Рорайма), Британські Віргінські острови, Канада (Квебек (схід)), Карибські Нідерланди, Кюрасао, Домініка, Домініканська Республіка, Гренада, Гваделупа, Гаяна, Мартиніка, Монтсеррат, Пуерто-Рико, Сен-Бартелемі, Сент-Кіттс і Невіс, Сент-Люсія, Сен-Мартен, Сент-Вінсент і Гренадини, Сінт-Мартен, Тринідад і Тобаго, Віргінські Острови (США), Венесуела;
+Стандартний час: Бермудські Острови, Канада (Лабрадор (більша частина), Нью-Брансвік, Нова Шотландія, Острів Принца Едварда), Чилі (більша частина), Гренландія (космічна база Пітуффік);
+Літній час: Багамські Острови, Канада (Нунавут (схід), Онтаріо (більша частина), Квебек (більша частина)), Куба, Гаїті, Острови Теркс і Кайкос, США (Коннектикут, Делавер, округ Колумбія, Флорида (більша частина), Джорджія, Індіана (більша частина), Кентуккі (схід), Мен, Меріленд, Массачусетс, Мічиган (більша частина), Нью-Гемпшир, Нью-Джерсі, Нью-Йорк, Північна Кароліна, Огайо, Пенсильванія, Род-Айленд, Південна Кароліна, Теннессі (схід), Вермонт, Вірджинія, Західна Вірджинія)</value>
+  </data>
+  <data name="timeZone_neg0345" xml:space="preserve">
+    <value>Колишній часовий пояс: Гаяна</value>
+  </data>
+  <data name="timeZone_neg0330" xml:space="preserve">
+    <value>Стандартний час: Канада (Ньюфаундленд, Лабрадор (південний схід))</value>
+  </data>
+  <data name="timeZone_neg0300" xml:space="preserve">
+    <value>Аргентина, Бразилія (більша частина), Чилі (Айсен, Магальянес), Фолклендські Острови, Французька Гвіана, Парагвай, Суринам, Уругвай;
+Стандартний час: Сен-П’єр і Мікелон;
+Літній час: Бермудські Острови, Канада (Лабрадор (більша частина), Нью-Брансвік, Нова Шотландія, Острів Принца Едварда), Чилі (більша частина), Гренландія (космічна база Пітуффік)</value>
+  </data>
+  <data name="timeZone_neg0230" xml:space="preserve">
+    <value>Літній час: Канада (Ньюфаундленд, Лабрадор (південний схід))</value>
+  </data>
+  <data name="timeZone_neg0200" xml:space="preserve">
+    <value>Бразилія (Фернанду-ді-Норонья), Південна Джорджія та Південні Сандвічеві Острови;
+Стандартний час: Гренландія (більша частина);
+Літній час: Сен-П’єр і Мікелон</value>
+  </data>
+  <data name="timeZone_neg0130" xml:space="preserve">
+    <value>Колишній часовий пояс: Канада (Ньюфаундленд), Уругвай</value>
+  </data>
+  <data name="timeZone_neg0100" xml:space="preserve">
+    <value>Кабо-Верде;
+Стандартний час: Португалія (Азорські острови);
+Літній час: Гренландія (більша частина)</value>
+  </data>
+  <data name="timeZone_pos0000" xml:space="preserve">
+    <value>Буркіна-Фасо, Ґамбія, Гана, Гренландія (східне узбережжя національного парку), Гвінея, Гвінея-Бісау, Ісландія, Кот-д’Івуар, Ліберія, Малі, Мавританія, Марокко, Острів Святої Єлени, острів Вознесіння і Тристан-да-Кунья, Сенегал, Сьєрра-Леоне, Сан-Томе і Принсіпі, Того, Західна Сахара;
+Стандартний час: Фарерські Острови, Гернсі, Ірландія, Острів Мен, Джерсі, Португалія (більша частина), Іспанія (Канарські Острови), Велика Британія;
+Літній час: Португалія (Азорські острови)</value>
+  </data>
+  <data name="timeZone_pos0048" xml:space="preserve">
+    <value>Стандартний час: Королівство Еллеоре</value>
+  </data>
+  <data name="timeZone_pos0100" xml:space="preserve">
+    <value>Алжир, Ангола, Бенін, Камерун, Центральноафриканська Республіка, Чад, Республіка Конго, Демократична Республіка Конго (Екваторіальна провінція, Кіншаса, Центральне Конго, Кванго, Квілу, Маї-Ндомбе, Монгала, Північне Убангі, Південне Убангі, Чуапа), Екваторіальна Гвінея, Габон, Нігер, Нігерія, Туніс;
+Стандартний час: Албанія, Андорра, Австрія, Бельгія, Боснія і Герцеговина, Хорватія, Чехія, Данія, Франція (метрополія), Німеччина, Гібралтар, Угорщина, Італія, Ліхтенштейн, Люксембург, Мальта, Монако, Чорногорія, Нідерланди (європейська частина), Північна Македонія, Норвегія, Польща, Сан-Марино, Сербія, Словаччина, Словенія, Іспанія (більша частина), Швеція, Швейцарія, Ватикан;
+Літній час: Фарерські Острови, Гернсі, Ірландія, Острів Мен, Джерсі, Португалія (більша частина), Іспанія (Канарські Острови), Велика Британія</value>
+  </data>
+  <data name="timeZone_pos0148" xml:space="preserve">
+    <value>Літній час: Королівство Еллеоре</value>
+  </data>
+  <data name="timeZone_pos0200" xml:space="preserve">
+    <value>Ботсвана, Бурунді, Демократична Республіка Конго (більша частина), Есватіні, Лесото, Лівія, Малаві, Мозамбік, Намібія, Росія (Калінінградська область), Руанда, Південно-Африканська Республіка (більша частина), Південний Судан, Судан, Замбія, Зімбабве;
+Стандартний час: Акротирі й Декелія, Болгарія, Кіпр, Єгипет, Естонія, Фінляндія, Греція, Ізраїль, Латвія, Ліван, Литва, Молдова, Палестина, Румунія, Україна (більша частина);
+Літній час: Албанія, Андорра, Австрія, Бельгія, Боснія і Герцеговина, Хорватія, Чехія, Данія, Франція (метрополія), Німеччина, Гібралтар, Угорщина, Італія, Ліхтенштейн, Люксембург, Мальта, Монако, Чорногорія, Нідерланди (європейська частина), Північна Македонія, Норвегія, Польща, Сан-Марино, Сербія, Словаччина, Словенія, Іспанія (більша частина), Швеція, Швейцарія, Ватикан</value>
+  </data>
+  <data name="timeZone_pos0300" xml:space="preserve">
+    <value>Бахрейн, Білорусь, Комори, Джибуті, Еритрея, Ефіопія, Французькі Південні й Антарктичні Території (Розсіяні острови), Ірак, Йорданія, Кенія, Кувейт, Мадагаскар, Майотта, Катар, Росія (більша частина європейської території), Саудівська Аравія, Сомалі, Південно-Африканська Республіка (острови Принца Едуарда), Сирія, Танзанія, Туреччина, Уганда, Україна (окуповані території), Ємен;
+Літній час: Акротирі й Декелія, Болгарія, Кіпр, Єгипет, Естонія, Фінляндія, Греція, Ізраїль, Латвія, Ліван, Литва, Молдова, Палестина, Румунія, Україна (більша частина)</value>
+  </data>
+  <data name="timeZone_pos0330" xml:space="preserve">
+    <value>Іран</value>
+  </data>
+  <data name="timeZone_pos0400" xml:space="preserve">
+    <value>Вірменія, Азербайджан, Французькі Південні й Антарктичні Території (острови Крозе), Грузія, Маврикій, Оман, Росія (Астраханська область, Самарська область, Саратовська область, Удмуртія, Ульяновська область), Реюньйон, Сейшельські Острови, Об’єднані Арабські Емірати</value>
+  </data>
+  <data name="timeZone_pos0430" xml:space="preserve">
+    <value>Афганістан</value>
+  </data>
+  <data name="timeZone_pos0500" xml:space="preserve">
+    <value>Французькі Південні й Антарктичні Території (острови Кергелен, острів Сен-Поль, острів Амстердам), острів Герд і острови Макдональд, Казахстан, Мальдіви, Пакистан, Росія (Башкортостан, Челябінська область, Ханти-Мансійський автономний округ, Курганська область, Оренбурзька область, Пермський край, Свердловська область, Тюменська область, Ямало-Ненецький автономний округ), Таджикистан, Туркменістан, Узбекистан</value>
+  </data>
+  <data name="timeZone_pos0530" xml:space="preserve">
+    <value>Індія, Шрі-Ланка</value>
+  </data>
+  <data name="timeZone_pos0545" xml:space="preserve">
+    <value>Непал</value>
+  </data>
+  <data name="timeZone_pos0600" xml:space="preserve">
+    <value>Бангладеш, Бутан, Британська територія в Індійському океані, Киргизстан, Росія (Омська область)</value>
+  </data>
+  <data name="timeZone_pos0630" xml:space="preserve">
+    <value>Кокосові острови, М’янма</value>
+  </data>
+  <data name="timeZone_pos0700" xml:space="preserve">
+    <value>Камбоджа, Острів Різдва, Індонезія (Суматра, Ява, Західний Калімантан, Центральний Калімантан), Лаос, Монголія (Баян-Улгій, Ховд, Увс), Росія (Алтайський край, Республіка Алтай, Кемеровська область, Хакасія, Красноярський край, Новосибірська область, Томська область, Тува), Таїланд, В’єтнам</value>
+  </data>
+  <data name="timeZone_pos0730" xml:space="preserve">
+    <value>Колишній часовий пояс: Півострівна Малайзія, Сінгапур</value>
+  </data>
+  <data name="timeZone_pos0800" xml:space="preserve">
+    <value>Австралія (Західна Австралія), Бруней, Китай, Індонезія (Південний Калімантан, Східний Калімантан, Північний Калімантан, Сулавесі, Малі Зондські острови), Малайзія, Монголія (більша частина), Філіппіни, Росія (Бурятія, Іркутська область), Сінгапур</value>
+  </data>
+  <data name="timeZone_pos0830" xml:space="preserve">
+    <value>Колишній часовий пояс: Північна Корея</value>
+  </data>
+  <data name="timeZone_pos0845" xml:space="preserve">
+    <value>Австралія (Юкла)</value>
+  </data>
+  <data name="timeZone_pos0900" xml:space="preserve">
+    <value>Індонезія (Молуккські острови, Західна Нова Гвінея), Японія, Північна Корея, Палау, Росія (Амурська область, Якутія (більша частина), Забайкальський край), Південна Корея, Тимор-Лешті</value>
+  </data>
+  <data name="timeZone_pos0930" xml:space="preserve">
+    <value>Австралія (Північна територія);
+Стандартний час: Австралія (Південна Австралія, округ Янковінна)</value>
+  </data>
+  <data name="timeZone_pos0945" xml:space="preserve">
+    <value>Колишній часовий пояс: Австралія (Юкла)</value>
+  </data>
+  <data name="timeZone_pos1000" xml:space="preserve">
+    <value>Австралія (Квінсленд), Гуам, Мікронезія (Чуук, Яп), Північні Маріанські Острови, Папуа-Нова Гвінея (більша частина), Росія (Єврейська автономна область, Хабаровський край, Приморський край, Якутія (центрально-східна частина));
+Стандартний час: Австралія (Австралійська столична територія, територія Джервіс-Бей, Новий Південний Уельс (більша частина), Тасманія, Вікторія)</value>
+  </data>
+  <data name="timeZone_pos1030" xml:space="preserve">
+    <value>Стандартний час: Австралія (острів Лорд-Гав);
+Літній час: Австралія (Південна Австралія, округ Янковінна)</value>
+  </data>
+  <data name="timeZone_pos1100" xml:space="preserve">
+    <value>Мікронезія (Косрае, Понпеї), Нова Каледонія, Папуа-Нова Гвінея (Бугенвіль), Росія (Магаданська область, Якутія (схід), Сахалін), Соломонові Острови, Вануату;
+Стандартний час: Острів Норфолк;
+Літній час: Австралія (Австралійська столична територія, територія Джервіс-Бей, острів Лорд-Гав, Новий Південний Уельс (більша частина), Тасманія, Вікторія)</value>
+  </data>
+  <data name="timeZone_pos1130" xml:space="preserve">
+    <value>Колишній часовий пояс: Австралія (острів Лорд-Гав), Науру, Острів Норфолк</value>
+  </data>
+  <data name="timeZone_pos1200" xml:space="preserve">
+    <value>Фіджі, Кірибаті (острови Гілберта), Маршаллові Острови, Науру, Росія (Чукотка, Камчатка), Тувалу, острів Вейк, Волліс і Футуна;
+Стандартний час: Нова Зеландія (більша частина);
+Літній час: Острів Норфолк</value>
+  </data>
+  <data name="timeZone_pos1230" xml:space="preserve">
+    <value>Колишній часовий пояс: Острів Норфолк</value>
+  </data>
+  <data name="timeZone_pos1245" xml:space="preserve">
+    <value>Стандартний час: Нова Зеландія (острови Чатем)</value>
+  </data>
+  <data name="timeZone_pos1300" xml:space="preserve">
+    <value>Кірибаті (острови Фенікс), Самоа, Токелау, Тонга;
+Літній час: Нова Зеландія (більша частина)</value>
+  </data>
+  <data name="timeZone_pos1345" xml:space="preserve">
+    <value>Літній час: Нова Зеландія (острови Чатем)</value>
+  </data>
+  <data name="timeZone_pos1400" xml:space="preserve">
+    <value>Кірибаті (острови Лайн)</value>
+  </data>
+  <data name="settings_language" xml:space="preserve">
+    <value>Мова / Language</value>
+  </data>
+  <data name="settings_save" xml:space="preserve">
+    <value>Зберегти налаштування</value>
+  </data>
+  <data name="ui_search" xml:space="preserve">
+    <value>Пошук…</value>
+  </data>
+  <data name="settings_color" xml:space="preserve">
+    <value>Колір тла</value>
+  </data>
+  <data name="settings_color_future" xml:space="preserve">
+    <value>Майбутні</value>
+  </data>
+  <data name="settings_color_past" xml:space="preserve">
+    <value>Минулі</value>
+  </data>
+  <data name="settings_color_distant" xml:space="preserve">
+    <value>Віддалені</value>
+  </data>
+  <data name="color_select" xml:space="preserve">
+    <value>Вибрати колір</value>
+  </data>
+  <data name="settings_dateTimeFormat" xml:space="preserve">
+    <value>Формат дати й часу</value>
+  </data>
+  <data name="formatHelp_unused" xml:space="preserve">
+    <value>У цьому календарі не використовується</value>
+  </data>
+  <data name="formatHelp_empty" xml:space="preserve">
+    <value>Порожній результат</value>
+  </data>
+  <data name="formatHelp_padded" xml:space="preserve">
+    <value>Дві цифри з початковим нулем за потреби</value>
+  </data>
+  <data name="formatHelp_lunarNote" xml:space="preserve">
+    <value>У китайському календарі високосні місяці позначаються автоматично. Китайською, японською та корейською мовами стандартні формати D, f і F показують місячний рік, його небесний стовбур і земну гілку, а також традиційні назви місяця й дня. M/m показує лише місяць і день, а Y/y — рік, стовбур, гілку й місяць. У власних форматах MMM і MMMM позначають назву місяця, а D і DD — назву дня. Щоб показати лише назву дня, введіть %D. Для інших мов або календарів поля D і DD діють так само, як d і dd.</value>
+  </data>
+  <data name="formatHelp_timeNote" xml:space="preserve">
+    <value>Використовуйте H для 24-годинного формату або h разом із tt для 12-годинного. Малі літери mm позначають хвилини, ss — секунди, а fff — мілісекунди. Щоб показати зсув відносно UTC, додайте zzz.</value>
+  </data>
+  <data name="formatHelp_literalNote" xml:space="preserve">
+    <value>Візьміть незмінний текст у лапки або поставте зворотну скісну риску перед потрібним символом. Наприклад, %M показує місяць, а %Y — рік у межах ери.</value>
+  </data>
+  <data name="formatHelp_specialNote" xml:space="preserve">
+    <value>Формати s, O, u та R використовують григоріанський календар. Формати u, R та U показують час UTC.</value>
+  </data>
+  <data name="formatHelp_specifier" xml:space="preserve">
+    <value>Формат</value>
+  </data>
+  <data name="formatHelp_description" xml:space="preserve">
+    <value>Опис</value>
+  </data>
+  <data name="formatHelp_example" xml:space="preserve">
+    <value>Приклад</value>
+  </data>
+  <data name="formatHelp_reference" xml:space="preserve">
+    <value>Григоріанська дата в прикладах</value>
+  </data>
+  <data name="formatHelp_standard" xml:space="preserve">
+    <value>Стандартні формати</value>
+  </data>
+  <data name="formatHelp_standalone" xml:space="preserve">
+    <value>Введіть одну літеру. Великі й малі літери можуть давати різні результати.</value>
+  </data>
+  <data name="formatHelp_custom" xml:space="preserve">
+    <value>Поля дати для власних форматів</value>
+  </data>
+  <data name="formatHelp_combine" xml:space="preserve">
+    <value>Перед окремою літерою власного формату поставте %. Коли поєднуєте поля, пропустіть %. Наприклад, %M показує місяць, а MM-dd — місяць і день.</value>
+  </data>
+  <data name="formatHelp_clock" xml:space="preserve">
+    <value>Час і зсув відносно UTC</value>
+  </data>
+  <data name="formatHelp_patterns" xml:space="preserve">
+    <value>Поєднання полів і додавання тексту</value>
+  </data>
+  <data name="formatHelp_shortDate" xml:space="preserve">
+    <value>Коротка дата</value>
+  </data>
+  <data name="formatHelp_longDate" xml:space="preserve">
+    <value>Повна дата</value>
+  </data>
+  <data name="formatHelp_fullShort" xml:space="preserve">
+    <value>Повна дата й короткий час</value>
+  </data>
+  <data name="formatHelp_full" xml:space="preserve">
+    <value>Повна дата й повний час</value>
+  </data>
+  <data name="formatHelp_lunarFull" xml:space="preserve">
+    <value>Місячний рік, стовбур і гілка, традиційні назви місяця й дня, день тижня та час</value>
+  </data>
+  <data name="formatHelp_shortShort" xml:space="preserve">
+    <value>Коротка дата й короткий час</value>
+  </data>
+  <data name="formatHelp_shortLong" xml:space="preserve">
+    <value>Коротка дата й повний час</value>
+  </data>
+  <data name="formatHelp_monthDay" xml:space="preserve">
+    <value>Місяць і день</value>
+  </data>
+  <data name="formatHelp_yearMonth" xml:space="preserve">
+    <value>Рік і місяць</value>
+  </data>
+  <data name="formatHelp_shortTime" xml:space="preserve">
+    <value>Короткий час</value>
+  </data>
+  <data name="formatHelp_longTime" xml:space="preserve">
+    <value>Повний час</value>
+  </data>
+  <data name="formatHelp_roundTrip" xml:space="preserve">
+    <value>Григоріанська дата й час із частками секунди та часовим поясом (ISO 8601)</value>
+  </data>
+  <data name="formatHelp_rfc" xml:space="preserve">
+    <value>Григоріанська дата й час за UTC (RFC 1123)</value>
+  </data>
+  <data name="formatHelp_sortable" xml:space="preserve">
+    <value>Григоріанська дата й час у форматі для сортування</value>
+  </data>
+  <data name="formatHelp_universal" xml:space="preserve">
+    <value>Григоріанська дата й час за UTC у форматі для сортування</value>
+  </data>
+  <data name="formatHelp_universalFull" xml:space="preserve">
+    <value>Повна григоріанська дата й час за UTC</value>
+  </data>
+  <data name="formatHelp_yearShort" xml:space="preserve">
+    <value>Дві останні цифри року</value>
+  </data>
+  <data name="formatHelp_yearShortPadded" xml:space="preserve">
+    <value>Дві останні цифри року з початковим нулем за потреби</value>
+  </data>
+  <data name="formatHelp_year" xml:space="preserve">
+    <value>Рік зі знаком. Року 1 передує рік 0.</value>
+  </data>
+  <data name="formatHelp_eraYear" xml:space="preserve">
+    <value>Рік у межах ери, починаючи з 1</value>
+  </data>
+  <data name="formatHelp_era" xml:space="preserve">
+    <value>Назва ери</value>
+  </data>
+  <data name="formatHelp_numberMonth" xml:space="preserve">
+    <value>Номер місяця</value>
+  </data>
+  <data name="formatHelp_numberMonthPadded" xml:space="preserve">
+    <value>Двозначний номер місяця</value>
+  </data>
+  <data name="formatHelp_monthShort" xml:space="preserve">
+    <value>Скорочена назва місяця</value>
+  </data>
+  <data name="formatHelp_month" xml:space="preserve">
+    <value>Повна назва місяця</value>
+  </data>
+  <data name="formatHelp_lunarMonth" xml:space="preserve">
+    <value>Місячний місяць із позначкою високосного місяця за потреби</value>
+  </data>
+  <data name="formatHelp_hebrewMonth" xml:space="preserve">
+    <value>Назва місяця. У високосному році є два місяці адар.</value>
+  </data>
+  <data name="formatHelp_ethiopianMonth" xml:space="preserve">
+    <value>Назва місяця. У 13-му місяці 5 днів у звичайному році й 6 у високосному.</value>
+  </data>
+  <data name="formatHelp_numberDay" xml:space="preserve">
+    <value>День місяця</value>
+  </data>
+  <data name="formatHelp_numberDayPadded" xml:space="preserve">
+    <value>Двозначний номер дня місяця</value>
+  </data>
+  <data name="formatHelp_dayName" xml:space="preserve">
+    <value>Традиційна назва дня</value>
+  </data>
+  <data name="formatHelp_weekdayShort" xml:space="preserve">
+    <value>Скорочена назва дня тижня</value>
+  </data>
+  <data name="formatHelp_weekday" xml:space="preserve">
+    <value>Повна назва дня тижня</value>
+  </data>
+  <data name="formatHelp_stem" xml:space="preserve">
+    <value>Небесний стовбур року</value>
+  </data>
+  <data name="formatHelp_branch" xml:space="preserve">
+    <value>Земна гілка року</value>
+  </data>
+  <data name="formatHelp_cycle" xml:space="preserve">
+    <value>Стовбур і гілка року</value>
+  </data>
+  <data name="formatHelp_zodiac" xml:space="preserve">
+    <value>Стовбур, гілка й тварина зодіаку</value>
+  </data>
+  <data name="formatHelp_hour12" xml:space="preserve">
+    <value>Година у 12-годинному форматі</value>
+  </data>
+  <data name="formatHelp_hour24" xml:space="preserve">
+    <value>Година у 24-годинному форматі</value>
+  </data>
+  <data name="formatHelp_minute" xml:space="preserve">
+    <value>Хвилина</value>
+  </data>
+  <data name="formatHelp_second" xml:space="preserve">
+    <value>Секунда</value>
+  </data>
+  <data name="formatHelp_fraction" xml:space="preserve">
+    <value>Частки секунди, від 1 до 7 цифр</value>
+  </data>
+  <data name="formatHelp_fractionTrim" xml:space="preserve">
+    <value>Частки секунди без кінцевих нулів</value>
+  </data>
+  <data name="formatHelp_period" xml:space="preserve">
+    <value>AM або PM</value>
+  </data>
+  <data name="formatHelp_offset" xml:space="preserve">
+    <value>Зсув відносно UTC у годинах</value>
+  </data>
+  <data name="formatHelp_offsetFull" xml:space="preserve">
+    <value>Зсув відносно UTC у годинах і хвилинах</value>
+  </data>
+  <data name="formatHelp_zone" xml:space="preserve">
+    <value>Відомості про часовий пояс</value>
+  </data>
+  <data name="formatHelp_dateSeparator" xml:space="preserve">
+    <value>Місцевий роздільник дати</value>
+  </data>
+  <data name="formatHelp_timeSeparator" xml:space="preserve">
+    <value>Місцевий роздільник часу</value>
+  </data>
+  <data name="formatHelp_literal" xml:space="preserve">
+    <value>Текст у лапках відображається без змін</value>
+  </data>
+  <data name="formatHelp_escape" xml:space="preserve">
+    <value>Зворотна скісна риска зберігає наступний символ без змін</value>
+  </data>
+  <data name="formatHelp_default" xml:space="preserve">
+    <value>Типовий формат дати й часу</value>
+  </data>
+  <data name="formatHelp_beforeEra" xml:space="preserve">
+    <value>Рік до початку ери</value>
+  </data>
+  <data name="formatHelp_leap" xml:space="preserve">
+    <value>Високосний місяць і день</value>
+  </data>
+  <data name="color_title" xml:space="preserve">
+    <value>Вибір кольору</value>
+  </data>
+  <data name="settings_default" xml:space="preserve">
+    <value>Типово</value>
+  </data>
+  <data name="settings_destination" xml:space="preserve">
+    <value>Показувати час події</value>
+  </data>
+  <data name="settings_destination_always" xml:space="preserve">
+    <value>Завжди</value>
+  </data>
+  <data name="settings_destination_future" xml:space="preserve">
+    <value>Лише майбутні події</value>
+  </data>
+  <data name="settings_destination_none" xml:space="preserve">
+    <value>Ніколи</value>
+  </data>
+  <data name="ui_outOfRange" xml:space="preserve">
+    <value>Поза межами відображення</value>
+  </data>
+  <data name="settings_font" xml:space="preserve">
+    <value>Шрифт</value>
+  </data>
+  <data name="settings_font_default" xml:space="preserve">
+    <value>Типовий шрифт</value>
+  </data>
+  <data name="ui_delete_warn_multi" xml:space="preserve">
+    <value>Видалити вибрані події ({0})?
+Цю дію не можна скасувати.</value>
+  </data>
+  <data name="editor_calendar" xml:space="preserve">
+    <value>Календар</value>
+  </data>
+  <data name="editor_calendar_gregorian" xml:space="preserve">
+    <value>Григоріанський</value>
+  </data>
+  <data name="editor_calendar_lunisolar" xml:space="preserve">
+    <value>Китайський місячно-сонячний</value>
+  </data>
+  <data name="calendar_era_ah" xml:space="preserve">
+    <value>після гіджри</value>
+  </data>
+  <data name="calendar_era_sh" xml:space="preserve">
+    <value>за сонячною гіджрою</value>
+  </data>
+  <data name="calendar_era_am" xml:space="preserve">
+    <value>від створення світу</value>
+  </data>
+  <data name="calendar_era_saka" xml:space="preserve">
+    <value>ери Шака</value>
+  </data>
+  <data name="calendar_era_ethiopian" xml:space="preserve">
+    <value>ефіопської ери</value>
+  </data>
+  <data name="calendar_era_bc" xml:space="preserve">
+    <value>до н. е.</value>
+  </data>
+  <data name="calendar_era_bh" xml:space="preserve">
+    <value>до гіджри</value>
+  </data>
+  <data name="calendar_era_before_am" xml:space="preserve">
+    <value>до створення світу</value>
+  </data>
+  <data name="calendar_era_before_saka" xml:space="preserve">
+    <value>до ери Шака</value>
+  </data>
+  <data name="calendar_era_before_ethiopian" xml:space="preserve">
+    <value>до ефіопської ери</value>
+  </data>
+  <data name="calendar_months_hebrew" xml:space="preserve">
+    <value>тішрі|хешван|кіслев|тевет|шват|адар|нісан|іяр|сіван|тамуз|ав|елул|адар I|адар II</value>
+  </data>
+  <data name="calendar_months_islamic" xml:space="preserve">
+    <value>мухаррам|сафар|рабі I|рабі II|джумада I|джумада II|раджаб|шаабан|рамадан|шавваль|зу-ль-каада|зу-ль-хіджа</value>
+  </data>
+  <data name="calendar_months_persian" xml:space="preserve">
+    <value>фарвардін|ордібехешт|хордад|тір|мордад|шахрівер|мехр|абан|азер|дей|бахман|есфанд</value>
+  </data>
+  <data name="calendar_months_indian" xml:space="preserve">
+    <value>чайтра|вайшакха|дж’єштха|ашадха|шравана|бхадра|ашвіна|картіка|аграхаяна|пауша|магха|пхалгуна</value>
+  </data>
+  <data name="calendar_months_indian_short" xml:space="preserve">
+    <value>чайт.|вайш.|дж’єш.|ашад.|шрав.|бхад.|ашв.|карт.|агр.|пауш.|маг.|пхал.</value>
+  </data>
+  <data name="calendar_months_ethiopian" xml:space="preserve">
+    <value>мескерем|текемт|хедар|тахсас|тер|єкатіт|мегабіт|міязія|генбот|сене|хамле|нехасе|пагумен</value>
+  </data>
+  <data name="calendar_months_ethiopian_short" xml:space="preserve">
+    <value>мес.|тек.|хед.|тах.|тер.|єкат.|мег.|міяз.|ген.|сен.|хам.|нех.|паг.</value>
+  </data>
+  <data name="calendar_heavenly_stems" xml:space="preserve">
+    <value>Цзя|Ї|Бін|Дін|У|Цзі|Ґен|Сінь|Жень|Ґуй</value>
+  </data>
+  <data name="calendar_earthly_branches" xml:space="preserve">
+    <value>Цзи|Чоу|Їнь|Мао|Чень|Си|У|Вей|Шень|Ю|Сюй|Хай</value>
+  </data>
+  <data name="calendar_cycle_pattern" xml:space="preserve">
+    <value>{0}-{1}</value>
+  </data>
+  <data name="calendar_zodiac_animals" xml:space="preserve">
+    <value>Щур|Бик|Тигр|Кролик|Дракон|Змія|Кінь|Коза|Мавпа|Півень|Собака|Свиня</value>
+  </data>
+  <data name="calendar_leap_month" xml:space="preserve">
+    <value>Високосний {0}</value>
+  </data>
+  <data name="editor_month_leap" xml:space="preserve">
+    <value> (високосний {0})</value>
+  </data>
+  <data name="editor_calendar_alhijri" xml:space="preserve">
+    <value>Ісламський</value>
+  </data>
+  <data name="editor_year_bh" xml:space="preserve">
+    <value> ({0:.} до гіджри)</value>
+  </data>
+  <data name="editor_year_before_saka" xml:space="preserve">
+    <value> ({0} до ери Шака)</value>
+  </data>
+  <data name="editor_year_before_ethiopian" xml:space="preserve">
+    <value> ({0} до ефіопської ери)</value>
+  </data>
+  <data name="settings_gradient" xml:space="preserve">
+    <value>Градієнт тла</value>
+  </data>
+  <data name="settings_gradient_logarithm" xml:space="preserve">
+    <value>Логарифмічний</value>
+  </data>
+  <data name="settings_gradient_linear" xml:space="preserve">
+    <value>Лінійний</value>
+  </data>
+  <data name="settings_gradient_disabled" xml:space="preserve">
+    <value>Вимкнено</value>
+  </data>
+  <data name="settings_gradient_range" xml:space="preserve">
+    <value>Діапазон (дні)</value>
+  </data>
+  <data name="editor_color" xml:space="preserve">
+    <value>Колір події</value>
+  </data>
+  <data name="editor_color_warn" xml:space="preserve">
+    <value>Цей колір буде накладено на тло із заданою непрозорістю.</value>
+  </data>
+  <data name="ui_newVersion" xml:space="preserve">
+    <value>Доступне оновлення</value>
+  </data>
+  <data name="ui_newestVersion" xml:space="preserve">
+    <value>Остання версія</value>
+  </data>
+  <data name="ui_export_number" xml:space="preserve">
+    <value>Експортувати ({0})</value>
+  </data>
+  <data name="ui_import" xml:space="preserve">
+    <value>Імпортувати</value>
+  </data>
+  <data name="ui_delete_number" xml:space="preserve">
+    <value>Видалити ({0})</value>
+  </data>
+  <data name="ui_export" xml:space="preserve">
+    <value>Експортувати</value>
+  </data>
+  <data name="ui_export_to" xml:space="preserve">
+    <value>Експортувати події до…</value>
+  </data>
+  <data name="ui_export_defaultFilename" xml:space="preserve">
+    <value>Експортовані події</value>
+  </data>
+  <data name="ui_export_complete_title" xml:space="preserve">
+    <value>Експорт завершено</value>
+  </data>
+  <data name="ui_export_complete" xml:space="preserve">
+    <value>Експортовано подій: {0}.</value>
+  </data>
+  <data name="ui_import_warn" xml:space="preserve">
+    <value>Подій для імпорту: {0}. Буде пропущено дублікатів: {1}.
+Цю дію не можна скасувати.</value>
+  </data>
+  <data name="ui_delete_warn_title" xml:space="preserve">
+    <value>Попередження</value>
+  </data>
+  <data name="ui_import_from" xml:space="preserve">
+    <value>Імпортувати події з…</value>
+  </data>
+  <data name="ui_import_wasted" xml:space="preserve">
+    <value>Немає нових подій для імпорту. Пропущено дублікатів: {0}.</value>
+  </data>
+  <data name="editor_calendar_persian" xml:space="preserve">
+    <value>Перський</value>
+  </data>
+  <data name="editor_calendar_hebrew" xml:space="preserve">
+    <value>Єврейський</value>
+  </data>
+  <data name="editor_calendar_indian" xml:space="preserve">
+    <value>Індійський національний</value>
+  </data>
+  <data name="editor_calendar_ethiopian" xml:space="preserve">
+    <value>Ефіопський</value>
+  </data>
+  <data name="editor_year_leap" xml:space="preserve">
+    <value>високосний</value>
+  </data>
+  <data name="editor_year_description" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="editor_year_description_before" xml:space="preserve">
+    <value> ({0}, {2} {1})</value>
+  </data>
+  <data name="editor_year_common" xml:space="preserve">
+    <value>звичайний</value>
+  </data>
+  <data name="ui_event_detail_close" xml:space="preserve">
+    <value>Закрити вікно</value>
+  </data>
+  <data name="ui_event_detail_day" xml:space="preserve">
+    <value>день|дні|днів</value>
+  </data>
+  <data name="ui_event_detail_hour" xml:space="preserve">
+    <value>година|години|годин</value>
+  </data>
+  <data name="ui_event_detail_minute" xml:space="preserve">
+    <value>хвилина|хвилини|хвилин</value>
+  </data>
+  <data name="ui_event_detail_second" xml:space="preserve">
+    <value>секунда|секунди|секунд</value>
+  </data>
+  <data name="ui_event_detail_time_out_of_range" xml:space="preserve">
+    <value>Час події поза межами відображення</value>
+  </data>
+  <data name="ui_event_detail_future" xml:space="preserve">
+    <value>До події</value>
+  </data>
+  <data name="ui_event_detail_future_position" xml:space="preserve">
+    <value>before</value>
+  </data>
+  <data name="ui_event_detail_past" xml:space="preserve">
+    <value>Від події</value>
+  </data>
+  <data name="ui_event_detail_past_position" xml:space="preserve">
+    <value>before</value>
+  </data>
+  <data name="workspace_CurrentWorkspace" xml:space="preserve">
+    <value>Поточний робочий простір</value>
+  </data>
+  <data name="workspace_OnlineSync" xml:space="preserve">
+    <value>Онлайн-синхронізація</value>
+  </data>
+  <data name="workspace_EditWorkspaces" xml:space="preserve">
+    <value>Змінити робочі простори</value>
+  </data>
+  <data name="workspace_FileWorkspace" xml:space="preserve">
+    <value>Файл: {0}</value>
+  </data>
+  <data name="workspace_FileError" xml:space="preserve">
+    <value>Не вдалося прочитати або зберегти файл.</value>
+  </data>
+  <data name="workspace_LunarMigrationTitle" xml:space="preserve">
+    <value>Зміни дат у китайському календарі</value>
+  </data>
+  <data name="workspace_LunarMigrationNotice" xml:space="preserve">
+    <value>Після оновлення китайського календаря початкових дат наведених нижче подій у ньому більше немає. Дати й час за григоріанським календарем не змінилися. У кожному рядку спочатку наведено попередню дату за китайським календарем, а потім нову.</value>
+  </data>
+  <data name="workspace_AddWorkspace" xml:space="preserve">
+    <value>Додати робочий простір</value>
+  </data>
+  <data name="workspace_WorkspaceName" xml:space="preserve">
+    <value>Назва робочого простору</value>
+  </data>
+  <data name="workspace_DuplicateWorkspace" xml:space="preserve">
+    <value>Робочий простір із такою назвою вже існує.</value>
+  </data>
+  <data name="workspace_DeleteWorkspace" xml:space="preserve">
+    <value>Видалити робочий простір «{0}» і всі його локальні події? Цю дію не можна скасувати.</value>
+  </data>
+  <data name="workspace_Addresses" xml:space="preserve">
+    <value>Адреси онлайн-синхронізації</value>
+  </data>
+  <data name="workspace_AddAddress" xml:space="preserve">
+    <value>Додати адресу синхронізації</value>
+  </data>
+  <data name="workspace_Website" xml:space="preserve">
+    <value>Сервіс синхронізації</value>
+  </data>
+  <data name="workspace_PageName" xml:space="preserve">
+    <value>Назва сторінки</value>
+  </data>
+  <data name="workspace_NameHint" xml:space="preserve">
+    <value>Щонайменше 4 символи з урахуванням регістру. Уникайте поширених виразів.</value>
+  </data>
+  <data name="workspace_Password" xml:space="preserve">
+    <value>Пароль сторінки</value>
+  </data>
+  <data name="workspace_PasswordHint" xml:space="preserve">
+    <value>Щонайменше 8 символів</value>
+  </data>
+  <data name="workspace_Occupied" xml:space="preserve">
+    <value>Сторінка вже зайнята</value>
+  </data>
+  <data name="workspace_WrongPassword" xml:space="preserve">
+    <value>Неправильний пароль</value>
+  </data>
+  <data name="workspace_DuplicateAddress" xml:space="preserve">
+    <value>Ця адреса вже є в списку.</value>
+  </data>
+  <data name="workspace_DeleteAddress" xml:space="preserve">
+    <value>Видалити цю адресу синхронізації?</value>
+  </data>
+  <data name="workspace_ReleaseAddress" xml:space="preserve">
+    <value>Адресу видалено. Очистити сторінку, щоб звільнити її?</value>
+  </data>
+  <data name="workspace_ClearPage" xml:space="preserve">
+    <value>Очистити сторінку</value>
+  </data>
+  <data name="workspace_ConfirmClearPage" xml:space="preserve">
+    <value>Очищення сторінки назавжди видалить її вміст у мережі. Щоб підтвердити, введіть пароль сторінки «{0}».</value>
+  </data>
+  <data name="workspace_ReleaseFailed" xml:space="preserve">
+    <value>Не вдалося підтвердити очищення сторінки.</value>
+  </data>
+  <data name="workspace_ReadFailed" xml:space="preserve">
+    <value>Помилка читання</value>
+  </data>
+  <data name="workspace_Outdated" xml:space="preserve">
+    <value>Застарілі дані</value>
+  </data>
+  <data name="workspace_Latest" xml:space="preserve">
+    <value>Актуальні дані</value>
+  </data>
+  <data name="workspace_Checking" xml:space="preserve">
+    <value>Перевірка…</value>
+  </data>
+  <data name="workspace_SyncPending" xml:space="preserve">
+    <value>Очікування синхронізації</value>
+  </data>
+  <data name="workspace_SyncComplete" xml:space="preserve">
+    <value>Синхронізовано</value>
+  </data>
+  <data name="workspace_SyncPartial" xml:space="preserve">
+    <value>Синхронізовано частково</value>
+  </data>
+  <data name="workspace_SyncError" xml:space="preserve">
+    <value>Помилка синхронізації</value>
+  </data>
+  <data name="workspace_SyncNeedsReview" xml:space="preserve">
+    <value>Конфлікт синхронізації</value>
+  </data>
+  <data name="workspace_Syncing" xml:space="preserve">
+    <value>Синхронізація…</value>
+  </data>
+  <data name="workspace_NoAddresses" xml:space="preserve">
+    <value>Адрес ще немає. Онлайн-синхронізацію в цьому робочому просторі вимкнено.</value>
+  </data>
+  <data name="workspace_Confirm" xml:space="preserve">
+    <value>Підтвердити</value>
+  </data>
+  <data name="workspace_Cancel" xml:space="preserve">
+    <value>Скасувати</value>
+  </data>
+  <data name="workspace_Yes" xml:space="preserve">
+    <value>Так</value>
+  </data>
+  <data name="workspace_No" xml:space="preserve">
+    <value>Ні</value>
+  </data>
+  <data name="workspace_Close" xml:space="preserve">
+    <value>Закрити</value>
+  </data>
+  <data name="workspace_SyncFailed" xml:space="preserve">
+    <value>Не вдалося завершити синхронізацію. Перевірте адреси й спробуйте ще раз.</value>
+  </data>
+  <data name="workspace_SyncConflict" xml:space="preserve">
+    <value>Розв’язання конфлікту синхронізації</value>
+  </data>
+  <data name="workspace_Local" xml:space="preserve">
+    <value>Цей пристрій</value>
+  </data>
+  <data name="workspace_Version" xml:space="preserve">
+    <value>Версія</value>
+  </data>
+  <data name="workspace_Changes" xml:space="preserve">
+    <value>Зміни в робочому просторі після об’єднання</value>
+  </data>
+  <data name="workspace_StagedChanges" xml:space="preserve">
+    <value>Зміни порівняно з підготовленим об’єднанням</value>
+  </data>
+  <data name="workspace_Added" xml:space="preserve">
+    <value>Події для додавання</value>
+  </data>
+  <data name="workspace_Removed" xml:space="preserve">
+    <value>Події для видалення</value>
+  </data>
+  <data name="workspace_AllEvents" xml:space="preserve">
+    <value>Усі події у вибраній версії</value>
+  </data>
+  <data name="workspace_MergedEvents" xml:space="preserve">
+    <value>Усі події після об’єднання</value>
+  </data>
+  <data name="workspace_UseVersion" xml:space="preserve">
+    <value>Об’єднати з поточним робочим простором</value>
+  </data>
+  <data name="workspace_ConfirmVersion" xml:space="preserve">
+    <value>Об’єднати вибрану версію із цим робочим простором і зберегти зміни?</value>
+  </data>
+  <data name="workspace_ConfirmStage" xml:space="preserve">
+    <value>Підготувати це об’єднання без збереження змін?</value>
+  </data>
+  <data name="workspace_MergeRules" xml:space="preserve">
+    <value>Події, які є лише з одного боку, буде збережено. Події, позначені як видалені, залишаться видаленими. Якщо дві події мають однаковий ідентифікатор, але різний вміст, буде збережено обидві.</value>
+  </data>
+  <data name="workspace_MergeOneVersion" xml:space="preserve">
+    <value>На цьому кроці об’єднання вибраної версії лише готується. Усі зміни буде збережено разом після остаточного підтвердження. Якщо закрити вікно конфліктів раніше, усі підготовлені об’єднання буде скасовано.</value>
+  </data>
+  <data name="workspace_SaveStaged" xml:space="preserve">
+    <value>Після підтвердження останнього об’єднання всі зміни буде збережено разом. Якщо закрити вікно конфліктів до підтвердження, усі підготовлені об’єднання буде скасовано.</value>
+  </data>
+  <data name="workspace_StageAdded" xml:space="preserve">
+    <value>Об’єднання підготовлено. Перегляньте решту версій.</value>
+  </data>
+  <data name="workspace_StagedVersion" xml:space="preserve">
+    <value>Підготовлене об’єднання</value>
+  </data>
+  <data name="workspace_VersionChanged" xml:space="preserve">
+    <value>Залишилися нерозв’язані конфлікти або дані змінилися. Перегляньте версії, перш ніж продовжити.</value>
+  </data>
+  <data name="workspace_ExportVersion" xml:space="preserve">
+    <value>Експортувати вибрану версію (.dc2e)</value>
+  </data>
+  <data name="workspace_CredentialsNotice" xml:space="preserve">
+    <value>Ключі синхронізації зберігаються у файлі робочого простору. Не діліться файлами з адресами синхронізації.</value>
+  </data>
+  <data name="mobile_Back" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="mobile_Actions" xml:space="preserve">
+    <value>Дії</value>
+  </data>
+  <data name="mobile_Done" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="mobile_NoEvents" xml:space="preserve">
+    <value>Немає подій</value>
+  </data>
+  <data name="update_Title" xml:space="preserve">
+    <value>Оновлення програми</value>
+  </data>
+  <data name="update_Ready" xml:space="preserve">
+    <value>Версію {0} завантажено. Установити її зараз? Якщо вибрати «Ні», оновлення буде встановлено під час виходу з програми.</value>
+  </data>
+  <data name="update_ReadyAndroid" xml:space="preserve">
+    <value>Версію {0} завантажено. Установити її зараз? Якщо вибрати «Ні», системний інсталятор відкриється, коли ви натиснете «Назад» на головному екрані, щоб вийти з програми.</value>
+  </data>
+  <data name="update_Permission" xml:space="preserve">
+    <value>Дозвольте Days Counter 2 встановлювати програми із цього джерела, а потім поверніться, щоб продовжити.</value>
+  </data>
+  <data name="update_InstallFailed" xml:space="preserve">
+    <value>Не вдалося встановити оновлення. Завантажте й установіть останню версію вручну.</value>
+  </data>
+  <data name="update_DownloadFailed" xml:space="preserve">
+    <value>Не вдалося завантажити або перевірити оновлення.</value>
+  </data>
+  <data name="update_Downloading" xml:space="preserve">
+    <value>Завантаження оновлень…</value>
+  </data>
+  <data name="update_Deferred" xml:space="preserve">
+    <value>Установити під час виходу</value>
+  </data>
+  <data name="update_Manual" xml:space="preserve">
+    <value>Натисніть, щоб завантажити вручну</value>
+  </data>
+  <data name="update_InstallNow" xml:space="preserve">
+    <value>Установити зараз</value>
+  </data>
+  <data name="update_CheckOnly" xml:space="preserve">
+    <value>Лише перевіряти наявність оновлень</value>
+  </data>
+  <data name="update_Off" xml:space="preserve">
+    <value>Вимкнено</value>
+  </data>
+  <data name="update_Auto" xml:space="preserve">
+    <value>Завантажувати автоматично й запитувати перед встановленням</value>
+  </data>
+  <data name="update_CheckNow" xml:space="preserve">
+    <value>Перевірити оновлення</value>
+  </data>
+  <data name="update_Checking" xml:space="preserve">
+    <value>Перевірка оновлень…</value>
+  </data>
+  <data name="update_CheckFailed" xml:space="preserve">
+    <value>Не вдалося перевірити наявність оновлень.</value>
+  </data>
+  <data name="update_Download" xml:space="preserve">
+    <value>Завантажити оновлення</value>
+  </data>
+  <data name="ui_clearSearch" xml:space="preserve">
+    <value>Очистити пошук</value>
+  </data>
+  <data name="ui_noMatches" xml:space="preserve">
+    <value>Відповідних подій не знайдено</value>
+  </data>
+  <data name="ui_syncNow" xml:space="preserve">
+    <value>Синхронізувати зараз</value>
+  </data>
+  <data name="ui_switchWorkspace" xml:space="preserve">
+    <value>Змінити робочий простір</value>
+  </data>
+  <data name="ui_invalidFormat" xml:space="preserve">
+    <value>Неправильний формат дати й часу</value>
+  </data>
+  <data name="ui_datePreview" xml:space="preserve">
+    <value>Попередній перегляд</value>
+  </data>
+</root>

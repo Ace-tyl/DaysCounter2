@@ -6,13 +6,6 @@ Days Counter 2 counts down to upcoming events and shows how much time has passed
 
 ![Screenshot](assets/screenshot.jpg)
 
-## What's new in 2.4.0.20261217
-
-* Keep separate event lists in [workspaces](#workspaces) and choose which ones to [sync across devices](#online-sync). Sync is optional and off by default.
-* Use the app in seven more languages. German, Spanish, Persian, French, Hebrew, Indonesian, and Brazilian Portuguese bring the total to 16. The Hong Kong Traditional Chinese translation now uses Cantonese phrasing.
-* Display dates in your [interface language](#displaying-dates) when using the Al-Hijri, Persian, or Hebrew calendar. Arabic and Persian interfaces also use local digits for countdowns, dates, settings, and event counts.
-* On Android, past events now appear most recent first, just as they do on desktop. Both versions show target dates in gray and adjust text contrast to the event background.
-
 ## Usage
 
 ### Installation
@@ -50,6 +43,8 @@ Changes are saved locally right away. In a synced workspace, deletions also reac
 ### Event Date
 
 New events start with the [display calendar](#displaying-dates) selected in Settings. You can change the **Calendar** for an individual event. When you edit an existing event, the editor uses its saved calendar.
+
+In every calendar, the **Day** label shows the weekday in your interface language. It updates as you edit the date. Switching calendars keeps the weekday the same.
 
 The **Gregorian** option supports dates from 4713 BC to AD 9999.
 
@@ -191,18 +186,26 @@ Open **Settings** to change these options. Choose **Default** beside a setting t
 
   * English (United States)
   * Simplified Chinese (Chinese Mainland)
+  * Amharic (Ethiopia)
   * Arabic (Saudi Arabia)
   * German (Germany)
   * Spanish (Spain)
   * Persian (Iran)
   * French (France)
   * Hebrew (Israel)
+  * Hindi (India)
   * Indonesian (Indonesia)
+  * Italian (Italy)
   * Japanese (Japan)
   * Korean (Republic of Korea)
+  * Dutch (Netherlands)
+  * Polish (Poland)
   * Portuguese (Brazil)
   * Russian (Russia)
   * Swedish (Sweden)
+  * Thai (Thailand)
+  * Ukrainian (Ukraine)
+  * Vietnamese (Vietnam)
   * Traditional Chinese (Hong Kong SAR)
   * Traditional Chinese (Chinese Taiwan)
 

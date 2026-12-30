@@ -1,0 +1,1154 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+
+    Version 2.0
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
+    associated with the data types.
+
+    Example:
+
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+
+    There are any number of "resheader" rows that contain simple
+    name/value pairs.
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
+    mimetype set.
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
+    extensible. For a given mimetype the value must be set accordingly:
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
+    read any of the formats listed below.
+
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ui_currentTime" xml:space="preserve">
+    <value>เวลาปัจจุบัน: </value>
+  </data>
+  <data name="ui_delete" xml:space="preserve">
+    <value>ลบ</value>
+  </data>
+  <data name="ui_edit" xml:space="preserve">
+    <value>แก้ไข</value>
+  </data>
+  <data name="editor_date" xml:space="preserve">
+    <value>วันที่ของเหตุการณ์:</value>
+  </data>
+  <data name="editor_date_day" xml:space="preserve">
+    <value>วัน</value>
+  </data>
+  <data name="editor_date_month" xml:space="preserve">
+    <value>เดือน</value>
+  </data>
+  <data name="editor_date_year" xml:space="preserve">
+    <value>ปี</value>
+  </data>
+  <data name="editor_name" xml:space="preserve">
+    <value>ชื่อเหตุการณ์:</value>
+  </data>
+  <data name="editor_title" xml:space="preserve">
+    <value>แก้ไขเหตุการณ์</value>
+  </data>
+  <data name="ui_new" xml:space="preserve">
+    <value>เพิ่ม</value>
+  </data>
+  <data name="ui_settings" xml:space="preserve">
+    <value>การตั้งค่า</value>
+  </data>
+  <data name="ui_timerAgo" xml:space="preserve">
+    <value>{0} วัน {1} ชม. {2} นาที {3} วินาทีก่อน</value>
+  </data>
+  <data name="ui_timerLater" xml:space="preserve">
+    <value>อีก {0} วัน {1} ชม. {2} นาที {3} วินาที</value>
+  </data>
+  <data name="ui_version" xml:space="preserve">
+    <value>เวอร์ชัน</value>
+  </data>
+  <data name="editor_year_bc" xml:space="preserve">
+    <value> (ก่อน ค.ศ. {0:.})</value>
+  </data>
+  <data name="editor_time" xml:space="preserve">
+    <value>เวลาของเหตุการณ์:</value>
+  </data>
+  <data name="editor_time_hour" xml:space="preserve">
+    <value>ชั่วโมง</value>
+  </data>
+  <data name="editor_time_minute" xml:space="preserve">
+    <value>นาที</value>
+  </data>
+  <data name="editor_time_second" xml:space="preserve">
+    <value>วินาที</value>
+  </data>
+  <data name="editor_time_timeZone" xml:space="preserve">
+    <value>เขตเวลา</value>
+  </data>
+  <data name="editor_loop" xml:space="preserve">
+    <value>ทำซ้ำ</value>
+  </data>
+  <data name="editor_loop_warn" xml:space="preserve">
+    <value>เหตุการณ์จะเริ่มทำซ้ำเมื่อผ่านเวลาที่ตั้งไว้แล้วเท่านั้น</value>
+  </data>
+  <data name="editor_loop_second" xml:space="preserve">
+    <value>วินาที</value>
+  </data>
+  <data name="editor_loop_minute" xml:space="preserve">
+    <value>นาที</value>
+  </data>
+  <data name="editor_loop_hour" xml:space="preserve">
+    <value>ชั่วโมง</value>
+  </data>
+  <data name="editor_loop_day" xml:space="preserve">
+    <value>วัน</value>
+  </data>
+  <data name="editor_loop_month" xml:space="preserve">
+    <value>เดือน</value>
+  </data>
+  <data name="editor_loop_year" xml:space="preserve">
+    <value>ปี</value>
+  </data>
+  <data name="editor_save" xml:space="preserve">
+    <value>บันทึก</value>
+  </data>
+  <data name="ui_delete_warn" xml:space="preserve">
+    <value>ลบเหตุการณ์นี้หรือไม่?
+เมื่อลบแล้วจะกู้คืนไม่ได้</value>
+  </data>
+  <data name="timeZone_neg1200" xml:space="preserve">
+    <value>ทั่วโลก (AoE);
+เกาะเบเกอร์, เกาะฮาวแลนด์</value>
+  </data>
+  <data name="timeZone_neg1100" xml:space="preserve">
+    <value>อเมริกันซามัว, เกาะจาร์วิส, แนวปะการังคิงแมน, มิดเวย์อะทอลล์, นีอูเอ, แพลไมราอะทอลล์</value>
+  </data>
+  <data name="timeZone_neg1040" xml:space="preserve">
+    <value>เขตเวลาที่เคยใช้: คิริบาส (คิริติมาตี)</value>
+  </data>
+  <data name="timeZone_neg1030" xml:space="preserve">
+    <value>เขตเวลาที่เคยใช้: หมู่เกาะคุก</value>
+  </data>
+  <data name="timeZone_neg1000" xml:space="preserve">
+    <value>หมู่เกาะคุก, เฟรนช์โปลินีเซีย (พื้นที่ส่วนใหญ่), จอห์นสตันอะทอลล์, สหรัฐอเมริกา (ฮาวาย);
+เวลามาตรฐาน: สหรัฐอเมริกา (หมู่เกาะแอนเดรียนอฟ, หมู่เกาะโฟร์เมาน์เทนส์, หมู่เกาะเนียร์, หมู่เกาะแรต)</value>
+  </data>
+  <data name="timeZone_neg0930" xml:space="preserve">
+    <value>เฟรนช์โปลินีเซีย (หมู่เกาะมาร์เคซัส)</value>
+  </data>
+  <data name="timeZone_neg0900" xml:space="preserve">
+    <value>เฟรนช์โปลินีเซีย (หมู่เกาะแกมเบียร์);
+เวลามาตรฐาน: สหรัฐอเมริกา (อะแลสกา (พื้นที่ส่วนใหญ่));
+เวลาออมแสง: สหรัฐอเมริกา (หมู่เกาะแอนเดรียนอฟ, หมู่เกาะโฟร์เมาน์เทนส์, หมู่เกาะเนียร์, หมู่เกาะแรต)</value>
+  </data>
+  <data name="timeZone_neg0830" xml:space="preserve">
+    <value>เขตเวลาที่เคยใช้: หมู่เกาะพิตแคร์น</value>
+  </data>
+  <data name="timeZone_neg0800" xml:space="preserve">
+    <value>เกาะคลิปเปอร์ตัน, หมู่เกาะพิตแคร์น;
+เวลามาตรฐาน: เม็กซิโก (บาฮากาลิฟอร์เนีย), สหรัฐอเมริกา (แคลิฟอร์เนีย, ไอดาโฮ (ตอนเหนือ), เนวาดา (พื้นที่ส่วนใหญ่), ออริกอน (พื้นที่ส่วนใหญ่), วอชิงตัน);
+เวลาออมแสง: สหรัฐอเมริกา (อะแลสกา (พื้นที่ส่วนใหญ่))</value>
+  </data>
+  <data name="timeZone_neg0700" xml:space="preserve">
+    <value>แคนาดา (บริติชโคลัมเบีย (พื้นที่ส่วนใหญ่), ยูคอน), เม็กซิโก (บาฮากาลิฟอร์เนียซูร์, นายาริต (พื้นที่ส่วนใหญ่), ซีนาโลอา, โซโนรา), สหรัฐอเมริกา (แอริโซนา (พื้นที่ส่วนใหญ่));
+เวลามาตรฐาน: แคนาดา (นูนาวุต (ตะวันตก)), เม็กซิโก (ชิวาวา (ชายแดนตะวันตกเฉียงเหนือ)), สหรัฐอเมริกา (แอริโซนา (เขตชนเผ่านาวาโฮ), โคโลราโด, ไอดาโฮ (พื้นที่ส่วนใหญ่), แคนซัส (ตะวันตก), มอนแทนา, เนแบรสกา (ตะวันตก), นิวเม็กซิโก, เนวาดา (ชายแดนตะวันออกเฉียงเหนือ), นอร์ทดาโคตา (ตะวันตกเฉียงใต้), ออริกอน (ตะวันออก), เซาท์ดาโคตา (ตะวันตก), เท็กซัส (ตะวันตก), ยูทาห์, ไวโอมิง);
+เวลาออมแสง: เม็กซิโก (บาฮากาลิฟอร์เนีย), สหรัฐอเมริกา (แคลิฟอร์เนีย, ไอดาโฮ (ตอนเหนือ), เนวาดา (พื้นที่ส่วนใหญ่), ออริกอน (พื้นที่ส่วนใหญ่), วอชิงตัน)</value>
+  </data>
+  <data name="timeZone_neg0600" xml:space="preserve">
+    <value>เบลีซ, แคนาดา (แอลเบอร์ตา, บริติชโคลัมเบีย (บางส่วนทางตะวันออกเฉียงใต้), นอร์ทเวสต์เทร์ริทอรีส์, ซัสแคตเชวัน), คอสตาริกา, เอกวาดอร์ (หมู่เกาะกาลาปากอส), เอลซัลวาดอร์, กัวเตมาลา, ฮอนดูรัส, เม็กซิโก (พื้นที่ส่วนใหญ่), นิการากัว;
+เวลามาตรฐาน: แคนาดา (นูนาวุต (ตอนกลาง)), ชิลี (เกาะอีสเตอร์), เม็กซิโก (ชายแดนตะวันออกเฉียงเหนือ), สหรัฐอเมริกา (แอละแบมา, อาร์คันซอ, ฟลอริดา (ตะวันตกเฉียงเหนือ), อิลลินอยส์, อินดีแอนา (ตะวันตกเฉียงเหนือ, ตะวันตกเฉียงใต้), ไอโอวา, แคนซัส (พื้นที่ส่วนใหญ่), เคนทักกี (ตะวันตก), ลุยเซียนา, มิชิแกน (ชายแดนตะวันตกเฉียงเหนือ), มินนิโซตา, มิสซิสซิปปี, มิสซูรี, เนแบรสกา (พื้นที่ส่วนใหญ่), นอร์ทดาโคตา (พื้นที่ส่วนใหญ่), โอคลาโฮมา, เซาท์ดาโคตา (พื้นที่ส่วนใหญ่), เทนเนสซี (พื้นที่ส่วนใหญ่), เท็กซัส (พื้นที่ส่วนใหญ่), วิสคอนซิน);
+เวลาออมแสง: แคนาดา (นูนาวุต (ตะวันตก)), เม็กซิโก (ชิวาวา (ชายแดนตะวันตกเฉียงเหนือ)), สหรัฐอเมริกา (แอริโซนา (เขตชนเผ่านาวาโฮ), โคโลราโด, ไอดาโฮ (พื้นที่ส่วนใหญ่), แคนซัส (ตะวันตก), มอนแทนา, เนแบรสกา (ตะวันตก), นิวเม็กซิโก, เนวาดา (ชายแดนตะวันออกเฉียงเหนือ), นอร์ทดาโคตา (ตะวันตกเฉียงใต้), ออริกอน (ตะวันออก), เซาท์ดาโคตา (ตะวันตก), เท็กซัส (ตะวันตก), ยูทาห์, ไวโอมิง)</value>
+  </data>
+  <data name="timeZone_neg0500" xml:space="preserve">
+    <value>บราซิล (อาเกร, อามาโซนัส (ตะวันตกเฉียงใต้)), แคนาดา (แมนิโทบา, ออนแทรีโอ (ทางตะวันตกของลองจิจูด 90° ตะวันตก), เกาะเซาแทมป์ตัน), หมู่เกาะเคย์แมน, โคลอมเบีย, เอกวาดอร์ (พื้นที่ส่วนใหญ่), จาเมกา, เม็กซิโก (กินตานาโร), เกาะนาวาสซา, ปานามา, เปรู;
+เวลามาตรฐาน: บาฮามาส, แคนาดา (นูนาวุต (ตะวันออก), ออนแทรีโอ (พื้นที่ส่วนใหญ่), ควิเบก (พื้นที่ส่วนใหญ่)), คิวบา, เฮติ, หมู่เกาะเติกส์และเคคอส, สหรัฐอเมริกา (คอนเนตทิคัต, เดลาแวร์, เขตโคลัมเบีย, ฟลอริดา (พื้นที่ส่วนใหญ่), จอร์เจีย, อินดีแอนา (พื้นที่ส่วนใหญ่), เคนทักกี (ตะวันออก), เมน, แมริแลนด์, แมสซาชูเซตส์, มิชิแกน (พื้นที่ส่วนใหญ่), นิวแฮมป์เชียร์, นิวเจอร์ซีย์, นิวยอร์ก, นอร์ทแคโรไลนา, โอไฮโอ, เพนซิลเวเนีย, โรดไอแลนด์, เซาท์แคโรไลนา, เทนเนสซี (ตะวันออก), เวอร์มอนต์, เวอร์จิเนีย, เวสต์เวอร์จิเนีย);
+เวลาออมแสง: แคนาดา (นูนาวุต (ตอนกลาง)), ชิลี (เกาะอีสเตอร์), เม็กซิโก (ชายแดนตะวันออกเฉียงเหนือ), สหรัฐอเมริกา (แอละแบมา, อาร์คันซอ, ฟลอริดา (ตะวันตกเฉียงเหนือ), อิลลินอยส์, อินดีแอนา (ตะวันตกเฉียงเหนือ, ตะวันตกเฉียงใต้), ไอโอวา, แคนซัส (พื้นที่ส่วนใหญ่), เคนทักกี (ตะวันตก), ลุยเซียนา, มิชิแกน (ชายแดนตะวันตกเฉียงเหนือ), มินนิโซตา, มิสซิสซิปปี, มิสซูรี, เนแบรสกา (พื้นที่ส่วนใหญ่), นอร์ทดาโคตา (พื้นที่ส่วนใหญ่), โอคลาโฮมา, เซาท์ดาโคตา (พื้นที่ส่วนใหญ่), เทนเนสซี (พื้นที่ส่วนใหญ่), เท็กซัส (พื้นที่ส่วนใหญ่), วิสคอนซิน)</value>
+  </data>
+  <data name="timeZone_neg0430" xml:space="preserve">
+    <value>เขตเวลาที่เคยใช้: สาธารณรัฐโดมินิกัน, เวเนซุเอลา</value>
+  </data>
+  <data name="timeZone_neg0400" xml:space="preserve">
+    <value>แองกวิลลา, แอนติกาและบาร์บูดา, อารูบา, บาร์เบโดส, โบลิเวีย, บราซิล (อามาโซนัส (พื้นที่ส่วนใหญ่), มาตูโกรสซู, มาตูโกรสซูดูซูล, รอนโดเนีย, โฮไรมา), หมู่เกาะบริติชเวอร์จิน, แคนาดา (ควิเบก (ตะวันออก)), เนเธอร์แลนด์แคริบเบียน, คูราเซา, โดมินิกา, สาธารณรัฐโดมินิกัน, เกรเนดา, กวาเดอลูป, กายอานา, มาร์ตินีก, มอนต์เซอร์รัต, เปอร์โตริโก, แซงบาร์เตเลมี, เซนต์คิตส์และเนวิส, เซนต์ลูเซีย, เซนต์มาร์ติน, เซนต์วินเซนต์และเกรนาดีนส์, ซินต์มาร์เทน, ตรินิแดดและโตเบโก, หมู่เกาะเวอร์จินของสหรัฐอเมริกา, เวเนซุเอลา;
+เวลามาตรฐาน: เบอร์มิวดา, แคนาดา (แลบราดอร์ (พื้นที่ส่วนใหญ่), นิวบรันสวิก, โนวาสโกเชีย, เกาะปรินซ์เอ็ดเวิร์ด), ชิลี (พื้นที่ส่วนใหญ่), กรีนแลนด์ (ฐานทัพอวกาศพิตุฟฟิก);
+เวลาออมแสง: บาฮามาส, แคนาดา (นูนาวุต (ตะวันออก), ออนแทรีโอ (พื้นที่ส่วนใหญ่), ควิเบก (พื้นที่ส่วนใหญ่)), คิวบา, เฮติ, หมู่เกาะเติกส์และเคคอส, สหรัฐอเมริกา (คอนเนตทิคัต, เดลาแวร์, เขตโคลัมเบีย, ฟลอริดา (พื้นที่ส่วนใหญ่), จอร์เจีย, อินดีแอนา (พื้นที่ส่วนใหญ่), เคนทักกี (ตะวันออก), เมน, แมริแลนด์, แมสซาชูเซตส์, มิชิแกน (พื้นที่ส่วนใหญ่), นิวแฮมป์เชียร์, นิวเจอร์ซีย์, นิวยอร์ก, นอร์ทแคโรไลนา, โอไฮโอ, เพนซิลเวเนีย, โรดไอแลนด์, เซาท์แคโรไลนา, เทนเนสซี (ตะวันออก), เวอร์มอนต์, เวอร์จิเนีย, เวสต์เวอร์จิเนีย)</value>
+  </data>
+  <data name="timeZone_neg0345" xml:space="preserve">
+    <value>เขตเวลาที่เคยใช้: กายอานา</value>
+  </data>
+  <data name="timeZone_neg0330" xml:space="preserve">
+    <value>เวลามาตรฐาน: แคนาดา (นิวฟันด์แลนด์, แลบราดอร์ (ตะวันออกเฉียงใต้))</value>
+  </data>
+  <data name="timeZone_neg0300" xml:space="preserve">
+    <value>อาร์เจนตินา, บราซิล (พื้นที่ส่วนใหญ่), ชิลี (ไอเซน, มากายาเนส), หมู่เกาะฟอล์กแลนด์, เฟรนช์เกียนา, ปารากวัย, ซูรินาเม, อุรุกวัย;
+เวลามาตรฐาน: แซงปีแยร์และมีเกอลง;
+เวลาออมแสง: เบอร์มิวดา, แคนาดา (แลบราดอร์ (พื้นที่ส่วนใหญ่), นิวบรันสวิก, โนวาสโกเชีย, เกาะปรินซ์เอ็ดเวิร์ด), ชิลี (พื้นที่ส่วนใหญ่), กรีนแลนด์ (ฐานทัพอวกาศพิตุฟฟิก)</value>
+  </data>
+  <data name="timeZone_neg0230" xml:space="preserve">
+    <value>เวลาออมแสง: แคนาดา (นิวฟันด์แลนด์, แลบราดอร์ (ตะวันออกเฉียงใต้))</value>
+  </data>
+  <data name="timeZone_neg0200" xml:space="preserve">
+    <value>บราซิล (เฟร์นันดูจีนอโรนยา), เกาะเซาท์จอร์เจียและหมู่เกาะเซาท์แซนด์วิช;
+เวลามาตรฐาน: กรีนแลนด์ (พื้นที่ส่วนใหญ่);
+เวลาออมแสง: แซงปีแยร์และมีเกอลง</value>
+  </data>
+  <data name="timeZone_neg0130" xml:space="preserve">
+    <value>เขตเวลาที่เคยใช้: แคนาดา (นิวฟันด์แลนด์), อุรุกวัย</value>
+  </data>
+  <data name="timeZone_neg0100" xml:space="preserve">
+    <value>เคปเวิร์ด;
+เวลามาตรฐาน: โปรตุเกส (หมู่เกาะอะโซร์ส);
+เวลาออมแสง: กรีนแลนด์ (พื้นที่ส่วนใหญ่)</value>
+  </data>
+  <data name="timeZone_pos0000" xml:space="preserve">
+    <value>บูร์กินาฟาโซ, แกมเบีย, กานา, กรีนแลนด์ (ชายฝั่งตะวันออกของอุทยานแห่งชาติ), กินี, กินี-บิสเซา, ไอซ์แลนด์, โกตดิวัวร์, ไลบีเรีย, มาลี, มอริเตเนีย, โมร็อกโก, เซนต์เฮเลนา, แอสเซนชันและตริสตันดากูนยา, เซเนกัล, เซียร์ราลีโอน, เซาตูเมและปรินซิปี, โตโก, ซาฮาราตะวันตก;
+เวลามาตรฐาน: หมู่เกาะแฟโร, เกิร์นซีย์, ไอร์แลนด์, เกาะแมน, เจอร์ซีย์, โปรตุเกส (พื้นที่ส่วนใหญ่), สเปน (หมู่เกาะคานารี), สหราชอาณาจักร;
+เวลาออมแสง: โปรตุเกส (หมู่เกาะอะโซร์ส)</value>
+  </data>
+  <data name="timeZone_pos0048" xml:space="preserve">
+    <value>เวลามาตรฐาน: ราชอาณาจักรเอลลีออร์</value>
+  </data>
+  <data name="timeZone_pos0100" xml:space="preserve">
+    <value>แอลจีเรีย, แองโกลา, เบนิน, แคเมอรูน, สาธารณรัฐแอฟริกากลาง, ชาด, สาธารณรัฐคองโก, สาธารณรัฐประชาธิปไตยคองโก (เอควาเตอร์, กินชาซา, กงโกซ็องทราล, กวังโก, กวิลู, ไมเอ็นดอมเบ, มงกาลา, นอร์อูบังกี, ซูดอูบังกี, ชวาปา), อิเควทอเรียลกินี, กาบอง, ไนเจอร์, ไนจีเรีย, ตูนิเซีย;
+เวลามาตรฐาน: แอลเบเนีย, อันดอร์รา, ออสเตรีย, เบลเยียม, บอสเนียและเฮอร์เซโกวีนา, โครเอเชีย, สาธารณรัฐเช็ก, เดนมาร์ก, ฝรั่งเศส (ส่วนที่อยู่ในยุโรป), เยอรมนี, ยิบรอลตาร์, ฮังการี, อิตาลี, ลิกเตนสไตน์, ลักเซมเบิร์ก, มอลตา, โมนาโก, มอนเตเนโกร, เนเธอร์แลนด์ (ส่วนที่อยู่ในยุโรป), มาซิโดเนียเหนือ, นอร์เวย์, โปแลนด์, ซานมาริโน, เซอร์เบีย, สโลวะเกีย, สโลวีเนีย, สเปน (พื้นที่ส่วนใหญ่), สวีเดน, สวิตเซอร์แลนด์, นครวาติกัน;
+เวลาออมแสง: หมู่เกาะแฟโร, เกิร์นซีย์, ไอร์แลนด์, เกาะแมน, เจอร์ซีย์, โปรตุเกส (พื้นที่ส่วนใหญ่), สเปน (หมู่เกาะคานารี), สหราชอาณาจักร</value>
+  </data>
+  <data name="timeZone_pos0148" xml:space="preserve">
+    <value>เวลาออมแสง: ราชอาณาจักรเอลลีออร์</value>
+  </data>
+  <data name="timeZone_pos0200" xml:space="preserve">
+    <value>บอตสวานา, บุรุนดี, สาธารณรัฐประชาธิปไตยคองโก (พื้นที่ส่วนใหญ่), เอสวาตีนี, เลโซโท, ลิเบีย, มาลาวี, โมซัมบิก, นามิเบีย, รัสเซีย (คาลินินกราด), รวันดา, แอฟริกาใต้ (พื้นที่ส่วนใหญ่), ซูดานใต้, ซูดาน, แซมเบีย, ซิมบับเว;
+เวลามาตรฐาน: อะโครทีรีและเดเคเลีย, บัลแกเรีย, ไซปรัส, อียิปต์, เอสโตเนีย, ฟินแลนด์, กรีซ, อิสราเอล, ลัตเวีย, เลบานอน, ลิทัวเนีย, มอลโดวา, ปาเลสไตน์, โรมาเนีย, ยูเครน (พื้นที่ส่วนใหญ่);
+เวลาออมแสง: แอลเบเนีย, อันดอร์รา, ออสเตรีย, เบลเยียม, บอสเนียและเฮอร์เซโกวีนา, โครเอเชีย, สาธารณรัฐเช็ก, เดนมาร์ก, ฝรั่งเศส (ส่วนที่อยู่ในยุโรป), เยอรมนี, ยิบรอลตาร์, ฮังการี, อิตาลี, ลิกเตนสไตน์, ลักเซมเบิร์ก, มอลตา, โมนาโก, มอนเตเนโกร, เนเธอร์แลนด์ (ส่วนที่อยู่ในยุโรป), มาซิโดเนียเหนือ, นอร์เวย์, โปแลนด์, ซานมาริโน, เซอร์เบีย, สโลวะเกีย, สโลวีเนีย, สเปน (พื้นที่ส่วนใหญ่), สวีเดน, สวิตเซอร์แลนด์, นครวาติกัน</value>
+  </data>
+  <data name="timeZone_pos0300" xml:space="preserve">
+    <value>บาห์เรน, เบลารุส, คอโมโรส, จิบูตี, เอริเทรีย, เอธิโอเปีย, ดินแดนทางใต้และแอนตาร์กติกาของฝรั่งเศส (หมู่เกาะกระจัดกระจาย), อิรัก, จอร์แดน, เคนยา, คูเวต, มาดากัสการ์, มายอต, กาตาร์, รัสเซีย (พื้นที่ส่วนใหญ่ในยุโรป), ซาอุดีอาระเบีย, โซมาเลีย, แอฟริกาใต้ (หมู่เกาะปรินซ์เอ็ดเวิร์ด), ซีเรีย, แทนซาเนีย, ตุรกี, ยูกันดา, ยูเครน (ดินแดนที่ถูกยึดครอง), เยเมน;
+เวลาออมแสง: อะโครทีรีและเดเคเลีย, บัลแกเรีย, ไซปรัส, อียิปต์, เอสโตเนีย, ฟินแลนด์, กรีซ, อิสราเอล, ลัตเวีย, เลบานอน, ลิทัวเนีย, มอลโดวา, ปาเลสไตน์, โรมาเนีย, ยูเครน (พื้นที่ส่วนใหญ่)</value>
+  </data>
+  <data name="timeZone_pos0330" xml:space="preserve">
+    <value>อิหร่าน</value>
+  </data>
+  <data name="timeZone_pos0400" xml:space="preserve">
+    <value>อาร์เมเนีย, อาเซอร์ไบจาน, ดินแดนทางใต้และแอนตาร์กติกาของฝรั่งเศส (หมู่เกาะโครเซ), จอร์เจีย, มอริเชียส, โอมาน, รัสเซีย (อัสตราฮัน, ซามารา, ซาราตอฟ, อุดมูร์เตีย, อุลยานอฟสค์), เรอูนียง, เซเชลส์, สหรัฐอาหรับเอมิเรตส์</value>
+  </data>
+  <data name="timeZone_pos0430" xml:space="preserve">
+    <value>อัฟกานิสถาน</value>
+  </data>
+  <data name="timeZone_pos0500" xml:space="preserve">
+    <value>ดินแดนทางใต้และแอนตาร์กติกาของฝรั่งเศส (หมู่เกาะแกร์เกแลน, เกาะแซงปอล, เกาะอัมสเตอร์ดัม), เกาะเฮิร์ดและหมู่เกาะแมกดอนัลด์, คาซัคสถาน, มัลดีฟส์, ปากีสถาน, รัสเซีย (บัชคอร์โตสถาน, เชเลียบินสค์, คันตี-มันซี, คูร์กัน, โอเรนบุร์ก, เปียร์ม, สแวร์ดลอฟสค์, ตูย์เมน, ยามาเลีย), ทาจิกิสถาน, เติร์กเมนิสถาน, อุซเบกิสถาน</value>
+  </data>
+  <data name="timeZone_pos0530" xml:space="preserve">
+    <value>อินเดีย, ศรีลังกา</value>
+  </data>
+  <data name="timeZone_pos0545" xml:space="preserve">
+    <value>เนปาล</value>
+  </data>
+  <data name="timeZone_pos0600" xml:space="preserve">
+    <value>บังกลาเทศ, ภูฏาน, บริติชอินเดียนโอเชียนเทร์ริทอรี, คีร์กีซสถาน, รัสเซีย (ออมสค์)</value>
+  </data>
+  <data name="timeZone_pos0630" xml:space="preserve">
+    <value>หมู่เกาะโคโคส, เมียนมา</value>
+  </data>
+  <data name="timeZone_pos0700" xml:space="preserve">
+    <value>กัมพูชา, เกาะคริสต์มาส, อินโดนีเซีย (สุมาตรา, ชวา, กาลีมันตันตะวันตก, กาลีมันตันกลาง), ลาว, มองโกเลีย (บายันเอิลกี, คอฟด์, อุฟส์), รัสเซีย (ดินแดนอัลไต, สาธารณรัฐอัลไต, เคเมโรโว, คาคัสเซีย, ครัสโนยาสค์, โนโวซีบีสค์, ตอมสค์, ตูวา), ไทย, เวียดนาม</value>
+  </data>
+  <data name="timeZone_pos0730" xml:space="preserve">
+    <value>เขตเวลาที่เคยใช้: คาบสมุทรมาเลเซีย, สิงคโปร์</value>
+  </data>
+  <data name="timeZone_pos0800" xml:space="preserve">
+    <value>ออสเตรเลีย (เวสเทิร์นออสเตรเลีย), บรูไน, จีน, อินโดนีเซีย (กาลีมันตันใต้, กาลีมันตันตะวันออก, กาลีมันตันเหนือ, สุลาเวสี, หมู่เกาะซุนดาน้อย), มาเลเซีย, มองโกเลีย (พื้นที่ส่วนใหญ่), ฟิลิปปินส์, รัสเซีย (บูเรียเตีย, อีร์คุตสค์), สิงคโปร์</value>
+  </data>
+  <data name="timeZone_pos0830" xml:space="preserve">
+    <value>เขตเวลาที่เคยใช้: เกาหลีเหนือ</value>
+  </data>
+  <data name="timeZone_pos0845" xml:space="preserve">
+    <value>ออสเตรเลีย (ยูคลา)</value>
+  </data>
+  <data name="timeZone_pos0900" xml:space="preserve">
+    <value>อินโดนีเซีย (หมู่เกาะมาลูกู, นิวกินีตะวันตก), ญี่ปุ่น, เกาหลีเหนือ, ปาเลา, รัสเซีย (อามูร์, ซาฮา (พื้นที่ส่วนใหญ่), ซาไบคัลสกี), เกาหลีใต้, ติมอร์-เลสเต</value>
+  </data>
+  <data name="timeZone_pos0930" xml:space="preserve">
+    <value>ออสเตรเลีย (นอร์เทิร์นเทร์ริทอรี);
+เวลามาตรฐาน: ออสเตรเลีย (เซาท์ออสเตรเลีย, เทศมณฑลแยงโควินนา)</value>
+  </data>
+  <data name="timeZone_pos0945" xml:space="preserve">
+    <value>เขตเวลาที่เคยใช้: ออสเตรเลีย (ยูคลา)</value>
+  </data>
+  <data name="timeZone_pos1000" xml:space="preserve">
+    <value>ออสเตรเลีย (ควีนส์แลนด์), กวม, ไมโครนีเซีย (ชุก, แยป), หมู่เกาะนอร์เทิร์นมาเรียนา, ปาปัวนิวกินี (พื้นที่ส่วนใหญ่), รัสเซีย (เขตปกครองตนเองยิว, คาบารอฟสค์, ปรีมอร์สกี, ซาฮา (ตอนกลางค่อนไปทางตะวันออก));
+เวลามาตรฐาน: ออสเตรเลีย (ออสเตรเลียนแคพิทอลเทร์ริทอรี, เจอร์วิสเบย์เทร์ริทอรี, นิวเซาท์เวลส์ (พื้นที่ส่วนใหญ่), แทสเมเนีย, วิกตอเรีย)</value>
+  </data>
+  <data name="timeZone_pos1030" xml:space="preserve">
+    <value>เวลามาตรฐาน: ออสเตรเลีย (เกาะลอร์ดฮาว);
+เวลาออมแสง: ออสเตรเลีย (เซาท์ออสเตรเลีย, เทศมณฑลแยงโควินนา)</value>
+  </data>
+  <data name="timeZone_pos1100" xml:space="preserve">
+    <value>ไมโครนีเซีย (คอสไร, โปนเป), นิวแคลิโดเนีย, ปาปัวนิวกินี (บูเกนวิลล์), รัสเซีย (มากาดาน, ซาฮา (ตะวันออก), ซาฮาลิน), หมู่เกาะโซโลมอน, วานูอาตู;
+เวลามาตรฐาน: เกาะนอร์ฟอล์ก;
+เวลาออมแสง: ออสเตรเลีย (ออสเตรเลียนแคพิทอลเทร์ริทอรี, เจอร์วิสเบย์เทร์ริทอรี, เกาะลอร์ดฮาว, นิวเซาท์เวลส์ (พื้นที่ส่วนใหญ่), แทสเมเนีย, วิกตอเรีย)</value>
+  </data>
+  <data name="timeZone_pos1130" xml:space="preserve">
+    <value>เขตเวลาที่เคยใช้: ออสเตรเลีย (เกาะลอร์ดฮาว), นาอูรู, เกาะนอร์ฟอล์ก</value>
+  </data>
+  <data name="timeZone_pos1200" xml:space="preserve">
+    <value>ฟิจิ, คิริบาส (หมู่เกาะกิลเบิร์ต), หมู่เกาะมาร์แชลล์, นาอูรู, รัสเซีย (ชูคอตกา, คัมชัตคา), ตูวาลู, เกาะเวก, วาลลิสและฟุตูนา;
+เวลามาตรฐาน: นิวซีแลนด์ (พื้นที่ส่วนใหญ่);
+เวลาออมแสง: เกาะนอร์ฟอล์ก</value>
+  </data>
+  <data name="timeZone_pos1230" xml:space="preserve">
+    <value>เขตเวลาที่เคยใช้: เกาะนอร์ฟอล์ก</value>
+  </data>
+  <data name="timeZone_pos1245" xml:space="preserve">
+    <value>เวลามาตรฐาน: นิวซีแลนด์ (หมู่เกาะแชทัม)</value>
+  </data>
+  <data name="timeZone_pos1300" xml:space="preserve">
+    <value>คิริบาส (หมู่เกาะฟีนิกซ์), ซามัว, โตเกเลา, ตองกา;
+เวลาออมแสง: นิวซีแลนด์ (พื้นที่ส่วนใหญ่)</value>
+  </data>
+  <data name="timeZone_pos1345" xml:space="preserve">
+    <value>เวลาออมแสง: นิวซีแลนด์ (หมู่เกาะแชทัม)</value>
+  </data>
+  <data name="timeZone_pos1400" xml:space="preserve">
+    <value>คิริบาส (หมู่เกาะไลน์)</value>
+  </data>
+  <data name="settings_language" xml:space="preserve">
+    <value>ภาษา / Language</value>
+  </data>
+  <data name="settings_save" xml:space="preserve">
+    <value>บันทึกการตั้งค่า</value>
+  </data>
+  <data name="ui_search" xml:space="preserve">
+    <value>ค้นหา...</value>
+  </data>
+  <data name="settings_color" xml:space="preserve">
+    <value>สีพื้นหลัง</value>
+  </data>
+  <data name="settings_color_future" xml:space="preserve">
+    <value>อนาคต</value>
+  </data>
+  <data name="settings_color_past" xml:space="preserve">
+    <value>อดีต</value>
+  </data>
+  <data name="settings_color_distant" xml:space="preserve">
+    <value>ห่างไกล</value>
+  </data>
+  <data name="color_select" xml:space="preserve">
+    <value>เลือกสี</value>
+  </data>
+  <data name="settings_dateTimeFormat" xml:space="preserve">
+    <value>รูปแบบวันที่และเวลา</value>
+  </data>
+  <data name="formatHelp_unused" xml:space="preserve">
+    <value>ไม่ใช้กับปฏิทินนี้</value>
+  </data>
+  <data name="formatHelp_empty" xml:space="preserve">
+    <value>ไม่แสดงผล</value>
+  </data>
+  <data name="formatHelp_padded" xml:space="preserve">
+    <value>ตัวเลขสองหลัก เติมศูนย์ข้างหน้าหากมีหลักเดียว</value>
+  </data>
+  <data name="formatHelp_lunarNote" xml:space="preserve">
+    <value>ปฏิทินจีนระบุเดือนอธิกมาสโดยอัตโนมัติ ในภาษาจีน ญี่ปุ่น และเกาหลี รูปแบบมาตรฐาน D, f และ F จะแสดงปีจันทรคติ ก้านฟ้าและกิ่งดินของปี รวมทั้งเดือนและวันตามแบบดั้งเดิม M/m แสดงเฉพาะเดือนและวัน ส่วน Y/y แสดงปี ก้านฟ้า กิ่งดิน และเดือน ในรูปแบบกำหนดเอง MMM และ MMMM จะแสดงชื่อเดือน ส่วน D และ DD จะแสดงชื่อวัน ใช้ %D เพื่อแสดงเฉพาะวัน ในภาษาอื่นหรือปฏิทินอื่น D และ DD ในรูปแบบกำหนดเองจะให้ผลเหมือน d และ dd</value>
+  </data>
+  <data name="formatHelp_timeNote" xml:space="preserve">
+    <value>ใช้ H สำหรับระบบ 24 ชั่วโมง หรือ h คู่กับ tt สำหรับระบบ 12 ชั่วโมง ใช้ mm ตัวพิมพ์เล็กเพื่อแสดงนาที ss เพื่อแสดงวินาที และ fff เพื่อแสดงมิลลิวินาที หากต้องการแสดงเวลาที่ต่างจาก UTC ให้ใช้ zzz</value>
+  </data>
+  <data name="formatHelp_literalNote" xml:space="preserve">
+    <value>ใส่ข้อความคงที่ในเครื่องหมายคำพูดหรือใส่เครื่องหมายทับกลับหน้าอักขระที่ต้องการแสดง เช่น %M แสดงเดือน และ %Y แสดงปีตามศักราช</value>
+  </data>
+  <data name="formatHelp_specialNote" xml:space="preserve">
+    <value>รูปแบบ s, O, u และ R ใช้ปฏิทินเกรกอเรียน ส่วน u, R และ U แสดงเวลาตาม UTC</value>
+  </data>
+  <data name="formatHelp_specifier" xml:space="preserve">
+    <value>รูปแบบ</value>
+  </data>
+  <data name="formatHelp_description" xml:space="preserve">
+    <value>คำอธิบาย</value>
+  </data>
+  <data name="formatHelp_example" xml:space="preserve">
+    <value>ตัวอย่าง</value>
+  </data>
+  <data name="formatHelp_reference" xml:space="preserve">
+    <value>วันที่ตามปฏิทินเกรกอเรียนที่ใช้ในตัวอย่าง</value>
+  </data>
+  <data name="formatHelp_standard" xml:space="preserve">
+    <value>รูปแบบมาตรฐาน</value>
+  </data>
+  <data name="formatHelp_standalone" xml:space="preserve">
+    <value>ป้อนตัวอักษรเพียงตัวเดียว ตัวพิมพ์ใหญ่และตัวพิมพ์เล็กอาจให้ผลต่างกัน</value>
+  </data>
+  <data name="formatHelp_custom" xml:space="preserve">
+    <value>องค์ประกอบวันที่แบบกำหนดเอง</value>
+  </data>
+  <data name="formatHelp_combine" xml:space="preserve">
+    <value>ใส่ % หน้าตัวอักษรเดี่ยวในรูปแบบกำหนดเอง เมื่อใช้องค์ประกอบหลายตัวร่วมกันให้ละ % เช่น %M แสดงเดือน ส่วน MM-dd แสดงเดือนและวัน</value>
+  </data>
+  <data name="formatHelp_clock" xml:space="preserve">
+    <value>เวลาและส่วนต่างจาก UTC</value>
+  </data>
+  <data name="formatHelp_patterns" xml:space="preserve">
+    <value>การรวมองค์ประกอบและเพิ่มข้อความ</value>
+  </data>
+  <data name="formatHelp_shortDate" xml:space="preserve">
+    <value>วันที่แบบสั้น</value>
+  </data>
+  <data name="formatHelp_longDate" xml:space="preserve">
+    <value>วันที่แบบยาว</value>
+  </data>
+  <data name="formatHelp_fullShort" xml:space="preserve">
+    <value>วันที่แบบยาวและเวลาแบบสั้น</value>
+  </data>
+  <data name="formatHelp_full" xml:space="preserve">
+    <value>วันที่และเวลาแบบยาว</value>
+  </data>
+  <data name="formatHelp_lunarFull" xml:space="preserve">
+    <value>ปีจันทรคติ ก้านฟ้าและกิ่งดิน เดือนและวันตามแบบดั้งเดิม วันในสัปดาห์และเวลา</value>
+  </data>
+  <data name="formatHelp_shortShort" xml:space="preserve">
+    <value>วันที่และเวลาแบบสั้น</value>
+  </data>
+  <data name="formatHelp_shortLong" xml:space="preserve">
+    <value>วันที่แบบสั้นและเวลาแบบยาว</value>
+  </data>
+  <data name="formatHelp_monthDay" xml:space="preserve">
+    <value>เดือนและวัน</value>
+  </data>
+  <data name="formatHelp_yearMonth" xml:space="preserve">
+    <value>ปีและเดือน</value>
+  </data>
+  <data name="formatHelp_shortTime" xml:space="preserve">
+    <value>เวลาแบบสั้น</value>
+  </data>
+  <data name="formatHelp_longTime" xml:space="preserve">
+    <value>เวลาแบบยาว</value>
+  </data>
+  <data name="formatHelp_roundTrip" xml:space="preserve">
+    <value>วันที่และเวลาตามปฏิทินเกรกอเรียน พร้อมเศษวินาทีและเขตเวลา (ISO 8601)</value>
+  </data>
+  <data name="formatHelp_rfc" xml:space="preserve">
+    <value>วันที่และเวลาตามปฏิทินเกรกอเรียนในเขตเวลา UTC (RFC 1123)</value>
+  </data>
+  <data name="formatHelp_sortable" xml:space="preserve">
+    <value>วันที่และเวลาตามปฏิทินเกรกอเรียนสำหรับเรียงลำดับ</value>
+  </data>
+  <data name="formatHelp_universal" xml:space="preserve">
+    <value>วันที่และเวลาตามปฏิทินเกรกอเรียนในเขตเวลา UTC สำหรับเรียงลำดับ</value>
+  </data>
+  <data name="formatHelp_universalFull" xml:space="preserve">
+    <value>วันที่และเวลาแบบเต็มตามปฏิทินเกรกอเรียนในเขตเวลา UTC</value>
+  </data>
+  <data name="formatHelp_yearShort" xml:space="preserve">
+    <value>เลขสองหลักท้ายของปี</value>
+  </data>
+  <data name="formatHelp_yearShortPadded" xml:space="preserve">
+    <value>เลขสองหลักท้ายของปี เติมศูนย์ข้างหน้าหากมีหลักเดียว</value>
+  </data>
+  <data name="formatHelp_year" xml:space="preserve">
+    <value>ปีที่ใช้ค่าติดลบได้ ปีก่อนปี 1 คือปี 0</value>
+  </data>
+  <data name="formatHelp_eraYear" xml:space="preserve">
+    <value>ปีตามศักราช เริ่มนับจาก 1</value>
+  </data>
+  <data name="formatHelp_era" xml:space="preserve">
+    <value>ชื่อศักราช</value>
+  </data>
+  <data name="formatHelp_numberMonth" xml:space="preserve">
+    <value>เลขเดือน</value>
+  </data>
+  <data name="formatHelp_numberMonthPadded" xml:space="preserve">
+    <value>เลขเดือนสองหลัก</value>
+  </data>
+  <data name="formatHelp_monthShort" xml:space="preserve">
+    <value>ชื่อเดือนแบบย่อ</value>
+  </data>
+  <data name="formatHelp_month" xml:space="preserve">
+    <value>ชื่อเดือนแบบเต็ม</value>
+  </data>
+  <data name="formatHelp_lunarMonth" xml:space="preserve">
+    <value>เดือนจันทรคติ พร้อมระบุเดือนอธิกมาสถ้ามี</value>
+  </data>
+  <data name="formatHelp_hebrewMonth" xml:space="preserve">
+    <value>ชื่อเดือน ปีอธิกมาสมีเดือนอาดาร์สองเดือน</value>
+  </data>
+  <data name="formatHelp_ethiopianMonth" xml:space="preserve">
+    <value>ชื่อเดือน เดือนที่ 13 มี 5 วันในปีปกติ และ 6 วันในปีอธิกสุรทิน</value>
+  </data>
+  <data name="formatHelp_numberDay" xml:space="preserve">
+    <value>วันที่ในเดือน</value>
+  </data>
+  <data name="formatHelp_numberDayPadded" xml:space="preserve">
+    <value>วันที่ในเดือนแบบสองหลัก</value>
+  </data>
+  <data name="formatHelp_dayName" xml:space="preserve">
+    <value>ชื่อวันตามแบบดั้งเดิม</value>
+  </data>
+  <data name="formatHelp_weekdayShort" xml:space="preserve">
+    <value>ชื่อวันในสัปดาห์แบบย่อ</value>
+  </data>
+  <data name="formatHelp_weekday" xml:space="preserve">
+    <value>ชื่อวันในสัปดาห์แบบเต็ม</value>
+  </data>
+  <data name="formatHelp_stem" xml:space="preserve">
+    <value>ก้านฟ้าประจำปี</value>
+  </data>
+  <data name="formatHelp_branch" xml:space="preserve">
+    <value>กิ่งดินประจำปี</value>
+  </data>
+  <data name="formatHelp_cycle" xml:space="preserve">
+    <value>ก้านฟ้าและกิ่งดินประจำปี</value>
+  </data>
+  <data name="formatHelp_zodiac" xml:space="preserve">
+    <value>ก้านฟ้า กิ่งดิน และสัตว์ประจำปีนักษัตร</value>
+  </data>
+  <data name="formatHelp_hour12" xml:space="preserve">
+    <value>ชั่วโมงในระบบ 12 ชั่วโมง</value>
+  </data>
+  <data name="formatHelp_hour24" xml:space="preserve">
+    <value>ชั่วโมงในระบบ 24 ชั่วโมง</value>
+  </data>
+  <data name="formatHelp_minute" xml:space="preserve">
+    <value>นาที</value>
+  </data>
+  <data name="formatHelp_second" xml:space="preserve">
+    <value>วินาที</value>
+  </data>
+  <data name="formatHelp_fraction" xml:space="preserve">
+    <value>เศษวินาที 1 ถึง 7 หลัก</value>
+  </data>
+  <data name="formatHelp_fractionTrim" xml:space="preserve">
+    <value>เศษวินาทีที่ตัดศูนย์ท้ายออก</value>
+  </data>
+  <data name="formatHelp_period" xml:space="preserve">
+    <value>ก่อนหรือหลังเที่ยง (AM หรือ PM)</value>
+  </data>
+  <data name="formatHelp_offset" xml:space="preserve">
+    <value>เวลาที่ต่างจาก UTC เป็นชั่วโมง</value>
+  </data>
+  <data name="formatHelp_offsetFull" xml:space="preserve">
+    <value>เวลาที่ต่างจาก UTC เป็นชั่วโมงและนาที</value>
+  </data>
+  <data name="formatHelp_zone" xml:space="preserve">
+    <value>ข้อมูลเขตเวลา</value>
+  </data>
+  <data name="formatHelp_dateSeparator" xml:space="preserve">
+    <value>ตัวคั่นวันที่ตามภูมิภาค</value>
+  </data>
+  <data name="formatHelp_timeSeparator" xml:space="preserve">
+    <value>ตัวคั่นเวลาตามภูมิภาค</value>
+  </data>
+  <data name="formatHelp_literal" xml:space="preserve">
+    <value>ข้อความในเครื่องหมายคำพูดจะแสดงตามที่พิมพ์</value>
+  </data>
+  <data name="formatHelp_escape" xml:space="preserve">
+    <value>เครื่องหมายทับกลับทำให้อักขระถัดไปแสดงตามที่พิมพ์</value>
+  </data>
+  <data name="formatHelp_default" xml:space="preserve">
+    <value>รูปแบบวันที่และเวลาเริ่มต้น</value>
+  </data>
+  <data name="formatHelp_beforeEra" xml:space="preserve">
+    <value>ปีก่อนเริ่มศักราช</value>
+  </data>
+  <data name="formatHelp_leap" xml:space="preserve">
+    <value>เดือนอธิกมาสและวันที่</value>
+  </data>
+  <data name="color_title" xml:space="preserve">
+    <value>ตัวเลือกสี</value>
+  </data>
+  <data name="settings_default" xml:space="preserve">
+    <value>ค่าเริ่มต้น</value>
+  </data>
+  <data name="settings_destination" xml:space="preserve">
+    <value>แสดงเวลาเป้าหมาย</value>
+  </data>
+  <data name="settings_destination_always" xml:space="preserve">
+    <value>เสมอ</value>
+  </data>
+  <data name="settings_destination_future" xml:space="preserve">
+    <value>เฉพาะเหตุการณ์ในอนาคต</value>
+  </data>
+  <data name="settings_destination_none" xml:space="preserve">
+    <value>ไม่แสดง</value>
+  </data>
+  <data name="ui_outOfRange" xml:space="preserve">
+    <value>เกินช่วงที่แสดงได้</value>
+  </data>
+  <data name="settings_font" xml:space="preserve">
+    <value>แบบอักษร</value>
+  </data>
+  <data name="settings_font_default" xml:space="preserve">
+    <value>แบบอักษรเริ่มต้น</value>
+  </data>
+  <data name="ui_delete_warn_multi" xml:space="preserve">
+    <value>ลบเหตุการณ์ทั้ง {0} รายการนี้หรือไม่?
+เมื่อลบแล้วจะกู้คืนไม่ได้</value>
+  </data>
+  <data name="editor_calendar" xml:space="preserve">
+    <value>ปฏิทิน</value>
+  </data>
+  <data name="editor_calendar_gregorian" xml:space="preserve">
+    <value>เกรกอเรียน</value>
+  </data>
+  <data name="editor_calendar_lunisolar" xml:space="preserve">
+    <value>จันทรคติจีน</value>
+  </data>
+  <data name="calendar_era_ah" xml:space="preserve">
+    <value>ฮ.ศ.</value>
+  </data>
+  <data name="calendar_era_sh" xml:space="preserve">
+    <value>ฮิจเราะห์ศักราชสุริยคติ</value>
+  </data>
+  <data name="calendar_era_am" xml:space="preserve">
+    <value>ศักราชฮีบรู</value>
+  </data>
+  <data name="calendar_era_saka" xml:space="preserve">
+    <value>มหาศักราช</value>
+  </data>
+  <data name="calendar_era_ethiopian" xml:space="preserve">
+    <value>ศักราชเอธิโอเปีย</value>
+  </data>
+  <data name="calendar_era_bc" xml:space="preserve">
+    <value>ก่อน ค.ศ.</value>
+  </data>
+  <data name="calendar_era_bh" xml:space="preserve">
+    <value>ก่อน ฮ.ศ.</value>
+  </data>
+  <data name="calendar_era_before_am" xml:space="preserve">
+    <value>ก่อนการสร้างโลก</value>
+  </data>
+  <data name="calendar_era_before_saka" xml:space="preserve">
+    <value>ก่อนมหาศักราช</value>
+  </data>
+  <data name="calendar_era_before_ethiopian" xml:space="preserve">
+    <value>ก่อนศักราชเอธิโอเปีย</value>
+  </data>
+  <data name="calendar_months_hebrew" xml:space="preserve">
+    <value>ทิชรี|เฮวาน|กีสเลฟ|เตเวต|เชวัต|อาดาร์|นิสซาน|อิยาร์|สีวัน|ตามูซ|อัฟ|เอลอุล|อาดาร์ I|อาดาร์ II</value>
+  </data>
+  <data name="calendar_months_islamic" xml:space="preserve">
+    <value>มุฮะร์รอม|ซอฟาร์|รอบี I|รอบี II|จุมาดา I|จุมาดา II|รอจับ|ชะอะบาน|รอมะดอน|เชาวัล|ซุลกิอฺดะฮฺ|ซุลหิจญะฮฺ</value>
+  </data>
+  <data name="calendar_months_persian" xml:space="preserve">
+    <value>ฟาร์วาร์ดิน|ออร์ดิเบเฮชต์|คอร์แดด|เตอร์|มอร์แดด|ชาหริวาร์|เมฮร์|อะบาน|อะซาร์|เดย์|บาฮ์มาน|เอสฟานด์</value>
+  </data>
+  <data name="calendar_months_indian" xml:space="preserve">
+    <value>จิตรา|วิสาขา|เชษฐา|อัษฎา|ศรวณา|พัตรา|อัศวิชา|การติกา|มฤคศิรา|ปุษยา|มาฆะ|ผลคุณี</value>
+  </data>
+  <data name="calendar_months_indian_short" xml:space="preserve">
+    <value>จิต.|วิส.|เชษ.|อัษ.|ศรว.|พัต.|อัศ.|การ.|มฤค.|ปุษ.|มาฆ.|ผล.</value>
+  </data>
+  <data name="calendar_months_ethiopian" xml:space="preserve">
+    <value>เมสเคอเรม|เตเกมท|เฮดาร์|ทาฮ์ซัส|เทอร์|เยคาทิท|เมกาบิต|เมียเซีย|เจนบอต|เซเน|ฮัมเล|เนแฮซ|พากูเมน</value>
+  </data>
+  <data name="calendar_months_ethiopian_short" xml:space="preserve">
+    <value>เมส.|เตก.|เฮด.|ทาฮ์.|เทอ.|เยค.|เมก.|เมีย.|เจน.|เซน.|ฮัม.|เนแฮ.|พาก.</value>
+  </data>
+  <data name="calendar_heavenly_stems" xml:space="preserve">
+    <value>เจี่ย|อี่|ปิ่ง|ติง|อู้|จี่|เกิง|ซิน|เหริน|กุ่ย</value>
+  </data>
+  <data name="calendar_earthly_branches" xml:space="preserve">
+    <value>จื่อ|โฉ่ว|อิ๋น|เหม่า|เฉิน|ซื่อ|อู่|เว่ย|เซิน|โหย่ว|ซวี|ไฮ่</value>
+  </data>
+  <data name="calendar_cycle_pattern" xml:space="preserve">
+    <value>{0}{1}</value>
+  </data>
+  <data name="calendar_zodiac_animals" xml:space="preserve">
+    <value>หนู|วัว|เสือ|กระต่าย|มังกร|งู|ม้า|แพะ|ลิง|ไก่|สุนัข|หมู</value>
+  </data>
+  <data name="calendar_leap_month" xml:space="preserve">
+    <value>อธิกมาส {0}</value>
+  </data>
+  <data name="editor_month_leap" xml:space="preserve">
+    <value> (อธิกมาส {0})</value>
+  </data>
+  <data name="editor_calendar_alhijri" xml:space="preserve">
+    <value>ฮิจเราะห์</value>
+  </data>
+  <data name="editor_year_bh" xml:space="preserve">
+    <value> (ก่อน ฮ.ศ. {0:.})</value>
+  </data>
+  <data name="editor_year_before_saka" xml:space="preserve">
+    <value> (ก่อนมหาศักราช {0})</value>
+  </data>
+  <data name="editor_year_before_ethiopian" xml:space="preserve">
+    <value> (ก่อนศักราชเอธิโอเปีย {0})</value>
+  </data>
+  <data name="settings_gradient" xml:space="preserve">
+    <value>การไล่สีพื้นหลัง</value>
+  </data>
+  <data name="settings_gradient_logarithm" xml:space="preserve">
+    <value>ลอการิทึม</value>
+  </data>
+  <data name="settings_gradient_linear" xml:space="preserve">
+    <value>เชิงเส้น</value>
+  </data>
+  <data name="settings_gradient_disabled" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="settings_gradient_range" xml:space="preserve">
+    <value>ช่วง (วัน)</value>
+  </data>
+  <data name="editor_color" xml:space="preserve">
+    <value>สีของเหตุการณ์</value>
+  </data>
+  <data name="editor_color_warn" xml:space="preserve">
+    <value>สีนี้จะซ้อนทับสีพื้นหลังตามระดับความทึบที่กำหนด</value>
+  </data>
+  <data name="ui_newVersion" xml:space="preserve">
+    <value>มีอัปเดตใหม่</value>
+  </data>
+  <data name="ui_newestVersion" xml:space="preserve">
+    <value>เวอร์ชันล่าสุด</value>
+  </data>
+  <data name="ui_export_number" xml:space="preserve">
+    <value>ส่งออก {0} เหตุการณ์</value>
+  </data>
+  <data name="ui_import" xml:space="preserve">
+    <value>นำเข้า</value>
+  </data>
+  <data name="ui_delete_number" xml:space="preserve">
+    <value>ลบ {0} เหตุการณ์</value>
+  </data>
+  <data name="ui_export" xml:space="preserve">
+    <value>ส่งออก</value>
+  </data>
+  <data name="ui_export_to" xml:space="preserve">
+    <value>ส่งออกเหตุการณ์ไปยัง...</value>
+  </data>
+  <data name="ui_export_defaultFilename" xml:space="preserve">
+    <value>เหตุการณ์ที่ส่งออก</value>
+  </data>
+  <data name="ui_export_complete_title" xml:space="preserve">
+    <value>ส่งออกเสร็จแล้ว</value>
+  </data>
+  <data name="ui_export_complete" xml:space="preserve">
+    <value>ส่งออกเหตุการณ์แล้ว {0} รายการ</value>
+  </data>
+  <data name="ui_import_warn" xml:space="preserve">
+    <value>จะนำเข้า {0} เหตุการณ์และข้าม {1} เหตุการณ์ที่ซ้ำกัน
+การดำเนินการนี้เลิกทำไม่ได้</value>
+  </data>
+  <data name="ui_delete_warn_title" xml:space="preserve">
+    <value>คำเตือน</value>
+  </data>
+  <data name="ui_import_from" xml:space="preserve">
+    <value>นำเข้าเหตุการณ์จาก...</value>
+  </data>
+  <data name="ui_import_wasted" xml:space="preserve">
+    <value>ไม่มีเหตุการณ์ให้นำเข้า ระบบจะข้าม {0} เหตุการณ์ที่ซ้ำกัน</value>
+  </data>
+  <data name="editor_calendar_persian" xml:space="preserve">
+    <value>เปอร์เซีย</value>
+  </data>
+  <data name="editor_calendar_hebrew" xml:space="preserve">
+    <value>ฮีบรู</value>
+  </data>
+  <data name="editor_calendar_indian" xml:space="preserve">
+    <value>ประจำชาติอินเดีย</value>
+  </data>
+  <data name="editor_calendar_ethiopian" xml:space="preserve">
+    <value>เอธิโอเปีย</value>
+  </data>
+  <data name="editor_year_leap" xml:space="preserve">
+    <value>ปีอธิกมาส</value>
+  </data>
+  <data name="editor_year_description" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="editor_year_description_before" xml:space="preserve">
+    <value> ({0}, {1} {2})</value>
+  </data>
+  <data name="editor_year_common" xml:space="preserve">
+    <value>ปีปกติ</value>
+  </data>
+  <data name="ui_event_detail_close" xml:space="preserve">
+    <value>ปิดหน้าต่าง</value>
+  </data>
+  <data name="ui_event_detail_day" xml:space="preserve">
+    <value>วัน</value>
+  </data>
+  <data name="ui_event_detail_hour" xml:space="preserve">
+    <value>ชั่วโมง</value>
+  </data>
+  <data name="ui_event_detail_minute" xml:space="preserve">
+    <value>นาที</value>
+  </data>
+  <data name="ui_event_detail_second" xml:space="preserve">
+    <value>วินาที</value>
+  </data>
+  <data name="ui_event_detail_time_out_of_range" xml:space="preserve">
+    <value>เวลาของเหตุการณ์อยู่นอกช่วงที่แสดงได้</value>
+  </data>
+  <data name="ui_event_detail_future" xml:space="preserve">
+    <value>อีก</value>
+  </data>
+  <data name="ui_event_detail_future_position" xml:space="preserve">
+    <value>before</value>
+  </data>
+  <data name="ui_event_detail_past" xml:space="preserve">
+    <value>ที่ผ่านมา</value>
+  </data>
+  <data name="ui_event_detail_past_position" xml:space="preserve">
+    <value>after</value>
+  </data>
+  <data name="workspace_CurrentWorkspace" xml:space="preserve">
+    <value>พื้นที่ทำงานปัจจุบัน</value>
+  </data>
+  <data name="workspace_OnlineSync" xml:space="preserve">
+    <value>ซิงค์ออนไลน์</value>
+  </data>
+  <data name="workspace_EditWorkspaces" xml:space="preserve">
+    <value>จัดการพื้นที่ทำงาน</value>
+  </data>
+  <data name="workspace_FileWorkspace" xml:space="preserve">
+    <value>ไฟล์: {0}</value>
+  </data>
+  <data name="workspace_FileError" xml:space="preserve">
+    <value>อ่านหรือบันทึกไฟล์ไม่ได้</value>
+  </data>
+  <data name="workspace_LunarMigrationTitle" xml:space="preserve">
+    <value>การเปลี่ยนแปลงวันที่ตามปฏิทินจีน</value>
+  </data>
+  <data name="workspace_LunarMigrationNotice" xml:space="preserve">
+    <value>วันที่เดิมของเหตุการณ์ด้านล่างไม่มีในปฏิทินจีนฉบับปรับปรุง วันที่และเวลาตามปฏิทินเกรกอเรียนยังคงเดิม แต่ละบรรทัดแสดงวันที่ตามปฏิทินจีนเดิม ตามด้วยวันที่ใหม่</value>
+  </data>
+  <data name="workspace_AddWorkspace" xml:space="preserve">
+    <value>เพิ่มพื้นที่ทำงาน</value>
+  </data>
+  <data name="workspace_WorkspaceName" xml:space="preserve">
+    <value>ชื่อพื้นที่ทำงาน</value>
+  </data>
+  <data name="workspace_DuplicateWorkspace" xml:space="preserve">
+    <value>มีพื้นที่ทำงานชื่อนี้อยู่แล้ว</value>
+  </data>
+  <data name="workspace_DeleteWorkspace" xml:space="preserve">
+    <value>ลบพื้นที่ทำงาน “{0}” และเหตุการณ์ทั้งหมดในพื้นที่นี้บนอุปกรณ์หรือไม่? เมื่อลบแล้วจะกู้คืนไม่ได้</value>
+  </data>
+  <data name="workspace_Addresses" xml:space="preserve">
+    <value>ที่อยู่สำหรับซิงค์ออนไลน์</value>
+  </data>
+  <data name="workspace_AddAddress" xml:space="preserve">
+    <value>เพิ่มที่อยู่สำหรับซิงค์</value>
+  </data>
+  <data name="workspace_Website" xml:space="preserve">
+    <value>เว็บไซต์สำหรับซิงค์ออนไลน์</value>
+  </data>
+  <data name="workspace_PageName" xml:space="preserve">
+    <value>ชื่อหน้า</value>
+  </data>
+  <data name="workspace_NameHint" xml:space="preserve">
+    <value>อย่างน้อย 4 ตัวอักษร แยกตัวพิมพ์ใหญ่และเล็ก หลีกเลี่ยงวลีที่ใช้กันทั่วไป</value>
+  </data>
+  <data name="workspace_Password" xml:space="preserve">
+    <value>รหัสผ่านของหน้า</value>
+  </data>
+  <data name="workspace_PasswordHint" xml:space="preserve">
+    <value>อย่างน้อย 8 ตัวอักษร</value>
+  </data>
+  <data name="workspace_Occupied" xml:space="preserve">
+    <value>มีผู้ใช้หน้านี้แล้ว</value>
+  </data>
+  <data name="workspace_WrongPassword" xml:space="preserve">
+    <value>รหัสผ่านไม่ถูกต้อง</value>
+  </data>
+  <data name="workspace_DuplicateAddress" xml:space="preserve">
+    <value>มีที่อยู่นี้ในรายการแล้ว</value>
+  </data>
+  <data name="workspace_DeleteAddress" xml:space="preserve">
+    <value>นำที่อยู่สำหรับซิงค์นี้ออกหรือไม่?</value>
+  </data>
+  <data name="workspace_ReleaseAddress" xml:space="preserve">
+    <value>นำที่อยู่ออกแล้ว ล้างเนื้อหาเพื่อให้ใช้หน้านี้ได้อีกครั้งหรือไม่?</value>
+  </data>
+  <data name="workspace_ClearPage" xml:space="preserve">
+    <value>ล้างเนื้อหาในหน้า</value>
+  </data>
+  <data name="workspace_ConfirmClearPage" xml:space="preserve">
+    <value>การล้างหน้านี้จะลบเนื้อหาออนไลน์ทั้งหมดของหน้านี้อย่างถาวร ป้อนรหัสผ่านของหน้า “{0}” เพื่อยืนยัน</value>
+  </data>
+  <data name="workspace_ReleaseFailed" xml:space="preserve">
+    <value>ยืนยันไม่ได้ว่าล้างเนื้อหาในหน้าแล้ว</value>
+  </data>
+  <data name="workspace_ReadFailed" xml:space="preserve">
+    <value>อ่านไม่สำเร็จ</value>
+  </data>
+  <data name="workspace_Outdated" xml:space="preserve">
+    <value>ข้อมูลเก่า</value>
+  </data>
+  <data name="workspace_Latest" xml:space="preserve">
+    <value>เป็นปัจจุบัน</value>
+  </data>
+  <data name="workspace_Checking" xml:space="preserve">
+    <value>กำลังตรวจสอบ…</value>
+  </data>
+  <data name="workspace_SyncPending" xml:space="preserve">
+    <value>รอซิงค์</value>
+  </data>
+  <data name="workspace_SyncComplete" xml:space="preserve">
+    <value>ซิงค์เสร็จแล้ว</value>
+  </data>
+  <data name="workspace_SyncPartial" xml:space="preserve">
+    <value>ซิงค์แล้วบางส่วน</value>
+  </data>
+  <data name="workspace_SyncError" xml:space="preserve">
+    <value>ซิงค์ไม่สำเร็จ</value>
+  </data>
+  <data name="workspace_SyncNeedsReview" xml:space="preserve">
+    <value>ข้อมูลที่ซิงค์ขัดแย้งกัน</value>
+  </data>
+  <data name="workspace_Syncing" xml:space="preserve">
+    <value>กำลังซิงค์…</value>
+  </data>
+  <data name="workspace_NoAddresses" xml:space="preserve">
+    <value>ยังไม่ได้เพิ่มที่อยู่ พื้นที่ทำงานนี้จึงปิดการซิงค์ออนไลน์อยู่</value>
+  </data>
+  <data name="workspace_Confirm" xml:space="preserve">
+    <value>ยืนยัน</value>
+  </data>
+  <data name="workspace_Cancel" xml:space="preserve">
+    <value>ยกเลิก</value>
+  </data>
+  <data name="workspace_Yes" xml:space="preserve">
+    <value>ใช่</value>
+  </data>
+  <data name="workspace_No" xml:space="preserve">
+    <value>ไม่</value>
+  </data>
+  <data name="workspace_Close" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="workspace_SyncFailed" xml:space="preserve">
+    <value>ซิงค์ไม่สำเร็จ โปรดตรวจสอบที่อยู่แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="workspace_SyncConflict" xml:space="preserve">
+    <value>แก้ไขข้อมูลที่ซิงค์ขัดแย้งกัน</value>
+  </data>
+  <data name="workspace_Local" xml:space="preserve">
+    <value>อุปกรณ์นี้</value>
+  </data>
+  <data name="workspace_Version" xml:space="preserve">
+    <value>เวอร์ชัน</value>
+  </data>
+  <data name="workspace_Changes" xml:space="preserve">
+    <value>การเปลี่ยนแปลงในพื้นที่ทำงานนี้หลังรวมข้อมูล</value>
+  </data>
+  <data name="workspace_StagedChanges" xml:space="preserve">
+    <value>การเปลี่ยนแปลงที่จะเกิดกับข้อมูลที่รอบันทึก</value>
+  </data>
+  <data name="workspace_Added" xml:space="preserve">
+    <value>เหตุการณ์ที่จะเพิ่ม</value>
+  </data>
+  <data name="workspace_Removed" xml:space="preserve">
+    <value>เหตุการณ์ที่จะลบ</value>
+  </data>
+  <data name="workspace_AllEvents" xml:space="preserve">
+    <value>เหตุการณ์ทั้งหมดในเวอร์ชันที่เลือก</value>
+  </data>
+  <data name="workspace_MergedEvents" xml:space="preserve">
+    <value>เหตุการณ์ทั้งหมดหลังรวมข้อมูล</value>
+  </data>
+  <data name="workspace_UseVersion" xml:space="preserve">
+    <value>รวมกับพื้นที่ทำงานปัจจุบัน</value>
+  </data>
+  <data name="workspace_ConfirmVersion" xml:space="preserve">
+    <value>รวมเวอร์ชันที่เลือกกับพื้นที่ทำงานนี้แล้วบันทึกหรือไม่?</value>
+  </data>
+  <data name="workspace_ConfirmStage" xml:space="preserve">
+    <value>เตรียมรวมข้อมูลนี้ไว้ก่อนโดยยังไม่บันทึกหรือไม่?</value>
+  </data>
+  <data name="workspace_MergeRules" xml:space="preserve">
+    <value>ระบบจะเก็บเหตุการณ์ที่มีอยู่เพียงด้านใดด้านหนึ่งไว้ เหตุการณ์ที่ทำเครื่องหมายว่าลบแล้วจะยังคงถูกลบ หากเหตุการณ์สองรายการมี ID เดียวกันแต่เนื้อหาต่างกัน ระบบจะเก็บไว้ทั้งสองรายการ</value>
+  </data>
+  <data name="workspace_MergeOneVersion" xml:space="preserve">
+    <value>ขั้นตอนนี้จะเตรียมรวมเวอร์ชันที่เลือกไว้ก่อน ระบบจะบันทึกการเปลี่ยนแปลงทั้งหมดพร้อมกันเมื่อยืนยันครั้งสุดท้าย หากปิดหน้าต่างแก้ไขข้อขัดแย้งก่อนยืนยัน ระบบจะทิ้งการรวมข้อมูลทั้งหมดที่รอบันทึก</value>
+  </data>
+  <data name="workspace_SaveStaged" xml:space="preserve">
+    <value>เมื่อยืนยันการรวมข้อมูลครั้งสุดท้าย ระบบจะบันทึกการเปลี่ยนแปลงทั้งหมดพร้อมกัน หากปิดหน้าต่างแก้ไขข้อขัดแย้งก่อนยืนยัน ระบบจะทิ้งการรวมข้อมูลทั้งหมดที่รอบันทึก</value>
+  </data>
+  <data name="workspace_StageAdded" xml:space="preserve">
+    <value>เตรียมรวมข้อมูลแล้ว โปรดตรวจสอบเวอร์ชันที่เหลือ</value>
+  </data>
+  <data name="workspace_StagedVersion" xml:space="preserve">
+    <value>ข้อมูลที่รวมแล้วและรอบันทึก</value>
+  </data>
+  <data name="workspace_VersionChanged" xml:space="preserve">
+    <value>ยังมีข้อขัดแย้งอยู่หรือข้อมูลเปลี่ยนไป โปรดตรวจสอบแต่ละเวอร์ชันก่อนดำเนินการต่อ</value>
+  </data>
+  <data name="workspace_ExportVersion" xml:space="preserve">
+    <value>ส่งออกเวอร์ชันที่เลือก (.dc2e)</value>
+  </data>
+  <data name="workspace_CredentialsNotice" xml:space="preserve">
+    <value>ระบบเก็บกุญแจสำหรับซิงค์ไว้ในไฟล์พื้นที่ทำงาน อย่าแชร์ไฟล์ที่มีที่อยู่สำหรับซิงค์</value>
+  </data>
+  <data name="mobile_Back" xml:space="preserve">
+    <value>กลับ</value>
+  </data>
+  <data name="mobile_Actions" xml:space="preserve">
+    <value>การดำเนินการ</value>
+  </data>
+  <data name="mobile_Done" xml:space="preserve">
+    <value>เสร็จสิ้น</value>
+  </data>
+  <data name="mobile_NoEvents" xml:space="preserve">
+    <value>ไม่มีเหตุการณ์</value>
+  </data>
+  <data name="update_Title" xml:space="preserve">
+    <value>อัปเดตซอฟต์แวร์</value>
+  </data>
+  <data name="update_Ready" xml:space="preserve">
+    <value>ดาวน์โหลดเวอร์ชัน {0} แล้ว ติดตั้งตอนนี้หรือไม่? หากเลือก “ไม่” ระบบจะติดตั้งเมื่อคุณออกจากแอป</value>
+  </data>
+  <data name="update_ReadyAndroid" xml:space="preserve">
+    <value>ดาวน์โหลดเวอร์ชัน {0} แล้ว ติดตั้งตอนนี้หรือไม่? หากเลือก “ไม่” ตัวติดตั้งของระบบจะเปิดเมื่อคุณกดย้อนกลับที่หน้าหลักเพื่อออกจากแอป</value>
+  </data>
+  <data name="update_Permission" xml:space="preserve">
+    <value>อนุญาตให้ Days Counter 2 ติดตั้งแอปจากแหล่งนี้ แล้วกลับมาเพื่อดำเนินการต่อ</value>
+  </data>
+  <data name="update_InstallFailed" xml:space="preserve">
+    <value>ติดตั้งอัปเดตไม่ได้ โปรดดาวน์โหลดและติดตั้งเวอร์ชันล่าสุดด้วยตนเอง</value>
+  </data>
+  <data name="update_DownloadFailed" xml:space="preserve">
+    <value>ดาวน์โหลดหรือตรวจสอบอัปเดตไม่ได้</value>
+  </data>
+  <data name="update_Downloading" xml:space="preserve">
+    <value>กำลังดาวน์โหลดอัปเดต…</value>
+  </data>
+  <data name="update_Deferred" xml:space="preserve">
+    <value>ติดตั้งเมื่อออกจากแอป</value>
+  </data>
+  <data name="update_Manual" xml:space="preserve">
+    <value>คลิกเพื่อดาวน์โหลดด้วยตนเอง</value>
+  </data>
+  <data name="update_InstallNow" xml:space="preserve">
+    <value>ติดตั้งตอนนี้</value>
+  </data>
+  <data name="update_CheckOnly" xml:space="preserve">
+    <value>ตรวจสอบอัปเดตเท่านั้น</value>
+  </data>
+  <data name="update_Off" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="update_Auto" xml:space="preserve">
+    <value>ดาวน์โหลดอัตโนมัติและถามก่อนติดตั้ง</value>
+  </data>
+  <data name="update_CheckNow" xml:space="preserve">
+    <value>ตรวจสอบอัปเดต</value>
+  </data>
+  <data name="update_Checking" xml:space="preserve">
+    <value>กำลังตรวจสอบอัปเดต…</value>
+  </data>
+  <data name="update_CheckFailed" xml:space="preserve">
+    <value>ตรวจสอบอัปเดตไม่ได้</value>
+  </data>
+  <data name="update_Download" xml:space="preserve">
+    <value>ดาวน์โหลดอัปเดต</value>
+  </data>
+  <data name="ui_clearSearch" xml:space="preserve">
+    <value>ล้างการค้นหา</value>
+  </data>
+  <data name="ui_noMatches" xml:space="preserve">
+    <value>ไม่พบเหตุการณ์ที่ตรงกัน</value>
+  </data>
+  <data name="ui_syncNow" xml:space="preserve">
+    <value>ซิงค์ตอนนี้</value>
+  </data>
+  <data name="ui_switchWorkspace" xml:space="preserve">
+    <value>สลับพื้นที่ทำงาน</value>
+  </data>
+  <data name="ui_invalidFormat" xml:space="preserve">
+    <value>รูปแบบวันที่และเวลาไม่ถูกต้อง</value>
+  </data>
+  <data name="ui_datePreview" xml:space="preserve">
+    <value>ตัวอย่าง</value>
+  </data>
+</root>

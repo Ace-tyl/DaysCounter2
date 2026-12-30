@@ -733,6 +733,15 @@ Das lässt sich nicht rückgängig machen.</value>
   <data name="calendar_months_ethiopian_short" xml:space="preserve">
     <value>Mäs.|Ṭəq.|Ḫəd.|Taḫ.|Ṭərr|Yäk.|Mäg.|Miy.|Gən.|Sän.|Ḥam.|Näh.|Ṗag.</value>
   </data>
+  <data name="calendar_heavenly_stems" xml:space="preserve">
+    <value>Jia|Yi|Bing|Ding|Wu|Ji|Geng|Xin|Ren|Gui</value>
+  </data>
+  <data name="calendar_earthly_branches" xml:space="preserve">
+    <value>Zi|Chou|Yin|Mao|Chen|Si|Wu|Wei|Shen|You|Xu|Hai</value>
+  </data>
+  <data name="calendar_cycle_pattern" xml:space="preserve">
+    <value>{0}-{1}</value>
+  </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>Ratte|Büffel|Tiger|Hase|Drache|Schlange|Pferd|Ziege|Affe|Hahn|Hund|Schwein</value>
   </data>

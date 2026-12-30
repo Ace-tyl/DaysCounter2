@@ -17,6 +17,14 @@ internal static class EventDateFields
     internal static string MonthSuffix(CalendarTypes calendar, int year, int month) =>
         CalendarSystems.For(calendar).MonthSuffix(year, month);
 
+    internal static string DaySuffix(CalendarTypes calendar, int year, int month, int day)
+    {
+        // The weekday belongs to the entered date, even before a time or offset is selected.
+        var date = ToDate(calendar, year, month, day, 0, 0, 0, 0);
+        return date is null ? "" : string.Format(Lang.Resources.editor_year_description,
+            date.ToString("dddd", Lang.Resources.Culture));
+    }
+
     internal static int AdjustEditorDay(CalendarTypes calendar, int year, int month, int day) =>
         CalendarSystems.For(calendar).AdjustEditorDay(year, month, day);
 

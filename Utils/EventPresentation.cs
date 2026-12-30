@@ -133,11 +133,11 @@ namespace DaysCounter2.Utils
             int secondSeparator = label.IndexOf('|', firstSeparator + 1);
             if (secondSeparator < 0)
             {
-                bool singular = amount == 1 || (amount == 0 && culture.Name is "fr-FR" or "pt-BR");
+                bool singular = amount == 1 || (amount == 0 && culture.Name is "fr-FR" or "pt-BR" or "hi-IN" or "am-ET");
                 return singular ? label[..firstSeparator] : label[(firstSeparator + 1)..];
             }
 
-            // Russian uses one, few, and many for integer counts. Teens use many.
+            // Polish uses the singular only for 1. Russian and Ukrainian also use it for 21, 31, etc.
             string many = label[(secondSeparator + 1)..];
             if (amount % 100 is >= 11 and <= 14)
             {
@@ -146,7 +146,7 @@ namespace DaysCounter2.Utils
 
             return (amount % 10) switch
             {
-                1 => label[..firstSeparator],
+                1 when amount == 1 || culture.TwoLetterISOLanguageName != "pl" => label[..firstSeparator],
                 >= 2 and <= 4 => label[(firstSeparator + 1)..secondSeparator],
                 _ => many,
             };

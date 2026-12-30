@@ -1,0 +1,1154 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+
+    Version 2.0
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
+    associated with the data types.
+
+    Example:
+
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+
+    There are any number of "resheader" rows that contain simple
+    name/value pairs.
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
+    mimetype set.
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
+    extensible. For a given mimetype the value must be set accordingly:
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
+    read any of the formats listed below.
+
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ui_currentTime" xml:space="preserve">
+    <value>Thời gian hiện tại: </value>
+  </data>
+  <data name="ui_delete" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="ui_edit" xml:space="preserve">
+    <value>Sửa</value>
+  </data>
+  <data name="editor_date" xml:space="preserve">
+    <value>Ngày diễn ra:</value>
+  </data>
+  <data name="editor_date_day" xml:space="preserve">
+    <value>Ngày</value>
+  </data>
+  <data name="editor_date_month" xml:space="preserve">
+    <value>Tháng</value>
+  </data>
+  <data name="editor_date_year" xml:space="preserve">
+    <value>Năm</value>
+  </data>
+  <data name="editor_name" xml:space="preserve">
+    <value>Tên sự kiện:</value>
+  </data>
+  <data name="editor_title" xml:space="preserve">
+    <value>Sửa sự kiện</value>
+  </data>
+  <data name="ui_new" xml:space="preserve">
+    <value>Thêm</value>
+  </data>
+  <data name="ui_settings" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="ui_timerAgo" xml:space="preserve">
+    <value>{0} ngày {1} giờ {2} phút {3} giây trước</value>
+  </data>
+  <data name="ui_timerLater" xml:space="preserve">
+    <value>Còn {0} ngày {1} giờ {2} phút {3} giây</value>
+  </data>
+  <data name="ui_version" xml:space="preserve">
+    <value>Phiên bản</value>
+  </data>
+  <data name="editor_year_bc" xml:space="preserve">
+    <value> ({0:.} TCN)</value>
+  </data>
+  <data name="editor_time" xml:space="preserve">
+    <value>Giờ diễn ra:</value>
+  </data>
+  <data name="editor_time_hour" xml:space="preserve">
+    <value>Giờ</value>
+  </data>
+  <data name="editor_time_minute" xml:space="preserve">
+    <value>Phút</value>
+  </data>
+  <data name="editor_time_second" xml:space="preserve">
+    <value>Giây</value>
+  </data>
+  <data name="editor_time_timeZone" xml:space="preserve">
+    <value>Múi giờ</value>
+  </data>
+  <data name="editor_loop" xml:space="preserve">
+    <value>Lặp lại</value>
+  </data>
+  <data name="editor_loop_warn" xml:space="preserve">
+    <value>Sự kiện chỉ bắt đầu lặp lại sau khi đã qua thời điểm đã đặt.</value>
+  </data>
+  <data name="editor_loop_second" xml:space="preserve">
+    <value>Giây</value>
+  </data>
+  <data name="editor_loop_minute" xml:space="preserve">
+    <value>Phút</value>
+  </data>
+  <data name="editor_loop_hour" xml:space="preserve">
+    <value>Giờ</value>
+  </data>
+  <data name="editor_loop_day" xml:space="preserve">
+    <value>Ngày</value>
+  </data>
+  <data name="editor_loop_month" xml:space="preserve">
+    <value>Tháng</value>
+  </data>
+  <data name="editor_loop_year" xml:space="preserve">
+    <value>Năm</value>
+  </data>
+  <data name="editor_save" xml:space="preserve">
+    <value>Lưu</value>
+  </data>
+  <data name="ui_delete_warn" xml:space="preserve">
+    <value>Bạn có muốn xóa sự kiện này không?
+Thao tác này không thể hoàn tác.</value>
+  </data>
+  <data name="timeZone_neg1200" xml:space="preserve">
+    <value>Mọi nơi trên Trái Đất (AoE);
+Đảo Baker, Đảo Howland</value>
+  </data>
+  <data name="timeZone_neg1100" xml:space="preserve">
+    <value>Samoa thuộc Mỹ, Đảo Jarvis, Rạn san hô Kingman, Đảo san hô Midway, Niue, Đảo san hô Palmyra</value>
+  </data>
+  <data name="timeZone_neg1040" xml:space="preserve">
+    <value>Múi giờ cũ: Kiribati (Kiritimati)</value>
+  </data>
+  <data name="timeZone_neg1030" xml:space="preserve">
+    <value>Múi giờ cũ: Quần đảo Cook</value>
+  </data>
+  <data name="timeZone_neg1000" xml:space="preserve">
+    <value>Quần đảo Cook, Polynesia thuộc Pháp (phần lớn), Đảo san hô Johnston, Hoa Kỳ (Hawaii);
+Giờ chuẩn: Hoa Kỳ (Quần đảo Andreanof, Quần đảo Bốn Núi, Quần đảo Near, Quần đảo Rat)</value>
+  </data>
+  <data name="timeZone_neg0930" xml:space="preserve">
+    <value>Polynesia thuộc Pháp (Quần đảo Marquesas)</value>
+  </data>
+  <data name="timeZone_neg0900" xml:space="preserve">
+    <value>Polynesia thuộc Pháp (Quần đảo Gambier);
+Giờ chuẩn: Hoa Kỳ (Alaska (phần lớn));
+Giờ mùa hè: Hoa Kỳ (Quần đảo Andreanof, Quần đảo Bốn Núi, Quần đảo Near, Quần đảo Rat)</value>
+  </data>
+  <data name="timeZone_neg0830" xml:space="preserve">
+    <value>Múi giờ cũ: Quần đảo Pitcairn</value>
+  </data>
+  <data name="timeZone_neg0800" xml:space="preserve">
+    <value>Đảo Clipperton, Quần đảo Pitcairn;
+Giờ chuẩn: Mexico (Baja California), Hoa Kỳ (California, Idaho (phía bắc), Nevada (phần lớn), Oregon (phần lớn), Washington);
+Giờ mùa hè: Hoa Kỳ (Alaska (phần lớn))</value>
+  </data>
+  <data name="timeZone_neg0700" xml:space="preserve">
+    <value>Canada (British Columbia (phần lớn), Yukon), Mexico (Baja California Sur, Nayarit (phần lớn), Sinaloa, Sonora), Hoa Kỳ (Arizona (phần lớn));
+Giờ chuẩn: Canada (Nunavut (phía tây)), Mexico (Chihuahua (biên giới phía tây bắc)), Hoa Kỳ (Arizona (Lãnh thổ Navajo), Colorado, Idaho (phần lớn), Kansas (phía tây), Montana, Nebraska (phía tây), New Mexico, Nevada (biên giới phía đông bắc), Bắc Dakota (phía tây nam), Oregon (phía đông), Nam Dakota (phía tây), Texas (phía tây), Utah, Wyoming);
+Giờ mùa hè: Mexico (Baja California), Hoa Kỳ (California, Idaho (phía bắc), Nevada (phần lớn), Oregon (phần lớn), Washington)</value>
+  </data>
+  <data name="timeZone_neg0600" xml:space="preserve">
+    <value>Belize, Canada (Alberta, British Columbia (một số khu vực phía đông nam), Các Lãnh thổ Tây Bắc, Saskatchewan), Costa Rica, Ecuador (Quần đảo Galápagos), El Salvador, Guatemala, Honduras, Mexico (phần lớn), Nicaragua;
+Giờ chuẩn: Canada (Nunavut (miền trung)), Chile (Đảo Phục Sinh), Mexico (biên giới phía đông bắc), Hoa Kỳ (Alabama, Arkansas, Florida (phía tây bắc), Illinois, Indiana (phía tây bắc, phía tây nam), Iowa, Kansas (phần lớn), Kentucky (phía tây), Louisiana, Michigan (biên giới phía tây bắc), Minnesota, Mississippi, Missouri, Nebraska (phần lớn), Bắc Dakota (phần lớn), Oklahoma, Nam Dakota (phần lớn), Tennessee (phần lớn), Texas (phần lớn), Wisconsin);
+Giờ mùa hè: Canada (Nunavut (phía tây)), Mexico (Chihuahua (biên giới phía tây bắc)), Hoa Kỳ (Arizona (Lãnh thổ Navajo), Colorado, Idaho (phần lớn), Kansas (phía tây), Montana, Nebraska (phía tây), New Mexico, Nevada (biên giới phía đông bắc), Bắc Dakota (phía tây nam), Oregon (phía đông), Nam Dakota (phía tây), Texas (phía tây), Utah, Wyoming)</value>
+  </data>
+  <data name="timeZone_neg0500" xml:space="preserve">
+    <value>Brazil (Acre, Amazonas (phía tây nam)), Canada (Manitoba, Ontario (phía tây kinh tuyến 90° Tây), Đảo Southampton), Quần đảo Cayman, Colombia, Ecuador (phần lớn), Jamaica, Mexico (Quintana Roo), Đảo Navassa, Panama, Peru;
+Giờ chuẩn: Bahamas, Canada (Nunavut (phía đông), Ontario (phần lớn), Québec (phần lớn)), Cuba, Haiti, Quần đảo Turks và Caicos, Hoa Kỳ (Connecticut, Delaware, Đặc khu Columbia, Florida (phần lớn), Georgia, Indiana (phần lớn), Kentucky (phía đông), Maine, Maryland, Massachusetts, Michigan (phần lớn), New Hampshire, New Jersey, New York, Bắc Carolina, Ohio, Pennsylvania, Rhode Island, Nam Carolina, Tennessee (phía đông), Vermont, Virginia, Tây Virginia);
+Giờ mùa hè: Canada (Nunavut (miền trung)), Chile (Đảo Phục Sinh), Mexico (biên giới phía đông bắc), Hoa Kỳ (Alabama, Arkansas, Florida (phía tây bắc), Illinois, Indiana (phía tây bắc, phía tây nam), Iowa, Kansas (phần lớn), Kentucky (phía tây), Louisiana, Michigan (biên giới phía tây bắc), Minnesota, Mississippi, Missouri, Nebraska (phần lớn), Bắc Dakota (phần lớn), Oklahoma, Nam Dakota (phần lớn), Tennessee (phần lớn), Texas (phần lớn), Wisconsin)</value>
+  </data>
+  <data name="timeZone_neg0430" xml:space="preserve">
+    <value>Múi giờ cũ: Cộng hòa Dominica, Venezuela</value>
+  </data>
+  <data name="timeZone_neg0400" xml:space="preserve">
+    <value>Anguilla, Antigua và Barbuda, Aruba, Barbados, Bolivia, Brazil (Amazonas (phần lớn), Mato Grosso, Mato Grosso do Sul, Rondônia, Roraima), Quần đảo Virgin thuộc Anh, Canada (Québec (phía đông)), Caribe thuộc Hà Lan, Curaçao, Dominica, Cộng hòa Dominica, Grenada, Guadeloupe, Guyana, Martinique, Montserrat, Puerto Rico, Saint Barthélemy, Saint Kitts và Nevis, Saint Lucia, Saint Martin, Saint Vincent và Grenadines, Sint Maarten, Trinidad và Tobago, Quần đảo Virgin thuộc Hoa Kỳ, Venezuela;
+Giờ chuẩn: Bermuda, Canada (Labrador (phần lớn), New Brunswick, Nova Scotia, Đảo Hoàng tử Edward), Chile (phần lớn), Greenland (Căn cứ Không gian Pituffik);
+Giờ mùa hè: Bahamas, Canada (Nunavut (phía đông), Ontario (phần lớn), Québec (phần lớn)), Cuba, Haiti, Quần đảo Turks và Caicos, Hoa Kỳ (Connecticut, Delaware, Đặc khu Columbia, Florida (phần lớn), Georgia, Indiana (phần lớn), Kentucky (phía đông), Maine, Maryland, Massachusetts, Michigan (phần lớn), New Hampshire, New Jersey, New York, Bắc Carolina, Ohio, Pennsylvania, Rhode Island, Nam Carolina, Tennessee (phía đông), Vermont, Virginia, Tây Virginia)</value>
+  </data>
+  <data name="timeZone_neg0345" xml:space="preserve">
+    <value>Múi giờ cũ: Guyana</value>
+  </data>
+  <data name="timeZone_neg0330" xml:space="preserve">
+    <value>Giờ chuẩn: Canada (Newfoundland, Labrador (phía đông nam))</value>
+  </data>
+  <data name="timeZone_neg0300" xml:space="preserve">
+    <value>Argentina, Brazil (phần lớn), Chile (Aysén, Magallanes), Quần đảo Falkland, Guiana thuộc Pháp, Paraguay, Suriname, Uruguay;
+Giờ chuẩn: Saint-Pierre và Miquelon;
+Giờ mùa hè: Bermuda, Canada (Labrador (phần lớn), New Brunswick, Nova Scotia, Đảo Hoàng tử Edward), Chile (phần lớn), Greenland (Căn cứ Không gian Pituffik)</value>
+  </data>
+  <data name="timeZone_neg0230" xml:space="preserve">
+    <value>Giờ mùa hè: Canada (Newfoundland, Labrador (phía đông nam))</value>
+  </data>
+  <data name="timeZone_neg0200" xml:space="preserve">
+    <value>Brazil (Fernando de Noronha), Nam Georgia và Quần đảo Nam Sandwich;
+Giờ chuẩn: Greenland (phần lớn);
+Giờ mùa hè: Saint-Pierre và Miquelon</value>
+  </data>
+  <data name="timeZone_neg0130" xml:space="preserve">
+    <value>Múi giờ cũ: Canada (Newfoundland), Uruguay</value>
+  </data>
+  <data name="timeZone_neg0100" xml:space="preserve">
+    <value>Cape Verde;
+Giờ chuẩn: Bồ Đào Nha (Quần đảo Azores);
+Giờ mùa hè: Greenland (phần lớn)</value>
+  </data>
+  <data name="timeZone_pos0000" xml:space="preserve">
+    <value>Burkina Faso, Gambia, Ghana, Greenland (bờ biển phía đông của vườn quốc gia), Guinea, Guinea-Bissau, Iceland, Bờ Biển Ngà, Liberia, Mali, Mauritania, Ma-rốc, Saint Helena, Ascension và Tristan da Cunha, Senegal, Sierra Leone, São Tomé và Príncipe, Togo, Tây Sahara;
+Giờ chuẩn: Quần đảo Faroe, Guernsey, Ireland, Đảo Man, Jersey, Bồ Đào Nha (phần lớn), Tây Ban Nha (Quần đảo Canary), Vương quốc Anh;
+Giờ mùa hè: Bồ Đào Nha (Quần đảo Azores)</value>
+  </data>
+  <data name="timeZone_pos0048" xml:space="preserve">
+    <value>Giờ chuẩn: Vương quốc Elleore</value>
+  </data>
+  <data name="timeZone_pos0100" xml:space="preserve">
+    <value>Algeria, Angola, Benin, Cameroon, Cộng hòa Trung Phi, Chad, Cộng hòa Congo, Cộng hòa Dân chủ Congo (Équateur, Kinshasa, Kongo Central, Kwango, Kwilu, Mai-Ndombe, Mongala, Nord-Ubangi, Sud-Ubangi, Tshuapa), Guinea Xích Đạo, Gabon, Niger, Nigeria, Tunisia;
+Giờ chuẩn: Albania, Andorra, Áo, Bỉ, Bosnia và Herzegovina, Croatia, Cộng hòa Séc, Đan Mạch, Pháp (chính quốc), Đức, Gibraltar, Hungary, Ý, Liechtenstein, Luxembourg, Malta, Monaco, Montenegro, Hà Lan (phần thuộc châu Âu), Bắc Macedonia, Na Uy, Ba Lan, San Marino, Serbia, Slovakia, Slovenia, Tây Ban Nha (phần lớn), Thụy Điển, Thụy Sĩ, Thành Vatican;
+Giờ mùa hè: Quần đảo Faroe, Guernsey, Ireland, Đảo Man, Jersey, Bồ Đào Nha (phần lớn), Tây Ban Nha (Quần đảo Canary), Vương quốc Anh</value>
+  </data>
+  <data name="timeZone_pos0148" xml:space="preserve">
+    <value>Giờ mùa hè: Vương quốc Elleore</value>
+  </data>
+  <data name="timeZone_pos0200" xml:space="preserve">
+    <value>Botswana, Burundi, Cộng hòa Dân chủ Congo (phần lớn), Eswatini, Lesotho, Libya, Malawi, Mozambique, Namibia, Nga (Kaliningrad), Rwanda, Nam Phi (phần lớn), Nam Sudan, Sudan, Zambia, Zimbabwe;
+Giờ chuẩn: Akrotiri và Dhekelia, Bulgaria, Síp, Ai Cập, Estonia, Phần Lan, Hy Lạp, Israel, Latvia, Li-băng, Litva, Moldova, Palestine, Romania, Ukraina (phần lớn);
+Giờ mùa hè: Albania, Andorra, Áo, Bỉ, Bosnia và Herzegovina, Croatia, Cộng hòa Séc, Đan Mạch, Pháp (chính quốc), Đức, Gibraltar, Hungary, Ý, Liechtenstein, Luxembourg, Malta, Monaco, Montenegro, Hà Lan (phần thuộc châu Âu), Bắc Macedonia, Na Uy, Ba Lan, San Marino, Serbia, Slovakia, Slovenia, Tây Ban Nha (phần lớn), Thụy Điển, Thụy Sĩ, Thành Vatican</value>
+  </data>
+  <data name="timeZone_pos0300" xml:space="preserve">
+    <value>Bahrain, Belarus, Comoros, Djibouti, Eritrea, Ethiopia, Vùng đất phía Nam và châu Nam Cực thuộc Pháp (Quần đảo Rải rác), Iraq, Jordan, Kenya, Kuwait, Madagascar, Mayotte, Qatar, Nga (phần lớn lãnh thổ thuộc châu Âu), Ả Rập Xê-út, Somalia, Nam Phi (Quần đảo Hoàng tử Edward), Syria, Tanzania, Thổ Nhĩ Kỳ, Uganda, Ukraina (các vùng lãnh thổ bị chiếm đóng), Yemen;
+Giờ mùa hè: Akrotiri và Dhekelia, Bulgaria, Síp, Ai Cập, Estonia, Phần Lan, Hy Lạp, Israel, Latvia, Li-băng, Litva, Moldova, Palestine, Romania, Ukraina (phần lớn)</value>
+  </data>
+  <data name="timeZone_pos0330" xml:space="preserve">
+    <value>Iran</value>
+  </data>
+  <data name="timeZone_pos0400" xml:space="preserve">
+    <value>Armenia, Azerbaijan, Vùng đất phía Nam và châu Nam Cực thuộc Pháp (Quần đảo Crozet), Georgia, Mauritius, Oman, Nga (Astrakhan, Samara, Saratov, Udmurtia, Ulyanovsk), Réunion, Seychelles, Các Tiểu Vương quốc Ả Rập Thống nhất</value>
+  </data>
+  <data name="timeZone_pos0430" xml:space="preserve">
+    <value>Afghanistan</value>
+  </data>
+  <data name="timeZone_pos0500" xml:space="preserve">
+    <value>Vùng đất phía Nam và châu Nam Cực thuộc Pháp (Quần đảo Kerguelen, Đảo Saint-Paul, Đảo Amsterdam), Đảo Heard và Quần đảo McDonald, Kazakhstan, Maldives, Pakistan, Nga (Bashkortostan, Chelyabinsk, Khanty-Mansi, Kurgan, Orenburg, Perm, Sverdlovsk, Tyumen, Yamalia), Tajikistan, Turkmenistan, Uzbekistan</value>
+  </data>
+  <data name="timeZone_pos0530" xml:space="preserve">
+    <value>Ấn Độ, Sri Lanka</value>
+  </data>
+  <data name="timeZone_pos0545" xml:space="preserve">
+    <value>Nepal</value>
+  </data>
+  <data name="timeZone_pos0600" xml:space="preserve">
+    <value>Bangladesh, Bhutan, Lãnh thổ Ấn Độ Dương thuộc Anh, Kyrgyzstan, Nga (Omsk)</value>
+  </data>
+  <data name="timeZone_pos0630" xml:space="preserve">
+    <value>Quần đảo Cocos, Myanmar</value>
+  </data>
+  <data name="timeZone_pos0700" xml:space="preserve">
+    <value>Campuchia, Đảo Giáng Sinh, Indonesia (Sumatra, Java, Tây Kalimantan, Trung Kalimantan), Lào, Mông Cổ (Bayan-Ölgii, Khovd, Uvs), Nga (Vùng Altai, Cộng hòa Altai, Kemerovo, Khakassia, Krasnoyarsk, Novosibirsk, Tomsk, Tuva), Thái Lan, Việt Nam</value>
+  </data>
+  <data name="timeZone_pos0730" xml:space="preserve">
+    <value>Múi giờ cũ: Bán đảo Malaysia, Singapore</value>
+  </data>
+  <data name="timeZone_pos0800" xml:space="preserve">
+    <value>Úc (Tây Úc), Brunei, Trung Quốc, Indonesia (Nam Kalimantan, Đông Kalimantan, Bắc Kalimantan, Sulawesi, Quần đảo Sunda Nhỏ), Malaysia, Mông Cổ (phần lớn), Philippines, Nga (Buryatia, Irkutsk), Singapore</value>
+  </data>
+  <data name="timeZone_pos0830" xml:space="preserve">
+    <value>Múi giờ cũ: Triều Tiên</value>
+  </data>
+  <data name="timeZone_pos0845" xml:space="preserve">
+    <value>Úc (Eucla)</value>
+  </data>
+  <data name="timeZone_pos0900" xml:space="preserve">
+    <value>Indonesia (Quần đảo Maluku, Tây New Guinea), Nhật Bản, Triều Tiên, Palau, Nga (Amur, Sakha (phần lớn), Zabaykalsky), Hàn Quốc, Timor-Leste</value>
+  </data>
+  <data name="timeZone_pos0930" xml:space="preserve">
+    <value>Úc (Lãnh thổ Bắc Úc);
+Giờ chuẩn: Úc (Nam Úc, Hạt Yancowinna)</value>
+  </data>
+  <data name="timeZone_pos0945" xml:space="preserve">
+    <value>Múi giờ cũ: Úc (Eucla)</value>
+  </data>
+  <data name="timeZone_pos1000" xml:space="preserve">
+    <value>Úc (Queensland), Guam, Micronesia (Chuuk, Yap), Quần đảo Bắc Mariana, Papua New Guinea (phần lớn), Nga (Tỉnh tự trị Do Thái, Khabarovsk, Primorsky, Sakha (miền trung phía đông));
+Giờ chuẩn: Úc (Lãnh thổ Thủ đô Úc, Lãnh thổ Vịnh Jervis, New South Wales (phần lớn), Tasmania, Victoria)</value>
+  </data>
+  <data name="timeZone_pos1030" xml:space="preserve">
+    <value>Giờ chuẩn: Úc (Đảo Lord Howe);
+Giờ mùa hè: Úc (Nam Úc, Hạt Yancowinna)</value>
+  </data>
+  <data name="timeZone_pos1100" xml:space="preserve">
+    <value>Micronesia (Kosrae, Pohnpei), New Caledonia, Papua New Guinea (Bougainville), Nga (Magadan, Sakha (phía đông), Sakhalin), Quần đảo Solomon, Vanuatu;
+Giờ chuẩn: Đảo Norfolk;
+Giờ mùa hè: Úc (Lãnh thổ Thủ đô Úc, Lãnh thổ Vịnh Jervis, Đảo Lord Howe, New South Wales (phần lớn), Tasmania, Victoria)</value>
+  </data>
+  <data name="timeZone_pos1130" xml:space="preserve">
+    <value>Múi giờ cũ: Úc (Đảo Lord Howe), Nauru, Đảo Norfolk</value>
+  </data>
+  <data name="timeZone_pos1200" xml:space="preserve">
+    <value>Fiji, Kiribati (Quần đảo Gilbert), Quần đảo Marshall, Nauru, Nga (Chukotka, Kamchatka), Tuvalu, Đảo Wake, Wallis và Futuna;
+Giờ chuẩn: New Zealand (phần lớn);
+Giờ mùa hè: Đảo Norfolk</value>
+  </data>
+  <data name="timeZone_pos1230" xml:space="preserve">
+    <value>Múi giờ cũ: Đảo Norfolk</value>
+  </data>
+  <data name="timeZone_pos1245" xml:space="preserve">
+    <value>Giờ chuẩn: New Zealand (Quần đảo Chatham)</value>
+  </data>
+  <data name="timeZone_pos1300" xml:space="preserve">
+    <value>Kiribati (Quần đảo Phoenix), Samoa, Tokelau, Tonga;
+Giờ mùa hè: New Zealand (phần lớn)</value>
+  </data>
+  <data name="timeZone_pos1345" xml:space="preserve">
+    <value>Giờ mùa hè: New Zealand (Quần đảo Chatham)</value>
+  </data>
+  <data name="timeZone_pos1400" xml:space="preserve">
+    <value>Kiribati (Quần đảo Line)</value>
+  </data>
+  <data name="settings_language" xml:space="preserve">
+    <value>Ngôn ngữ / Language</value>
+  </data>
+  <data name="settings_save" xml:space="preserve">
+    <value>Lưu cài đặt</value>
+  </data>
+  <data name="ui_search" xml:space="preserve">
+    <value>Tìm kiếm...</value>
+  </data>
+  <data name="settings_color" xml:space="preserve">
+    <value>Màu nền</value>
+  </data>
+  <data name="settings_color_future" xml:space="preserve">
+    <value>Tương lai</value>
+  </data>
+  <data name="settings_color_past" xml:space="preserve">
+    <value>Quá khứ</value>
+  </data>
+  <data name="settings_color_distant" xml:space="preserve">
+    <value>Xa hiện tại</value>
+  </data>
+  <data name="color_select" xml:space="preserve">
+    <value>Chọn màu</value>
+  </data>
+  <data name="settings_dateTimeFormat" xml:space="preserve">
+    <value>Định dạng ngày giờ</value>
+  </data>
+  <data name="formatHelp_unused" xml:space="preserve">
+    <value>Không dùng trong lịch này</value>
+  </data>
+  <data name="formatHelp_empty" xml:space="preserve">
+    <value>Không hiển thị gì</value>
+  </data>
+  <data name="formatHelp_padded" xml:space="preserve">
+    <value>Hai chữ số, thêm số 0 ở đầu nếu cần</value>
+  </data>
+  <data name="formatHelp_lunarNote" xml:space="preserve">
+    <value>Âm lịch Trung Quốc tự động đánh dấu tháng nhuận. Trong tiếng Trung, tiếng Nhật và tiếng Hàn, các định dạng chuẩn D, f và F hiển thị năm âm lịch, can chi của năm cùng tên tháng và ngày theo truyền thống. M/m chỉ hiển thị tháng và ngày. Y/y hiển thị năm, can chi và tháng. Trong định dạng tùy chỉnh, MMM và MMMM cho biết tên tháng, còn D và DD cho biết tên ngày. Dùng %D để chỉ hiển thị ngày. Với ngôn ngữ hoặc lịch khác, D và DD trong định dạng tùy chỉnh có tác dụng như d và dd.</value>
+  </data>
+  <data name="formatHelp_timeNote" xml:space="preserve">
+    <value>Dùng H cho đồng hồ 24 giờ hoặc h cùng với tt cho đồng hồ 12 giờ. Dùng mm viết thường cho phút, ss cho giây và fff cho mili giây. Dùng zzz để thêm độ lệch so với UTC.</value>
+  </data>
+  <data name="formatHelp_literalNote" xml:space="preserve">
+    <value>Đặt văn bản cố định trong dấu ngoặc kép hoặc thêm dấu gạch chéo ngược trước ký tự cần hiển thị. Ví dụ, %M hiển thị tháng và %Y hiển thị năm theo kỷ nguyên.</value>
+  </data>
+  <data name="formatHelp_specialNote" xml:space="preserve">
+    <value>Các định dạng s, O, u và R dùng lịch Gregory. Các định dạng u, R và U hiển thị giờ UTC.</value>
+  </data>
+  <data name="formatHelp_specifier" xml:space="preserve">
+    <value>Định dạng</value>
+  </data>
+  <data name="formatHelp_description" xml:space="preserve">
+    <value>Mô tả</value>
+  </data>
+  <data name="formatHelp_example" xml:space="preserve">
+    <value>Ví dụ</value>
+  </data>
+  <data name="formatHelp_reference" xml:space="preserve">
+    <value>Ngày dương lịch dùng trong ví dụ</value>
+  </data>
+  <data name="formatHelp_standard" xml:space="preserve">
+    <value>Định dạng chuẩn</value>
+  </data>
+  <data name="formatHelp_standalone" xml:space="preserve">
+    <value>Nhập một chữ cái duy nhất. Chữ hoa và chữ thường có thể cho kết quả khác nhau.</value>
+  </data>
+  <data name="formatHelp_custom" xml:space="preserve">
+    <value>Trường ngày tháng tùy chỉnh</value>
+  </data>
+  <data name="formatHelp_combine" xml:space="preserve">
+    <value>Đặt % trước một chữ cái tùy chỉnh đứng riêng. Khi kết hợp nhiều trường, hãy bỏ dấu %. Ví dụ, %M hiển thị tháng, còn MM-dd hiển thị tháng và ngày.</value>
+  </data>
+  <data name="formatHelp_clock" xml:space="preserve">
+    <value>Giờ và độ lệch múi giờ</value>
+  </data>
+  <data name="formatHelp_patterns" xml:space="preserve">
+    <value>Kết hợp các trường và thêm văn bản</value>
+  </data>
+  <data name="formatHelp_shortDate" xml:space="preserve">
+    <value>Ngày dạng ngắn</value>
+  </data>
+  <data name="formatHelp_longDate" xml:space="preserve">
+    <value>Ngày dạng dài</value>
+  </data>
+  <data name="formatHelp_fullShort" xml:space="preserve">
+    <value>Ngày dạng dài và giờ dạng ngắn</value>
+  </data>
+  <data name="formatHelp_full" xml:space="preserve">
+    <value>Ngày và giờ dạng dài</value>
+  </data>
+  <data name="formatHelp_lunarFull" xml:space="preserve">
+    <value>Năm âm lịch, can chi, tên tháng và ngày truyền thống, thứ và giờ</value>
+  </data>
+  <data name="formatHelp_shortShort" xml:space="preserve">
+    <value>Ngày và giờ dạng ngắn</value>
+  </data>
+  <data name="formatHelp_shortLong" xml:space="preserve">
+    <value>Ngày dạng ngắn và giờ dạng dài</value>
+  </data>
+  <data name="formatHelp_monthDay" xml:space="preserve">
+    <value>Tháng và ngày</value>
+  </data>
+  <data name="formatHelp_yearMonth" xml:space="preserve">
+    <value>Năm và tháng</value>
+  </data>
+  <data name="formatHelp_shortTime" xml:space="preserve">
+    <value>Giờ dạng ngắn</value>
+  </data>
+  <data name="formatHelp_longTime" xml:space="preserve">
+    <value>Giờ dạng dài</value>
+  </data>
+  <data name="formatHelp_roundTrip" xml:space="preserve">
+    <value>Ngày giờ dương lịch có phần lẻ của giây và múi giờ (ISO 8601)</value>
+  </data>
+  <data name="formatHelp_rfc" xml:space="preserve">
+    <value>Ngày giờ dương lịch theo UTC (RFC 1123)</value>
+  </data>
+  <data name="formatHelp_sortable" xml:space="preserve">
+    <value>Ngày giờ dương lịch dùng để sắp xếp</value>
+  </data>
+  <data name="formatHelp_universal" xml:space="preserve">
+    <value>Ngày giờ dương lịch theo UTC dùng để sắp xếp</value>
+  </data>
+  <data name="formatHelp_universalFull" xml:space="preserve">
+    <value>Ngày giờ dương lịch đầy đủ theo UTC</value>
+  </data>
+  <data name="formatHelp_yearShort" xml:space="preserve">
+    <value>Hai chữ số cuối của năm</value>
+  </data>
+  <data name="formatHelp_yearShortPadded" xml:space="preserve">
+    <value>Hai chữ số cuối của năm, thêm số 0 ở đầu nếu cần</value>
+  </data>
+  <data name="formatHelp_year" xml:space="preserve">
+    <value>Năm có thể mang dấu âm. Năm trước năm 1 là năm 0.</value>
+  </data>
+  <data name="formatHelp_eraYear" xml:space="preserve">
+    <value>Năm trong kỷ nguyên, bắt đầu từ 1</value>
+  </data>
+  <data name="formatHelp_era" xml:space="preserve">
+    <value>Tên kỷ nguyên</value>
+  </data>
+  <data name="formatHelp_numberMonth" xml:space="preserve">
+    <value>Số thứ tự tháng</value>
+  </data>
+  <data name="formatHelp_numberMonthPadded" xml:space="preserve">
+    <value>Tháng có hai chữ số</value>
+  </data>
+  <data name="formatHelp_monthShort" xml:space="preserve">
+    <value>Tên tháng viết tắt</value>
+  </data>
+  <data name="formatHelp_month" xml:space="preserve">
+    <value>Tên tháng đầy đủ</value>
+  </data>
+  <data name="formatHelp_lunarMonth" xml:space="preserve">
+    <value>Tháng âm lịch, có đánh dấu nếu là tháng nhuận</value>
+  </data>
+  <data name="formatHelp_hebrewMonth" xml:space="preserve">
+    <value>Tên tháng. Năm nhuận có hai tháng Adar.</value>
+  </data>
+  <data name="formatHelp_ethiopianMonth" xml:space="preserve">
+    <value>Tên tháng. Tháng thứ 13 có 5 ngày trong năm thường và 6 ngày trong năm nhuận.</value>
+  </data>
+  <data name="formatHelp_numberDay" xml:space="preserve">
+    <value>Ngày trong tháng</value>
+  </data>
+  <data name="formatHelp_numberDayPadded" xml:space="preserve">
+    <value>Ngày trong tháng có hai chữ số</value>
+  </data>
+  <data name="formatHelp_dayName" xml:space="preserve">
+    <value>Tên ngày truyền thống</value>
+  </data>
+  <data name="formatHelp_weekdayShort" xml:space="preserve">
+    <value>Thứ trong tuần viết tắt</value>
+  </data>
+  <data name="formatHelp_weekday" xml:space="preserve">
+    <value>Tên đầy đủ của thứ trong tuần</value>
+  </data>
+  <data name="formatHelp_stem" xml:space="preserve">
+    <value>Thiên can của năm</value>
+  </data>
+  <data name="formatHelp_branch" xml:space="preserve">
+    <value>Địa chi của năm</value>
+  </data>
+  <data name="formatHelp_cycle" xml:space="preserve">
+    <value>Can chi của năm</value>
+  </data>
+  <data name="formatHelp_zodiac" xml:space="preserve">
+    <value>Can chi và con giáp của năm</value>
+  </data>
+  <data name="formatHelp_hour12" xml:space="preserve">
+    <value>Giờ theo hệ 12 giờ</value>
+  </data>
+  <data name="formatHelp_hour24" xml:space="preserve">
+    <value>Giờ theo hệ 24 giờ</value>
+  </data>
+  <data name="formatHelp_minute" xml:space="preserve">
+    <value>Phút</value>
+  </data>
+  <data name="formatHelp_second" xml:space="preserve">
+    <value>Giây</value>
+  </data>
+  <data name="formatHelp_fraction" xml:space="preserve">
+    <value>Phần lẻ của giây, từ 1 đến 7 chữ số</value>
+  </data>
+  <data name="formatHelp_fractionTrim" xml:space="preserve">
+    <value>Phần lẻ của giây sau khi bỏ các số 0 ở cuối</value>
+  </data>
+  <data name="formatHelp_period" xml:space="preserve">
+    <value>Trước trưa (AM) hoặc sau trưa (PM)</value>
+  </data>
+  <data name="formatHelp_offset" xml:space="preserve">
+    <value>Độ lệch so với UTC tính bằng giờ</value>
+  </data>
+  <data name="formatHelp_offsetFull" xml:space="preserve">
+    <value>Độ lệch so với UTC tính bằng giờ và phút</value>
+  </data>
+  <data name="formatHelp_zone" xml:space="preserve">
+    <value>Thông tin múi giờ</value>
+  </data>
+  <data name="formatHelp_dateSeparator" xml:space="preserve">
+    <value>Dấu phân cách ngày theo khu vực</value>
+  </data>
+  <data name="formatHelp_timeSeparator" xml:space="preserve">
+    <value>Dấu phân cách giờ theo khu vực</value>
+  </data>
+  <data name="formatHelp_literal" xml:space="preserve">
+    <value>Văn bản trong dấu ngoặc kép được hiển thị nguyên dạng</value>
+  </data>
+  <data name="formatHelp_escape" xml:space="preserve">
+    <value>Dấu gạch chéo ngược giữ nguyên ký tự tiếp theo</value>
+  </data>
+  <data name="formatHelp_default" xml:space="preserve">
+    <value>Định dạng ngày giờ mặc định</value>
+  </data>
+  <data name="formatHelp_beforeEra" xml:space="preserve">
+    <value>Năm trước khi bắt đầu kỷ nguyên</value>
+  </data>
+  <data name="formatHelp_leap" xml:space="preserve">
+    <value>Tháng nhuận và ngày</value>
+  </data>
+  <data name="color_title" xml:space="preserve">
+    <value>Bộ chọn màu</value>
+  </data>
+  <data name="settings_default" xml:space="preserve">
+    <value>Mặc định</value>
+  </data>
+  <data name="settings_destination" xml:space="preserve">
+    <value>Hiện thời điểm sự kiện</value>
+  </data>
+  <data name="settings_destination_always" xml:space="preserve">
+    <value>Luôn hiện</value>
+  </data>
+  <data name="settings_destination_future" xml:space="preserve">
+    <value>Chỉ sự kiện sắp tới</value>
+  </data>
+  <data name="settings_destination_none" xml:space="preserve">
+    <value>Không hiện</value>
+  </data>
+  <data name="ui_outOfRange" xml:space="preserve">
+    <value>Ngoài phạm vi hiển thị</value>
+  </data>
+  <data name="settings_font" xml:space="preserve">
+    <value>Phông chữ hiển thị</value>
+  </data>
+  <data name="settings_font_default" xml:space="preserve">
+    <value>Phông chữ mặc định</value>
+  </data>
+  <data name="ui_delete_warn_multi" xml:space="preserve">
+    <value>Bạn có muốn xóa {0} sự kiện này không?
+Thao tác này không thể hoàn tác.</value>
+  </data>
+  <data name="editor_calendar" xml:space="preserve">
+    <value>Lịch</value>
+  </data>
+  <data name="editor_calendar_gregorian" xml:space="preserve">
+    <value>Dương lịch</value>
+  </data>
+  <data name="editor_calendar_lunisolar" xml:space="preserve">
+    <value>Âm lịch Trung Quốc</value>
+  </data>
+  <data name="calendar_era_ah" xml:space="preserve">
+    <value>Sau Hijra</value>
+  </data>
+  <data name="calendar_era_sh" xml:space="preserve">
+    <value>Sau Hijra (dương lịch)</value>
+  </data>
+  <data name="calendar_era_am" xml:space="preserve">
+    <value>Sau Sáng thế</value>
+  </data>
+  <data name="calendar_era_saka" xml:space="preserve">
+    <value>Kỷ nguyên Saka</value>
+  </data>
+  <data name="calendar_era_ethiopian" xml:space="preserve">
+    <value>Kỷ nguyên Ethiopia</value>
+  </data>
+  <data name="calendar_era_bc" xml:space="preserve">
+    <value>TCN</value>
+  </data>
+  <data name="calendar_era_bh" xml:space="preserve">
+    <value>Trước Hijra</value>
+  </data>
+  <data name="calendar_era_before_am" xml:space="preserve">
+    <value>Trước Sáng thế</value>
+  </data>
+  <data name="calendar_era_before_saka" xml:space="preserve">
+    <value>Trước kỷ nguyên Saka</value>
+  </data>
+  <data name="calendar_era_before_ethiopian" xml:space="preserve">
+    <value>Trước kỷ nguyên Ethiopia</value>
+  </data>
+  <data name="calendar_months_hebrew" xml:space="preserve">
+    <value>Tishri|Heshvan|Kislev|Tevet|Shevat|Adar|Nisan|Iyar|Sivan|Tamuz|Av|Elul|Adar I|Adar II</value>
+  </data>
+  <data name="calendar_months_islamic" xml:space="preserve">
+    <value>Muharram|Safar|Rabiʻ I|Rabiʻ II|Jumada I|Jumada II|Rajab|Shaʻban|Ramadan|Shawwal|Dhuʻl-Qiʻdah|Dhuʻl-Hijjah</value>
+  </data>
+  <data name="calendar_months_persian" xml:space="preserve">
+    <value>Farvardin|Ordibehesht|Khordad|Tir|Mordad|Shahrivar|Mehr|Aban|Azar|Dey|Bahman|Esfand</value>
+  </data>
+  <data name="calendar_months_indian" xml:space="preserve">
+    <value>Chaitra|Vaisakha|Jyaistha|Asadha|Sravana|Bhadra|Asvina|Kartika|Agrahayana|Pausa|Magha|Phalguna</value>
+  </data>
+  <data name="calendar_months_indian_short" xml:space="preserve">
+    <value>Chai|Vai|Jya|Asa|Sra|Bha|Asv|Kar|Agra|Pau|Mag|Pha</value>
+  </data>
+  <data name="calendar_months_ethiopian" xml:space="preserve">
+    <value>Meskerem|Tekemt|Hedar|Tahsas|Ter|Yekatit|Megabit|Miazia|Genbot|Sene|Hamle|Nehasse|Pagumen</value>
+  </data>
+  <data name="calendar_months_ethiopian_short" xml:space="preserve">
+    <value>Mes|Tek|Hed|Tah|Ter|Yek|Meg|Mia|Gen|Sen|Ham|Neh|Pag</value>
+  </data>
+  <data name="calendar_heavenly_stems" xml:space="preserve">
+    <value>Giáp|Ất|Bính|Đinh|Mậu|Kỷ|Canh|Tân|Nhâm|Quý</value>
+  </data>
+  <data name="calendar_earthly_branches" xml:space="preserve">
+    <value>Tý|Sửu|Dần|Mão|Thìn|Tỵ|Ngọ|Mùi|Thân|Dậu|Tuất|Hợi</value>
+  </data>
+  <data name="calendar_cycle_pattern" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="calendar_zodiac_animals" xml:space="preserve">
+    <value>Chuột|Bò|Hổ|Thỏ|Rồng|Rắn|Ngựa|Dê|Khỉ|Gà|Chó|Lợn</value>
+  </data>
+  <data name="calendar_leap_month" xml:space="preserve">
+    <value>{0} nhuận</value>
+  </data>
+  <data name="editor_month_leap" xml:space="preserve">
+    <value> (Tháng {0} nhuận)</value>
+  </data>
+  <data name="editor_calendar_alhijri" xml:space="preserve">
+    <value>Hồi giáo</value>
+  </data>
+  <data name="editor_year_bh" xml:space="preserve">
+    <value> ({0:.} trước Hijra)</value>
+  </data>
+  <data name="editor_year_before_saka" xml:space="preserve">
+    <value> ({0} trước kỷ nguyên Saka)</value>
+  </data>
+  <data name="editor_year_before_ethiopian" xml:space="preserve">
+    <value> ({0} trước kỷ nguyên Ethiopia)</value>
+  </data>
+  <data name="settings_gradient" xml:space="preserve">
+    <value>Chuyển màu nền</value>
+  </data>
+  <data name="settings_gradient_logarithm" xml:space="preserve">
+    <value>Lôgarit</value>
+  </data>
+  <data name="settings_gradient_linear" xml:space="preserve">
+    <value>Tuyến tính</value>
+  </data>
+  <data name="settings_gradient_disabled" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="settings_gradient_range" xml:space="preserve">
+    <value>Phạm vi (ngày)</value>
+  </data>
+  <data name="editor_color" xml:space="preserve">
+    <value>Màu sự kiện</value>
+  </data>
+  <data name="editor_color_warn" xml:space="preserve">
+    <value>Màu này sẽ phủ lên màu nền với độ mờ đã chọn.</value>
+  </data>
+  <data name="ui_newVersion" xml:space="preserve">
+    <value>Có bản cập nhật</value>
+  </data>
+  <data name="ui_newestVersion" xml:space="preserve">
+    <value>Phiên bản mới nhất</value>
+  </data>
+  <data name="ui_export_number" xml:space="preserve">
+    <value>Xuất {0} sự kiện</value>
+  </data>
+  <data name="ui_import" xml:space="preserve">
+    <value>Nhập</value>
+  </data>
+  <data name="ui_delete_number" xml:space="preserve">
+    <value>Xóa {0} sự kiện</value>
+  </data>
+  <data name="ui_export" xml:space="preserve">
+    <value>Xuất</value>
+  </data>
+  <data name="ui_export_to" xml:space="preserve">
+    <value>Xuất sự kiện ra...</value>
+  </data>
+  <data name="ui_export_defaultFilename" xml:space="preserve">
+    <value>Sự kiện đã xuất</value>
+  </data>
+  <data name="ui_export_complete_title" xml:space="preserve">
+    <value>Đã xuất xong</value>
+  </data>
+  <data name="ui_export_complete" xml:space="preserve">
+    <value>Đã xuất thành công {0} sự kiện.</value>
+  </data>
+  <data name="ui_import_warn" xml:space="preserve">
+    <value>Sẽ nhập {0} sự kiện và bỏ qua {1} sự kiện trùng lặp.
+Thao tác này không thể hoàn tác.</value>
+  </data>
+  <data name="ui_delete_warn_title" xml:space="preserve">
+    <value>Cảnh báo</value>
+  </data>
+  <data name="ui_import_from" xml:space="preserve">
+    <value>Nhập sự kiện từ...</value>
+  </data>
+  <data name="ui_import_wasted" xml:space="preserve">
+    <value>Không có sự kiện nào để nhập. Sẽ bỏ qua {0} sự kiện trùng lặp.</value>
+  </data>
+  <data name="editor_calendar_persian" xml:space="preserve">
+    <value>Ba Tư</value>
+  </data>
+  <data name="editor_calendar_hebrew" xml:space="preserve">
+    <value>Do Thái</value>
+  </data>
+  <data name="editor_calendar_indian" xml:space="preserve">
+    <value>Quốc gia Ấn Độ</value>
+  </data>
+  <data name="editor_calendar_ethiopian" xml:space="preserve">
+    <value>Ethiopia</value>
+  </data>
+  <data name="editor_year_leap" xml:space="preserve">
+    <value>Năm nhuận</value>
+  </data>
+  <data name="editor_year_description" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="editor_year_description_before" xml:space="preserve">
+    <value> ({0}, {2} {1})</value>
+  </data>
+  <data name="editor_year_common" xml:space="preserve">
+    <value>Năm thường</value>
+  </data>
+  <data name="ui_event_detail_close" xml:space="preserve">
+    <value>Đóng cửa sổ</value>
+  </data>
+  <data name="ui_event_detail_day" xml:space="preserve">
+    <value>ngày</value>
+  </data>
+  <data name="ui_event_detail_hour" xml:space="preserve">
+    <value>giờ</value>
+  </data>
+  <data name="ui_event_detail_minute" xml:space="preserve">
+    <value>phút</value>
+  </data>
+  <data name="ui_event_detail_second" xml:space="preserve">
+    <value>giây</value>
+  </data>
+  <data name="ui_event_detail_time_out_of_range" xml:space="preserve">
+    <value>Thời điểm sự kiện nằm ngoài phạm vi hiển thị</value>
+  </data>
+  <data name="ui_event_detail_future" xml:space="preserve">
+    <value>Còn</value>
+  </data>
+  <data name="ui_event_detail_future_position" xml:space="preserve">
+    <value>before</value>
+  </data>
+  <data name="ui_event_detail_past" xml:space="preserve">
+    <value>trước</value>
+  </data>
+  <data name="ui_event_detail_past_position" xml:space="preserve">
+    <value>after</value>
+  </data>
+  <data name="workspace_CurrentWorkspace" xml:space="preserve">
+    <value>Không gian làm việc hiện tại</value>
+  </data>
+  <data name="workspace_OnlineSync" xml:space="preserve">
+    <value>Đồng bộ trực tuyến</value>
+  </data>
+  <data name="workspace_EditWorkspaces" xml:space="preserve">
+    <value>Quản lý không gian làm việc</value>
+  </data>
+  <data name="workspace_FileWorkspace" xml:space="preserve">
+    <value>Tệp: {0}</value>
+  </data>
+  <data name="workspace_FileError" xml:space="preserve">
+    <value>Không thể đọc hoặc lưu tệp.</value>
+  </data>
+  <data name="workspace_LunarMigrationTitle" xml:space="preserve">
+    <value>Thay đổi ngày âm lịch Trung Quốc</value>
+  </data>
+  <data name="workspace_LunarMigrationNotice" xml:space="preserve">
+    <value>Ngày âm lịch ban đầu của các sự kiện dưới đây không tồn tại trong bản cập nhật của âm lịch Trung Quốc. Ngày giờ dương lịch vẫn giữ nguyên. Mỗi dòng hiển thị ngày âm lịch cũ rồi đến ngày mới.</value>
+  </data>
+  <data name="workspace_AddWorkspace" xml:space="preserve">
+    <value>Thêm không gian làm việc</value>
+  </data>
+  <data name="workspace_WorkspaceName" xml:space="preserve">
+    <value>Tên không gian làm việc</value>
+  </data>
+  <data name="workspace_DuplicateWorkspace" xml:space="preserve">
+    <value>Đã có không gian làm việc mang tên này.</value>
+  </data>
+  <data name="workspace_DeleteWorkspace" xml:space="preserve">
+    <value>Xóa không gian làm việc “{0}” cùng tất cả sự kiện trong đó trên thiết bị này? Thao tác này không thể hoàn tác.</value>
+  </data>
+  <data name="workspace_Addresses" xml:space="preserve">
+    <value>Địa chỉ đồng bộ trực tuyến</value>
+  </data>
+  <data name="workspace_AddAddress" xml:space="preserve">
+    <value>Thêm địa chỉ đồng bộ</value>
+  </data>
+  <data name="workspace_Website" xml:space="preserve">
+    <value>Trang web đồng bộ trực tuyến</value>
+  </data>
+  <data name="workspace_PageName" xml:space="preserve">
+    <value>Tên trang</value>
+  </data>
+  <data name="workspace_NameHint" xml:space="preserve">
+    <value>Phân biệt chữ hoa và chữ thường, ít nhất 4 ký tự. Tránh các cụm từ thông dụng.</value>
+  </data>
+  <data name="workspace_Password" xml:space="preserve">
+    <value>Mật khẩu trang</value>
+  </data>
+  <data name="workspace_PasswordHint" xml:space="preserve">
+    <value>Ít nhất 8 ký tự</value>
+  </data>
+  <data name="workspace_Occupied" xml:space="preserve">
+    <value>Trang đã có người sử dụng</value>
+  </data>
+  <data name="workspace_WrongPassword" xml:space="preserve">
+    <value>Sai mật khẩu</value>
+  </data>
+  <data name="workspace_DuplicateAddress" xml:space="preserve">
+    <value>Địa chỉ này đã có trong danh sách.</value>
+  </data>
+  <data name="workspace_DeleteAddress" xml:space="preserve">
+    <value>Gỡ địa chỉ đồng bộ này?</value>
+  </data>
+  <data name="workspace_ReleaseAddress" xml:space="preserve">
+    <value>Đã gỡ địa chỉ. Xóa nội dung để giải phóng trang này?</value>
+  </data>
+  <data name="workspace_ClearPage" xml:space="preserve">
+    <value>Xóa nội dung trang</value>
+  </data>
+  <data name="workspace_ConfirmClearPage" xml:space="preserve">
+    <value>Thao tác này sẽ xóa vĩnh viễn nội dung trực tuyến của trang. Nhập mật khẩu của trang “{0}” để xác nhận.</value>
+  </data>
+  <data name="workspace_ReleaseFailed" xml:space="preserve">
+    <value>Không thể xác nhận nội dung trang đã được xóa.</value>
+  </data>
+  <data name="workspace_ReadFailed" xml:space="preserve">
+    <value>Đọc thất bại</value>
+  </data>
+  <data name="workspace_Outdated" xml:space="preserve">
+    <value>Chưa cập nhật</value>
+  </data>
+  <data name="workspace_Latest" xml:space="preserve">
+    <value>Đã cập nhật</value>
+  </data>
+  <data name="workspace_Checking" xml:space="preserve">
+    <value>Đang kiểm tra…</value>
+  </data>
+  <data name="workspace_SyncPending" xml:space="preserve">
+    <value>Chờ đồng bộ</value>
+  </data>
+  <data name="workspace_SyncComplete" xml:space="preserve">
+    <value>Đã đồng bộ</value>
+  </data>
+  <data name="workspace_SyncPartial" xml:space="preserve">
+    <value>Đã đồng bộ một phần</value>
+  </data>
+  <data name="workspace_SyncError" xml:space="preserve">
+    <value>Đồng bộ thất bại</value>
+  </data>
+  <data name="workspace_SyncNeedsReview" xml:space="preserve">
+    <value>Xung đột đồng bộ</value>
+  </data>
+  <data name="workspace_Syncing" xml:space="preserve">
+    <value>Đang đồng bộ…</value>
+  </data>
+  <data name="workspace_NoAddresses" xml:space="preserve">
+    <value>Chưa thêm địa chỉ nào. Đồng bộ trực tuyến đang tắt trong không gian làm việc này.</value>
+  </data>
+  <data name="workspace_Confirm" xml:space="preserve">
+    <value>Xác nhận</value>
+  </data>
+  <data name="workspace_Cancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="workspace_Yes" xml:space="preserve">
+    <value>Có</value>
+  </data>
+  <data name="workspace_No" xml:space="preserve">
+    <value>Không</value>
+  </data>
+  <data name="workspace_Close" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="workspace_SyncFailed" xml:space="preserve">
+    <value>Không thể hoàn tất đồng bộ. Hãy kiểm tra các địa chỉ và thử lại.</value>
+  </data>
+  <data name="workspace_SyncConflict" xml:space="preserve">
+    <value>Giải quyết xung đột đồng bộ</value>
+  </data>
+  <data name="workspace_Local" xml:space="preserve">
+    <value>Thiết bị này</value>
+  </data>
+  <data name="workspace_Version" xml:space="preserve">
+    <value>Phiên bản</value>
+  </data>
+  <data name="workspace_Changes" xml:space="preserve">
+    <value>Thay đổi trong không gian làm việc này sau khi hợp nhất</value>
+  </data>
+  <data name="workspace_StagedChanges" xml:space="preserve">
+    <value>Thay đổi đối với bản hợp nhất đang chờ lưu</value>
+  </data>
+  <data name="workspace_Added" xml:space="preserve">
+    <value>Sự kiện sẽ thêm</value>
+  </data>
+  <data name="workspace_Removed" xml:space="preserve">
+    <value>Sự kiện sẽ xóa</value>
+  </data>
+  <data name="workspace_AllEvents" xml:space="preserve">
+    <value>Tất cả sự kiện trong phiên bản đã chọn</value>
+  </data>
+  <data name="workspace_MergedEvents" xml:space="preserve">
+    <value>Tất cả sự kiện sau khi hợp nhất</value>
+  </data>
+  <data name="workspace_UseVersion" xml:space="preserve">
+    <value>Hợp nhất với không gian làm việc hiện tại</value>
+  </data>
+  <data name="workspace_ConfirmVersion" xml:space="preserve">
+    <value>Hợp nhất phiên bản đã chọn với không gian làm việc này rồi lưu?</value>
+  </data>
+  <data name="workspace_ConfirmStage" xml:space="preserve">
+    <value>Tạm hợp nhất mà chưa lưu?</value>
+  </data>
+  <data name="workspace_MergeRules" xml:space="preserve">
+    <value>Sự kiện chỉ có ở một bên sẽ được giữ lại. Sự kiện đã đánh dấu xóa sẽ không được khôi phục. Nếu hai sự kiện có cùng ID nhưng nội dung khác nhau, cả hai sẽ được giữ lại.</value>
+  </data>
+  <data name="workspace_MergeOneVersion" xml:space="preserve">
+    <value>Bước này chỉ tạm hợp nhất phiên bản đã chọn. Mọi thay đổi sẽ được lưu cùng lúc sau lần xác nhận cuối. Nếu đóng cửa sổ giải quyết xung đột trước khi xác nhận, mọi bản hợp nhất tạm thời sẽ bị hủy.</value>
+  </data>
+  <data name="workspace_SaveStaged" xml:space="preserve">
+    <value>Khi bạn xác nhận lần hợp nhất cuối, mọi thay đổi sẽ được lưu cùng lúc. Nếu đóng cửa sổ giải quyết xung đột trước khi xác nhận, mọi bản hợp nhất tạm thời sẽ bị hủy.</value>
+  </data>
+  <data name="workspace_StageAdded" xml:space="preserve">
+    <value>Đã tạm hợp nhất. Hãy xem lại các phiên bản còn lại.</value>
+  </data>
+  <data name="workspace_StagedVersion" xml:space="preserve">
+    <value>Bản hợp nhất tạm thời</value>
+  </data>
+  <data name="workspace_VersionChanged" xml:space="preserve">
+    <value>Vẫn còn xung đột hoặc dữ liệu đã thay đổi. Hãy xem lại các phiên bản trước khi tiếp tục.</value>
+  </data>
+  <data name="workspace_ExportVersion" xml:space="preserve">
+    <value>Xuất phiên bản đã chọn (.dc2e)</value>
+  </data>
+  <data name="workspace_CredentialsNotice" xml:space="preserve">
+    <value>Khóa đồng bộ được lưu trong tệp không gian làm việc. Không chia sẻ tệp có chứa địa chỉ đồng bộ.</value>
+  </data>
+  <data name="mobile_Back" xml:space="preserve">
+    <value>Quay lại</value>
+  </data>
+  <data name="mobile_Actions" xml:space="preserve">
+    <value>Thao tác</value>
+  </data>
+  <data name="mobile_Done" xml:space="preserve">
+    <value>Xong</value>
+  </data>
+  <data name="mobile_NoEvents" xml:space="preserve">
+    <value>Chưa có sự kiện</value>
+  </data>
+  <data name="update_Title" xml:space="preserve">
+    <value>Cập nhật phần mềm</value>
+  </data>
+  <data name="update_Ready" xml:space="preserve">
+    <value>Đã tải xuống phiên bản {0}. Cài đặt ngay? Nếu bạn chọn “Không”, bản cập nhật sẽ được cài đặt khi bạn thoát ứng dụng.</value>
+  </data>
+  <data name="update_ReadyAndroid" xml:space="preserve">
+    <value>Đã tải xuống phiên bản {0}. Cài đặt ngay? Nếu bạn chọn “Không”, trình cài đặt của hệ thống sẽ mở khi bạn nhấn Quay lại trên màn hình chính để thoát.</value>
+  </data>
+  <data name="update_Permission" xml:space="preserve">
+    <value>Cho phép Days Counter 2 cài đặt ứng dụng từ nguồn này, rồi quay lại để tiếp tục.</value>
+  </data>
+  <data name="update_InstallFailed" xml:space="preserve">
+    <value>Không thể cài đặt bản cập nhật. Hãy tải xuống và cài đặt phiên bản mới nhất theo cách thủ công.</value>
+  </data>
+  <data name="update_DownloadFailed" xml:space="preserve">
+    <value>Không thể tải xuống hoặc xác minh bản cập nhật.</value>
+  </data>
+  <data name="update_Downloading" xml:space="preserve">
+    <value>Đang tải bản cập nhật…</value>
+  </data>
+  <data name="update_Deferred" xml:space="preserve">
+    <value>Cài đặt khi thoát</value>
+  </data>
+  <data name="update_Manual" xml:space="preserve">
+    <value>Nhấn để tải thủ công</value>
+  </data>
+  <data name="update_InstallNow" xml:space="preserve">
+    <value>Cài đặt ngay</value>
+  </data>
+  <data name="update_CheckOnly" xml:space="preserve">
+    <value>Chỉ kiểm tra cập nhật</value>
+  </data>
+  <data name="update_Off" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="update_Auto" xml:space="preserve">
+    <value>Tự động tải xuống và hỏi trước khi cài đặt</value>
+  </data>
+  <data name="update_CheckNow" xml:space="preserve">
+    <value>Kiểm tra cập nhật</value>
+  </data>
+  <data name="update_Checking" xml:space="preserve">
+    <value>Đang kiểm tra cập nhật…</value>
+  </data>
+  <data name="update_CheckFailed" xml:space="preserve">
+    <value>Không thể kiểm tra cập nhật.</value>
+  </data>
+  <data name="update_Download" xml:space="preserve">
+    <value>Tải bản cập nhật</value>
+  </data>
+  <data name="ui_clearSearch" xml:space="preserve">
+    <value>Xóa nội dung tìm kiếm</value>
+  </data>
+  <data name="ui_noMatches" xml:space="preserve">
+    <value>Không tìm thấy sự kiện phù hợp</value>
+  </data>
+  <data name="ui_syncNow" xml:space="preserve">
+    <value>Đồng bộ ngay</value>
+  </data>
+  <data name="ui_switchWorkspace" xml:space="preserve">
+    <value>Chuyển không gian làm việc</value>
+  </data>
+  <data name="ui_invalidFormat" xml:space="preserve">
+    <value>Định dạng ngày giờ không hợp lệ</value>
+  </data>
+  <data name="ui_datePreview" xml:space="preserve">
+    <value>Xem trước</value>
+  </data>
+</root>

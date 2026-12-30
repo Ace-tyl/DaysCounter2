@@ -733,6 +733,15 @@
   <data name="calendar_months_ethiopian_short" xml:space="preserve">
     <value>1月|2月|3月|4月|5月|6月|7月|8月|9月|10月|11月|12月|13月</value>
   </data>
+  <data name="calendar_heavenly_stems" xml:space="preserve">
+    <value>甲|乙|丙|丁|戊|己|庚|辛|壬|癸</value>
+  </data>
+  <data name="calendar_earthly_branches" xml:space="preserve">
+    <value>子|丑|寅|卯|辰|巳|午|未|申|酉|戌|亥</value>
+  </data>
+  <data name="calendar_cycle_pattern" xml:space="preserve">
+    <value>{0}{1}</value>
+  </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>鼠|牛|虎|兎|竜|蛇|馬|羊|猿|鶏|犬|猪</value>
   </data>

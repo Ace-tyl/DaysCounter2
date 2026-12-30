@@ -49,6 +49,10 @@ internal static class LanguageChecks
                 }
             }
 
+            if (strings["calendar_heavenly_stems"].Split('|').Distinct().Count() != 10 ||
+                strings["calendar_earthly_branches"].Split('|').Distinct().Count() != 12)
+                throw new InvalidOperationException($"Invalid stems or branches for {language.name}.");
+
             var settings = new SettingsManager { dateTimeFormat = "yyyy-MM-dd HH':'mm':'ss" };
             string expected = language.id switch
             {
@@ -69,6 +73,26 @@ internal static class LanguageChecks
             if (EventPresentation.SelectUnit(day, 0, culture) != forms[id is "fr-FR" or "pt-BR" ? 0 : 1] ||
                 EventPresentation.SelectUnit(day, 1, culture) != forms[0] ||
                 EventPresentation.SelectUnit(day, 2, culture) != forms[1])
+                throw new InvalidOperationException($"Incorrect countdown units for {id}.");
+        }
+        foreach (var id in new[] { "pl-PL", "uk-UA", "ru" })
+        {
+            var culture = CultureInfo.GetCultureInfo(id);
+            string hour = Read(culture)["ui_event_detail_hour"];
+            string[] forms = hour.Split('|');
+            foreach (var (amount, index) in new[] { (0, 2), (1, 0), (2, 1), (5, 2), (11, 2), (12, 2),
+                (21, id == "pl-PL" ? 2 : 0), (22, 1), (112, 2) })
+                if (forms.Length != 3 || EventPresentation.SelectUnit(hour, amount, culture) != forms[index])
+                    throw new InvalidOperationException($"Incorrect form for {amount} hours in {id}.");
+        }
+        foreach (var id in new[] { "hi-IN", "am-ET" })
+        {
+            var culture = CultureInfo.GetCultureInfo(id);
+            var units = Read(culture)["ui_event_detail_hour"];
+            var forms = units.Split('|');
+            if (forms.Length != 2 || EventPresentation.SelectUnit(units, 0, culture) != forms[0] ||
+                EventPresentation.SelectUnit(units, 1, culture) != forms[0] ||
+                EventPresentation.SelectUnit(units, 2, culture) != forms[1])
                 throw new InvalidOperationException($"Incorrect countdown units for {id}.");
         }
         CheckDigits("ar", "٠١٢٣٤٥٦٧٨٩", "١٠٠٠٫٠");

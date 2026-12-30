@@ -7,30 +7,39 @@ namespace DaysCounter2.Utils.ChineseLunisolar;
 // language changes how we read them, never the calculation of the lunar year.
 internal static class LunisolarNames
 {
-    private static readonly string[] Stems = ["Jia", "Yi", "Bing", "Ding", "Wu", "Ji", "Geng", "Xin", "Ren", "Gui"];
-    private static readonly string[] Branches = ["Zi", "Chou", "Yin", "Mao", "Chen", "Si", "Wu", "Wei", "Shen", "You", "Xu", "Hai"];
-    private static readonly ConcurrentDictionary<string, string[]> Animals = new();
+    private sealed class CycleNames(CultureInfo culture)
+    {
+        public string[] Stems { get; } = Lang.Resources.ResourceManager.GetString("calendar_heavenly_stems", culture)!.Split('|');
+        public string[] Branches { get; } = Lang.Resources.ResourceManager.GetString("calendar_earthly_branches", culture)!.Split('|');
+        public string[] Animals { get; } = Lang.Resources.ResourceManager.GetString("calendar_zodiac_animals", culture)!.Split('|');
+        public string Pattern { get; } = Lang.Resources.ResourceManager.GetString("calendar_cycle_pattern", culture)!;
+    }
+
+    private static readonly ConcurrentDictionary<string, CycleNames> Names = new();
+
+    // Callers of ToString can also pass neutral cultures or regions outside the UI list.
+    private static CycleNames LoadNames(CultureInfo language)
+    {
+        if (language.TwoLetterISOLanguageName == "zh" && language.Name is not ("zh-CN" or "zh-TW" or "zh-HK"))
+            language = CultureInfo.GetCultureInfo(language.Name is "zh-Hant" or "zh-MO" ? "zh-TW" : "zh-CN");
+        else if (language.IsNeutralCulture)
+            language = CultureInfo.CreateSpecificCulture(language.Name);
+        return new CycleNames(language);
+    }
 
     internal static string Year(int lunarYear, int width, CultureInfo? language)
     {
         // 1984 was a Jia-Zi year. The editor counts 1 BC as year zero.
         int index = ((lunarYear - 1984) % 60 + 60) % 60;
-        int stem = index % 10, branch = index % 12;
         language ??= CultureInfo.CurrentUICulture;
-        string code = language.TwoLetterISOLanguageName;
-        (string first, string second) = code switch
-        {
-            "zh" or "ja" => ("甲乙丙丁戊己庚辛壬癸"[stem].ToString(), "子丑寅卯辰巳午未申酉戌亥"[branch].ToString()),
-            "ko" => ("갑을병정무기경신임계"[stem].ToString(), "자축인묘진사오미신유술해"[branch].ToString()),
-            _ => (Stems[stem], Branches[branch])
-        };
-        if (width == 1) return first;
-        if (width == 2) return second;
-        string pair = code is "zh" or "ja" or "ko" ? first + second : first + "-" + second;
+        var names = Names.GetOrAdd(language.Name, static (_, culture) => LoadNames(culture), language);
+        string stem = names.Stems[index % 10], branch = names.Branches[index % 12];
+        if (width == 1) return stem;
+        if (width == 2) return branch;
+        if (language.TwoLetterISOLanguageName is "ru" or "uk") branch = branch.ToLower(language);
+        string pair = string.Format(language, names.Pattern, stem, branch);
         if (width == 3) return pair;
-        var animals = Animals.GetOrAdd(language.Name, static (_, culture) =>
-            Lang.Resources.ResourceManager.GetString("calendar_zodiac_animals", culture)!.Split('|'), language);
-        return pair + (code is "zh" or "ja" ? "" : " ") + animals[branch];
+        return pair + (language.TwoLetterISOLanguageName is "zh" or "ja" ? "" : " ") + names.Animals[index % 12];
     }
 
     private static readonly string[] KoreanMonths =

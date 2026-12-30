@@ -19,6 +19,7 @@ internal sealed class EventEditorView : UserControl
     private readonly TextBox name;
     private readonly TextBlock yearLabel;
     private readonly TextBlock monthLabel;
+    private readonly TextBlock dayLabel;
     private readonly NumericUpDown year;
     private readonly NumericUpDown month;
     private readonly NumericUpDown day;
@@ -60,11 +61,12 @@ internal sealed class EventEditorView : UserControl
 
         yearLabel = Label(Lang.Resources.editor_date_year, 13);
         monthLabel = Label(Lang.Resources.editor_date_month, 13);
+        dayLabel = Label(Lang.Resources.editor_date_day, 13);
         year = Number(EventDateFields.FirstGregorianYear, EventDateFields.LastGregorianYear, Lang.Resources.editor_date_year);
         month = Number(1, 12, Lang.Resources.editor_date_month);
         day = Number(1, 31, Lang.Resources.editor_date_day);
         form.Children.Add(Field(Label(Lang.Resources.editor_date), ThreeFields(
-            Field(yearLabel, year), Field(monthLabel, month), Field(Label(Lang.Resources.editor_date_day, 13), day))));
+            Field(yearLabel, year), Field(monthLabel, month), Field(dayLabel, day))));
 
         calendarPicker = Picker(Lang.Resources.editor_calendar, CalendarSystems.Names(Lang.Resources.Culture));
         form.Children.Add(Field(Label(Lang.Resources.editor_calendar), calendarPicker));
@@ -290,6 +292,7 @@ internal sealed class EventEditorView : UserControl
     {
         yearLabel.Text = Lang.Resources.editor_date_year;
         monthLabel.Text = Lang.Resources.editor_date_month;
+        dayLabel.Text = Lang.Resources.editor_date_day;
         if (!ReadNumber(year, out int selectedYear))
         {
             return;
@@ -298,6 +301,10 @@ internal sealed class EventEditorView : UserControl
         if (ReadNumber(month, out int selectedMonth))
         {
             monthLabel.Text += EventDateFields.MonthSuffix(calendar, selectedYear, selectedMonth);
+            if (ReadNumber(day, out int selectedDay))
+            {
+                dayLabel.Text += EventDateFields.DaySuffix(calendar, selectedYear, selectedMonth, selectedDay);
+            }
         }
     }
 

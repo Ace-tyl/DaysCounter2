@@ -733,6 +733,15 @@
   <data name="calendar_months_ethiopian_short" xml:space="preserve">
     <value>1월|2월|3월|4월|5월|6월|7월|8월|9월|10월|11월|12월|13월</value>
   </data>
+  <data name="calendar_heavenly_stems" xml:space="preserve">
+    <value>갑|을|병|정|무|기|경|신|임|계</value>
+  </data>
+  <data name="calendar_earthly_branches" xml:space="preserve">
+    <value>자|축|인|묘|진|사|오|미|신|유|술|해</value>
+  </data>
+  <data name="calendar_cycle_pattern" xml:space="preserve">
+    <value>{0}{1}</value>
+  </data>
   <data name="calendar_zodiac_animals" xml:space="preserve">
     <value>쥐|소|호랑이|토끼|용|뱀|말|양|원숭이|닭|개|돼지</value>
   </data>

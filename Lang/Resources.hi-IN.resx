@@ -1,0 +1,1161 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+
+    Version 2.0
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
+    associated with the data types.
+
+    Example:
+
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+
+    There are any number of "resheader" rows that contain simple
+    name/value pairs.
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
+    mimetype set.
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
+    extensible. For a given mimetype the value must be set accordingly:
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
+    read any of the formats listed below.
+
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ui_currentTime" xml:space="preserve">
+    <value>अभी का समय: </value>
+  </data>
+  <data name="ui_delete" xml:space="preserve">
+    <value>हटाएँ</value>
+  </data>
+  <data name="ui_edit" xml:space="preserve">
+    <value>संपादित करें</value>
+  </data>
+  <data name="editor_date" xml:space="preserve">
+    <value>इवेंट की तारीख:</value>
+  </data>
+  <data name="editor_date_day" xml:space="preserve">
+    <value>दिन</value>
+  </data>
+  <data name="editor_date_month" xml:space="preserve">
+    <value>महीना</value>
+  </data>
+  <data name="editor_date_year" xml:space="preserve">
+    <value>वर्ष</value>
+  </data>
+  <data name="editor_name" xml:space="preserve">
+    <value>इवेंट का नाम:</value>
+  </data>
+  <data name="editor_title" xml:space="preserve">
+    <value>इवेंट संपादित करें</value>
+  </data>
+  <data name="ui_new" xml:space="preserve">
+    <value>नया</value>
+  </data>
+  <data name="ui_settings" xml:space="preserve">
+    <value>सेटिंग</value>
+  </data>
+  <data name="ui_timerAgo" xml:space="preserve">
+    <value>{0} दिन {1} घं॰ {2} मि॰ {3} से॰ पहले</value>
+  </data>
+  <data name="ui_timerLater" xml:space="preserve">
+    <value>{0} दिन {1} घं॰ {2} मि॰ {3} से॰ बाद</value>
+  </data>
+  <data name="ui_version" xml:space="preserve">
+    <value>संस्करण</value>
+  </data>
+  <data name="editor_year_bc" xml:space="preserve">
+    <value> ({0:.} ईसा पूर्व)</value>
+  </data>
+  <data name="editor_time" xml:space="preserve">
+    <value>इवेंट का समय:</value>
+  </data>
+  <data name="editor_time_hour" xml:space="preserve">
+    <value>घंटा</value>
+  </data>
+  <data name="editor_time_minute" xml:space="preserve">
+    <value>मिनट</value>
+  </data>
+  <data name="editor_time_second" xml:space="preserve">
+    <value>सेकंड</value>
+  </data>
+  <data name="editor_time_timeZone" xml:space="preserve">
+    <value>समय क्षेत्र</value>
+  </data>
+  <data name="editor_loop" xml:space="preserve">
+    <value>दोहराएँ</value>
+  </data>
+  <data name="editor_loop_warn" xml:space="preserve">
+    <value>इवेंट तय समय बीतने के बाद ही दोहराया जाएगा।</value>
+  </data>
+  <data name="editor_loop_second" xml:space="preserve">
+    <value>सेकंड</value>
+  </data>
+  <data name="editor_loop_minute" xml:space="preserve">
+    <value>मिनट</value>
+  </data>
+  <data name="editor_loop_hour" xml:space="preserve">
+    <value>घंटे</value>
+  </data>
+  <data name="editor_loop_day" xml:space="preserve">
+    <value>दिन</value>
+  </data>
+  <data name="editor_loop_month" xml:space="preserve">
+    <value>महीने</value>
+  </data>
+  <data name="editor_loop_year" xml:space="preserve">
+    <value>वर्ष</value>
+  </data>
+  <data name="editor_save" xml:space="preserve">
+    <value>सहेजें</value>
+  </data>
+  <data name="ui_delete_warn" xml:space="preserve">
+    <value>क्या आप यह इवेंट हटाना चाहते हैं?
+इसे वापस नहीं लाया जा सकेगा।</value>
+  </data>
+  <data name="timeZone_neg1200" xml:space="preserve">
+    <value>पृथ्वी पर कहीं भी (AoE);
+बेकर द्वीप, हाउलैंड द्वीप</value>
+  </data>
+  <data name="timeZone_neg1100" xml:space="preserve">
+    <value>अमेरिकी समोआ, जार्विस द्वीप, किंगमैन रीफ़, मिडवे प्रवालद्वीप, नीयू, पाल्मीरा प्रवालद्वीप</value>
+  </data>
+  <data name="timeZone_neg1040" xml:space="preserve">
+    <value>पूर्व समय क्षेत्र: किरिबाती (किरीतीमाती)</value>
+  </data>
+  <data name="timeZone_neg1030" xml:space="preserve">
+    <value>पूर्व समय क्षेत्र: कुक द्वीपसमूह</value>
+  </data>
+  <data name="timeZone_neg1000" xml:space="preserve">
+    <value>कुक द्वीपसमूह, फ़्रेंच पोलिनेशिया (अधिकांश भाग), जॉनस्टन प्रवालद्वीप, संयुक्त राज्य (हवाई);
+मानक समय: संयुक्त राज्य (आंद्रियानोफ़ द्वीपसमूह, फ़ोर माउंटेन्स द्वीपसमूह, नियर द्वीपसमूह, रैट द्वीपसमूह)</value>
+  </data>
+  <data name="timeZone_neg0930" xml:space="preserve">
+    <value>फ़्रेंच पोलिनेशिया (मार्केसस द्वीपसमूह)</value>
+  </data>
+  <data name="timeZone_neg0900" xml:space="preserve">
+    <value>फ़्रेंच पोलिनेशिया (गैम्बियर द्वीपसमूह);
+मानक समय: संयुक्त राज्य (अलास्का (अधिकांश भाग));
+ग्रीष्मकालीन समय: संयुक्त राज्य (आंद्रियानोफ़ द्वीपसमूह, फ़ोर माउंटेन्स द्वीपसमूह, नियर द्वीपसमूह, रैट द्वीपसमूह)</value>
+  </data>
+  <data name="timeZone_neg0830" xml:space="preserve">
+    <value>पूर्व समय क्षेत्र: पिटकैर्न द्वीपसमूह</value>
+  </data>
+  <data name="timeZone_neg0800" xml:space="preserve">
+    <value>क्लिपर्टन द्वीप, पिटकैर्न द्वीपसमूह;
+मानक समय: मैक्सिको (बाहा कैलिफ़ोर्निया), संयुक्त राज्य (कैलिफ़ोर्निया, आइडाहो (उत्तरी भाग), नेवाडा (अधिकांश भाग), ओरेगन (अधिकांश भाग), वॉशिंगटन);
+ग्रीष्मकालीन समय: संयुक्त राज्य (अलास्का (अधिकांश भाग))</value>
+  </data>
+  <data name="timeZone_neg0700" xml:space="preserve">
+    <value>कनाडा (ब्रिटिश कोलंबिया (अधिकांश भाग), यूकॉन), मैक्सिको (बाहा कैलिफ़ोर्निया सूर, नायारित (अधिकांश भाग), सिनालोआ, सोनोरा), संयुक्त राज्य (एरिज़ोना (अधिकांश भाग));
+मानक समय: कनाडा (नूनावुत (पश्चिमी भाग)), मैक्सिको (चिवावा (उत्तर-पश्चिमी सीमा)), संयुक्त राज्य (एरिज़ोना (नवाहो नेशन), कोलोराडो, आइडाहो (अधिकांश भाग), कैनसस (पश्चिमी भाग), मॉन्टैना, नेब्रास्का (पश्चिमी भाग), न्यू मेक्सिको, नेवाडा (उत्तर-पूर्वी सीमा), नॉर्थ डकोटा (दक्षिण-पश्चिम), ओरेगन (पूर्वी भाग), साउथ डकोटा (पश्चिमी भाग), टेक्सस (पश्चिमी भाग), यूटा, वायोमिंग);
+ग्रीष्मकालीन समय: मैक्सिको (बाहा कैलिफ़ोर्निया), संयुक्त राज्य (कैलिफ़ोर्निया, आइडाहो (उत्तरी भाग), नेवाडा (अधिकांश भाग), ओरेगन (अधिकांश भाग), वॉशिंगटन)</value>
+  </data>
+  <data name="timeZone_neg0600" xml:space="preserve">
+    <value>बेलीज़, कनाडा (अल्बर्टा, ब्रिटिश कोलंबिया (दक्षिण-पूर्व के कुछ हिस्से), नॉर्थवेस्ट टेरिटरीज़, सस्कैचेवान), कोस्टारिका, इक्वाडोर (गैलापागोस), अल सल्वाडोर, ग्वाटेमाला, होंडूरास, मैक्सिको (अधिकांश भाग), निकारागुआ;
+मानक समय: कनाडा (नूनावुत (मध्य भाग)), चिली (ईस्टर द्वीप), मैक्सिको (उत्तर-पूर्वी सीमा), संयुक्त राज्य (अलबामा, अर्कांसस, फ़्लोरिडा (उत्तर-पश्चिम), इलिनॉय, इंडियाना (उत्तर-पश्चिम, दक्षिण-पश्चिम), आयोवा, कैनसस (अधिकांश भाग), केंटकी (पश्चिमी भाग), लुइज़ियाना, मिशिगन (उत्तर-पश्चिमी सीमा), मिनेसोटा, मिसिसिपी, मिसौरी, नेब्रास्का (अधिकांश भाग), नॉर्थ डकोटा (अधिकांश भाग), ओक्लाहोमा, साउथ डकोटा (अधिकांश भाग), टेनेसी (अधिकांश भाग), टेक्सस (अधिकांश भाग), विस्कॉन्सिन);
+ग्रीष्मकालीन समय: कनाडा (नूनावुत (पश्चिमी भाग)), मैक्सिको (चिवावा (उत्तर-पश्चिमी सीमा)), संयुक्त राज्य (एरिज़ोना (नवाहो नेशन), कोलोराडो, आइडाहो (अधिकांश भाग), कैनसस (पश्चिमी भाग), मॉन्टैना, नेब्रास्का (पश्चिमी भाग), न्यू मेक्सिको, नेवाडा (उत्तर-पूर्वी सीमा), नॉर्थ डकोटा (दक्षिण-पश्चिम), ओरेगन (पूर्वी भाग), साउथ डकोटा (पश्चिमी भाग), टेक्सस (पश्चिमी भाग), यूटा, वायोमिंग)</value>
+  </data>
+  <data name="timeZone_neg0500" xml:space="preserve">
+    <value>ब्राज़ील (आक्री, अमेज़ोनास (दक्षिण-पश्चिम)), कनाडा (मैनिटोबा, ओंटारियो (90° पश्चिमी देशांतर के पश्चिम में), साउथैम्पटन द्वीप), कैमेन द्वीपसमूह, कोलंबिया, इक्वाडोर (अधिकांश भाग), जमैका, मैक्सिको (किंताना रू), नवासा द्वीप, पनामा, पेरू;
+मानक समय: बहामास, कनाडा (नूनावुत (पूर्वी भाग), ओंटारियो (अधिकांश भाग), क्यूबेक (अधिकांश भाग)), क्यूबा, हैती, तुर्क और कैकोस द्वीपसमूह, संयुक्त राज्य (कनेक्टिकट, डेलावेयर, डिस्ट्रिक्ट ऑफ़ कोलंबिया, फ़्लोरिडा (अधिकांश भाग), जॉर्जिया, इंडियाना (अधिकांश भाग), केंटकी (पूर्वी भाग), मेन, मैरीलैंड, मैसाचुसेट्स, मिशिगन (अधिकांश भाग), न्यू हैम्पशायर, न्यू जर्सी, न्यूयॉर्क, नॉर्थ कैरोलाइना, ओहायो, पेंसिल्वेनिया, रोड आइलैंड, साउथ कैरोलाइना, टेनेसी (पूर्वी भाग), वरमॉन्ट, वर्जीनिया, वेस्ट वर्जीनिया);
+ग्रीष्मकालीन समय: कनाडा (नूनावुत (मध्य भाग)), चिली (ईस्टर द्वीप), मैक्सिको (उत्तर-पूर्वी सीमा), संयुक्त राज्य (अलबामा, अर्कांसस, फ़्लोरिडा (उत्तर-पश्चिम), इलिनॉय, इंडियाना (उत्तर-पश्चिम, दक्षिण-पश्चिम), आयोवा, कैनसस (अधिकांश भाग), केंटकी (पश्चिमी भाग), लुइज़ियाना, मिशिगन (उत्तर-पश्चिमी सीमा), मिनेसोटा, मिसिसिपी, मिसौरी, नेब्रास्का (अधिकांश भाग), नॉर्थ डकोटा (अधिकांश भाग), ओक्लाहोमा, साउथ डकोटा (अधिकांश भाग), टेनेसी (अधिकांश भाग), टेक्सस (अधिकांश भाग), विस्कॉन्सिन)</value>
+  </data>
+  <data name="timeZone_neg0430" xml:space="preserve">
+    <value>पूर्व समय क्षेत्र: डोमिनिकन गणराज्य, वेनेज़ुएला</value>
+  </data>
+  <data name="timeZone_neg0400" xml:space="preserve">
+    <value>एंग्विला, एंटीगुआ और बारबुडा, अरूबा, बारबाडोस, बोलीविया, ब्राज़ील (अमेज़ोनास (अधिकांश भाग), मातो ग्रोसो, मातो ग्रोसो दो सुल, रोंडोनिया, रोराइमा), ब्रिटिश वर्जिन द्वीपसमूह, कनाडा (क्यूबेक (पूर्वी भाग)), कैरिबियन नीदरलैंड, कुरासाओ, डोमिनिका, डोमिनिकन गणराज्य, ग्रेनाडा, ग्वाडेलूप, गुयाना, मार्टीनिक, मोंटसेरात, पोर्टो रिको, सेंट बार्थेलेमी, सेंट किट्स और नेविस, सेंट लूसिया, सेंट मार्टिन, सेंट विंसेंट और ग्रेनाडाइंस, सिंट मार्टिन, त्रिनिदाद और टोबैगो, यू॰एस॰ वर्जिन द्वीपसमूह, वेनेज़ुएला;
+मानक समय: बरमूडा, कनाडा (लैब्राडोर (अधिकांश भाग), न्यू ब्रंसविक, नोवा स्कोशिया, प्रिंस एडवर्ड द्वीप), चिली (अधिकांश भाग), ग्रीनलैंड (पिटुफ़िक अंतरिक्ष अड्डा);
+ग्रीष्मकालीन समय: बहामास, कनाडा (नूनावुत (पूर्वी भाग), ओंटारियो (अधिकांश भाग), क्यूबेक (अधिकांश भाग)), क्यूबा, हैती, तुर्क और कैकोस द्वीपसमूह, संयुक्त राज्य (कनेक्टिकट, डेलावेयर, डिस्ट्रिक्ट ऑफ़ कोलंबिया, फ़्लोरिडा (अधिकांश भाग), जॉर्जिया, इंडियाना (अधिकांश भाग), केंटकी (पूर्वी भाग), मेन, मैरीलैंड, मैसाचुसेट्स, मिशिगन (अधिकांश भाग), न्यू हैम्पशायर, न्यू जर्सी, न्यूयॉर्क, नॉर्थ कैरोलाइना, ओहायो, पेंसिल्वेनिया, रोड आइलैंड, साउथ कैरोलाइना, टेनेसी (पूर्वी भाग), वरमॉन्ट, वर्जीनिया, वेस्ट वर्जीनिया)</value>
+  </data>
+  <data name="timeZone_neg0345" xml:space="preserve">
+    <value>पूर्व समय क्षेत्र: गुयाना</value>
+  </data>
+  <data name="timeZone_neg0330" xml:space="preserve">
+    <value>मानक समय: कनाडा (न्यूफ़ाउंडलैंड, लैब्राडोर (दक्षिण-पूर्व))</value>
+  </data>
+  <data name="timeZone_neg0300" xml:space="preserve">
+    <value>अर्जेंटीना, ब्राज़ील (अधिकांश भाग), चिली (आइसेन, मागायानेस), फ़ॉकलैंड द्वीपसमूह, फ़्रेंच गुयाना, पराग्वे, सूरीनाम, उरूग्वे;
+मानक समय: सेंट पिएर और मिकेलॉन;
+ग्रीष्मकालीन समय: बरमूडा, कनाडा (लैब्राडोर (अधिकांश भाग), न्यू ब्रंसविक, नोवा स्कोशिया, प्रिंस एडवर्ड द्वीप), चिली (अधिकांश भाग), ग्रीनलैंड (पिटुफ़िक अंतरिक्ष अड्डा)</value>
+  </data>
+  <data name="timeZone_neg0230" xml:space="preserve">
+    <value>ग्रीष्मकालीन समय: कनाडा (न्यूफ़ाउंडलैंड, लैब्राडोर (दक्षिण-पूर्व))</value>
+  </data>
+  <data name="timeZone_neg0200" xml:space="preserve">
+    <value>ब्राज़ील (फ़ेर्नांडो दी नोरोन्या), दक्षिण जॉर्जिया और दक्षिण सैंडविच द्वीपसमूह;
+मानक समय: ग्रीनलैंड (अधिकांश भाग);
+ग्रीष्मकालीन समय: सेंट पिएर और मिकेलॉन</value>
+  </data>
+  <data name="timeZone_neg0130" xml:space="preserve">
+    <value>पूर्व समय क्षेत्र: कनाडा (न्यूफ़ाउंडलैंड), उरूग्वे</value>
+  </data>
+  <data name="timeZone_neg0100" xml:space="preserve">
+    <value>केप वर्ड;
+मानक समय: पुर्तगाल (अज़ोरेस);
+ग्रीष्मकालीन समय: ग्रीनलैंड (अधिकांश भाग)</value>
+  </data>
+  <data name="timeZone_pos0000" xml:space="preserve">
+    <value>बुर्किना फ़ासो, गाम्बिया, घाना, ग्रीनलैंड (राष्ट्रीय उद्यान का पूर्वी तट), गिनी, गिनी-बिसाउ, आइसलैंड, कोट डी आइवर, लाइबेरिया, माली, मॉरिटानिया, मोरक्को, सेंट हेलेना, असेंशन और ट्रिस्टन दा कुन्हा, सेनेगल, सिएरा लियोन, साओ तोमे और प्रिंसिपे, टोगो, पश्चिमी सहारा;
+मानक समय: फ़ेरो द्वीपसमूह, गर्नसी, आयरलैंड, आइल ऑफ़ मैन, जर्सी, पुर्तगाल (अधिकांश भाग), स्पेन (कैनेरी द्वीपसमूह), यूनाइटेड किंगडम;
+ग्रीष्मकालीन समय: पुर्तगाल (अज़ोरेस)</value>
+  </data>
+  <data name="timeZone_pos0048" xml:space="preserve">
+    <value>मानक समय: एलेओरे राजतंत्र</value>
+  </data>
+  <data name="timeZone_pos0100" xml:space="preserve">
+    <value>अल्जीरिया, अंगोला, बेनिन, कैमरून, मध्य अफ़्रीकी गणराज्य, चाड, कांगो, कांगो लोकतांत्रिक गणराज्य (एक्वातेर, किंशासा, कोंगो सेंट्रल, क्वांगो, क्विलु, माई-न्दोम्बे, मोंगाला, नॉर्ड-उबांगी, सूद-उबांगी, शुआपा), इक्वेटोरियल गिनी, गैबॉन, नाइजर, नाइजीरिया, ट्यूनीशिया;
+मानक समय: अल्बानिया, एंडोरा, ऑस्ट्रिया, बेल्जियम, बोस्निया और हर्ज़ेगोविना, क्रोएशिया, चेक गणराज्य, डेनमार्क, फ़्रांस (मुख्य भूभाग), जर्मनी, जिब्राल्टर, हंगरी, इटली, लिचेंस्टीन, लग्ज़मबर्ग, माल्टा, मोनाको, मोंटेनेग्रो, नीदरलैंड (यूरोपीय भाग), उत्तरी मकदूनिया, नॉर्वे, पोलैंड, सैन मेरीनो, सर्बिया, स्लोवाकिया, स्लोवेनिया, स्पेन (अधिकांश भाग), स्वीडन, स्विट्ज़रलैंड, वेटिकन सिटी;
+ग्रीष्मकालीन समय: फ़ेरो द्वीपसमूह, गर्नसी, आयरलैंड, आइल ऑफ़ मैन, जर्सी, पुर्तगाल (अधिकांश भाग), स्पेन (कैनेरी द्वीपसमूह), यूनाइटेड किंगडम</value>
+  </data>
+  <data name="timeZone_pos0148" xml:space="preserve">
+    <value>ग्रीष्मकालीन समय: एलेओरे राजतंत्र</value>
+  </data>
+  <data name="timeZone_pos0200" xml:space="preserve">
+    <value>बोत्स्वाना, बुरुंडी, कांगो लोकतांत्रिक गणराज्य (अधिकांश भाग), एस्वाटिनी, लेसोथो, लीबिया, मलावी, मोज़ांबिक, नामीबिया, रूस (कालिनिनग्राद), रवांडा, दक्षिण अफ़्रीका (अधिकांश भाग), दक्षिण सूडान, सूडान, ज़ाम्बिया, ज़िम्बाब्वे;
+मानक समय: अक्रोतिरी और ढेकेलिया, बुल्गारिया, साइप्रस, मिस्र, एस्टोनिया, फ़िनलैंड, यूनान, इज़राइल, लातविया, लेबनान, लिथुआनिया, मॉल्डोवा, फ़िलिस्तीन, रोमानिया, यूक्रेन (अधिकांश भाग);
+ग्रीष्मकालीन समय: अल्बानिया, एंडोरा, ऑस्ट्रिया, बेल्जियम, बोस्निया और हर्ज़ेगोविना, क्रोएशिया, चेक गणराज्य, डेनमार्क, फ़्रांस (मुख्य भूभाग), जर्मनी, जिब्राल्टर, हंगरी, इटली, लिचेंस्टीन, लग्ज़मबर्ग, माल्टा, मोनाको, मोंटेनेग्रो, नीदरलैंड (यूरोपीय भाग), उत्तरी मकदूनिया, नॉर्वे, पोलैंड, सैन मेरीनो, सर्बिया, स्लोवाकिया, स्लोवेनिया, स्पेन (अधिकांश भाग), स्वीडन, स्विट्ज़रलैंड, वेटिकन सिटी</value>
+  </data>
+  <data name="timeZone_pos0300" xml:space="preserve">
+    <value>बहरीन, बेलारूस, कोमोरोस, जिबूती, इरिट्रिया, इथियोपिया, फ़्रांसीसी दक्षिणी और अंटार्कटिक क्षेत्र (स्कैटर्ड द्वीपसमूह), इराक, जॉर्डन, केन्या, कुवैत, मेडागास्कर, मायोते, क़तर, रूस (यूरोपीय भाग का अधिकांश हिस्सा), सऊदी अरब, सोमालिया, दक्षिण अफ़्रीका (प्रिंस एडवर्ड द्वीपसमूह), सीरिया, तंज़ानिया, तुर्किये, युगांडा, यूक्रेन (अधिकृत क्षेत्र), यमन;
+ग्रीष्मकालीन समय: अक्रोतिरी और ढेकेलिया, बुल्गारिया, साइप्रस, मिस्र, एस्टोनिया, फ़िनलैंड, यूनान, इज़राइल, लातविया, लेबनान, लिथुआनिया, मॉल्डोवा, फ़िलिस्तीन, रोमानिया, यूक्रेन (अधिकांश भाग)</value>
+  </data>
+  <data name="timeZone_pos0330" xml:space="preserve">
+    <value>ईरान</value>
+  </data>
+  <data name="timeZone_pos0400" xml:space="preserve">
+    <value>आर्मेनिया, अज़रबैजान, फ़्रांसीसी दक्षिणी और अंटार्कटिक क्षेत्र (क्रोज़े द्वीपसमूह), जॉर्जिया, मॉरीशस, ओमान, रूस (अस्त्राखान, समारा, सारातोव, उदमुर्तिया, उल्यानोव्स्क), रियूनियन, सेशेल्स, संयुक्त अरब अमीरात</value>
+  </data>
+  <data name="timeZone_pos0430" xml:space="preserve">
+    <value>अफ़गानिस्तान</value>
+  </data>
+  <data name="timeZone_pos0500" xml:space="preserve">
+    <value>फ़्रांसीसी दक्षिणी और अंटार्कटिक क्षेत्र (केर्गुएलेन द्वीपसमूह, सेंट पॉल द्वीप, एम्स्टर्डम द्वीप), हर्ड द्वीप और मैकडॉनल्ड द्वीपसमूह, कज़ाखस्तान, मालदीव, पाकिस्तान, रूस (बश्कोर्तोस्तान, चेल्याबिंस्क, खांती-मान्सी, कुर्गान, ओरेनबुर्ग, पेर्म, स्वेर्दलोव्स्क, त्यूमेन, यामालिया), ताजिकिस्तान, तुर्कमेनिस्तान, उज़्बेकिस्तान</value>
+  </data>
+  <data name="timeZone_pos0530" xml:space="preserve">
+    <value>भारत, श्रीलंका</value>
+  </data>
+  <data name="timeZone_pos0545" xml:space="preserve">
+    <value>नेपाल</value>
+  </data>
+  <data name="timeZone_pos0600" xml:space="preserve">
+    <value>बांग्लादेश, भूटान, ब्रिटिश हिंद महासागरीय क्षेत्र, किर्गिज़स्तान, रूस (ओम्स्क)</value>
+  </data>
+  <data name="timeZone_pos0630" xml:space="preserve">
+    <value>कोकोस द्वीपसमूह, म्यांमार</value>
+  </data>
+  <data name="timeZone_pos0700" xml:space="preserve">
+    <value>कंबोडिया, क्रिसमस द्वीप, इंडोनेशिया (सुमात्रा, जावा, पश्चिम कालीमंतान, मध्य कालीमंतान), लाओस, मंगोलिया (बयान-ओल्गी, खोव्द, उव्स), रूस (अल्ताई क्राय, अल्ताई गणराज्य, केमेरोवो, खाकासिया, क्रास्नोयार्स्क, नोवोसिबिर्स्क, तोम्स्क, तुवा), थाईलैंड, वियतनाम</value>
+  </data>
+  <data name="timeZone_pos0730" xml:space="preserve">
+    <value>पूर्व समय क्षेत्र: प्रायद्वीपीय मलेशिया, सिंगापुर</value>
+  </data>
+  <data name="timeZone_pos0800" xml:space="preserve">
+    <value>ऑस्ट्रेलिया (पश्चिमी ऑस्ट्रेलिया), ब्रूनेई, चीन, इंडोनेशिया (दक्षिण कालीमंतान, पूर्वी कालीमंतान, उत्तरी कालीमंतान, सुलावेसी, लघु सुंडा द्वीपसमूह), मलेशिया, मंगोलिया (अधिकांश भाग), फ़िलिपींस, रूस (बुर्यातिया, इरकुत्स्क), सिंगापुर</value>
+  </data>
+  <data name="timeZone_pos0830" xml:space="preserve">
+    <value>पूर्व समय क्षेत्र: उत्तर कोरिया</value>
+  </data>
+  <data name="timeZone_pos0845" xml:space="preserve">
+    <value>ऑस्ट्रेलिया (यूक्ला)</value>
+  </data>
+  <data name="timeZone_pos0900" xml:space="preserve">
+    <value>इंडोनेशिया (मालुकु द्वीपसमूह, पश्चिमी न्यू गिनी), जापान, उत्तर कोरिया, पलाऊ, रूस (अमूर, साखा (अधिकांश भाग), ज़बायकाल्स्की), दक्षिण कोरिया, तिमोर-लेस्त</value>
+  </data>
+  <data name="timeZone_pos0930" xml:space="preserve">
+    <value>ऑस्ट्रेलिया (नॉर्दर्न टेरिटरी);
+मानक समय: ऑस्ट्रेलिया (दक्षिण ऑस्ट्रेलिया, यैंकोविन्ना काउंटी)</value>
+  </data>
+  <data name="timeZone_pos0945" xml:space="preserve">
+    <value>पूर्व समय क्षेत्र: ऑस्ट्रेलिया (यूक्ला)</value>
+  </data>
+  <data name="timeZone_pos1000" xml:space="preserve">
+    <value>ऑस्ट्रेलिया (क्वींसलैंड), गुआम, माइक्रोनेशिया (चूक, याप), उत्तरी मारियाना द्वीपसमूह, पापुआ न्यू गिनी (अधिकांश भाग), रूस (यहूदी स्वायत्त ओब्लास्त, खाबारोव्स्क, प्रिमोर्स्की, साखा (मध्य-पूर्वी भाग));
+मानक समय: ऑस्ट्रेलिया (ऑस्ट्रेलियाई राजधानी क्षेत्र, जर्विस बे क्षेत्र, न्यू साउथ वेल्स (अधिकांश भाग), तस्मानिया, विक्टोरिया)</value>
+  </data>
+  <data name="timeZone_pos1030" xml:space="preserve">
+    <value>मानक समय: ऑस्ट्रेलिया (लॉर्ड हाउ द्वीप);
+ग्रीष्मकालीन समय: ऑस्ट्रेलिया (दक्षिण ऑस्ट्रेलिया, यैंकोविन्ना काउंटी)</value>
+  </data>
+  <data name="timeZone_pos1100" xml:space="preserve">
+    <value>माइक्रोनेशिया (कोस्राए, पोनपेई), न्यू कैलेडोनिया, पापुआ न्यू गिनी (बोगनविल), रूस (मगादान, साखा (पूर्वी भाग), सखालिन), सोलोमन द्वीपसमूह, वनुआतू;
+मानक समय: नॉरफ़ॉक द्वीप;
+ग्रीष्मकालीन समय: ऑस्ट्रेलिया (ऑस्ट्रेलियाई राजधानी क्षेत्र, जर्विस बे क्षेत्र, लॉर्ड हाउ द्वीप, न्यू साउथ वेल्स (अधिकांश भाग), तस्मानिया, विक्टोरिया)</value>
+  </data>
+  <data name="timeZone_pos1130" xml:space="preserve">
+    <value>पूर्व समय क्षेत्र: ऑस्ट्रेलिया (लॉर्ड हाउ द्वीप), नाउरु, नॉरफ़ॉक द्वीप</value>
+  </data>
+  <data name="timeZone_pos1200" xml:space="preserve">
+    <value>फ़िजी, किरिबाती (गिल्बर्ट द्वीपसमूह), मार्शल द्वीपसमूह, नाउरु, रूस (चुकोत्का, कामचात्का), तुवालू, वेक द्वीप, वालीस और फ़्यूचूना;
+मानक समय: न्यूज़ीलैंड (अधिकांश भाग);
+ग्रीष्मकालीन समय: नॉरफ़ॉक द्वीप</value>
+  </data>
+  <data name="timeZone_pos1230" xml:space="preserve">
+    <value>पूर्व समय क्षेत्र: नॉरफ़ॉक द्वीप</value>
+  </data>
+  <data name="timeZone_pos1245" xml:space="preserve">
+    <value>मानक समय: न्यूज़ीलैंड (चैथम द्वीपसमूह)</value>
+  </data>
+  <data name="timeZone_pos1300" xml:space="preserve">
+    <value>किरिबाती (फ़ीनिक्स द्वीपसमूह), समोआ, तोकेलाउ, टोंगा;
+ग्रीष्मकालीन समय: न्यूज़ीलैंड (अधिकांश भाग)</value>
+  </data>
+  <data name="timeZone_pos1345" xml:space="preserve">
+    <value>ग्रीष्मकालीन समय: न्यूज़ीलैंड (चैथम द्वीपसमूह)</value>
+  </data>
+  <data name="timeZone_pos1400" xml:space="preserve">
+    <value>किरिबाती (लाइन द्वीपसमूह)</value>
+  </data>
+  <data name="settings_language" xml:space="preserve">
+    <value>भाषा / Language</value>
+  </data>
+  <data name="settings_save" xml:space="preserve">
+    <value>सेटिंग सहेजें</value>
+  </data>
+  <data name="ui_search" xml:space="preserve">
+    <value>खोजें…</value>
+  </data>
+  <data name="settings_color" xml:space="preserve">
+    <value>पृष्ठभूमि का रंग</value>
+  </data>
+  <data name="settings_color_future" xml:space="preserve">
+    <value>भविष्य</value>
+  </data>
+  <data name="settings_color_past" xml:space="preserve">
+    <value>अतीत</value>
+  </data>
+  <data name="settings_color_distant" xml:space="preserve">
+    <value>दूर</value>
+  </data>
+  <data name="color_select" xml:space="preserve">
+    <value>रंग चुनें</value>
+  </data>
+  <data name="settings_dateTimeFormat" xml:space="preserve">
+    <value>तारीख और समय का फ़ॉर्मैट</value>
+  </data>
+  <data name="formatHelp_unused" xml:space="preserve">
+    <value>इस कैलेंडर में उपयोग नहीं होता</value>
+  </data>
+  <data name="formatHelp_empty" xml:space="preserve">
+    <value>कुछ नहीं दिखता</value>
+  </data>
+  <data name="formatHelp_padded" xml:space="preserve">
+    <value>दो अंक। ज़रूरत पड़ने पर शुरू में शून्य जोड़ा जाता है।</value>
+  </data>
+  <data name="formatHelp_lunarNote" xml:space="preserve">
+    <value>चीनी कैलेंडर में अधिक मास अपने आप चिह्नित होता है। चीनी, जापानी और कोरियाई में मानक फ़ॉर्मैट D, f और F चंद्र वर्ष, उसका आकाशीय तना और पार्थिव शाखा, और महीने व दिन के पारंपरिक नाम दिखाते हैं। M/m केवल महीना और दिन दिखाता है। Y/y वर्ष, तना, शाखा और महीना दिखाता है। कस्टम फ़ॉर्मैट में MMM और MMMM से महीने का नाम और D और DD से दिन का नाम दिखता है। केवल दिन दिखाने के लिए %D लिखें। दूसरी भाषाओं या कैलेंडरों में कस्टम D और DD का काम d और dd जैसा ही है।</value>
+  </data>
+  <data name="formatHelp_timeNote" xml:space="preserve">
+    <value>24 घंटे की घड़ी के लिए H और 12 घंटे की घड़ी के लिए h के साथ tt लिखें। छोटे अक्षरों में mm से मिनट, ss से सेकंड और fff से मिलीसेकंड दिखते हैं। UTC से समय का अंतर दिखाने के लिए zzz लिखें।</value>
+  </data>
+  <data name="formatHelp_literalNote" xml:space="preserve">
+    <value>तय टेक्स्ट को उद्धरण चिह्नों में रखें या जिस अक्षर को ज्यों का त्यों दिखाना है, उसके पहले बैकस्लैश लगाएँ। उदाहरण के लिए, %M से महीना और %Y से संबंधित युग का वर्ष दिखता है।</value>
+  </data>
+  <data name="formatHelp_specialNote" xml:space="preserve">
+    <value>s, O, u और R फ़ॉर्मैट ग्रेगोरियन कैलेंडर का उपयोग करते हैं। u, R और U में UTC समय दिखता है।</value>
+  </data>
+  <data name="formatHelp_specifier" xml:space="preserve">
+    <value>फ़ॉर्मैट</value>
+  </data>
+  <data name="formatHelp_description" xml:space="preserve">
+    <value>विवरण</value>
+  </data>
+  <data name="formatHelp_example" xml:space="preserve">
+    <value>उदाहरण</value>
+  </data>
+  <data name="formatHelp_reference" xml:space="preserve">
+    <value>उदाहरणों में प्रयुक्त ग्रेगोरियन तारीख</value>
+  </data>
+  <data name="formatHelp_standard" xml:space="preserve">
+    <value>मानक फ़ॉर्मैट</value>
+  </data>
+  <data name="formatHelp_standalone" xml:space="preserve">
+    <value>एक अक्षर अकेले लिखें। बड़े और छोटे अक्षर अलग-अलग नतीजे दे सकते हैं।</value>
+  </data>
+  <data name="formatHelp_custom" xml:space="preserve">
+    <value>तारीख के कस्टम फ़ील्ड</value>
+  </data>
+  <data name="formatHelp_combine" xml:space="preserve">
+    <value>किसी एक कस्टम अक्षर के पहले % लगाएँ। कई फ़ील्ड साथ लिखते समय % छोड़ दें। जैसे, %M से महीना और MM-dd से महीना और दिन दिखते हैं।</value>
+  </data>
+  <data name="formatHelp_clock" xml:space="preserve">
+    <value>समय और UTC से अंतर</value>
+  </data>
+  <data name="formatHelp_patterns" xml:space="preserve">
+    <value>फ़ील्ड मिलाना और टेक्स्ट जोड़ना</value>
+  </data>
+  <data name="formatHelp_shortDate" xml:space="preserve">
+    <value>संक्षिप्त तारीख</value>
+  </data>
+  <data name="formatHelp_longDate" xml:space="preserve">
+    <value>विस्तृत तारीख</value>
+  </data>
+  <data name="formatHelp_fullShort" xml:space="preserve">
+    <value>विस्तृत तारीख और संक्षिप्त समय</value>
+  </data>
+  <data name="formatHelp_full" xml:space="preserve">
+    <value>विस्तृत तारीख और विस्तृत समय</value>
+  </data>
+  <data name="formatHelp_lunarFull" xml:space="preserve">
+    <value>चंद्र वर्ष, तना व शाखा, महीने और दिन के पारंपरिक नाम, वार और समय</value>
+  </data>
+  <data name="formatHelp_shortShort" xml:space="preserve">
+    <value>संक्षिप्त तारीख और संक्षिप्त समय</value>
+  </data>
+  <data name="formatHelp_shortLong" xml:space="preserve">
+    <value>संक्षिप्त तारीख और विस्तृत समय</value>
+  </data>
+  <data name="formatHelp_monthDay" xml:space="preserve">
+    <value>महीना और दिन</value>
+  </data>
+  <data name="formatHelp_yearMonth" xml:space="preserve">
+    <value>वर्ष और महीना</value>
+  </data>
+  <data name="formatHelp_shortTime" xml:space="preserve">
+    <value>संक्षिप्त समय</value>
+  </data>
+  <data name="formatHelp_longTime" xml:space="preserve">
+    <value>विस्तृत समय</value>
+  </data>
+  <data name="formatHelp_roundTrip" xml:space="preserve">
+    <value>ग्रेगोरियन तारीख और समय, सेकंड के अंश व समय क्षेत्र सहित (ISO 8601)</value>
+  </data>
+  <data name="formatHelp_rfc" xml:space="preserve">
+    <value>ग्रेगोरियन तारीख और समय UTC में (RFC 1123)</value>
+  </data>
+  <data name="formatHelp_sortable" xml:space="preserve">
+    <value>क्रम से लगाने योग्य ग्रेगोरियन तारीख और समय</value>
+  </data>
+  <data name="formatHelp_universal" xml:space="preserve">
+    <value>क्रम से लगाने योग्य ग्रेगोरियन तारीख और समय UTC में</value>
+  </data>
+  <data name="formatHelp_universalFull" xml:space="preserve">
+    <value>पूरी ग्रेगोरियन तारीख और समय UTC में</value>
+  </data>
+  <data name="formatHelp_yearShort" xml:space="preserve">
+    <value>वर्ष के अंतिम दो अंक</value>
+  </data>
+  <data name="formatHelp_yearShortPadded" xml:space="preserve">
+    <value>वर्ष के अंतिम दो अंक, ज़रूरत पड़ने पर शुरू में शून्य लगाकर</value>
+  </data>
+  <data name="formatHelp_year" xml:space="preserve">
+    <value>चिह्न सहित वर्ष। वर्ष 1 से ठीक पहले का वर्ष 0 है।</value>
+  </data>
+  <data name="formatHelp_eraYear" xml:space="preserve">
+    <value>युग का वर्ष, जिसकी गिनती 1 से होती है</value>
+  </data>
+  <data name="formatHelp_era" xml:space="preserve">
+    <value>युग का नाम</value>
+  </data>
+  <data name="formatHelp_numberMonth" xml:space="preserve">
+    <value>महीने की संख्या</value>
+  </data>
+  <data name="formatHelp_numberMonthPadded" xml:space="preserve">
+    <value>दो अंकों में महीना</value>
+  </data>
+  <data name="formatHelp_monthShort" xml:space="preserve">
+    <value>महीने का संक्षिप्त नाम</value>
+  </data>
+  <data name="formatHelp_month" xml:space="preserve">
+    <value>महीने का पूरा नाम</value>
+  </data>
+  <data name="formatHelp_lunarMonth" xml:space="preserve">
+    <value>चंद्र मास, ज़रूरत पड़ने पर अधिक मास के चिह्न सहित</value>
+  </data>
+  <data name="formatHelp_hebrewMonth" xml:space="preserve">
+    <value>महीने का नाम। अधिवर्ष में अदार के दो महीने होते हैं।</value>
+  </data>
+  <data name="formatHelp_ethiopianMonth" xml:space="preserve">
+    <value>महीने का नाम। 13वें महीने में सामान्य वर्ष में 5 दिन और अधिवर्ष में 6 दिन होते हैं।</value>
+  </data>
+  <data name="formatHelp_numberDay" xml:space="preserve">
+    <value>महीने का दिन</value>
+  </data>
+  <data name="formatHelp_numberDayPadded" xml:space="preserve">
+    <value>दो अंकों में महीने का दिन</value>
+  </data>
+  <data name="formatHelp_dayName" xml:space="preserve">
+    <value>दिन का पारंपरिक नाम</value>
+  </data>
+  <data name="formatHelp_weekdayShort" xml:space="preserve">
+    <value>वार का संक्षिप्त नाम</value>
+  </data>
+  <data name="formatHelp_weekday" xml:space="preserve">
+    <value>वार का पूरा नाम</value>
+  </data>
+  <data name="formatHelp_stem" xml:space="preserve">
+    <value>वर्ष का आकाशीय तना</value>
+  </data>
+  <data name="formatHelp_branch" xml:space="preserve">
+    <value>वर्ष की पार्थिव शाखा</value>
+  </data>
+  <data name="formatHelp_cycle" xml:space="preserve">
+    <value>वर्ष का तना और शाखा</value>
+  </data>
+  <data name="formatHelp_zodiac" xml:space="preserve">
+    <value>तना, शाखा और चीनी राशि का पशु</value>
+  </data>
+  <data name="formatHelp_hour12" xml:space="preserve">
+    <value>12 घंटे की घड़ी का घंटा</value>
+  </data>
+  <data name="formatHelp_hour24" xml:space="preserve">
+    <value>24 घंटे की घड़ी का घंटा</value>
+  </data>
+  <data name="formatHelp_minute" xml:space="preserve">
+    <value>मिनट</value>
+  </data>
+  <data name="formatHelp_second" xml:space="preserve">
+    <value>सेकंड</value>
+  </data>
+  <data name="formatHelp_fraction" xml:space="preserve">
+    <value>सेकंड का अंश, 1 से 7 अंकों तक</value>
+  </data>
+  <data name="formatHelp_fractionTrim" xml:space="preserve">
+    <value>सेकंड का अंश, अंत के शून्य हटाकर</value>
+  </data>
+  <data name="formatHelp_period" xml:space="preserve">
+    <value>पूर्वाह्न या अपराह्न</value>
+  </data>
+  <data name="formatHelp_offset" xml:space="preserve">
+    <value>UTC से अंतर, घंटों में</value>
+  </data>
+  <data name="formatHelp_offsetFull" xml:space="preserve">
+    <value>UTC से अंतर, घंटों और मिनटों में</value>
+  </data>
+  <data name="formatHelp_zone" xml:space="preserve">
+    <value>समय क्षेत्र की जानकारी</value>
+  </data>
+  <data name="formatHelp_dateSeparator" xml:space="preserve">
+    <value>स्थानीय तारीख विभाजक</value>
+  </data>
+  <data name="formatHelp_timeSeparator" xml:space="preserve">
+    <value>स्थानीय समय विभाजक</value>
+  </data>
+  <data name="formatHelp_literal" xml:space="preserve">
+    <value>उद्धरण चिह्नों में लिखा टेक्स्ट ज्यों का त्यों दिखता है</value>
+  </data>
+  <data name="formatHelp_escape" xml:space="preserve">
+    <value>बैकस्लैश के बाद वाला अक्षर ज्यों का त्यों दिखता है</value>
+  </data>
+  <data name="formatHelp_default" xml:space="preserve">
+    <value>तारीख और समय का डिफ़ॉल्ट फ़ॉर्मैट</value>
+  </data>
+  <data name="formatHelp_beforeEra" xml:space="preserve">
+    <value>युग शुरू होने से पहले का वर्ष</value>
+  </data>
+  <data name="formatHelp_leap" xml:space="preserve">
+    <value>अधिक मास और उसका दिन</value>
+  </data>
+  <data name="color_title" xml:space="preserve">
+    <value>रंग चयन</value>
+  </data>
+  <data name="settings_default" xml:space="preserve">
+    <value>डिफ़ॉल्ट</value>
+  </data>
+  <data name="settings_destination" xml:space="preserve">
+    <value>लक्ष्य समय दिखाएँ</value>
+  </data>
+  <data name="settings_destination_always" xml:space="preserve">
+    <value>हमेशा</value>
+  </data>
+  <data name="settings_destination_future" xml:space="preserve">
+    <value>केवल आने वाले इवेंट</value>
+  </data>
+  <data name="settings_destination_none" xml:space="preserve">
+    <value>कभी नहीं</value>
+  </data>
+  <data name="ui_outOfRange" xml:space="preserve">
+    <value>प्रदर्शन सीमा से बाहर</value>
+  </data>
+  <data name="settings_font" xml:space="preserve">
+    <value>डिस्प्ले फ़ॉन्ट</value>
+  </data>
+  <data name="settings_font_default" xml:space="preserve">
+    <value>डिफ़ॉल्ट फ़ॉन्ट</value>
+  </data>
+  <data name="ui_delete_warn_multi" xml:space="preserve">
+    <value>क्या आप ये {0} इवेंट हटाना चाहते हैं?
+इन्हें वापस नहीं लाया जा सकेगा।</value>
+  </data>
+  <data name="editor_calendar" xml:space="preserve">
+    <value>कैलेंडर</value>
+  </data>
+  <data name="editor_calendar_gregorian" xml:space="preserve">
+    <value>ग्रेगोरियन</value>
+  </data>
+  <data name="editor_calendar_lunisolar" xml:space="preserve">
+    <value>चीनी चंद्र-सौर</value>
+  </data>
+  <data name="calendar_era_ah" xml:space="preserve">
+    <value>हिजरी</value>
+  </data>
+  <data name="calendar_era_sh" xml:space="preserve">
+    <value>सौर हिजरी</value>
+  </data>
+  <data name="calendar_era_am" xml:space="preserve">
+    <value>सृष्टि के बाद</value>
+  </data>
+  <data name="calendar_era_saka" xml:space="preserve">
+    <value>शक संवत्</value>
+  </data>
+  <data name="calendar_era_ethiopian" xml:space="preserve">
+    <value>इथियोपियाई संवत्</value>
+  </data>
+  <data name="calendar_era_bc" xml:space="preserve">
+    <value>ईसा पूर्व</value>
+  </data>
+  <data name="calendar_era_bh" xml:space="preserve">
+    <value>हिजरत से पहले</value>
+  </data>
+  <data name="calendar_era_before_am" xml:space="preserve">
+    <value>सृष्टि से पहले</value>
+  </data>
+  <data name="calendar_era_before_saka" xml:space="preserve">
+    <value>शक संवत् से पहले</value>
+  </data>
+  <data name="calendar_era_before_ethiopian" xml:space="preserve">
+    <value>इथियोपियाई संवत् से पहले</value>
+  </data>
+  <data name="calendar_months_hebrew" xml:space="preserve">
+    <value>तिश्री|हेशवान|किसलेव|तेवेत|शेवात|अदार|नीसान|इयार|सिवान|तम्मूज़|आव|एलूल|अदार प्रथम|अदार द्वितीय</value>
+    <comment>12 months in civil order for a common year, followed by Adar I and Adar II for leap years.</comment>
+  </data>
+  <data name="calendar_months_islamic" xml:space="preserve">
+    <value>मुहर्रम|सफ़र|रबीउल अव्वल|रबीउल आख़िर|जुमादा अल-ऊला|जुमादा अल-आख़िरा|रजब|शाबान|रमज़ान|शव्वाल|ज़िलक़ादा|ज़िलहिज्जा</value>
+  </data>
+  <data name="calendar_months_persian" xml:space="preserve">
+    <value>फ़रवरदीन|ओर्दीबेहेश्त|ख़ोरदाद|तीर|मोरदाद|शहरीवर|मेहर|आबान|आज़र|देय|बहमन|एस्फ़ंद</value>
+  </data>
+  <data name="calendar_months_indian" xml:space="preserve">
+    <value>चैत्र|वैशाख|ज्येष्ठ|आषाढ़|श्रावण|भाद्रपद|आश्विन|कार्तिक|अग्रहायण|पौष|माघ|फाल्गुन</value>
+  </data>
+  <data name="calendar_months_indian_short" xml:space="preserve">
+    <value>चैत्र|वैशा॰|ज्येष्ठ|आषा॰|श्राव॰|भाद्र॰|आश्वि॰|कार्ति॰|अग्र॰|पौष|माघ|फाल्गु॰</value>
+  </data>
+  <data name="calendar_months_ethiopian" xml:space="preserve">
+    <value>मेस्केरम|तिकिम्त|हिदार|तहसास|तिर|येकातित|मेगाबित|मियाज़िया|गिनबोत|सेने|हाम्ले|नेहासे|पागुमेन</value>
+  </data>
+  <data name="calendar_months_ethiopian_short" xml:space="preserve">
+    <value>मेस॰|तिकि॰|हिदा॰|तह॰|तिर|येका॰|मेगा॰|मिया॰|गिन॰|सेने|हाम्ले|नेहा॰|पागु॰</value>
+  </data>
+  <data name="calendar_heavenly_stems" xml:space="preserve">
+    <value>ज्या|यी|बिंग|डिंग|वू|जी|गंग|शिन|रन|गुई</value>
+  </data>
+  <data name="calendar_earthly_branches" xml:space="preserve">
+    <value>त्सी|चोउ|यिन|माओ|छन|सी|वू|वेई|शन|योउ|श्यू|हाई</value>
+  </data>
+  <data name="calendar_cycle_pattern" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="calendar_zodiac_animals" xml:space="preserve">
+    <value>चूहा|बैल|बाघ|खरगोश|ड्रैगन|साँप|घोड़ा|बकरी|बंदर|मुर्गा|कुत्ता|सूअर</value>
+  </data>
+  <data name="calendar_leap_month" xml:space="preserve">
+    <value>अधिक {0}</value>
+  </data>
+  <data name="editor_month_leap" xml:space="preserve">
+    <value> (अधिक मास {0})</value>
+  </data>
+  <data name="editor_calendar_alhijri" xml:space="preserve">
+    <value>हिजरी</value>
+  </data>
+  <data name="editor_year_bh" xml:space="preserve">
+    <value> (हिजरत से {0:.} वर्ष पहले)</value>
+  </data>
+  <data name="editor_year_before_saka" xml:space="preserve">
+    <value> (शक संवत् से {0} वर्ष पहले)</value>
+  </data>
+  <data name="editor_year_before_ethiopian" xml:space="preserve">
+    <value> (इथियोपियाई संवत् से {0} वर्ष पहले)</value>
+  </data>
+  <data name="settings_gradient" xml:space="preserve">
+    <value>पृष्ठभूमि का रंग परिवर्तन</value>
+  </data>
+  <data name="settings_gradient_logarithm" xml:space="preserve">
+    <value>लघुगणकीय</value>
+  </data>
+  <data name="settings_gradient_linear" xml:space="preserve">
+    <value>रैखिक</value>
+  </data>
+  <data name="settings_gradient_disabled" xml:space="preserve">
+    <value>बंद</value>
+  </data>
+  <data name="settings_gradient_range" xml:space="preserve">
+    <value>सीमा (दिन)</value>
+  </data>
+  <data name="editor_color" xml:space="preserve">
+    <value>इवेंट का रंग</value>
+  </data>
+  <data name="editor_color_warn" xml:space="preserve">
+    <value>यह रंग तय अपारदर्शिता के साथ पृष्ठभूमि के रंग के ऊपर लगाया जाएगा।</value>
+  </data>
+  <data name="ui_newVersion" xml:space="preserve">
+    <value>अपडेट उपलब्ध है</value>
+  </data>
+  <data name="ui_newestVersion" xml:space="preserve">
+    <value>नवीनतम संस्करण</value>
+  </data>
+  <data name="ui_export_number" xml:space="preserve">
+    <value>{0} इवेंट निर्यात करें</value>
+  </data>
+  <data name="ui_import" xml:space="preserve">
+    <value>आयात करें</value>
+  </data>
+  <data name="ui_delete_number" xml:space="preserve">
+    <value>{0} इवेंट हटाएँ</value>
+  </data>
+  <data name="ui_export" xml:space="preserve">
+    <value>निर्यात करें</value>
+  </data>
+  <data name="ui_export_to" xml:space="preserve">
+    <value>इवेंट यहाँ निर्यात करें…</value>
+  </data>
+  <data name="ui_export_defaultFilename" xml:space="preserve">
+    <value>निर्यात किए गए इवेंट</value>
+  </data>
+  <data name="ui_export_complete_title" xml:space="preserve">
+    <value>निर्यात पूरा हुआ</value>
+  </data>
+  <data name="ui_export_complete" xml:space="preserve">
+    <value>{0} इवेंट सफलतापूर्वक निर्यात किए गए।</value>
+  </data>
+  <data name="ui_import_warn" xml:space="preserve">
+    <value>{0} इवेंट आयात किए जाएँगे और {1} डुप्लिकेट इवेंट छोड़े जाएँगे।
+इस कार्रवाई को पहले जैसा नहीं किया जा सकेगा।</value>
+  </data>
+  <data name="ui_delete_warn_title" xml:space="preserve">
+    <value>चेतावनी</value>
+  </data>
+  <data name="ui_import_from" xml:space="preserve">
+    <value>यहाँ से इवेंट आयात करें…</value>
+  </data>
+  <data name="ui_import_wasted" xml:space="preserve">
+    <value>कोई इवेंट आयात नहीं होगा। {0} डुप्लिकेट इवेंट छोड़ दिए जाएँगे।</value>
+  </data>
+  <data name="editor_calendar_persian" xml:space="preserve">
+    <value>फ़ारसी</value>
+  </data>
+  <data name="editor_calendar_hebrew" xml:space="preserve">
+    <value>हिब्रू</value>
+  </data>
+  <data name="editor_calendar_indian" xml:space="preserve">
+    <value>भारतीय राष्ट्रीय</value>
+  </data>
+  <data name="editor_calendar_ethiopian" xml:space="preserve">
+    <value>इथियोपियाई</value>
+  </data>
+  <data name="editor_year_leap" xml:space="preserve">
+    <value>अधिवर्ष</value>
+  </data>
+  <data name="editor_year_description" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="editor_year_description_before" xml:space="preserve">
+    <value> ({0}, {2} {1})</value>
+  </data>
+  <data name="editor_year_common" xml:space="preserve">
+    <value>सामान्य वर्ष</value>
+  </data>
+  <data name="ui_event_detail_close" xml:space="preserve">
+    <value>विंडो बंद करें</value>
+  </data>
+  <data name="ui_event_detail_day" xml:space="preserve">
+    <value>दिन</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_hour" xml:space="preserve">
+    <value>घंटा|घंटे</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_minute" xml:space="preserve">
+    <value>मिनट</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_second" xml:space="preserve">
+    <value>सेकंड</value>
+    <comment>Singular and plural unit labels, separated by |.</comment>
+  </data>
+  <data name="ui_event_detail_time_out_of_range" xml:space="preserve">
+    <value>इवेंट का समय प्रदर्शन सीमा से बाहर है</value>
+  </data>
+  <data name="ui_event_detail_future" xml:space="preserve">
+    <value>बाद</value>
+  </data>
+  <data name="ui_event_detail_future_position" xml:space="preserve">
+    <value>after</value>
+    <comment>Use before or after to place the label relative to the countdown.</comment>
+  </data>
+  <data name="ui_event_detail_past" xml:space="preserve">
+    <value>पहले</value>
+  </data>
+  <data name="ui_event_detail_past_position" xml:space="preserve">
+    <value>after</value>
+    <comment>Use before or after to place the label relative to the countdown.</comment>
+  </data>
+  <data name="workspace_CurrentWorkspace" xml:space="preserve">
+    <value>मौजूदा कार्यस्थान</value>
+  </data>
+  <data name="workspace_OnlineSync" xml:space="preserve">
+    <value>ऑनलाइन सिंक</value>
+  </data>
+  <data name="workspace_EditWorkspaces" xml:space="preserve">
+    <value>कार्यस्थान संपादित करें</value>
+  </data>
+  <data name="workspace_FileWorkspace" xml:space="preserve">
+    <value>फ़ाइल: {0}</value>
+  </data>
+  <data name="workspace_FileError" xml:space="preserve">
+    <value>फ़ाइल पढ़ी या सहेजी नहीं जा सकी।</value>
+  </data>
+  <data name="workspace_LunarMigrationTitle" xml:space="preserve">
+    <value>चीनी कैलेंडर की तारीखों में बदलाव</value>
+  </data>
+  <data name="workspace_LunarMigrationNotice" xml:space="preserve">
+    <value>अपडेट किए गए चीनी कैलेंडर में नीचे दिए गए इवेंट की मूल तारीखें नहीं हैं। उनकी ग्रेगोरियन तारीखें और समय नहीं बदले हैं। हर पंक्ति में पहले पुरानी और फिर नई चीनी तारीख दी गई है।</value>
+  </data>
+  <data name="workspace_AddWorkspace" xml:space="preserve">
+    <value>कार्यस्थान जोड़ें</value>
+  </data>
+  <data name="workspace_WorkspaceName" xml:space="preserve">
+    <value>कार्यस्थान का नाम</value>
+  </data>
+  <data name="workspace_DuplicateWorkspace" xml:space="preserve">
+    <value>इस नाम का कार्यस्थान पहले से मौजूद है।</value>
+  </data>
+  <data name="workspace_DeleteWorkspace" xml:space="preserve">
+    <value>क्या “{0}” कार्यस्थान और उसके सभी स्थानीय इवेंट हटाएँ? इन्हें वापस नहीं लाया जा सकेगा।</value>
+  </data>
+  <data name="workspace_Addresses" xml:space="preserve">
+    <value>ऑनलाइन सिंक के पते</value>
+  </data>
+  <data name="workspace_AddAddress" xml:space="preserve">
+    <value>सिंक का पता जोड़ें</value>
+  </data>
+  <data name="workspace_Website" xml:space="preserve">
+    <value>ऑनलाइन सिंक की वेबसाइट</value>
+  </data>
+  <data name="workspace_PageName" xml:space="preserve">
+    <value>पेज का नाम</value>
+  </data>
+  <data name="workspace_NameHint" xml:space="preserve">
+    <value>कम से कम 4 अक्षर। बड़े और छोटे अक्षर अलग माने जाते हैं। आम वाक्यांशों से बचें।</value>
+  </data>
+  <data name="workspace_Password" xml:space="preserve">
+    <value>पेज का पासवर्ड</value>
+  </data>
+  <data name="workspace_PasswordHint" xml:space="preserve">
+    <value>कम से कम 8 अक्षर</value>
+  </data>
+  <data name="workspace_Occupied" xml:space="preserve">
+    <value>पेज पहले से उपयोग में है</value>
+  </data>
+  <data name="workspace_WrongPassword" xml:space="preserve">
+    <value>गलत पासवर्ड</value>
+  </data>
+  <data name="workspace_DuplicateAddress" xml:space="preserve">
+    <value>यह पता पहले से सूची में है।</value>
+  </data>
+  <data name="workspace_DeleteAddress" xml:space="preserve">
+    <value>क्या सिंक का यह पता हटाएँ?</value>
+  </data>
+  <data name="workspace_ReleaseAddress" xml:space="preserve">
+    <value>पता हटा दिया गया। क्या पेज की सामग्री मिटाकर उसे खाली कर दें?</value>
+  </data>
+  <data name="workspace_ClearPage" xml:space="preserve">
+    <value>पेज खाली करें</value>
+  </data>
+  <data name="workspace_ConfirmClearPage" xml:space="preserve">
+    <value>इस पेज की ऑनलाइन सामग्री हमेशा के लिए मिट जाएगी। पुष्टि करने के लिए “{0}” पेज का पासवर्ड डालें।</value>
+  </data>
+  <data name="workspace_ReleaseFailed" xml:space="preserve">
+    <value>पुष्टि नहीं हो सकी कि पेज खाली हो गया है।</value>
+  </data>
+  <data name="workspace_ReadFailed" xml:space="preserve">
+    <value>पढ़ा नहीं जा सका</value>
+  </data>
+  <data name="workspace_Outdated" xml:space="preserve">
+    <value>पुराना डेटा</value>
+  </data>
+  <data name="workspace_Latest" xml:space="preserve">
+    <value>अद्यतित</value>
+  </data>
+  <data name="workspace_Checking" xml:space="preserve">
+    <value>जाँच जारी है…</value>
+  </data>
+  <data name="workspace_SyncPending" xml:space="preserve">
+    <value>सिंक लंबित है</value>
+  </data>
+  <data name="workspace_SyncComplete" xml:space="preserve">
+    <value>सिंक पूरा हुआ</value>
+  </data>
+  <data name="workspace_SyncPartial" xml:space="preserve">
+    <value>आंशिक सिंक हुआ</value>
+  </data>
+  <data name="workspace_SyncError" xml:space="preserve">
+    <value>सिंक विफल रहा</value>
+  </data>
+  <data name="workspace_SyncNeedsReview" xml:space="preserve">
+    <value>सिंक में टकराव</value>
+  </data>
+  <data name="workspace_Syncing" xml:space="preserve">
+    <value>सिंक हो रहा है…</value>
+  </data>
+  <data name="workspace_NoAddresses" xml:space="preserve">
+    <value>कोई पता नहीं जोड़ा गया है। इस कार्यस्थान के लिए ऑनलाइन सिंक बंद है।</value>
+  </data>
+  <data name="workspace_Confirm" xml:space="preserve">
+    <value>पुष्टि करें</value>
+  </data>
+  <data name="workspace_Cancel" xml:space="preserve">
+    <value>रद्द करें</value>
+  </data>
+  <data name="workspace_Yes" xml:space="preserve">
+    <value>हाँ</value>
+  </data>
+  <data name="workspace_No" xml:space="preserve">
+    <value>नहीं</value>
+  </data>
+  <data name="workspace_Close" xml:space="preserve">
+    <value>बंद करें</value>
+  </data>
+  <data name="workspace_SyncFailed" xml:space="preserve">
+    <value>सिंक पूरा नहीं हो सका। पते जाँचें और फिर से कोशिश करें।</value>
+  </data>
+  <data name="workspace_SyncConflict" xml:space="preserve">
+    <value>सिंक का टकराव सुलझाएँ</value>
+  </data>
+  <data name="workspace_Local" xml:space="preserve">
+    <value>यह डिवाइस</value>
+  </data>
+  <data name="workspace_Version" xml:space="preserve">
+    <value>संस्करण</value>
+  </data>
+  <data name="workspace_Changes" xml:space="preserve">
+    <value>मर्ज के बाद इस कार्यस्थान में बदलाव</value>
+  </data>
+  <data name="workspace_StagedChanges" xml:space="preserve">
+    <value>अस्थायी मर्ज में बदलाव</value>
+  </data>
+  <data name="workspace_Added" xml:space="preserve">
+    <value>जोड़े जाने वाले इवेंट</value>
+  </data>
+  <data name="workspace_Removed" xml:space="preserve">
+    <value>हटाए जाने वाले इवेंट</value>
+  </data>
+  <data name="workspace_AllEvents" xml:space="preserve">
+    <value>चुने गए संस्करण के सभी इवेंट</value>
+  </data>
+  <data name="workspace_MergedEvents" xml:space="preserve">
+    <value>मर्ज के बाद के सभी इवेंट</value>
+  </data>
+  <data name="workspace_UseVersion" xml:space="preserve">
+    <value>मौजूदा कार्यस्थान में मर्ज करें</value>
+  </data>
+  <data name="workspace_ConfirmVersion" xml:space="preserve">
+    <value>क्या चुने गए संस्करण को इस कार्यस्थान में मर्ज करके सहेजें?</value>
+  </data>
+  <data name="workspace_ConfirmStage" xml:space="preserve">
+    <value>क्या इस मर्ज को अभी सहेजे बिना अस्थायी रूप से रखें?</value>
+  </data>
+  <data name="workspace_MergeRules" xml:space="preserve">
+    <value>दोनों में से किसी एक में मौजूद इवेंट रखे जाएँगे। हटाए गए के रूप में चिह्नित इवेंट हटे रहेंगे। अगर दो इवेंट का आईडी एक ही है लेकिन सामग्री अलग है, तो दोनों रखे जाएँगे।</value>
+  </data>
+  <data name="workspace_MergeOneVersion" xml:space="preserve">
+    <value>इस चरण में चुने गए संस्करण का मर्ज केवल अस्थायी रूप से रखा जाएगा। अंतिम पुष्टि के बाद सभी बदलाव एक साथ सहेजे जाएँगे। उससे पहले टकराव की विंडो बंद करने पर सभी अस्थायी मर्ज रद्द हो जाएँगे।</value>
+  </data>
+  <data name="workspace_SaveStaged" xml:space="preserve">
+    <value>अंतिम मर्ज की पुष्टि करने पर सभी बदलाव एक साथ सहेजे जाएँगे। पुष्टि से पहले टकराव की विंडो बंद करने पर सभी अस्थायी मर्ज रद्द हो जाएँगे।</value>
+  </data>
+  <data name="workspace_StageAdded" xml:space="preserve">
+    <value>मर्ज अस्थायी रूप से रखा गया। बाकी संस्करणों की समीक्षा करें।</value>
+  </data>
+  <data name="workspace_StagedVersion" xml:space="preserve">
+    <value>अस्थायी मर्ज</value>
+  </data>
+  <data name="workspace_VersionChanged" xml:space="preserve">
+    <value>कुछ टकराव बाकी हैं या डेटा बदल गया है। आगे बढ़ने से पहले संस्करणों की समीक्षा करें।</value>
+  </data>
+  <data name="workspace_ExportVersion" xml:space="preserve">
+    <value>चुना गया संस्करण निर्यात करें (.dc2e)</value>
+  </data>
+  <data name="workspace_CredentialsNotice" xml:space="preserve">
+    <value>सिंक कुंजियाँ कार्यस्थान की फ़ाइल में सहेजी जाती हैं। सिंक पते वाली फ़ाइलें साझा न करें।</value>
+  </data>
+  <data name="mobile_Back" xml:space="preserve">
+    <value>वापस</value>
+  </data>
+  <data name="mobile_Actions" xml:space="preserve">
+    <value>कार्रवाइयाँ</value>
+  </data>
+  <data name="mobile_Done" xml:space="preserve">
+    <value>हो गया</value>
+  </data>
+  <data name="mobile_NoEvents" xml:space="preserve">
+    <value>कोई इवेंट नहीं</value>
+  </data>
+  <data name="update_Title" xml:space="preserve">
+    <value>सॉफ़्टवेयर अपडेट</value>
+  </data>
+  <data name="update_Ready" xml:space="preserve">
+    <value>संस्करण {0} डाउनलोड हो गया है। क्या अभी इंस्टॉल करें? “नहीं” चुनने पर ऐप बंद करते समय अपडेट इंस्टॉल होगा।</value>
+  </data>
+  <data name="update_ReadyAndroid" xml:space="preserve">
+    <value>संस्करण {0} डाउनलोड हो गया है। क्या अभी इंस्टॉल करें? “नहीं” चुनने पर मुख्य स्क्रीन पर वापस का बटन दबाकर ऐप से निकलते समय सिस्टम का इंस्टॉलर खुलेगा।</value>
+  </data>
+  <data name="update_Permission" xml:space="preserve">
+    <value>Days Counter 2 को इस स्रोत से ऐप इंस्टॉल करने की अनुमति दें, फिर जारी रखने के लिए वापस आएँ।</value>
+  </data>
+  <data name="update_InstallFailed" xml:space="preserve">
+    <value>अपडेट इंस्टॉल नहीं हो सका। नवीनतम संस्करण मैन्युअल रूप से डाउनलोड और इंस्टॉल करें।</value>
+  </data>
+  <data name="update_DownloadFailed" xml:space="preserve">
+    <value>अपडेट डाउनलोड या सत्यापित नहीं हो सका।</value>
+  </data>
+  <data name="update_Downloading" xml:space="preserve">
+    <value>अपडेट डाउनलोड हो रहे हैं…</value>
+  </data>
+  <data name="update_Deferred" xml:space="preserve">
+    <value>बाहर निकलते समय इंस्टॉल करें</value>
+  </data>
+  <data name="update_Manual" xml:space="preserve">
+    <value>मैन्युअल डाउनलोड के लिए क्लिक करें</value>
+  </data>
+  <data name="update_InstallNow" xml:space="preserve">
+    <value>अभी इंस्टॉल करें</value>
+  </data>
+  <data name="update_CheckOnly" xml:space="preserve">
+    <value>केवल अपडेट की जाँच करें</value>
+  </data>
+  <data name="update_Off" xml:space="preserve">
+    <value>बंद</value>
+  </data>
+  <data name="update_Auto" xml:space="preserve">
+    <value>अपने आप डाउनलोड करें और इंस्टॉल करने से पहले पूछें</value>
+  </data>
+  <data name="update_CheckNow" xml:space="preserve">
+    <value>अपडेट की जाँच करें</value>
+  </data>
+  <data name="update_Checking" xml:space="preserve">
+    <value>अपडेट की जाँच हो रही है…</value>
+  </data>
+  <data name="update_CheckFailed" xml:space="preserve">
+    <value>अपडेट की जाँच नहीं हो सकी।</value>
+  </data>
+  <data name="update_Download" xml:space="preserve">
+    <value>अपडेट डाउनलोड करें</value>
+  </data>
+  <data name="ui_clearSearch" xml:space="preserve">
+    <value>खोज साफ़ करें</value>
+  </data>
+  <data name="ui_noMatches" xml:space="preserve">
+    <value>कोई मेल खाता इवेंट नहीं मिला</value>
+  </data>
+  <data name="ui_syncNow" xml:space="preserve">
+    <value>अभी सिंक करें</value>
+  </data>
+  <data name="ui_switchWorkspace" xml:space="preserve">
+    <value>कार्यस्थान बदलें</value>
+  </data>
+  <data name="ui_invalidFormat" xml:space="preserve">
+    <value>तारीख और समय का फ़ॉर्मैट अमान्य है</value>
+  </data>
+  <data name="ui_datePreview" xml:space="preserve">
+    <value>प्रीव्यू</value>
+  </data>
+</root>
